@@ -53,41 +53,50 @@ def _matching_drawings(keys: List[str], drawings: List[Dict[str, Any]]) -> List[
     return [d["name"] for k in keys for d in drawings if d["name"] == k or d["name"].endswith("_" + k)]
 
 
-def links(present: List[str], trace: Dict[str, Any]) -> Dict[str, Any]:
-    """{"calc": {C-id: {"name", "N": [...], "S": [...], "D": [...], "A": [...], "E": []}}, "items": {code: {"kind", "text", "used_by": [C-ids]}}}: the codes are numbered in order of first use, per kind."""
-    catalogue = trace.get("catalogue") or {}
-    kinds: Dict[str, Dict[str, str]] = {k: {} for k in ORDER}        # per kind: key -> code
-    items: Dict[str, Dict[str, Any]] = {}
-    calc: Dict[str, Dict[str, Any]] = {}
+class _Codes:
+    """The codes of one trace, numbered per kind in order of first use, and what each code stands for."""
 
-    def code_of(kind: str, key: str, text: Dict[str, str], cid: str) -> str:
-        code = kinds[kind].setdefault(key, f"{kind}-{len(kinds[kind]) + 1:02d}")
-        item = items.setdefault(code, {"kind": kind, "text": text, "used_by": []})
+    def __init__(self):
+        self.kinds = {k: {} for k in ORDER}
+        self.items: Dict[str, Dict[str, Any]] = {}
+
+    def code(self, kind: str, key: str, text: Any, cid: str) -> str:
+        code = self.kinds[kind].setdefault(key, f"{kind}-{len(self.kinds[kind]) + 1:02d}")
+        item = self.items.setdefault(code, {"kind": kind, "text": text, "used_by": []})
         if cid not in item["used_by"]:
             item["used_by"].append(cid)
         return code
 
-    norm_by_id = {r["id"]: r for r in trace.get("norm_records") or []}
-    finding_by_id = {f["id"]: f for f in trace.get("findings") or []}
-    draw_by_name = {d["name"]: d for d in trace.get("drawings") or []}
+
+def _norm_codes(entry, trace, codes, cid):
+    by_id = {r["id"]: r for r in trace.get("norm_records") or []}
+    return [codes.code("N", rid, {"id": rid, "title": by_id[rid].get("title"), "status": by_id[rid].get("status")}, cid) for rid in _matching_norm(entry.get("norm", []), trace.get("norm_records") or [])]
+
+
+def _source_codes(entry, codes, cid):
+    return [codes.code("S", source["en"], source, cid) for source in entry.get("sources", [])]
+
+
+def _drawing_codes(entry, trace, codes, cid):
+    by_name = {d["name"]: d for d in trace.get("drawings") or []}
+    return [codes.code("D", name, {"title": by_name[name].get("title"), "name": name}, cid) for name in _matching_drawings(entry.get("drawings", []), trace.get("drawings") or [])]
+
+
+def _assumption_codes(entry, trace, codes, cid):
+    by_id = {f["id"]: f for f in trace.get("findings") or []}
+    return [codes.code("A", fid, {"id": fid, "field": by_id[fid].get("field"), "value": by_id[fid].get("value")}, cid) for fid in _matching_findings(entry.get("assumptions", []), trace.get("findings") or [])]
+
+
+def links(present: List[str], trace: Dict[str, Any]) -> Dict[str, Any]:
+    """{"calc": {C-id: {"name", "N": [...], "S": [...], "D": [...], "A": [...], "E": []}}, "items": {code: {"kind", "text", "used_by": [C-ids]}}}: the codes are numbered in order of first use, per kind."""
+    catalogue, codes, calc = trace.get("catalogue") or {}, _Codes(), {}
     for cid in present:
         entry = catalogue.get(cid)
         if entry is None:
             continue
-        row: Dict[str, Any] = {"name": entry["name"], "N": [], "S": [], "D": [], "A": [], "E": list(entry.get("evidence") or [])}
-        for rid in _matching_norm(entry.get("norm", []), trace.get("norm_records") or []):
-            r = norm_by_id[rid]
-            row["N"].append(code_of("N", rid, {"id": rid, "title": r.get("title"), "status": r.get("status")}, cid))
-        for source in entry.get("sources", []):
-            row["S"].append(code_of("S", source["en"], source, cid))
-        for name in _matching_drawings(entry.get("drawings", []), trace.get("drawings") or []):
-            d = draw_by_name[name]
-            row["D"].append(code_of("D", name, {"title": d.get("title"), "name": name}, cid))
-        for fid in _matching_findings(entry.get("assumptions", []), trace.get("findings") or []):
-            f = finding_by_id[fid]
-            row["A"].append(code_of("A", fid, {"id": fid, "field": f.get("field"), "value": f.get("value")}, cid))
-        calc[cid] = row
-    return {"calc": calc, "items": items}
+        calc[cid] = {"name": entry["name"], "N": _norm_codes(entry, trace, codes, cid), "S": _source_codes(entry, codes, cid), "D": _drawing_codes(entry, trace, codes, cid),
+                     "A": _assumption_codes(entry, trace, codes, cid), "E": list(entry.get("evidence") or [])}
+    return {"calc": calc, "items": codes.items}
 
 
 def _runs(codes: List[str], word: str) -> str:
