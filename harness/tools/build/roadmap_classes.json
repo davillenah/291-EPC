@@ -1332,13 +1332,13 @@
   "PVW-01": {
    "class": "PG",
    "chain": "DISC",
-   "note": "PV engineering workflow from client request to as-built: 36 stage cards with the eleven fields, 34 gates, the ",
+   "note": "PV engineering workflow from client request to as-built: 39 stage cards, 36 gates, Discovery interaction, 13 findings.",
    "waiting": "WAITING_FOR_OWNER"
   },
   "PVW-02": {
    "class": "CP",
    "chain": "DISC",
-   "note": "Load the PV workflow into the Discovery assets: the 37 proposed fact keys, the new studies, calculations and d",
+   "note": "Load the PV workflow into the Discovery assets: 41 proposed fact keys, new studies, calculations and deliverables, rules per stage, PV intake sets.",
    "waiting": "WAITING_FOR_OWNER"
   },
   "PVW-03": {
@@ -1350,7 +1350,7 @@
   "PVW-04": {
    "class": "CP",
    "chain": "DISC",
-   "note": "Readiness with three tiers (prepare, preliminary, final) in the intake-set schema, replacing `prepare` and `ca",
+   "note": "Readiness with four levels (prepare, preliminary, detailed, IFC) in the intake-set schema; an owner decision before DSC-10.",
    "waiting": "WAITING_FOR_OWNER"
   }
  },

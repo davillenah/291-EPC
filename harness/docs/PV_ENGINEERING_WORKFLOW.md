@@ -1,43 +1,46 @@
 # Photovoltaic engineering workflow: from client request to as-built
 
-**Status:** DRAFT for the owner (2026-11-30). An engineering exercise, not software. It states how a photovoltaic project is executed when it is executed well, step by step, in the form that Discovery, the fact catalogue, readiness, the study and deliverable catalogues, the registers and the discipline manifest will consume. **Research-Derived, Pending Verification:** it contains no norm value, no calculated number and no text copied from a standard; every value that a step needs comes from an engine, a norm record `pending review` or a person.
+**Status:** DRAFT for the owner (2026-11-30; revision B the same day adds the stages S03A Topographical Assessment, S09A Concept Design and S31A Testing, and the line "facts that unlock IFC issuance" on every card). An engineering exercise, not software. It states how a photovoltaic project is executed when it is executed well, step by step, in the form that Discovery, the fact catalogue, readiness, the study and deliverable catalogues, the registers and the discipline manifest will consume. **Research-Derived, Pending Verification:** it contains no norm value, no calculated number and no text copied from a standard; every value that a step needs comes from an engine, a norm record `pending review` or a person.
 **Relation to earlier documents:** it deepens `PHOTOVOLTAIC_ENGINEERING_PROCEDURE.md` (phases P0 to P10, activities A1 to A16, project types, annex on wind, structures and lightning), which stays as the reference for the project types and the technical annex; this workflow adds the stage cards, the facts, the gates and the link with Discovery. It does not replace the BACKLOG, the ADRs or the program documents (`DISCOVERY_PLATFORM_ROADMAP.md`, `DISCOVERY_PLATFORM_IMPLEMENTATION_PROGRAM.md`). Nothing here changes production behaviour.
 **Reference project:** the private material of Project 01 (`.local/01`, never in this repository) was used as the validation case; its stage-by-stage record is private. The generic findings it exposed are in section 8.
 
 ## 1. How to read it
-Each of the 36 stages is a card with the eleven fields requested: objective, entry criteria, input facts, missing facts, required studies, required calculations, required decisions, required deliverables, required registers, decision gates and exit criteria; and five lines on the interaction with Discovery: the facts Discovery creates, the facts it requests, the blocking facts and what they block (the full list of missing facts is the row above), the facts that allow preliminary engineering and those that allow final engineering.
-Conventions: `code` is a fact key of `config/discovery/fact_catalogue.json` or, when marked new, a proposed addition (section 7); study and calculation ids are those of `config/discovery/studies.json` or proposed (marked new); statuses are `unknown`, `given`, `observed`, `measured`, `derived`, `assumed`, `decided`, `not_applicable`. **Owner decisions [OD]** are marked where a person must supply a value, a threshold or a standard.
+Each of the 39 stages is a card with the eleven fields requested: objective, entry criteria, input facts, missing facts, required studies, required calculations, required decisions, required deliverables, required registers, decision gates and exit criteria; and six lines on the interaction with Discovery: the facts Discovery creates, the facts it requests, the blocking facts and what they block (the full list of missing facts is the row above), the facts that unlock preliminary engineering, those that unlock detailed engineering and those that unlock IFC issuance.
+Conventions: `code` is a fact key of `config/discovery/fact_catalogue.json` or, when marked new, a proposed addition (section 6); study and calculation ids are those of `config/discovery/studies.json` or proposed (marked new); statuses are `unknown`, `given`, `observed`, `measured`, `derived`, `assumed`, `decided`, `not_applicable`. **Owner decisions [OD]** are marked where a person must supply a value, a threshold or a standard.
 
-## 2. The three tiers of engineering
-The tiers define what Discovery means by "can start":
-| Tier | What it allows | What the facts must be |
+## 2. The four levels of engineering readiness
+The levels define what Discovery means by "can start" and "can issue":
+| Level | What it allows | What the facts must be |
 |---|---|---|
 | **Prepare** | Plan, request, collect, prepare scopes; no engineering result | Nothing beyond the request; the rows exist as `unknown` |
-| **Preliminary** | Concept and basic engineering, budget and feasibility, with explicit assumptions | `given`, `approximate`, `observed` or `assumed` facts (each assumption has a name, a date and a reason); Research-Derived values flagged; nothing is issued for construction |
-| **Final** | Detailed engineering and issue for construction | Facts at their minimum status (`measured`, reviewed `given`, `derived` from final inputs, `decided`), reviewed, not conflicted; norm values approved by a person; no critical assumption open |
-Today the intake sets have two tiers (`prepare`, `calculate`); this workflow needs the middle tier (finding F6).
+| **Preliminary** | Concept and basic engineering, budget and feasibility, with explicit assumptions | `given`, `approximate`, `observed` or `assumed` facts (each assumption has a name, a date and a reason); Research-Derived values flagged; nothing is issued |
+| **Detailed** | Calculations, drawings, schedules and specifications for review | Facts at their minimum status for calculation (`measured`, reviewed `given`, `derived` from reviewed inputs, `decided`), reviewed, not conflicted; norm values may still be `pending review`; only non-critical, recorded assumptions open |
+| **IFC issuance** | The package issued for construction | Every gate of the design passed; every needed fact at its minimum status and unchanged since the check; no critical assumption open; no norm value `pending review` in a deliverable for construction (rule D21); independent check done; the engineer of record signs (G-IFC) |
+Today the intake sets have two levels (`prepare`, `calculate`); this workflow needs four (finding F6). Every stage card states which facts unlock each level.
 
 ## 3. Roles and variants
 **Engagement role** (a fact, `project.engagement_role`): owner's engineer (writes the specification, evaluates bids), contractor's engineer on a tender or a design-and-build contract (answers a client specification, designs, supplies, builds, tests), independent reviewer. The stage cards are written for the contractor or owner's engineer in the same order; where a step inverts (S28 specification, S30 procurement) the card says so.
 **Project types** (S02): rooftop low-rise, rooftop high-rise, ground-mounted, elevated structure, and **carport or canopy**; and the connection types: behind a load board, grid-connected, off-grid. A compound project is split into sub-projects, each classified from its own facts. The activities specific to each type are in `PHOTOVOLTAIC_ENGINEERING_PROCEDURE.md` section 5.
 **Disciplines** (the discipline manifests): general and project management, HSE, survey, geotechnical, civil, structures, architecture, PV, MV, LV, earthing, lightning, cable systems, fire, communications and SCADA, interconnection. Their roles are in the earlier procedure.
 
-## 4. The thirty-six stages at a glance
+## 4. The 39 stages at a glance
 
 | Stage | Title | Phase | Gates | Main deliverables |
 |---|---|---|---|---|
 | S00 | Client Request and Requirements Baseline | P0 to P1 | **G-REQ** requirements baseline accepted by the client. | Requirements specification |
 | S01 | Discovery | P0 to P2 | **G-DISC** Discovery Report reviewed and issued (revision A) by the engineer of record. | Discovery Report |
 | S02 | Project Classification | P1 | Part of G-DISC. | Classification record inside the Discovery Report (revision B). |
-| S03 | Site Information Collection | P2 | **G-SITE** site data accepted (coordinates, levels and obstacle heights verified). | Survey report |
+| S03 | Site Information Collection | P2 | **G-SITE** site information accepted. | Site information report |
+| S03A | Topographical Assessment | P2 | **G-TOPO** topographic survey accepted (checked against independent control points). | Topographic plan and terrain model |
 | S04 | Utility Information Collection | P3 | **G-UTIL** technical connection conditions received, or an assumption accepted by the owner. | Utility enquiry letter |
 | S05 | Existing Structure Assessment | P2 to P5 | **structure_assessable** (G1); **structure_capacity** (G2). | Structure condition report |
 | S06 | Geotechnical Assessment | P2 to P5 | **G-GEO** geotechnical report accepted. | Soil report review |
 | S07 | Wind and Environmental Assessment | P4 to P6 | **G-ENV** environmental basis confirmed by the engineer of record. | Wind assessment report |
 | S08 | Energy Yield Assessment | P1 to P5 | **G-YIELD** yield basis accepted by the client. | Yield report |
 | S09 | Shading Assessment | P2 to P5 | Part of G-CONCEPT. | Shading report and map. |
+| S09A | Concept Design | P4 | **G-CONCEPT** concept approved by the client. | Concept report |
 | S10 | Equipment Selection | P4 to P6 | **G-EQUIP** equipment basis approved by the client. | Equipment list |
-| S11 | Layout Development | P4 to P6 | **G-CONCEPT** concept approved; **G-BASIC** basic layout frozen. | PV layout (revision A concept, B basic, then detailed) |
+| S11 | Layout Development | P4 to P6 | **G-BASIC** basic layout frozen (the concept was approved at S09A). | PV layout (revision A concept, B basic, then detailed) |
 | S12 | String Design | P5 to P6 | Part of G-BASIC. | PV calculation report |
 | S13 | DC Design | P5 to P6 | Part of G-BASIC. | DC single-line diagram |
 | S14 | AC Design | P5 to P6 | Part of G-BASIC. | AC single-line and multi-line diagrams |
@@ -58,6 +61,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | S29 | Design Review and Issued For Construction | P6 | **G-IFC** signed by the engineer of record (no approval on an unreviewed norm value). | Issued-for-construction set |
 | S30 | Procurement Support | P7 | **G-PO** orders placed and vendor drawings approved. | RFQ package |
 | S31 | Construction Support | P8 | **G-MC** mechanical completion. | Field reports |
+| S31A | Testing | P8 to P9 | **G-TEST** test results accepted and the plant ready for commissioning. | Factory and site acceptance protocols |
 | S32 | Commissioning | P9 | **G-ENERG** energisation authorisation. | Commissioning procedure |
 | S33 | Performance Verification | P9 | **G-PERF** performance accepted. | Performance test report. |
 | S34 | Handover | P10 | **G-HAND** handover certificate. | O&M manual |
@@ -83,8 +87,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Facts stated in the request (`given`, with the source file and place); `unknown` rows for every key the intake sets will need. |
 | *Facts Discovery requests* | Objective, use, power, budget, deadline, scope boundary, engagement role, standards basis, contractual review rules. |
 | *Blocking facts and what they block* | Nothing is calculated yet; every discipline is Blocked or Partially Ready (can prepare). |
-| *Facts that allow preliminary engineering* | Not applicable. |
-| *Facts that allow final engineering* | Not applicable. |
+| *Facts that unlock preliminary engineering* | Not applicable. |
+| *Facts that unlock detailed engineering* | Not applicable. |
+| *Facts that unlock IFC issuance* | Not an input of the IFC package; the requirements baseline (G-REQ) is what the package traces to. |
 
 ### S01 · Discovery (P0 to P2)
 
@@ -104,8 +109,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | All the facts above; contradictions; assumptions with the rule that raised them; the dependency chains and gates of the Study Plan. |
 | *Facts Discovery requests* | Every blocking and refinable fact, to its supplier (client, surveyor, structural engineer, geotechnical engineer, utility, authority). |
 | *Blocking facts and what they block* | Any discipline whose intake set is incomplete or conflicted. |
-| *Facts that allow preliminary engineering* | Not applicable. |
-| *Facts that allow final engineering* | Not applicable. |
+| *Facts that unlock preliminary engineering* | Not applicable. |
+| *Facts that unlock detailed engineering* | Not applicable. |
+| *Facts that unlock IFC issuance* | The current Discovery Report shows every discipline at IFC readiness: no blocking fact, no conflicted fact, no critical assumption open. |
 
 ### S02 · Project Classification (P1)
 
@@ -125,29 +131,53 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `pv.mounting_type` and `pv.connection_type` as `derived` facts with the rule. |
 | *Facts Discovery requests* | Host type and connection type when missing. |
 | *Blocking facts and what they block* | Structure, geotechnical and civil decisions until the host type is known. |
-| *Facts that allow preliminary engineering* | Host type and power class (given, approximate allowed). |
-| *Facts that allow final engineering* | Not applicable. |
+| *Facts that unlock preliminary engineering* | Host type and power class (given, approximate allowed). |
+| *Facts that unlock detailed engineering* | Not applicable. |
+| *Facts that unlock IFC issuance* | Classification confirmed and unchanged since the design basis (a change reopens the design basis). |
 
 ### S03 · Site Information Collection (P2)
 
 | Field | Content |
 |---|---|
-| **Objective** | Obtain the facts of the site: location, boundary, levels, geometry, obstacles, horizon, access, existing services, environment, restrictions. |
+| **Objective** | Obtain the non-geometric facts of the site: location, access, existing services, environment, soiling, restrictions and permissions (the geometry is S03A). |
 | **Entry criteria** | G-DISC; permission to enter and to survey. |
-| **Input facts** | `site.location`, `site.ownership_and_permission`, `site.access_and_shutdown_windows`, `site.existing_services`, `site.topography`, `site.obstacles_and_shading`, `site.land_area`, `site.land_use_restrictions`, `site.altitude`; new: `site.horizon_profile`, `site.soiling_conditions`, `site.corrosivity_category`. |
-| **Missing facts** | Topography and levels; obstacle heights; horizon; access and crane routes; services; environment (dust, salinity, birds, agriculture); restrictions. |
-| **Required studies** | `site_survey`. |
+| **Input facts** | `site.location`, `site.ownership_and_permission`, `site.access_and_shutdown_windows`, `site.existing_services`, `site.land_area`, `site.land_use_restrictions`, `site.altitude`; new: `site.soiling_conditions`, `site.corrosivity_category`. |
+| **Missing facts** | Access and crane routes; services; environment (dust, salinity, birds, agriculture); restrictions; permissions. |
+| **Required studies** | `site_survey` (the non-geometric part: services, access, environment). |
 | **Required calculations** | None. |
-| **Required decisions** | Survey scope and method (total station, drone, laser scan); extra surveys. |
-| **Required deliverables** | Survey report; survey drawing; photograph record with scale. |
+| **Required decisions** | Scope of the site information to collect; extra investigations (services, environment). |
+| **Required deliverables** | Site information report; photograph record with scale; services map. |
 | **Required registers** | Received files; fact (`measured`, `observed`); information request; risk. |
-| **Decision gates** | **G-SITE** site data accepted (coordinates, levels and obstacle heights verified). |
-| **Exit criteria** | Survey reviewed; the facts the yield, shading and layout intake sets need are present at least as accepted approximate values. |
-| *Facts Discovery creates* | `site.*` facts as `measured` or `observed` with source; derived geometry. |
-| *Facts Discovery requests* | Surveyor: coordinates, azimuth, levels, obstacles with heights, horizon, photographs with scale. Client: access, services, restrictions. |
-| *Blocking facts and what they block* | Yield, shading, layout, wind and structural assessment (need location and geometry). |
-| *Facts that allow preliminary engineering* | Location and approximate geometry (`given`, `approximate`). |
-| *Facts that allow final engineering* | `measured` topography, obstacle heights and horizon. |
+| **Decision gates** | **G-SITE** site information accepted. |
+| **Exit criteria** | Site information reviewed; access, services, environment and restrictions recorded with their source. |
+| *Facts Discovery creates* | `site.*` facts as `given` or `observed` with source. |
+| *Facts Discovery requests* | Client: access, services, restrictions, permissions. Surveyor: photographs with scale (geometry is requested in S03A). |
+| *Blocking facts and what they block* | Everything that needs the location: yield, wind, lightning density, utility enquiries. |
+| *Facts that unlock preliminary engineering* | Location and approximate access (`given`). |
+| *Facts that unlock detailed engineering* | Reviewed `given` access, services and restrictions. |
+| *Facts that unlock IFC issuance* | Site facts accepted (G-SITE), `measured` or reviewed `given`, unchanged since. |
+
+### S03A · Topographical Assessment (P2)
+
+| Field | Content |
+|---|---|
+| **Objective** | Obtain the geometry of the site and of any host: boundary, levels, contours, a terrain model, existing features, obstacles with heights, horizon, coordinate system and datum, so that every later drawing and calculation shares one geometric basis. |
+| **Entry criteria** | G-DISC; permission to enter and to survey; control points available or to be established. |
+| **Input facts** | `site.topography` (dataset), `site.land_area`, `site.obstacles_and_shading`, `structure.length`, `structure.width`, `structure.height`, `structure.azimuth`; new: `site.horizon_profile`, `site.coordinate_system`, `site.control_points`. |
+| **Missing facts** | Boundary; levels and contours; terrain model; obstacle heights; horizon; coordinate system and datum; control points. |
+| **Required studies** | `site_survey` (the topographic part). |
+| **Required calculations** | Slope and aspect analysis; usable area after exclusions; earthwork volumes (later, with civil). |
+| **Required decisions** | Survey method and accuracy class (total station, drone, laser scan); coordinate system and datum; additional surveys (utilities, trees). |
+| **Required deliverables** | Topographic plan and terrain model; boundary plan; survey report with control points. |
+| **Required registers** | Received files; fact (`measured` datasets); information request; risk (access, vegetation). |
+| **Decision gates** | **G-TOPO** topographic survey accepted (checked against independent control points). |
+| **Exit criteria** | Terrain model and boundary delivered and checked; every obstacle that can shade or obstruct has a height; the coordinate system is stated on every drawing. |
+| *Facts Discovery creates* | `site.topography`, `site.horizon_profile`, `site.coordinate_system` as `measured`; usable area and slope as `derived`. |
+| *Facts Discovery requests* | Surveyor: boundary, contours, obstacle heights, horizon, control points, photographs with scale. Client: permission to survey and access. |
+| *Blocking facts and what they block* | Shading, layout, wind exposure, civil design, cable routing (they need levels and obstacles). |
+| *Facts that unlock preliminary engineering* | Approximate area and orientation (`given`, `approximate`) or public elevation data flagged Research-Derived. |
+| *Facts that unlock detailed engineering* | `measured` terrain model and obstacle heights. |
+| *Facts that unlock IFC issuance* | `measured` topography with control points checked (G-TOPO); one coordinate system on every drawing. |
 
 ### S04 · Utility Information Collection (P3)
 
@@ -167,15 +197,16 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `utility.*` unknown rows with a custodian; assumptions where the owner accepts one. |
 | *Facts Discovery requests* | Utility or network operator: connection point and voltage, fault level, rules, protection and anti-islanding requirements, metering, approval path and deadlines. |
 | *Blocking facts and what they block* | MV design, AC design, protection coordination, interconnection application. |
-| *Facts that allow preliminary engineering* | Assumed fault level and voltage, recorded as assumptions. |
-| *Facts that allow final engineering* | Fault level, rules and approvals `given` by the utility. |
+| *Facts that unlock preliminary engineering* | Assumed fault level and voltage, recorded as assumptions. |
+| *Facts that unlock detailed engineering* | Fault level, rules and approvals `given` by the utility. |
+| *Facts that unlock IFC issuance* | Connection conditions `given` by the utility and not superseded; approvals consistent with the issued single-line diagram. |
 
 ### S05 · Existing Structure Assessment (P2 to P5)
 
 | Field | Content |
 |---|---|
 | **Objective** | Decide whether an existing host (building roof, canopy, elevated structure) can carry the plant, and with which allowable load and area; otherwise a new support structure. The assessment is a gate: nothing is laid out on a host of unknown capacity. |
-| **Entry criteria** | `structure.exists` = yes; permission to inspect and load it; geometry started (S03). |
+| **Entry criteria** | `structure.exists` = yes; permission to inspect and load it; geometry started (S03A). |
 | **Input facts** | `structure.*` (length, width, height, support spacing, member type, size, grade, connections, condition, foundations, drawings, design basis, current use, owner and permission); new: `roof.type`, `roof.load_capacity`, `roof.waterproofing`, `roof.access`; `wind.design_speed` (derived); module weight (preliminary). |
 | **Missing facts** | Drawings and design basis; condition; foundations; member data; capacity. |
 | **Required studies** | `structural_condition_survey`; `structure_capacity_assessment`. |
@@ -188,8 +219,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `structure.*` facts as `observed`, `measured` or `derived`; the verdict as a `decided` fact. |
 | *Facts Discovery requests* | Structural engineer: member data, corrosion and damage survey, foundations, design basis, verdict. Client: drawings, permission, current use. |
 | *Blocking facts and what they block* | PV layout on the host, structural design, lightning concept that uses the structure. |
-| *Facts that allow preliminary engineering* | Layout with an assumed allowable load (an assumption with a name and a date). |
-| *Facts that allow final engineering* | The capacity verdict, with `measured` member data. |
+| *Facts that unlock preliminary engineering* | Layout with an assumed allowable load (an assumption with a name and a date). |
+| *Facts that unlock detailed engineering* | The capacity verdict, with `measured` member data. |
+| *Facts that unlock IFC issuance* | Capacity verdict `decided` on `measured` host data (G2); the allowable load covers the issued layout. |
 
 ### S06 · Geotechnical Assessment (P2 to P5)
 
@@ -209,15 +241,16 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `soil.*` facts and the dataset. |
 | *Facts Discovery requests* | Geotechnical engineer: bearing capacity, water table, resistivity, corrosivity, profile. |
 | *Blocking facts and what they block* | Foundation design, earthing calculation, cable derating. |
-| *Facts that allow preliminary engineering* | An assumed soil class recorded as an assumption. |
-| *Facts that allow final engineering* | `measured` soil parameters. |
+| *Facts that unlock preliminary engineering* | An assumed soil class recorded as an assumption. |
+| *Facts that unlock detailed engineering* | `measured` soil parameters. |
+| *Facts that unlock IFC issuance* | `measured` soil parameters at every foundation location; geotechnical report accepted (G-GEO). |
 
 ### S07 · Wind and Environmental Assessment (P4 to P6)
 
 | Field | Content |
 |---|---|
 | **Objective** | Define the environmental design basis: wind, snow, temperature extremes, corrosion, soiling, seismic and lightning density. |
-| **Entry criteria** | Location and geometry known (S03). |
+| **Entry criteria** | Location (S03) and geometry (S03A) known. |
 | **Input facts** | `site.location`, structure or plant geometry, `wind.exposure`, `site.altitude`, `climate.temperature_range`, `climate.snow_load`, `lightning.flash_density`; new: `site.seismic_basis`, `site.corrosivity_category`. |
 | **Missing facts** | The code basis and return period; local data. |
 | **Required studies** | `wind_assessment`. |
@@ -230,8 +263,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `derived` environmental facts from the location (research, never authoritative by itself). |
 | *Facts Discovery requests* | Engineer of record: confirmation of the basis. |
 | *Blocking facts and what they block* | Final structural design and lightning decision. |
-| *Facts that allow preliminary engineering* | Research-Derived values. |
-| *Facts that allow final engineering* | Values approved by a person. |
+| *Facts that unlock preliminary engineering* | Research-Derived values. |
+| *Facts that unlock detailed engineering* | Values approved by a person. |
+| *Facts that unlock IFC issuance* | Environmental basis approved by a person (G-ENV); no Research-Derived value left `pending review` in the package. |
 
 ### S08 · Energy Yield Assessment (P1 to P5)
 
@@ -251,15 +285,16 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `pv.energy_yield` and the performance ratio as `derived`. |
 | *Facts Discovery requests* | Module and inverter choice; weather source; guarantee basis. |
 | *Blocking facts and what they block* | Economics and the guarantee until equipment and shading are known. |
-| *Facts that allow preliminary engineering* | Generic equipment, horizon-only shading. |
-| *Facts that allow final engineering* | Selected equipment, the shading result and an accepted weather basis. |
+| *Facts that unlock preliminary engineering* | Generic equipment, horizon-only shading. |
+| *Facts that unlock detailed engineering* | Selected equipment, the shading result and an accepted weather basis. |
+| *Facts that unlock IFC issuance* | Yield basis accepted (G-YIELD) with the selected equipment and the measured shading; guarantee basis consistent. |
 
 ### S09 · Shading Assessment (P2 to P5)
 
 | Field | Content |
 |---|---|
 | **Objective** | Quantify shading from the horizon, obstacles and rows; decide row pitch and exclusion zones. |
-| **Entry criteria** | Obstacle heights and horizon (S03); preliminary layout. |
+| **Entry criteria** | Obstacle heights and horizon (S03A); preliminary layout. |
 | **Input facts** | `site.horizon_profile`, `site.obstacles_and_shading` (with heights), `pv.tilt`, `pv.azimuth`, geometry, `pv.module_data`. |
 | **Missing facts** | Obstacle heights; growth of trees; heights of neighbouring buildings. |
 | **Required studies** | `pv_shading_study`. |
@@ -272,8 +307,31 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `pv.shading_loss` as `derived`. |
 | *Facts Discovery requests* | Surveyor: obstacle heights and horizon. |
 | *Blocking facts and what they block* | Final yield. |
-| *Facts that allow preliminary engineering* | Horizon profile only. |
-| *Facts that allow final engineering* | `measured` obstacle heights. |
+| *Facts that unlock preliminary engineering* | Horizon profile only. |
+| *Facts that unlock detailed engineering* | `measured` obstacle heights. |
+| *Facts that unlock IFC issuance* | `measured` obstacle heights; shading result consistent with the issued layout. |
+
+### S09A · Concept Design (P4)
+
+| Field | Content |
+|---|---|
+| **Objective** | Choose the concept before the basic design: mounting type, technology, orientation and tilt options, inverter topology, connection scheme, structure concept, indicative size and cost, with alternatives compared and the client's approval. |
+| **Entry criteria** | Preliminary yield and shading, host verdict or assumption (S05), preliminary utility conditions (S04), equipment shortlist (S10), budget. |
+| **Input facts** | `objective.*`, site and host facts, preliminary yield and shading, utility conditions, `pv.mounting_type`, `pv.connection_type`, budget; new: `pv.concept_option`, `pv.indicative_cost`. |
+| **Missing facts** | The client's preference and budget confirmation; the host verdict if still an assumption; the connection scheme if the utility has not answered. |
+| **Required studies** | `pv_concept_comparison` (new); `pv_layout_options`; `pv_yield_study`. |
+| **Required calculations** | Indicative size and cost by an engine run; yield per alternative. |
+| **Required decisions** | Concept selection; the assumptions the concept rests on (each with a name and a date); proceed to basic design. |
+| **Required deliverables** | Concept report; concept layout; concept single-line diagram; indicative BoQ; 3D massing. |
+| **Required registers** | Decision log (concept); assumptions; risk; document. |
+| **Decision gates** | **G-CONCEPT** concept approved by the client. |
+| **Exit criteria** | One concept selected with its alternatives recorded; assumptions registered; open questions that the concept depends on have an owner and a date. |
+| *Facts Discovery creates* | `pv.concept_option` as a `decided` fact; `pv.indicative_cost` as `derived`. |
+| *Facts Discovery requests* | Client: preference, budget, constraints. Engineer of record: acceptance of the assumptions. |
+| *Blocking facts and what they block* | Basic design and layout detail until the concept is decided. |
+| *Facts that unlock preliminary engineering* | Given or approximate facts with recorded assumptions (this stage is itself preliminary engineering). |
+| *Facts that unlock detailed engineering* | Not applicable (the concept is frozen; later changes go through the change register). |
+| *Facts that unlock IFC issuance* | Concept approved and frozen (G-CONCEPT); every later change is in the change register. |
 
 ### S10 · Equipment Selection (P4 to P6)
 
@@ -293,15 +351,16 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `pv.module_data`, `pv.inverter_data` as `given` datasets with source. |
 | *Facts Discovery requests* | Vendor datasheets and certificates; availability and lead times. |
 | *Blocking facts and what they block* | Final string design and layout. |
-| *Facts that allow preliminary engineering* | Generic parts. |
-| *Facts that allow final engineering* | The selected parts with datasheets. |
+| *Facts that unlock preliminary engineering* | Generic parts. |
+| *Facts that unlock detailed engineering* | The selected parts with datasheets. |
+| *Facts that unlock IFC issuance* | Equipment basis frozen (G-EQUIP) with a reviewed datasheet dataset for every part. |
 
 ### S11 · Layout Development (P4 to P6)
 
 | Field | Content |
 |---|---|
 | **Objective** | Arrange modules, rows or planes, inverters, access and maintenance paths and firefighter setbacks within the allowed area and load; iterate from concept to basic to detailed. |
-| **Entry criteria** | Allowed area and load (S05 verdict or land), shading, equipment basis, setback and access rules. |
+| **Entry criteria** | The approved concept (S09A), allowed area and load (S05 verdict or land), shading, equipment basis, setback and access rules. |
 | **Input facts** | `site.topography`, `structure.*`, `roof.*`, `pv.tilt`, `pv.azimuth`, `pv.module_data`, shading, `pv.setback_rules` (new), fire and maintenance access. |
 | **Missing facts** | Setback and access rules; cable corridors; inverter and equipment positions. |
 | **Required studies** | `pv_layout_options`. |
@@ -309,13 +368,14 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Required decisions** | Layout option; tilt and azimuth; DC to AC ratio target. |
 | **Required deliverables** | PV layout (revision A concept, B basic, then detailed); coordinated 3D model. |
 | **Required registers** | Document; fact (`derived`: module count, kWp); change; decision log. |
-| **Decision gates** | **G-CONCEPT** concept approved; **G-BASIC** basic layout frozen. |
+| **Decision gates** | **G-BASIC** basic layout frozen (the concept was approved at S09A). |
 | **Exit criteria** | Module count, area, access, inverter positions and cable corridors consistent with the structure verdict and the shading result. |
 | *Facts Discovery creates* | Module count and installed power as `derived`. |
 | *Facts Discovery requests* | Authority and client: setback and access rules. |
 | *Blocking facts and what they block* | String design (final), BoQ. |
-| *Facts that allow preliminary engineering* | Assumed setbacks, recorded. |
-| *Facts that allow final engineering* | Frozen basic layout with confirmed rules. |
+| *Facts that unlock preliminary engineering* | Assumed setbacks, recorded. |
+| *Facts that unlock detailed engineering* | Frozen basic layout with confirmed rules. |
+| *Facts that unlock IFC issuance* | Basic layout frozen (G-BASIC); the detailed layout consistent with structure, shading, routes and setbacks. |
 
 ### S12 · String Design (P5 to P6)
 
@@ -335,8 +395,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `pv.string_configuration` as `derived`. |
 | *Facts Discovery requests* | Datasheet limits. |
 | *Blocking facts and what they block* | DC design. |
-| *Facts that allow preliminary engineering* | Generic parts. |
-| *Facts that allow final engineering* | Selected parts. |
+| *Facts that unlock preliminary engineering* | Generic parts. |
+| *Facts that unlock detailed engineering* | Selected parts. |
+| *Facts that unlock IFC issuance* | Strings verified for the selected parts at the temperature extremes; table reviewed. |
 
 ### S13 · DC Design (P5 to P6)
 
@@ -356,8 +417,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Cable sections as `derived`. |
 | *Facts Discovery requests* | Datasheet fuse limits. |
 | *Blocking facts and what they block* | BoQ. |
-| *Facts that allow preliminary engineering* | Lengths from the layout geometry. |
-| *Facts that allow final engineering* | Lengths from the routing. |
+| *Facts that unlock preliminary engineering* | Lengths from the layout geometry. |
+| *Facts that unlock detailed engineering* | Lengths from the routing. |
+| *Facts that unlock IFC issuance* | DC cables and protection verified with routed lengths; lists complete. |
 
 ### S14 · AC Design (P5 to P6)
 
@@ -377,8 +439,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `pv.max_injection_current` as `derived`. |
 | *Facts Discovery requests* | Utility or network operator: fault level, rules, metering. Board owner: busbar and protection data. |
 | *Blocking facts and what they block* | Final protection coordination. |
-| *Facts that allow preliminary engineering* | Assumed fault level. |
-| *Facts that allow final engineering* | Fault level `given`. |
+| *Facts that unlock preliminary engineering* | Assumed fault level. |
+| *Facts that unlock detailed engineering* | Fault level `given`. |
+| *Facts that unlock IFC issuance* | AC design verified against the `given` fault level and the receiving board data; injection accepted by its owner. |
 
 ### S15 · MV Design (P5 to P6)
 
@@ -398,8 +461,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Conditional activation of the MV discipline from `utility.voltage`. |
 | *Facts Discovery requests* | Utility: MV conditions. |
 | *Blocking facts and what they block* | MV design until the voltage is known. |
-| *Facts that allow preliminary engineering* | Single-line concept. |
-| *Facts that allow final engineering* | Utility-accepted scheme. |
+| *Facts that unlock preliminary engineering* | Single-line concept. |
+| *Facts that unlock detailed engineering* | Utility-accepted scheme. |
+| *Facts that unlock IFC issuance* | If MV applies, the scheme accepted by the utility (G-MV) and the calculations verified. |
 
 ### S16 · Protection Philosophy (P5)
 
@@ -419,8 +483,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `decided` facts for the scheme. |
 | *Facts Discovery requests* | Utility and client: protection requirements and existing settings. |
 | *Blocking facts and what they block* | Protection coordination. |
-| *Facts that allow preliminary engineering* | Not applicable (a decision). |
-| *Facts that allow final engineering* | Signed philosophy. |
+| *Facts that unlock preliminary engineering* | Not applicable (a decision). |
+| *Facts that unlock detailed engineering* | Signed philosophy. |
+| *Facts that unlock IFC issuance* | Philosophy approved (G-PROT). |
 
 ### S17 · Protection Coordination (P6)
 
@@ -440,8 +505,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Setting values as `derived`. |
 | *Facts Discovery requests* | Existing device data from the board owner. |
 | *Blocking facts and what they block* | A conflict in a fault-level fact blocks the study. |
-| *Facts that allow preliminary engineering* | Assumed fault level (recorded). |
-| *Facts that allow final engineering* | `given` fault level and device data. |
+| *Facts that unlock preliminary engineering* | Assumed fault level (recorded). |
+| *Facts that unlock detailed engineering* | `given` fault level and device data. |
+| *Facts that unlock IFC issuance* | Settings accepted (G-SETTINGS) from `given` fault level and device data; arc flash labels defined. |
 
 ### S18 · Cable Routing (P5 to P6)
 
@@ -461,8 +527,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `route.length` as `derived`. |
 | *Facts Discovery requests* | Client: services drawings; owner of any structure to be used. |
 | *Blocking facts and what they block* | Final DC and AC sizing; trench design. |
-| *Facts that allow preliminary engineering* | Lengths from the layout geometry. |
-| *Facts that allow final engineering* | Lengths from the routing plan. |
+| *Facts that unlock preliminary engineering* | Lengths from the layout geometry. |
+| *Facts that unlock detailed engineering* | Lengths from the routing plan. |
+| *Facts that unlock IFC issuance* | Routes with a length and a method per cable; the use of any existing structure decided and acknowledged (rack_reuse). |
 
 ### S19 · Earthing (P5 to P6)
 
@@ -482,8 +549,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `earthing.target_resistance` decision. |
 | *Facts Discovery requests* | Client: the scheme and the existing network. |
 | *Blocking facts and what they block* | A contradiction on `earthing.scheme` blocks the discipline. |
-| *Facts that allow preliminary engineering* | Assumed soil class. |
-| *Facts that allow final engineering* | `measured` resistivity and a decided scheme. |
+| *Facts that unlock preliminary engineering* | Assumed soil class. |
+| *Facts that unlock detailed engineering* | `measured` resistivity and a decided scheme. |
+| *Facts that unlock IFC issuance* | Scheme decided (G-EARTH), resistivity `measured`, calculation verified. |
 
 ### S20 · Lightning Protection (P5 to P6)
 
@@ -503,8 +571,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `lightning.risk_result` as `derived`; the down-conductor decision as `decided`. |
 | *Facts Discovery requests* | Client: existing protection. Owner: the threshold `thr.lightning_assessment_trigger`. |
 | *Blocking facts and what they block* | Structural bonding details. |
-| *Facts that allow preliminary engineering* | Risk screening. |
-| *Facts that allow final engineering* | The assessment and the decision. |
+| *Facts that unlock preliminary engineering* | Risk screening. |
+| *Facts that unlock detailed engineering* | The assessment and the decision. |
+| *Facts that unlock IFC issuance* | Lightning decision recorded (G-LPS); interfaces acknowledged by their consumers. |
 
 ### S21 · Structural Design (P5 to P6)
 
@@ -524,8 +593,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `foundation.base_reactions` as `derived`. |
 | *Facts Discovery requests* | Engineer of record: confirmation of the wind basis. |
 | *Blocking facts and what they block* | Civil design; IFC. |
-| *Facts that allow preliminary engineering* | Research-Derived wind basis. |
-| *Facts that allow final engineering* | Approved basis, `measured` host data. |
+| *Facts that unlock preliminary engineering* | Research-Derived wind basis. |
+| *Facts that unlock detailed engineering* | Approved basis, `measured` host data. |
+| *Facts that unlock IFC issuance* | Structural design independently checked (G-STRUCT) on the approved environmental basis; reactions frozen at a hold point. |
 
 ### S22 · Civil Design (P5 to P6)
 
@@ -545,8 +615,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `foundation.embed_provision` as `derived`. |
 | *Facts Discovery requests* | Geotechnical engineer: the data that is still missing. |
 | *Blocking facts and what they block* | IFC of the civil package. |
-| *Facts that allow preliminary engineering* | Assumed soil class. |
-| *Facts that allow final engineering* | `measured` soil and frozen reactions. |
+| *Facts that unlock preliminary engineering* | Assumed soil class. |
+| *Facts that unlock detailed engineering* | `measured` soil and frozen reactions. |
+| *Facts that unlock IFC issuance* | Civil design reviewed (G-CIVIL) on frozen reactions and `measured` soil data. |
 
 ### S23 · Substation and Equipment Building Design (P5 to P6)
 
@@ -566,8 +637,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `room.dimensions_and_clearances` as `derived` by the owner discipline. |
 | *Facts Discovery requests* | Client: fire strategy. |
 | *Blocking facts and what they block* | Building IFC. |
-| *Facts that allow preliminary engineering* | Equipment footprints. |
-| *Facts that allow final engineering* | Vendor dimensions and heat loads. |
+| *Facts that unlock preliminary engineering* | Equipment footprints. |
+| *Facts that unlock detailed engineering* | Vendor dimensions and heat loads. |
+| *Facts that unlock IFC issuance* | Building layout verified (G-SUBST) with vendor dimensions and heat loads. |
 
 ### S24 · SCADA, Communications and Monitoring (P5 to P6)
 
@@ -587,8 +659,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | `signal.list` as `derived` from all producers. |
 | *Facts Discovery requests* | Client IT: protocols and constraints. |
 | *Blocking facts and what they block* | Specification of the controller. |
-| *Facts that allow preliminary engineering* | Typical signals. |
-| *Facts that allow final engineering* | Agreed list. |
+| *Facts that unlock preliminary engineering* | Typical signals. |
+| *Facts that unlock detailed engineering* | Agreed list. |
+| *Facts that unlock IFC issuance* | Signal list agreed by every producer (G-SCADA), one owner. |
 
 ### S25 · HSE, Fire and Constructability Review (P4 to P8)
 
@@ -608,8 +681,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Risk rows from unknown, assumed or conflicting facts. |
 | *Facts Discovery requests* | Client: HSE standards and plant constraints. |
 | *Blocking facts and what they block* | Construction start. |
-| *Facts that allow preliminary engineering* | Hazard list. |
-| *Facts that allow final engineering* | Approved plan. |
+| *Facts that unlock preliminary engineering* | Hazard list. |
+| *Facts that unlock detailed engineering* | Approved plan. |
+| *Facts that unlock IFC issuance* | HSE design review passed (G-HSE); permits identified. |
 
 ### S26 · Interconnection Application and Permits (P3 to P6)
 
@@ -629,8 +703,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Approval status facts with the utility as external source and an internal custodian. |
 | *Facts Discovery requests* | Utility and authorities: requirements, forms, timings. |
 | *Blocking facts and what they block* | Energisation. |
-| *Facts that allow preliminary engineering* | Pre-application. |
-| *Facts that allow final engineering* | Approvals in hand. |
+| *Facts that unlock preliminary engineering* | Pre-application. |
+| *Facts that unlock detailed engineering* | Approvals in hand. |
+| *Facts that unlock IFC issuance* | Approvals and permits obtained or their conditions recorded (G-PERMIT); the export decision made. |
 
 ### S27 · Bill of Quantities (P1 to P7)
 
@@ -650,8 +725,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Quantities as `derived`. |
 | *Facts Discovery requests* | Owner: wastage and contingency policy. |
 | *Blocking facts and what they block* | RFQ. |
-| *Facts that allow preliminary engineering* | Budget level. |
-| *Facts that allow final engineering* | Tender level. |
+| *Facts that unlock preliminary engineering* | Budget level. |
+| *Facts that unlock detailed engineering* | Tender level. |
+| *Facts that unlock IFC issuance* | Every BoQ quantity traces to a design object at the issued revision (G-BOQ). |
 
 ### S28 · Technical Specifications (P6)
 
@@ -671,8 +747,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Nothing new; consumes the design facts. |
 | *Facts Discovery requests* | Client: general conditions and QA requirements. |
 | *Blocking facts and what they block* | Tender. |
-| *Facts that allow preliminary engineering* | Outline. |
-| *Facts that allow final engineering* | Issued. |
+| *Facts that unlock preliminary engineering* | Outline. |
+| *Facts that unlock detailed engineering* | Issued. |
+| *Facts that unlock IFC issuance* | Specifications reviewed (G-SPEC) and consistent with the calculations. |
 
 ### S29 · Design Review and Issued For Construction (P6)
 
@@ -692,8 +769,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Readiness `Final` per discipline. |
 | *Facts Discovery requests* | The closure of every open assumption. |
 | *Blocking facts and what they block* | Issue, if any needed fact is below its minimum status for final engineering. |
-| *Facts that allow preliminary engineering* | Not applicable. |
-| *Facts that allow final engineering* | All intake sets complete at final tier. |
+| *Facts that unlock preliminary engineering* | Not applicable. |
+| *Facts that unlock detailed engineering* | All intake sets complete at final tier. |
+| *Facts that unlock IFC issuance* | Every gate above passed; findings closed; open assumptions closed or accepted; no norm value `pending review` in a deliverable for construction; the engineer of record signs (G-IFC). |
 
 ### S30 · Procurement Support (P7)
 
@@ -713,8 +791,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Vendor data as new fact versions. |
 | *Facts Discovery requests* | Vendors: offers and documents. |
 | *Blocking facts and what they block* | Construction of the items ordered. |
-| *Facts that allow preliminary engineering* | Budget offers. |
-| *Facts that allow final engineering* | Firm offers. |
+| *Facts that unlock preliminary engineering* | Budget offers. |
+| *Facts that unlock detailed engineering* | Firm offers. |
+| *Facts that unlock IFC issuance* | Follows the issue; vendor data received later may open revisions through the change register. |
 
 ### S31 · Construction Support (P8)
 
@@ -734,29 +813,53 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Facts found on site as new versions; impact propagation through the change register. |
 | *Facts Discovery requests* | Site: reports and measurements. |
 | *Blocking facts and what they block* | Commissioning if redlines are incomplete. |
-| *Facts that allow preliminary engineering* | Not applicable. |
-| *Facts that allow final engineering* | Not applicable. |
+| *Facts that unlock preliminary engineering* | Not applicable. |
+| *Facts that unlock detailed engineering* | Not applicable. |
+| *Facts that unlock IFC issuance* | Follows the issue; site conditions found later open revisions through the change register. |
+
+### S31A · Testing (P8 to P9)
+
+| Field | Content |
+|---|---|
+| **Objective** | Verify quality before energisation: factory acceptance of the equipment, receipt inspection, construction quality checks and pre-commissioning tests (insulation, continuity, polarity, earthing, curve tracing, thermography, protection secondary injection, communications), with calibrated instruments and signed records. |
+| **Entry criteria** | Items delivered or installed; the inspection and test plan approved; instruments calibrated; witnesses notified. |
+| **Input facts** | Inspection and test plan, specification acceptance criteria, setting sheets, instrument calibration records, `earthing.target_resistance`, the as-installed condition. |
+| **Missing facts** | Calibration certificates; witness availability; the acceptance criteria of any item not specified. |
+| **Required studies** | None. |
+| **Required calculations** | Evaluation of test results against the criteria; verification of protection settings. |
+| **Required decisions** | Acceptance of each result; retest; classification of non-conformities. |
+| **Required deliverables** | Factory and site acceptance protocols; test reports; earthing measurement protocol; non-conformity and punch list. |
+| **Required registers** | Received files (site records); document; risk; decision log. |
+| **Decision gates** | **G-TEST** test results accepted and the plant ready for commissioning. |
+| **Exit criteria** | Every test passed or its non-conformity recorded and dispositioned; records signed with instrument and calibration data. |
+| *Facts Discovery creates* | Test results as `measured` facts with method and instrument. |
+| *Facts Discovery requests* | Calibration certificates; witnesses; the acceptance criteria that are missing. |
+| *Blocking facts and what they block* | Commissioning and energisation. |
+| *Facts that unlock preliminary engineering* | Not applicable. |
+| *Facts that unlock detailed engineering* | Not applicable. |
+| *Facts that unlock IFC issuance* | Follows the issue. |
 
 ### S32 · Commissioning (P9)
 
 | Field | Content |
 |---|---|
-| **Objective** | Pre-commissioning, inspection and tests (insulation, continuity, earthing, polarity, curve tracing, protection, communications), anti-islanding where required, and energisation. |
-| **Entry criteria** | G-MC; settings accepted; permission to energise. |
-| **Input facts** | The construction package, test procedures, setting sheets. |
-| **Missing facts** | Instrument calibration; witness arrangements. |
+| **Objective** | Energise and bring the plant into operation: protection and grid-code functional checks (anti-islanding, ramp and export limit), utility witness, trial run and stabilisation; hand the plant to operation. |
+| **Entry criteria** | G-TEST passed; settings accepted; permission to energise. |
+| **Input facts** | The construction package, commissioning procedure, setting sheets, the test records of S31A. |
+| **Missing facts** | Witness arrangements; utility availability. |
 | **Required studies** | None. |
 | **Required calculations** | Verification of test results and of protection settings. |
 | **Required decisions** | Energisation go; classification of the punch list. |
-| **Required deliverables** | Commissioning procedure; checklists; earthing measurement protocol; test reports; punch list. |
+| **Required deliverables** | Commissioning procedure; checklists; energisation certificate; trial-run report; grid-code test records. |
 | **Required registers** | Document; received files (site records); risk; decision log. |
 | **Decision gates** | **G-ENERG** energisation authorisation. |
 | **Exit criteria** | Tests passed; priority punch items closed; plant energised. |
 | *Facts Discovery creates* | Site records as `measured` facts. |
-| *Facts Discovery requests* | Instruments' calibration records. |
+| *Facts Discovery requests* | Utility: witness and availability; client: operators. |
 | *Blocking facts and what they block* | Energisation until protections and approvals are in place. |
-| *Facts that allow preliminary engineering* | Not applicable. |
-| *Facts that allow final engineering* | Not applicable. |
+| *Facts that unlock preliminary engineering* | Not applicable. |
+| *Facts that unlock detailed engineering* | Not applicable. |
+| *Facts that unlock IFC issuance* | Follows the issue. |
 
 ### S33 · Performance Verification (P9)
 
@@ -776,8 +879,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Performance facts as `measured`. |
 | *Facts Discovery requests* | Client: acceptance method if absent. |
 | *Blocking facts and what they block* | Final acceptance. |
-| *Facts that allow preliminary engineering* | Not applicable. |
-| *Facts that allow final engineering* | Not applicable. |
+| *Facts that unlock preliminary engineering* | Not applicable. |
+| *Facts that unlock detailed engineering* | Not applicable. |
+| *Facts that unlock IFC issuance* | Follows the issue. |
 
 ### S34 · Handover (P10)
 
@@ -797,8 +901,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | Equipment serial numbers and warranties as `given` facts. |
 | *Facts Discovery requests* | Vendors: manuals and certificates. |
 | *Blocking facts and what they block* | Closure. |
-| *Facts that allow preliminary engineering* | Not applicable. |
-| *Facts that allow final engineering* | Not applicable. |
+| *Facts that unlock preliminary engineering* | Not applicable. |
+| *Facts that unlock detailed engineering* | Not applicable. |
+| *Facts that unlock IFC issuance* | Follows the issue. |
 
 ### S35 · As Built (P8 to P10)
 
@@ -818,8 +923,9 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | *Facts Discovery creates* | As-built facts as new versions; closure of every change. |
 | *Facts Discovery requests* | Site: the last redlines. |
 | *Blocking facts and what they block* | Closure. |
-| *Facts that allow preliminary engineering* | Not applicable. |
-| *Facts that allow final engineering* | Not applicable. |
+| *Facts that unlock preliminary engineering* | Not applicable. |
+| *Facts that unlock detailed engineering* | Not applicable. |
+| *Facts that unlock IFC issuance* | Follows the issue. |
 
 ## 6. Decision gates
 
@@ -827,14 +933,15 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 |---|---|---|---|---|
 | G-REQ | S00 | Is the requirements baseline accepted? | client | Discovery |
 | G-DISC | S01 | Is the Discovery Report reviewed and issued? | engineer of record | every discipline's preparation |
-| G-SITE | S03 | Are the site data accepted? | engineer of record | yield, shading, layout, wind |
+| G-SITE | S03 | Is the site information accepted? | engineer of record | utility enquiries, wind, environment |
+| G-TOPO | S03A | Is the topographic survey accepted? | engineer of record | shading, layout, civil, routing |
 | G-UTIL | S04 | Are the connection conditions received, or an assumption accepted? | owner | AC and MV design, protection |
 | structure_assessable | S05 | Can the host structure be assessed for extra load? | engineer of record | capacity assessment |
 | structure_capacity | S05 | Does the host have spare capacity for the load and the wind? | structural engineer, engineer of record | layout on the host; structural design |
 | G-GEO | S06 | Is the geotechnical report accepted? | engineer of record | foundations, earthing, cable rating |
 | G-ENV | S07 | Is the environmental basis confirmed? | engineer of record | final structural design, lightning |
 | G-YIELD | S08 | Is the yield basis accepted? | client | economics, guarantee |
-| G-CONCEPT | S09, S11 | Is the concept approved? | client | basic design |
+| G-CONCEPT | S09A | Is the concept approved? | client | basic design |
 | G-EQUIP | S10 | Is the equipment basis approved? | client | string design, final layout |
 | G-BASIC | S11 to S14 | Is the basic design frozen? | engineer of record | detailed design, BoQ |
 | G-MV | S15 | Does the utility accept the MV scheme? | utility | MV detail |
@@ -854,7 +961,8 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | G-SPEC | S28 | Are the specifications reviewed? | engineer of record | tender |
 | G-IFC | S29 | Is the package released for construction? | engineer of record | procurement, construction |
 | G-PO | S30 | Are the orders placed and the vendor drawings approved? | owner, client | construction of the items |
-| G-MC | S31 | Is mechanical completion reached? | client | commissioning |
+| G-MC | S31 | Is mechanical completion reached? | client | testing |
+| G-TEST | S31A | Are the test results accepted and the plant ready for commissioning? | client, utility witness | commissioning, energisation |
 | G-ENERG | S32 | May the plant be energised? | utility, client | performance verification |
 | G-PERF | S33 | Is the performance accepted? | client | handover |
 | G-HAND | S34 | Is the handover accepted? | client, operator | as-built closure |
@@ -864,7 +972,7 @@ Gates that already exist in the rule base (`config/discovery/rules.json`): `stru
 
 ## 7. Proposed additions to the fact catalogue, studies and deliverables
 
-Thirty-seven keys (the catalogue has 106). They are proposals; the owner approves them and then they are added to the catalogue (DSC-02) with a bilingual question each.
+41 keys (the catalogue has 106). They are proposals; the owner approves them and then they are added to the catalogue (DSC-02) with a bilingual question each.
 
 | Key | Kind | Owner | Supplier | Stage | Note |
 |---|---|---|---|---|---|
@@ -873,11 +981,15 @@ Thirty-seven keys (the catalogue has 106). They are proposals; the owner approve
 | `project.contract_form` | choice | general | client | S00 | design only, design and build, EPC |
 | `project.review_rules` | text | general | client | S00 | response times, no tacit approval, acceptance rules of the client |
 | `pv.performance_ratio_target` | scalar | pv | client | S00, S08 | with the method of verification |
+| `site.coordinate_system` | text | survey | surveyor | S03A | datum and projection |
+| `site.control_points` | dataset | survey | surveyor | S03A | benchmarks |
+| `pv.concept_option` | choice | pv | discipline | S09A | decided |
+| `pv.indicative_cost` | scalar | pv | discipline | S09A | derived by an engine run |
 | `pv.design_life` | scalar | pv | client | S00 | years |
 | `pv.degradation_rate` | scalar | pv | client | S00, S08 | per year |
 | `pv.mounting_type` | choice | pv | rule | S02 | roof low-rise, roof high-rise, ground, elevated, carport or canopy |
 | `pv.connection_type` | choice | pv | rule | S02 | behind a load board, grid-connected, off-grid |
-| `site.horizon_profile` | dataset | survey | surveyor | S03 | horizon elevation by azimuth |
+| `site.horizon_profile` | dataset | survey | surveyor | S03A | horizon elevation by azimuth |
 | `site.soiling_conditions` | text | pv | client | S03 | dust, salinity, birds, agriculture |
 | `site.corrosivity_category` | choice | civil | surveyor | S03, S07 | atmosphere and soil |
 | `site.seismic_basis` | text | structures | research | S07 | Research-Derived until approved |
@@ -906,7 +1018,7 @@ Thirty-seven keys (the catalogue has 106). They are proposals; the owner approve
 | `pv.pcc_definition` | text | pv | discipline | S14 | point of common coupling |
 | `pv.monitoring_requirement` | text | communications_scada | client | S24 |  |
 
-New studies, calculations and deliverables: `pv_equipment_selection`, `mv_design_study`, a constructability study, a technical bid evaluation, a performance test analysis; new calculations `pv_dc_cable_sizing` and `pv_dc_protection` (the engine functions already exist in `epc_pv`); new deliverables: requirements specification, scope boundary statement, protection philosophy, utility enquiry letter, interconnection application package, equipment selection report, datasheet register, performance test report, punch list.
+New studies, calculations and deliverables: `pv_equipment_selection`, `pv_concept_comparison`, `mv_design_study`, a constructability study, a technical bid evaluation, a performance test analysis; new calculations `pv_dc_cable_sizing` and `pv_dc_protection` (the engine functions already exist in `epc_pv`); new deliverables: requirements specification, scope boundary statement, protection philosophy, utility enquiry letter, interconnection application package, equipment selection report, datasheet register, performance test report, punch list.
 
 ## 8. What the reference project exposed (generic findings)
 Project 01 was used as the validation case. The material delivered is the tender of a load feeder with a charger; the photovoltaic part appears only by reference. Running the procedure against it exposed these weaknesses of the procedure, of Discovery and of the model. Each is stated so that it can become a rule, a fact or a gate.
@@ -917,13 +1029,14 @@ Project 01 was used as the validation case. The material delivered is the tender
 | F3 | **A mention is not a scope, but specific evidence is.** | A keyword in a document does not activate a discipline; an interface clause, a test, an as-built item and a named drawing do. The earlier exercise treated all such text as another project's requirements and was wrong. | Rules must weigh evidence by clause kind: scope, interface, test, as-built, annex. Photovoltaic became `conditional` with a blocking question. |
 | F4 | **Scope boundary items are first-class.** | Items 'supplied by others' still need interface facts (rating, position, dimensions, owner). | `pv.subsystem_in_scope` and the interface facts of the host and of the shared board. |
 | F5 | **Excluded but guaranteed.** | A host structure can be excluded from the scope while a compatibility obligation remains. | The host is an interface fact with an owner even when its design is by others; the capacity gate applies. |
-| F6 | **Readiness has three tiers, not two.** | Work can prepare, proceed preliminarily on given, approximate or assumed facts with recorded assumptions, or proceed to final on facts at their minimum status. | Intake sets carry `prepare`, `preliminary` and `final` (today `prepare` and `calculate`); a decision for the owner. |
+| F6 | **Readiness has four levels, not two.** | Work can prepare; proceed preliminarily on given, approximate or assumed facts with recorded assumptions; proceed to detailed engineering on facts at their minimum status; and be issued for construction (IFC) only when every gate has passed and nothing critical is open. | Intake sets carry `prepare`, `preliminary`, `detailed` and `ifc` (today `prepare` and `calculate`); a decision for the owner. |
 | F7 | **A guarantee without a verification method.** | A performance target can exist with no method, period or correction. | A decision at S00 or S08 and a fact `pv.performance_ratio_target` that carries its method. |
 | F8 | **Contractual rules are planning facts.** | Review times, absence of tacit approval, acceptance and rejection rules, payment milestones tied to handover. | `project.review_rules` as a fact; the gates G-IFC, G-MC and G-HAND carry them. |
 | F9 | **The documents that carry the facts may not be delivered.** | Drawings, memoranda and sheets named in a file tree but absent are the main source of the PV facts. | Discovery lists named but undelivered documents as blocking requests. |
 | F10 | **The central PV facts are absent.** | Power, equipment, geometry, orientation and weather basis were not in the material; the PV part cannot enter preliminary engineering. | Readiness `Blocked` for PV, with a precise list; nothing is inferred (for example from a cable section). |
 | F11 | **The 'utility' may be the plant itself.** | An internal network operator and an external distributor can both apply. | `utility.operator_kind`; the interconnection discipline is conditional, not excluded, when a PV system connects. |
 | F12 | **Tests, as-built lists and annexes reveal the scope.** | The as-built and test lists were the clearest statement of the PV scope. | Discovery reads the whole document, including annexes and acceptance lists. |
+| F13 | **The concept may be given by the client.** | A roof layout drawing and a roof-with-panels drawing exist on the client side: the concept is not developed by the engineer but verified and adopted. | S09A has two paths: develop the concept, or verify and adopt a given one (a `decided` fact whose source is the client). |
 
 **Correction of the earlier Discovery exercise.** The first validation (scenario SC-01) classified photovoltaic as not applicable and interconnection as excluded because a charger specification carried photovoltaic requirements. Reading the whole specification showed interface clauses (an inverter AC feeder to the board, injection current, anti-islanding test, an as-built of the solar system), so the correct result is photovoltaic `conditional` with a blocking question and interconnection `conditional`. The principle "facts drive Discovery, not keywords" stands; what changed is which facts count as evidence. The scenario, the rule R-EXC-003 and the lesson LL-0007 are corrected accordingly.
 
@@ -945,16 +1058,16 @@ Patterns that repeat across the stages:
 If a new photovoltaic project enters the platform tomorrow, this is the journey from client request to as-built documentation.
 1. **Request (S00).** The request is received; facts, scope boundary and the engagement role are captured; the requirements baseline is accepted (G-REQ). Received files are registered; unreadable files are named with the format to send instead.
 2. **Discovery (S01, S02).** Discovery produces the report, the request list, the study plan and the deliverables plan; classification is stated as a consequence of the facts; the readiness of each discipline is stated (G-DISC).
-3. **Collection in parallel (S03 to S07).** Site survey, utility conditions, host structure assessment, geotechnical investigation and the environmental basis proceed in parallel; the gates G-SITE, G-UTIL, `structure_assessable`, `structure_capacity`, G-GEO and G-ENV open the next work. The utility conditions, the approvals and the structure inspection are usually the longest.
-4. **Yield, shading, equipment, layout (S08 to S11).** Yield and shading feed the equipment choice and the layout; the concept is approved (G-CONCEPT) and the equipment basis fixed (G-EQUIP).
+3. **Collection in parallel (S03 to S07).** Site information, topographic survey (S03A), utility conditions, host structure assessment, geotechnical investigation and the environmental basis proceed in parallel; the gates G-SITE, G-TOPO, G-UTIL, `structure_assessable`, `structure_capacity`, G-GEO and G-ENV open the next work. The utility conditions, the approvals and the structure inspection are usually the longest.
+4. **Yield, shading, concept, equipment, layout (S08 to S11).** Yield and shading feed the concept (S09A); the concept is approved (G-CONCEPT), the equipment basis fixed (G-EQUIP) and the layout developed to the basic layout.
 5. **Electrical design (S12 to S17).** Strings, DC, AC and, when required, MV; the protection philosophy is approved (G-PROT) before the coordination studies; the settings are accepted (G-SETTINGS).
 6. **Supporting disciplines (S18 to S25).** Routing, earthing, lightning, structure, civil, building, SCADA and HSE run against the basic layout; their interfaces are frozen at hold points; G-BASIC freezes the basic design.
 7. **Approvals and tender documents (S26 to S28).** Interconnection application and permits, BoQ and specifications run in parallel with the detailed design.
 8. **Review and issue (S29).** Independent review, closure of findings and assumptions, issue for construction (G-IFC).
 9. **Procurement and construction (S30, S31).** Orders (G-PO); site support, changes and redlines, up to mechanical completion (G-MC).
-10. **Commissioning and performance (S32, S33).** Tests, energisation (G-ENERG), performance verification (G-PERF).
+10. **Testing, commissioning and performance (S31A, S32, S33).** Factory and site tests (G-TEST), commissioning and energisation (G-ENERG), performance verification (G-PERF).
 11. **Handover and as-built (S34, S35).** Dossier, training, warranties (G-HAND) and the as-built set (G-ASB). Registers are closed and the project is archived with its traceability.
-Critical path: S00, S01, the longest of S04 (utility), S05 (host assessment) and S03 (survey), then S11, S14, S16, S17, S29, S30, S31, S32. Items with long external lead times to start early: utility conditions and approvals, structural inspection, soil investigation, equipment procurement.
+Critical path: S00, S01, the longest of S04 (utility), S05 (host assessment) and S03 (survey), then S09A, S11, S14, S16, S17, S29, S30, S31, S31A, S32. Items with long external lead times to start early: utility conditions and approvals, structural inspection, soil investigation, equipment procurement.
 
 ## 11. From this workflow to the platform manifest
 | Element of this workflow | Becomes | Where |
@@ -968,8 +1081,8 @@ Critical path: S00, S01, the longest of S04 (utility), S05 (host assessment) and
 Nothing here is loaded into those files yet; doing so is the next step once the owner reviews this workflow.
 
 ## 12. Open points for the owner
-1. Approve the 37 proposed keys and the new studies and deliverables.
-2. Decide the three readiness tiers (prepare, preliminary, final) and the change to the intake-set schema.
+1. Approve the 41 proposed keys and the new studies and deliverables.
+2. Decide the four readiness levels (prepare, preliminary, detailed, IFC) and the change to the intake-set schema.
 3. Decide the probability level policy for yield (P50 or P90) and the performance verification method; both are [OD].
 4. Confirm the engagement roles to support first (owner's engineer, contractor's engineer).
 5. Confirm that a compound project is modelled as sub-projects with a shared interface.

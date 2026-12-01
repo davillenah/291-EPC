@@ -23,7 +23,7 @@ Status: DONE 5, PARTIAL 22, MISSING 14, BLOCKED 0, DEPRECATED 0
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature PVW**
-- `PVW-01` (line 1014) PVW-01 (Professional Grade) (2026-11-30, drafted) PV engineering workflow from client request to as-built: 36 stage cards with the eleven fields, 34 gates, the Discovery interaction (creates, requests
+- `PVW-01` (line 1014) PVW-01 (Professional Grade) (2026-11-30, drafted) PV engineering workflow from client request to as-built: 39 stage cards with the eleven fields, 36 gates, the Discovery interaction (creates, requests
 
 ### Epic: En espera / más adelante
 
@@ -57,9 +57,9 @@ Status: DONE 5, PARTIAL 22, MISSING 14, BLOCKED 0, DEPRECATED 0
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature PVW**
-- `PVW-02` (line 1015) PVW-02 (Critical Path) Load the PV workflow into the Discovery assets: the 37 proposed fact keys, the new studies, calculations and deliverables, rules per stage, and the PV intake sets (DSC-02, DSC-0
+- `PVW-02` (line 1015) PVW-02 (Critical Path) Load the PV workflow into the Discovery assets: the 41 proposed fact keys, the new studies, calculations and deliverables, rules per stage, and the PV intake sets (DSC-02, DSC-0
 - `PVW-03` (line 1016) PVW-03 (Professional Grade) Project 01 as the laboratory: re-run Discovery and the workflow as the undelivered documents arrive (PV memorandum, PV single line, roof layout, canopy structural drawing a
-- `PVW-04` (line 1017) PVW-04 (Critical Path) Readiness with three tiers (prepare, preliminary, final) in the intake-set schema, replacing prepare and calculate (finding F6 of the workflow); an owner decision before DSC-10.
+- `PVW-04` (line 1017) PVW-04 (Critical Path) Readiness with four levels (prepare, preliminary, detailed, IFC) in the intake-set schema, replacing prepare and calculate (finding F6 of the workflow); an owner decision before
 
 ### Epic: En espera / más adelante
 
@@ -84,8 +84,8 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 
 ### Critical Path (Electrical MVP, or PV MVP) (11)
 
-- `PVW-02` [MISSING] WAITING_FOR_OWNER Load the PV workflow into the Discovery assets: the 37 proposed fact keys, the new studies, calculations and d
-- `PVW-04` [MISSING] WAITING_FOR_OWNER Readiness with three tiers (prepare, preliminary, final) in the intake-set schema, replacing `prepare` and `ca
+- `PVW-02` [MISSING] WAITING_FOR_OWNER Load the PV workflow into the Discovery assets: 41 proposed fact keys, new studies, calculations and deliverables, rules per stage, PV intake sets.
+- `PVW-04` [MISSING] WAITING_FOR_OWNER Readiness with four levels (prepare, preliminary, detailed, IFC) in the intake-set schema; an owner decision before DSC-10.
 - `PV-12` [PARTIAL] WAITING_FOR_DATA Equipment data connected; ambiguous inverters (Symo, SG110CX, SH10RT, SolarEdge, Enphase, Victron) wait for a person; structure choice by site.
 - `PV-10` [PARTIAL] Umbrella of PV-14 to PV-28 (split 2026-11-30); its state follows the children.
 - `PVX-06` [PARTIAL] Board grows with the plant (done); left: DC cables and protections, generation as a load-list line.
@@ -98,7 +98,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 
 ### Professional Grade (18)
 
-- `PVW-01` [PARTIAL] WAITING_FOR_OWNER PV engineering workflow from client request to as-built: 36 stage cards with the eleven fields, 34 gates, the 
+- `PVW-01` [PARTIAL] WAITING_FOR_OWNER PV engineering workflow from client request to as-built: 39 stage cards, 36 gates, Discovery interaction, 13 findings.
 - `PVW-03` [MISSING] WAITING_FOR_DATA Project 01 as the laboratory: re-run Discovery and the workflow as the undelivered documents arrive (PV memora
 - `PV-13` [PARTIAL] 2D and 3D equipment detail: braces, brackets, bolts, frame section; roof detail; full detail level.
 - `PVX-02` [PARTIAL] 2D sheets of a 206 MWp plant are 19 MB, not split; probe beyond; open the master in AutoCAD, Revit, FreeCAD.
