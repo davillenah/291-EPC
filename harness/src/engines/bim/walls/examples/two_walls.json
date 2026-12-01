@@ -1,0 +1,48 @@
+{
+ "tol": 1,
+ "walls": [
+  {
+   "id": "A",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    4000,
+    0
+   ],
+   "t": 200
+  },
+  {
+   "id": "B",
+   "a": [
+    4000,
+    0
+   ],
+   "b": [
+    4000,
+    3000
+   ],
+   "layers": [
+    {
+     "mat": "finish",
+     "t": 15,
+     "function": "finish"
+    },
+    {
+     "mat": "block",
+     "t": 185,
+     "function": "structure",
+     "priority": 850
+    }
+   ],
+   "ext_side": "right"
+  }
+ ],
+ "styles": {
+  "A:end|B:start": {
+   "style": "butt",
+   "through": "A"
+  }
+ }
+}

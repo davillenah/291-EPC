@@ -1,6 +1,6 @@
 # Autonomous status: primary resume document (2026-11-30)
 
-Snapshot, not a tracker. Pending work lives only in `docs/BACKLOG.md` (ADR-0012, ADR-0043). After a context reset read, in order: `CLAUDE.md`, this file, `BACKLOG.md`, `RECOVERY_AUDIT.md`, `ELECTRICAL_ROADMAP_ANALYSIS.md`, `PV_ROADMAP_ANALYSIS.md`. Do not repeat Phase 0.5.
+Snapshot, not a tracker. Pending work lives only in `docs/BACKLOG.md` (ADR-0012, ADR-0053). After a context reset read, in order: `CLAUDE.md`, this file, `BACKLOG.md`, `RECOVERY_AUDIT.md`, `ELECTRICAL_ROADMAP_ANALYSIS.md`, `PV_ROADMAP_ANALYSIS.md`. Do not repeat Phase 0.5.
 
 ## Gate (2026-11-30, branch `main`, uncommitted work in the tree)
 57 of 58 checks pass. The one failure is `harness-tests`: `test_characterization_engines` (SLD DXF hashes of `stage_10` and `stage_12`, and the Windows `\` against `/` path keys). This is the known golden block: goldens never change and wait for NORM-01 (owner). Not a regression of the work in the tree.
