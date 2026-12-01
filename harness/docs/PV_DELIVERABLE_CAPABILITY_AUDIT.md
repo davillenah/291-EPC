@@ -1,91 +1,79 @@
-# PV deliverable capability audit (2026-12-01)
+# PV deliverable capability audit (revision 2, 2026-12-01)
 
 Question: can Harness produce everything a consulting engineer would hand to a client for a photovoltaic project? This is a capability audit, not a workflow review.
 
-Method. A reference project (an off-grid PV array on a long narrow existing steel structure) was run two ways: (1) by a project script that called the engines directly (the 12-report preliminary package), and (2) through the **designed final-user path**: the landing form (`harness/tools/landing`, `server.handle`) that creates the project and runs the 12-stage pipeline (simulation folder `tmp/p01_landing`, git-ignored). The first path under-used the platform: the second produced the real product. Both gave the same numbers (52 modules, 37.44 kWp, 30 kW AC, 55,619 kWh per year for the same azimuth and tilt), which is a consistency check of the engines. Every status below was verified by running or reading the code; the files named are what the second path wrote.
+**Revision 2 replaces revision 1.** Revision 1 was done on a local clone that was 133 commits behind `origin/dev` (the clone sat on `baseline/pre-discovery`; the remote had the irradiation disk, the shading abacus, the PV report package, the SolidCraft 3D and more). Several "missing" verdicts were wrong. This revision reads `origin/dev` at 6b8db79 (read-only: `git ls-tree`, `git show`, `git archive` to a scratch folder) and runs the designed final-user path from that code.
 
-Status: **A** produces it; **B** produces it partially; **C** does not produce it.
+Method. The reference project (an off-grid PV array on a long narrow existing steel structure) was run through the designed path: guided form (`harness/tools/landing`, `server.handle`) -> project creation -> 12-stage pipeline -> deliverables. Statuses: **A** produces it; **B** partial; **C** missing. The run used a recorded PVGIS file (no repeated query).
 
-## 1. What the designed path produced (28 files, transmittal TR-001)
-| Folder | Files |
-|---|---|
-| 01_SLD | board single line (`SLD_TGBT.dxf`, table) |
-| 05_3D | `TGBT_pv_model_3d.dxf`, FreeCAD macro |
-| 06_DOCUMENTS (DOCX and PDF) | calculation memo (low voltage board), descriptive report, design basis, project summary, PV memorandum (1 page), PV yield study (2 pages), terminal block list |
-| 07_TABLES | one workbook with the tables of the documents |
-| 08_PV (IRAM sheets, DXF) | layout, stringing, cabling, single-line and equipment detail sheets, each marked "draft: reference drawing, values not verified" |
-| root | transmittal PDF with SHA-256 of every file |
+## 1. What the designed path produced (origin/dev)
+Stages 1 to 11 ran and wrote about 60 files: DXF sheets on IRAM sheets (layout, stringing, cabling, single line, equipment detail, **irradiation disk**, **shading abacus**), 3D model (DXF, SolidCraft script and **STEP**), PDF and Word documents (calculation memo, design basis, descriptive report, project summary, **PV calculation memorandum**, **PV descriptive report**, PV summary, PV yield study, economic and savings memos, terminal list), a workbook. Stage 12 (transmittal) stopped: "two files of one transmittal share a name" (backlog PVW-105).
 
 ## 2. Resource assessment
 | Output | Status | Evidence and gap |
 |---|---|---|
-| PVGIS weather acquisition | **A** | `epc_pv.weather`; the landing calls it (`pv.fetch_weather`) and stores `inputs/weather/weather_pvgis.json` with its source record |
-| Typical meteorological year | **A** | 8760 hourly values in that file |
-| Monthly irradiance | **C** | only monthly AC energy is reported; no monthly GHI, DNI, DHI, temperature table |
-| Plane-of-array irradiance | **B** | annual value per array in the yield study; hourly values are computed and not output |
-| Irradiance diagrams | **C** | no chart in any PV document; the report engine can draw figures but the PV documents use none. No irradiation disk exists in any branch (searched `dev`, `feat/*`, the marketplace build and the dev worktree) |
-| Solar resource report | **C** | no document; the yield study holds a few annual figures |
+| PVGIS weather acquisition, typical year | **A** | `epc_pv.weather`; the form calls it and stores the answer with its source record |
+| Irradiation by orientation | **A** | `epc_pv.disk` (annual irradiation on every tilt and azimuth as a percentage of the best plane), `epc_draw.pv.disk` DXF sheet, figure in the report (`epc_report.pv.figures`) |
+| Plane-of-array irradiance | **B** | annual value per array and the disk; hourly values are not output |
+| Monthly irradiance | **B** | monthly energy is reported; no monthly irradiation table |
+| Solar resource report | **B** | `shading_section` carries disk and abacus in the PV memorandum; no standalone resource report with monthly GHI, DNI, DHI, temperature |
+| Real radiation series for the disk and abacus | **B** | today they use the run's weather (backlog PVX-16 e) |
 
 ## 3. Shading
 | Output | Status | Evidence and gap |
 |---|---|---|
-| Horizon profile | **C** | not in the engine |
-| Obstacle model | **B** | `epc_pv.shading`: prisms with height on the plane of a roof, from a DXF; no site obstacle list for ground or structure plants, no geographic positions (backlog PVW-77) |
-| Shade diagrams | **C** | none. The abacus method exists **only as reference data**: `epc_pv/data/feasibility/shading_loss_tables_ar.json` (24 jurisdictions, 30 tables of 14 hour bands by 4 sun-path strips, loaded through `equipment.reference`); no function uses it, no DXF or report figure is produced from it |
-| Hourly losses | **B** | computed internally (21st of each month, every 30 minutes, direct beam only, lower bound); not output; the landing form has no obstacles, so no shading enters the yield |
-| Annual shading report | **C** | no document |
-| 3D shading model | **C** | none |
+| Shading abacus (cells A1 to D14) | **A** | `epc_pv.abacus`, `epc_draw.pv.abacus` DXF sheet, report figure; produced by stages 3 and 10 in the normal run |
+| Far horizon, row shading, near obstacles | **A** in the engine | `epc_pv.shading` (`site.horizon`, `row_shading`), `epc_pv.nearshade` (boxes on the ground) |
+| Obstacle and horizon inputs in the guided form | **C** | the form has no obstacle or horizon fields, so none enters a run (backlog PVW-81) |
+| Hourly losses, annual shading report | **B** | losses computed; the memorandum has a shading section; hourly values not output |
+| Electrical mismatch of shaded strings | **C** | waiting for a model choice (PVX-14) |
+| 3D shading view | **C** | none |
 
-## 4. Geometry and drawings
+## 4. Geometry, drawings and 3D
 | Output | Status | Evidence and gap |
 |---|---|---|
-| Layout plans, module placement | **B** | `epc_drawing.pv_diagrams` writes layout and stringing plans on an IRAM sheet; for a 134 m by 1.5 m strip the whole plan fits one view and cannot be read (no detail views, no break scale) |
-| Equipment placement plans | **B** | inverter and station positions come from the layout engine on a plane; no elevation, no mounting on supports, no user placement |
-| Cable route drawings | **B** | cabling plan is schematic from the layout; no real routing, no lengths on the drawing; PV AC routing is **C** |
-| Top view drawings | **A** | all plans are top views |
-| 3D model | **B** | `pv_model3d` DXF and FreeCAD macro: reference geometry (tables, posts, rails, pads), "drawing conventions, not a structural design"; not the real structure |
-| Construction drawings | **C** | every drawing is a draft marked as a reference; no mounting details, base details, board assembly or tray details |
+| Layout, stringing, cabling plans, top views | **A** for ground and roof plants | `epc_draw.pv.diagrams`, on IRAM sheets with title block |
+| A long narrow structure (134 m by 1.5 m) | **C** in the form | ground mode: the default station (2.5 m deep) must fit the usable width, so a 1.4 m strip is refused; rooftop mode: the default walkway makes 1.5 m too narrow; the run had to use a 4 m wide site as a stand-in (a different design: 104 modules). Backlog PVW-82, PVW-95 |
+| Equipment placement | **B** | positions from the layout engine on a plane; no elevation or supports; inverter pad warning for rows (PVX-05) |
+| Cable route drawings | **B** | schematic cabling plan from the layout |
+| 3D model | **A** for a conceptual model | `epc_draw.pv.model3d` (DXF), SolidCraft script, STEP and the FreeCAD macro (disabled by the owner); generic parts, not the real structure; the owner accepts a conceptual model for now |
+| Construction drawings | **C** | every sheet is a draft marked as a reference |
 
 ## 5. Structure
 | Output | Status | Evidence and gap |
 |---|---|---|
-| 3D structure model | **C** | generic posts and rails only |
-| Wind load model | **B** | `epc_structures.wind` and the stage `pv_structure` give a wind memorandum when `engine_inputs.pv.structure` is supplied; the landing form does not ask for it (the simulation had none); net pressure coefficients are inputs the engine does not hold |
-| Structural utilisation factors | **C** | none |
-| Member checks | **C** | none |
-| Foundation reactions | **B** | table forces, pile pull-out, short pile, footing pressure; no reactions per support of an existing structure |
-| Base reinforcement calculations | **C** | none |
+| Wind load model | **B** | `epc_structures.wind` and the stage `pv_structure` when the section is supplied; the form does not ask; net pressure coefficients are not held by the engine |
+| Foundation reactions | **B** | table forces, pile pull-out, short pile, footing pressure |
+| 3D structure model, member checks, utilisation factors, base reinforcement | **C** | later maturity stage (owner, 2026-12-01); gap recorded (PVW-71, PVW-88, PVW-89) |
 
 ## 6. Electrical
 | Output | Status | Evidence and gap |
 |---|---|---|
-| Single line diagram | **B** | board single line is generated; the PV single line is a block diagram (inverters to a generic "LV/MV station"): no protections, combiners, SPD, earthing, no off-grid stage |
-| String diagrams | **B** | stringing plan shows strings per table; no wiring diagram with cable data |
-| DC routing drawings | **B** | schematic cabling plan |
-| AC routing drawings | **C** | none for the PV |
-| Cable schedules | **B** | low voltage board cable list exists; the DC string cables (`pv_dc_cables`) are not scheduled |
-| Protection schedules | **B** | board protections from the LV calculation; DC fuse need computed, no PV schedule |
+| Single line diagram | **B** | PV block diagram to a station; no protections, combiners, SPD, earthing, no off-grid stage |
+| String diagrams | **B** | stringing plan |
+| DC cable, DC protection, earthing, O&M | **B** | engine modules and pipeline stages exist; the form does not ask for them, so the summary says "not available" for DC cable, AC cable, protections and earthing (PVW-94) |
+| Cable and protection schedules for PV | **C** | the DC string cables are not scheduled |
+| Off-grid operation, storage, charger load | **C** | no off-grid mode, no load, no battery in the form or the engine; the catalogue holds one off-grid inverter-charger record that the string design excludes |
 
 ## 7. Calculation traceability
 | Output | Status | Evidence and gap |
 |---|---|---|
-| Calculation memory | **A** for the LV board, **B** for the PV | `calculation_memo` covers the board; `pv_memorandum` is one page and says every value comes from the engine |
-| Formula traceability | **B** | `docs/formulas.md` and a norm register record per value exist; the reports do not show formulas |
-| Input values | **B** | `design_basis` lists profile inputs with their source path; the PV inputs and equipment data are summarised |
-| Intermediate results | **C** | hourly and per-step values are not output |
-| Standards references | **B** | listed in the LV memo; PV values are Research-Derived with no clause |
-| Calculation sheets | **B** | tables in one workbook; not per calculation with equations |
+| Calculation memorandum with data, formula, substitution, result, criterion and verdict | **A** | `epc_report.pv.calc_memo` (ADR-0043): items with codes ([C-05], [C-07]...), "not available" and "not verified" stated, compliance counts in the summary. It covers strings and the DC/AC ratio; cables, protections, earthing and structure appear as "not verified" because their inputs are not asked |
+| Formula traceability, inputs, intermediate results | **B** | formulas shown for the verified items; intermediate hourly values not output |
+| Standards references | **B** | LV memo lists norms; PV values are Research-Derived without clause |
+| Calculation sheets | **B** | tables in one workbook |
+| Descriptive and economic reports | **A** | `narrative` (plant, savings, economics) with "no figure invented" |
 
-## 8. Final-user principle: answer, calculation, evidence, drawing, assumptions, traceability
-Status **C**: no deliverable links a conclusion to its calculation, its evidence (photographs, image measurements, drawings), its drawing, its assumptions and its traceability. Facts, runs and transmittal hashes exist separately; the transmittal lists files and hashes, not the chain behind each number.
+## 8. Final-user principle (answer, calculation, evidence, drawing, assumptions, source, traceability)
+Status **C** for the chain as a whole: the memorandum links a result to its formula, but no deliverable links a conclusion to its evidence (photographs, image measurements, drawings), its drawing and its assumptions, in both directions (PVW-91, PVW-101). The readability of the documents for a client is not yet designed (PVW-99).
 
 ## 9. Other findings of the designed path
-- The guided form has two modes for PV (ground, roof) and an earthing system list of TT, TN, IT; an off-grid array on an elevated structure fits neither.
-- Documents mix languages inside one file (Spanish body, English headings); the bilingual rule is not met uniformly.
-- The yield study reports 56 modules fit while the design uses 52: two counts in one report.
-- The wind, DC cable, DC protection, earthing, lightning and O&M sections exist in the pipeline but the form does not ask for them: they were not produced.
+- The form offers TT, TN, IT for earthing only; two PV modes (ground, rooftop).
+- Documents mix Spanish and English inside one file.
+- Stage 12 fails with "two files of one transmittal share a name" on this project.
+- The descriptive report says "the client did not describe the need": the guided form has no field for the objective of the project (PVW-99).
 
-Backlog: PVW-79 to PVW-97 (this audit), PVW-62 to PVW-78 (earlier gaps).
+## 10. Corrections to the first revision and to earlier backlog items
+Wrong in revision 1 (stale clone): irradiation disk (exists), shading abacus (exists, with DXF sheets and report figures), horizon and obstacle shading in the engine (exist), calculation memorandum with formulas (exists), PV descriptive reports (exist), STEP 3D (exists), figures in reports (exist for disk and abacus). Still valid after the check: no off-grid or battery in the form or engine, no net pressure coefficients in the structures engine, no obstacle or horizon fields and no wind, cable or earthing sections in the form, earthing list without TN-S.
 
-## 10. Verification note (2026-12-01)
-The owner stated that an irradiation disk and a shading abacus are implemented, versioned and integrated with DXF output and report figures. Searched in every local branch, the dev worktree, the marketplace build and the whole tree except `.local`, `local` and `tmp`: the only trace is the abacus data file above. If they live elsewhere (another repository, `local/`, a branch not fetched), the path is needed; until then they are recorded as data (abacus) and missing (disk): PVW-98.
+Backlog: PVW-79 to PVW-106 (this audit), PVW-62 to PVW-78 (earlier gaps; re-verified against origin/dev in PVW-106).

@@ -25,3 +25,4 @@
 | [LL-0021](LL-0021-string-cable-length-sets-inverter-placement.md) | PV | proposed | String cable length sets inverter placement on a long narrow structure |
 | [LL-0022](LL-0022-use-the-designed-path-before-writing-a-script.md) | process | proposed | Use the platform's designed path before writing a project script |
 | [LL-0023](LL-0023-deliverables-are-for-the-client-not-for-the-software.md) | process | proposed | Deliverables are written for the client, not for the software |
+| [LL-0024](LL-0024-sync-with-the-remote-before-auditing.md) | process | proposed | Synchronise with the remote before auditing capabilities |

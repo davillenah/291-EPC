@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 9, PARTIAL 22, MISSING 108, BLOCKED 0, DEPRECATED 2
+Status: DONE 12, PARTIAL 22, MISSING 109, BLOCKED 0, DEPRECATED 2
 
-## DONE (9)
+## DONE (12)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -14,17 +14,20 @@ Status: DONE 9, PARTIAL 22, MISSING 108, BLOCKED 0, DEPRECATED 2
 - `PVW-64` (line 1096) PVW-64 (Critical Path) [stage] DONE 2026-12-01 (owner approved the stage and the four keys; the keys are in the catalogue as approved): stage S08A Meteorological Dataset Acquisition (engineer obtainab
 - `PVW-74` (line 1106) PVW-74 (Critical Path) [deliverable] A plan drawing of the strip layout (modules, supports, inverters, cable runs) cannot be issued: the layout is geometry on a plane without a drawing; add a drawing 
 - `PVW-75` (line 1107) PVW-75 (Critical Path) [deliverable] Preliminary package generator: the twelve reports (design basis, system, layout, electrical architecture, strings, DC cabling, AC cabling, yield, structural, risks
+- `PVW-88` (line 1120) PVW-88 (Critical Path) [platform] Structural model of an existing structure: a 3D model from survey data (columns, bracing, top truss, bases, existing cables) with the modules and equipment placed on 
+- `PVW-90` (line 1122) PVW-90 (Critical Path) [platform] Calculation sheet generator: for every important number the equation, the inputs with source, the intermediate results, the standard clause and the norm record state;
+- `PVW-98` (line 1130) PVW-98 (Critical Path) [deliverable] Shading abacus and irradiation disk: the abacus method has its data (shading_loss_tables_ar.json: 24 jurisdictions, 30 tables, 14 hour bands by 4 sun-path strips, 
 
 ### Epic: En espera / más adelante
 
 **Feature PVX**
-- `PVX-01` (line 1229) Fixes from the PV stress test (pvmax, 2026-11-20). inverter: auto raised for the MPPT input current now says the installed count and the real DC/AC (inverters_raised, en/es; before, inverter_auto said
-- `PVX-04` (line 1232) Roof plants: 3D, equipment detail sheet and plant single-line. Done 2026-11-21: 3D model (pv_roof_model3d), equipment detail sheet and plant single-line (pv_roof._sld, inverters without positions, lib
-- `PVX-07` (line 1235) FreeCAD export from the harness model. Done 2026-11-20: stage 10 writes <name>_pv_model_3d_freecad.FCMacro (epc_drawing.pv_freecad) in 05_3D: every distinct table and inverter is one part, every insta
-- `PVX-08` (line 1236) The time zone needs timezonefinder. Done 2026-11-20: the form says pv_timezone (en/es) naming the missing package, or that the point has no zone, and asks for utc_offset_h.
+- `PVX-01` (line 1233) Fixes from the PV stress test (pvmax, 2026-11-20). inverter: auto raised for the MPPT input current now says the installed count and the real DC/AC (inverters_raised, en/es; before, inverter_auto said
+- `PVX-04` (line 1236) Roof plants: 3D, equipment detail sheet and plant single-line. Done 2026-11-21: 3D model (pv_roof_model3d), equipment detail sheet and plant single-line (pv_roof._sld, inverters without positions, lib
+- `PVX-07` (line 1239) FreeCAD export from the harness model. Done 2026-11-20: stage 10 writes <name>_pv_model_3d_freecad.FCMacro (epc_drawing.pv_freecad) in 05_3D: every distinct table and inverter is one part, every insta
+- `PVX-08` (line 1240) The time zone needs timezonefinder. Done 2026-11-20: the form says pv_timezone (en/es) naming the missing package, or that the point has no zone, and asks for utc_offset_h.
 
 **Feature PV**
-- `PV-15` (line 1244) DC and AC cables and their voltage drops (done 2026-11-30 for the DC string cable, under the autonomous continuation policy: the approach was chosen and documented, not asked). engine_inputs.pv.dc_cab
+- `PV-15` (line 1248) DC and AC cables and their voltage drops (done 2026-11-30 for the DC string cable, under the autonomous continuation policy: the approach was chosen and documented, not asked). engine_inputs.pv.dc_cab
 
 ## PARTIAL (22)
 
@@ -36,31 +39,31 @@ Status: DONE 9, PARTIAL 22, MISSING 108, BLOCKED 0, DEPRECATED 2
 ### Epic: En espera / más adelante
 
 **Feature PV**
-- `PV-12` (line 1226) Conectar epc_pv a los datos de equipos (2026-11-20). Hecho: epc_pv.equipment (inversores derivados de las 10 fichas, estructuras, formatos y tecnologías de módulos, accesorios, referencias de factibil
-- `PV-13` (line 1227) Detalle 2D y 3D del equipamiento PV desde los JSON (2026-11-20). Hecho: módulo (marco, caja de conexiones, celdas), inversor (envolvente, bornes, display, interruptor) y postes con el perfil del regis
-- `PV-10` (line 1228) PV-10 (2026-11-30: split into one task each, PV-14 to PV-28, below PVX-13; this entry keeps the history) Proyecto PV completo (análisis de brechas 2026-11-19, /mnt/project-files/pv/INFORME_brechas_PV.
-- `PV-14` (line 1242) Shading by obstacles (child of PV-10, split 2026-11-30). Done 2026-11-30 under the autonomous continuation policy (Research-Derived, Pending Verification, docs/governance/RESEARCH_PV_SHADING.md): epc_
-- `PV-31` (line 1243) Wire the obstacle shading into the yield (from PV-14, 2026-11-30). Done 2026-11-30 (Research-Derived, Pending Verification): an array may carry shading_loss_pct (validated 0 to 100); the engine keeps 
-- `PV-16` (line 1246) DC protections and the contribution of the generator to the short circuit (child of PV-10 and PVX-13 a). Done 2026-11-30 for the string fuse, under the autonomous continuation policy (research, choose
-- `PV-17` (line 1248) PV earthing (child of PV-10). Done (research-derived, pending verification, docs/governance/RESEARCH_PV_EARTHING.md): epc_pv.bonding_conductor (minimum frame bonding section by material, with and with
-- `PV-20` (line 1251) PV documents (child of PV-10). Done 2026-11-30: the PV study report (pv_yield_study) carries the DC string cables, the string fuses and the frame bonding when stage 3 computed them, each labelled Rese
-- `PV-32` (line 1252) What is left of the PV documents (from PV-20, 2026-11-30). Done 2026-11-30: the PV calculation memorandum is its own document (pv_memorandum, type CAL, pv_calculation_memo; catalogue, naming, stage 11
-- `PV-21` (line 1253) Inverter efficiency curve in the yield (child of PV-10 and AUD-03). Done (research-derived, pending verification, docs/governance/RESEARCH_PV_INVERTER_EFFICIENCY.md): optional efficiency_curve in the 
-- `PV-22` (line 1254) Economic feasibility (child of PV-10 and PVX-09). Done 2026-11-30 (Research-Derived, Pending Verification): epc_pv.lifetime_economics gives the net present value, internal rate of return, levelised co
-- `PV-23` (line 1255) O&M plan (child of PV-10). Done 2026-11-30 (Research-Derived, Pending Verification, docs/governance/RESEARCH_PV_OM.md): epc_pv.om_plan lists 9 preventive tasks with their interval, basis and conflict 
-- `PV-27` (line 1259) Roof planes that are not rectangles or not aligned with the axes (child of PV-10). Done 2026-11-30: a plane may carry an outline (points in its own coordinates); modules are placed only where they and
-- `PV-34` (line 1261) What is left of the non-rectangular roof planes (from PV-27, 2026-11-30). Done 2026-11-30: the roof layout, stringing and cabling plans draw a plane with its own outline (a rectangular plane is drawn 
+- `PV-12` (line 1230) Conectar epc_pv a los datos de equipos (2026-11-20). Hecho: epc_pv.equipment (inversores derivados de las 10 fichas, estructuras, formatos y tecnologías de módulos, accesorios, referencias de factibil
+- `PV-13` (line 1231) Detalle 2D y 3D del equipamiento PV desde los JSON (2026-11-20). Hecho: módulo (marco, caja de conexiones, celdas), inversor (envolvente, bornes, display, interruptor) y postes con el perfil del regis
+- `PV-10` (line 1232) PV-10 (2026-11-30: split into one task each, PV-14 to PV-28, below PVX-13; this entry keeps the history) Proyecto PV completo (análisis de brechas 2026-11-19, /mnt/project-files/pv/INFORME_brechas_PV.
+- `PV-14` (line 1246) Shading by obstacles (child of PV-10, split 2026-11-30). Done 2026-11-30 under the autonomous continuation policy (Research-Derived, Pending Verification, docs/governance/RESEARCH_PV_SHADING.md): epc_
+- `PV-31` (line 1247) Wire the obstacle shading into the yield (from PV-14, 2026-11-30). Done 2026-11-30 (Research-Derived, Pending Verification): an array may carry shading_loss_pct (validated 0 to 100); the engine keeps 
+- `PV-16` (line 1250) DC protections and the contribution of the generator to the short circuit (child of PV-10 and PVX-13 a). Done 2026-11-30 for the string fuse, under the autonomous continuation policy (research, choose
+- `PV-17` (line 1252) PV earthing (child of PV-10). Done (research-derived, pending verification, docs/governance/RESEARCH_PV_EARTHING.md): epc_pv.bonding_conductor (minimum frame bonding section by material, with and with
+- `PV-20` (line 1255) PV documents (child of PV-10). Done 2026-11-30: the PV study report (pv_yield_study) carries the DC string cables, the string fuses and the frame bonding when stage 3 computed them, each labelled Rese
+- `PV-32` (line 1256) What is left of the PV documents (from PV-20, 2026-11-30). Done 2026-11-30: the PV calculation memorandum is its own document (pv_memorandum, type CAL, pv_calculation_memo; catalogue, naming, stage 11
+- `PV-21` (line 1257) Inverter efficiency curve in the yield (child of PV-10 and AUD-03). Done (research-derived, pending verification, docs/governance/RESEARCH_PV_INVERTER_EFFICIENCY.md): optional efficiency_curve in the 
+- `PV-22` (line 1258) Economic feasibility (child of PV-10 and PVX-09). Done 2026-11-30 (Research-Derived, Pending Verification): epc_pv.lifetime_economics gives the net present value, internal rate of return, levelised co
+- `PV-23` (line 1259) O&M plan (child of PV-10). Done 2026-11-30 (Research-Derived, Pending Verification, docs/governance/RESEARCH_PV_OM.md): epc_pv.om_plan lists 9 preventive tasks with their interval, basis and conflict 
+- `PV-27` (line 1263) Roof planes that are not rectangles or not aligned with the axes (child of PV-10). Done 2026-11-30: a plane may carry an outline (points in its own coordinates); modules are placed only where they and
+- `PV-34` (line 1265) What is left of the non-rectangular roof planes (from PV-27, 2026-11-30). Done 2026-11-30: the roof layout, stringing and cabling plans draw a plane with its own outline (a rectangular plane is drawn 
 
 **Feature PVX**
-- `PVX-02` (line 1230) Stage 10 memory and size on big plants. Done: the 3D in blocks, sectors and a master (see PVX-01), and a clear bilingual error when the system kills a run (cli_killed, 2026-11-20). Left: the 2D sheets
-- `PVX-03` (line 1231) Mixed plants (roof and ground in one project). Done 2026-11-30: a section with roof and a ground layout is a mixed plant: the arrays of document stay (they are the ground arrays, placed by the layout)
-- `PVX-06` (line 1234) The board, the memorandum and the terminal list do not grow with the plant. A 49 MWp plant with 512 inverters still produces one 3-terminal auxiliary circuit (E-AUX-01). Done 2026-11-21: the PV yield 
-- `PVX-09` (line 1237) The harness compares alternatives and builds the best one (owner request, 2026-11-20). Done 2026-11-21: a ground plant filled to its site already tried every module, both orientations and the tilts; n
-- `PVX-10` (line 1238) Part library from the equipment records (owner request, 2026-11-20). Done 2026-11-21: epc_drawing.part_library draws any record with a geometry (50 parts of 85 records today) as DXF blocks and a FreeC
-- `PVX-12` (line 1240) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
-- `PVX-13` (line 1241) Leftovers of the PV work, recorded when the thread closed (2026-11-21). (a) (split 2026-11-30: PV-15 cables, PV-16 protections, PV-18 generation as a load line) DC string cables and DC protections (st
+- `PVX-02` (line 1234) Stage 10 memory and size on big plants. Done: the 3D in blocks, sectors and a master (see PVX-01), and a clear bilingual error when the system kills a run (cli_killed, 2026-11-20). Left: the 2D sheets
+- `PVX-03` (line 1235) Mixed plants (roof and ground in one project). Done 2026-11-30: a section with roof and a ground layout is a mixed plant: the arrays of document stay (they are the ground arrays, placed by the layout)
+- `PVX-06` (line 1238) The board, the memorandum and the terminal list do not grow with the plant. A 49 MWp plant with 512 inverters still produces one 3-terminal auxiliary circuit (E-AUX-01). Done 2026-11-21: the PV yield 
+- `PVX-09` (line 1241) The harness compares alternatives and builds the best one (owner request, 2026-11-20). Done 2026-11-21: a ground plant filled to its site already tried every module, both orientations and the tilts; n
+- `PVX-10` (line 1242) Part library from the equipment records (owner request, 2026-11-20). Done 2026-11-21: epc_drawing.part_library draws any record with a geometry (50 parts of 85 records today) as DXF blocks and a FreeC
+- `PVX-12` (line 1244) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
+- `PVX-13` (line 1245) Leftovers of the PV work, recorded when the thread closed (2026-11-21). (a) (split 2026-11-30: PV-15 cables, PV-16 protections, PV-18 generation as a load line) DC string cables and DC protections (st
 
-## MISSING (108)
+## MISSING (109)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -145,9 +148,7 @@ Status: DONE 9, PARTIAL 22, MISSING 108, BLOCKED 0, DEPRECATED 2
 - `PVW-85` (line 1117) PVW-85 (Professional Grade) [deliverable] String wiring diagrams with cable data per string and per MPPT input. (capability audit 2026-12-01)
 - `PVW-86` (line 1118) PVW-86 (Critical Path) [deliverable] DC and AC routing drawings with route lengths, supports and trays for PV; AC routing of a PV plant does not exist; the cabling plan is schematic. (capability audit
 - `PVW-87` (line 1119) PVW-87 (Critical Path) [deliverable] PV cable schedule and protection schedule: DC string cables, DC fuses, AC feeders, with sections, lengths, drops and devices, in the transmittal and the workbook. 
-- `PVW-88` (line 1120) PVW-88 (Critical Path) [platform] Structural model of an existing structure: a 3D model from survey data (columns, bracing, top truss, bases, existing cables) with the modules and equipment placed on 
 - `PVW-89` (line 1121) PVW-89 (Critical Path) [platform] Structural analysis deliverables: member checks and utilisation factors, reactions per support, base reinforcement calculations (extends PVW-71) and a structural calc
-- `PVW-90` (line 1122) PVW-90 (Critical Path) [platform] Calculation sheet generator: for every important number the equation, the inputs with source, the intermediate results, the standard clause and the norm record state;
 - `PVW-91` (line 1123) PVW-91 (Critical Path) [platform] Result card: each important conclusion shown as answer, calculation, evidence, drawing, assumptions and traceability, linked through the fact register, run and transm
 - `PVW-92` (line 1124) PVW-92 (Professional Grade) [deliverable] Evidence pack: photographs, image measurements (mapping screenshots), drawings and datasheet pages cited in the reports with caption and source, stored by ref
 - `PVW-93` (line 1125) PVW-93 (Critical Path) [deliverable] Construction-level drawings: mounting details, base reinforcement details, board assembly, tray and cable details, with a path from draft to approved; today every 
@@ -155,30 +156,33 @@ Status: DONE 9, PARTIAL 22, MISSING 108, BLOCKED 0, DEPRECATED 2
 - `PVW-95` (line 1127) PVW-95 (Critical Path) [platform] PV modes of the guided form: add an elevated or existing structure mode with a heading, equipment on supports and off-grid operation with a load; add TN-S and TN-C-S 
 - `PVW-96` (line 1128) PVW-96 (Professional Grade) [process] Report consistency: one module count per report (the yield study showed 56 fitting and 52 designed), one language per document or full bilingual text (documents m
 - `PVW-97` (line 1129) PVW-97 (Critical Path) [process] Final-user path rule: a simulation or a project package must use the designed interfaces (landing form, epc CLI, agents); the 2026-12-01 preliminary package of the ref
-- `PVW-98` (line 1130) PVW-98 (Critical Path) [deliverable] Shading abacus and irradiation disk: the abacus method has its data (shading_loss_tables_ar.json: 24 jurisdictions, 30 tables, 14 hour bands by 4 sun-path strips, 
 - `PVW-99` (line 1131) PVW-99 (Critical Path) [deliverable] Client-oriented documents: every document opens, before any equation or engine output, with what is being built, why, the assumptions, the risks, what the customer
 - `PVW-100` (line 1132) PVW-100 (Critical Path) [platform] Calculation memory per result: selected value, inputs with source, length or other geometry, intermediate results, criterion, formula, normative reference with its r
 - `PVW-101` (line 1133) PVW-101 (Critical Path) [platform] Evidence chain navigable in both directions: conclusion, calculation, evidence, drawing, assumptions, source, traceability; from a result to its evidence and from an
 - `PVW-102` (line 1134) PVW-102 (Professional Grade) [deliverable] Decision package: what the customer must decide, the options, the consequence of each and a recommendation (for example the storage size or the charger power
 - `PVW-103` (line 1135) PVW-103 (Professional Grade) [deliverable] Installer execution package: scope, sequence, details and acceptance tests the contractor executes, derived from the design; part of the documentation the ow
 - `PVW-104` (line 1136) PVW-104 (Professional Grade) [process] Readability acceptance: a checklist and review for every client document (audience, plain language, glossary, one language per file or full bilingual text, no in
+- `PVW-105` (line 1137) PVW-105 (Critical Path) [platform] Stage 12 of the designed path stopped on the reference project with two files of one transmittal share a name (stages 1 to 11 ran): find the colliding names (two PV 
+- `PVW-106` (line 1138) PVW-106 (Critical Path) [process] Re-verify every capability gap recorded between 2026-11-30 and 2026-12-01 (PVW-62 to PVW-97) against origin/dev and origin/main, not against the local clone; close th
+- `PVW-107` (line 1139) PVW-107 (Critical Path) [process] Synchronise the working branch with the remote before any audit or implementation: the local branch baseline/pre-discovery is 133 commits behind and 37 ahead of origi
+- `PVW-108` (line 1140) PVW-108 (Professional Grade) [platform] The guided form has no field for the objective of the project: the PV descriptive report says the client did not describe the need; add the objective, the opera
 
 ### Epic: En espera / más adelante
 
 **Feature PVX**
-- `PVX-05` (line 1233) Inverters in the gap between rows (layout_pad_tight). Every plant with 0.5 m clearance and 2.3 m tables warns that the pad does not fit the gap, and the 3D draws the inverters there anyway. Decide whe
-- `PVX-11` (line 1239) Minimal web viewer of the part library (owner request, 2026-11-21). A single local page (in harness/tools/landing/) where the author picks a part, sees it rendered in 3D (orbit, zoom, colours by data 
+- `PVX-05` (line 1237) Inverters in the gap between rows (layout_pad_tight). Every plant with 0.5 m clearance and 2.3 m tables warns that the pad does not fit the gap, and the 3D draws the inverters there anyway. Decide whe
+- `PVX-11` (line 1243) Minimal web viewer of the part library (owner request, 2026-11-21). A single local page (in harness/tools/landing/) where the author picks a part, sees it rendered in 3D (orbit, zoom, colours by data 
 
 **Feature PV**
-- `PV-29` (line 1245) What is left of the PV cables (from PV-15, 2026-11-30): the AC cables of the plant beyond the feeder per inverter, the length of a string cable computed from the layout instead of given, other makers 
-- `PV-30` (line 1247) What is left of the PV protections (from PV-16, 2026-11-30): the DC isolator, the DC surge protection, the residual current device and the rapid shutdown (values not confirmed in any source: IEC 60947
-- `PV-18` (line 1249) Generation as a line of the load list and the grid connection (child of PV-10, PVX-06 and PVX-13 a). The plant as a generating source in the load list and the protections of the connection point. Desi
-- `PV-19` (line 1250) Self-consumption (child of PV-10). The share of the yield used on site against the load profile; needs a load profile from the client.
-- `PV-24` (line 1256) Commissioning IEC 62446-1 (child of PV-10). Commissioning tests and records. WAITING_FOR_STANDARD (IEC 62446-1 read only through secondary sources, DGM-06).
-- `PV-25` (line 1257) PV-25 DEFERRED (owner, 2026-11-30: no work on it or on prerequisites whose only purpose is MV integration until the owner decides) · Medium-voltage connection (child of PV-10). Connection of large pla
-- `PV-26` (line 1258) Wind suction and ballast of the roof structures (child of PV-10). No wind value exists in the norm register; every roof result says roof_wind_pending. WAITING_FOR_STANDARD (wind loads, owner supplies)
-- `PV-33` (line 1260) What is left of the O&M plan (from PV-23, 2026-11-30). String and combiner checks, spare parts, safety procedures (lockout and tagout, live-when-lit DC), alarm response times, KPI targets and any Arge
-- `PV-28` (line 1262) Upload of the roof DXF from the landing (child of PV-10). Checked 2026-11-30, WAITING_FOR_OWNER (interface decision): the landing already saves attached files under inputs/docs/ (server.save_docs) and
+- `PV-29` (line 1249) What is left of the PV cables (from PV-15, 2026-11-30): the AC cables of the plant beyond the feeder per inverter, the length of a string cable computed from the layout instead of given, other makers 
+- `PV-30` (line 1251) What is left of the PV protections (from PV-16, 2026-11-30): the DC isolator, the DC surge protection, the residual current device and the rapid shutdown (values not confirmed in any source: IEC 60947
+- `PV-18` (line 1253) Generation as a line of the load list and the grid connection (child of PV-10, PVX-06 and PVX-13 a). The plant as a generating source in the load list and the protections of the connection point. Desi
+- `PV-19` (line 1254) Self-consumption (child of PV-10). The share of the yield used on site against the load profile; needs a load profile from the client.
+- `PV-24` (line 1260) Commissioning IEC 62446-1 (child of PV-10). Commissioning tests and records. WAITING_FOR_STANDARD (IEC 62446-1 read only through secondary sources, DGM-06).
+- `PV-25` (line 1261) PV-25 DEFERRED (owner, 2026-11-30: no work on it or on prerequisites whose only purpose is MV integration until the owner decides) · Medium-voltage connection (child of PV-10). Connection of large pla
+- `PV-26` (line 1262) Wind suction and ballast of the roof structures (child of PV-10). No wind value exists in the norm register; every roof result says roof_wind_pending. WAITING_FOR_STANDARD (wind loads, owner supplies)
+- `PV-33` (line 1264) What is left of the O&M plan (from PV-23, 2026-11-30). String and combiner checks, spare parts, safety procedures (lockout and tagout, live-when-lit DC), alarm response times, KPI targets and any Arge
+- `PV-28` (line 1266) Upload of the roof DXF from the landing (child of PV-10). Checked 2026-11-30, WAITING_FOR_OWNER (interface decision): the landing already saves attached files under inputs/docs/ (server.save_docs) and
 
 ## DEPRECATED (2)
 
@@ -238,17 +242,17 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVW-84` [MISSING] [deliverable] PV single line diagram with devices: DC combiners and isolators, string protection, SP
 - `PVW-86` [MISSING] [deliverable] DC and AC routing drawings with route lengths, supports and trays for PV; AC routing o
 - `PVW-87` [MISSING] [deliverable] PV cable schedule and protection schedule: DC string cables, DC fuses, AC feeders, wit
-- `PVW-88` [MISSING] [platform] Structural model of an existing structure: a 3D model from survey data (columns, bracing,
 - `PVW-89` [MISSING] [platform] Structural analysis deliverables: member checks and utilisation factors, reactions per su
-- `PVW-90` [MISSING] [platform] Calculation sheet generator: for every important number the equation, the inputs with sou
 - `PVW-91` [MISSING] [platform] Result card: each important conclusion shown as answer, calculation, evidence, drawing, a
 - `PVW-93` [MISSING] [deliverable] Construction-level drawings: mounting details, base reinforcement details, board assem
 - `PVW-95` [MISSING] [platform] PV modes of the guided form: add an elevated or existing structure mode with a heading, e
 - `PVW-97` [MISSING] [process] Final-user path rule: a simulation or a project package must use the designed interfaces (
-- `PVW-98` [MISSING] WAITING_FOR_OWNER [deliverable] Shading abacus and irradiation disk: the abacus method has its data (`shading_loss_tab
 - `PVW-99` [MISSING] [deliverable] Client-oriented documents: every document opens, before any equation or engine output,
 - `PVW-100` [MISSING] [platform] Calculation memory per result: selected value, inputs with source, length or other geomet
 - `PVW-101` [MISSING] [platform] Evidence chain navigable in both directions: conclusion, calculation, evidence, drawing, 
+- `PVW-105` [MISSING] [platform] Stage 12 of the designed path stopped on the reference project with `two files of one tra
+- `PVW-106` [MISSING] [process] Re-verify every capability gap recorded between 2026-11-30 and 2026-12-01 (PVW-62 to PVW-9
+- `PVW-107` [MISSING] WAITING_FOR_OWNER [process] Synchronise the working branch with the remote before any audit or implementation: the loc
 - `PV-12` [PARTIAL] WAITING_FOR_DATA Equipment data connected; ambiguous inverters (Symo, SG110CX, SH10RT, SolarEdge, Enphase, Victron) wait for a person; structure choice by site.
 - `PV-10` [PARTIAL] Umbrella of PV-14 to PV-28 (split 2026-11-30); its state follows the children.
 - `PVX-06` [PARTIAL] Board grows with the plant (done); left: DC cables and protections, generation as a load-list line.
@@ -259,7 +263,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PV-18` [MISSING] WAITING_FOR_OWNER Generation as a line of the load list: a design decision on the load schedule and the board.
 - `PV-20` [PARTIAL] PV documents; the DC side follows PV-15 and PV-16.
 
-### Professional Grade (61)
+### Professional Grade (62)
 
 - `PVW-01` [PARTIAL] WAITING_FOR_OWNER PV engineering workflow from client request to as-built: 39 stage cards, 36 gates, Discovery interaction, 14 findings.
 - `PVW-03` [MISSING] WAITING_FOR_DATA Project 01 as the laboratory: re-run Discovery and the workflow as the undelivered documents arrive (PV memora
@@ -306,6 +310,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVW-102` [MISSING] [deliverable] Decision package: what the customer must decide, the options, the consequence of each 
 - `PVW-103` [MISSING] [deliverable] Installer execution package: scope, sequence, details and acceptance tests the contrac
 - `PVW-104` [MISSING] [process] Readability acceptance: a checklist and review for every client document (audience, plain 
+- `PVW-108` [MISSING] [platform] The guided form has no field for the objective of the project: the PV descriptive report 
 - `PV-13` [PARTIAL] 2D and 3D equipment detail: braces, brackets, bolts, frame section; roof detail; full detail level.
 - `PVX-02` [PARTIAL] 2D sheets of a 206 MWp plant are 19 MB, not split; probe beyond; open the master in AutoCAD, Revit, FreeCAD.
 - `PVX-03` [PARTIAL] Mixed plants (roof and ground in one project): several plant areas, each with arrays.
@@ -339,7 +344,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 ### Waiting (cannot advance without the owner, a standard or data)
 
 - WAITING_FOR_DATA (3): `PVW-03`, `PV-12`, `PV-19`
-- WAITING_FOR_OWNER (13): `PVW-01`, `PVW-02`, `PVW-04`, `PVW-09`, `PVW-16`, `PVW-17`, `PVW-28`, `PVW-35`, `PVW-37`, `PVW-40`, `PVW-98`, `PV-18`, `PV-28`
+- WAITING_FOR_OWNER (13): `PVW-01`, `PVW-02`, `PVW-04`, `PVW-09`, `PVW-16`, `PVW-17`, `PVW-28`, `PVW-35`, `PVW-37`, `PVW-40`, `PVW-107`, `PV-18`, `PV-28`
 - WAITING_FOR_STANDARD (4): `PV-30`, `PV-17`, `PV-24`, `PV-26`
 
 ## Mentioned by tasks of other disciplines (53)
@@ -396,6 +401,6 @@ Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task
 - `DSC-11` [MISSING] (platform, line 1009) DSC-11 (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum 
 - `DRS-01` [DONE] (platform, line 1034) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable pr
 - `DRS-15` [MISSING] (platform, line 1070) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, 
-- `AUD-03` [MISSING] (electrical_lv, line 1267) AUD-03 (2026-11-30, WAITING_FOR_OWNER: the files exist in epc_pv/data/ (all pending review, extracted from delivered course material) and no
-- `AUD-04` [MISSING] (electrical_lv, line 1268) AUD-04 (H9, H10) catalog_dir de datasheets no se fija por defecto y no hay hojas de datos de PV; epc_lighting/data/luminaires.json y harness
-- `NAM-01` [PARTIAL] (platform, line 1270) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json
+- `AUD-03` [MISSING] (electrical_lv, line 1271) AUD-03 (2026-11-30, WAITING_FOR_OWNER: the files exist in epc_pv/data/ (all pending review, extracted from delivered course material) and no
+- `AUD-04` [MISSING] (electrical_lv, line 1272) AUD-04 (H9, H10) catalog_dir de datasheets no se fija por defecto y no hay hojas de datos de PV; epc_lighting/data/luminaires.json y harness
+- `NAM-01` [PARTIAL] (platform, line 1274) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json

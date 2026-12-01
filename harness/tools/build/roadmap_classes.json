@@ -1967,6 +1967,27 @@
    "class": "PG",
    "chain": "DISC",
    "note": "[process] Readability acceptance: a checklist and review for every client document (audience, plain "
+  },
+  "PVW-105": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Stage 12 of the designed path stopped on the reference project with `two files of one tra"
+  },
+  "PVW-106": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[process] Re-verify every capability gap recorded between 2026-11-30 and 2026-12-01 (PVW-62 to PVW-9"
+  },
+  "PVW-107": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[process] Synchronise the working branch with the remote before any audit or implementation: the loc",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-108": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] The guided form has no field for the objective of the project: the PV descriptive report "
   }
  },
  "waiting_states": {
