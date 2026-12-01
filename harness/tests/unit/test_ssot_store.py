@@ -6,6 +6,7 @@ import json
 import subprocess
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from disciplines.electrical_lv import store as S
@@ -454,6 +455,50 @@ class PipelineWithStoreTests(TempCase):
         run(ctx, stop_after=3, run_id="r1", clock=CLOCK)
         self.assertIsNone(ctx.work_dir)
         self.assertIsNone(ctx.store)
+
+
+class ReplaceRetry(unittest.TestCase):
+    """A destination briefly open in another process (Windows) must not fail the write: the replace is tried again."""
+
+    def run_with(self, failures):
+        calls = {"n": 0}
+        real = S.os.replace
+
+        def flaky(src, dst):
+            calls["n"] += 1
+            if calls["n"] <= failures:
+                raise PermissionError(5, "Access is denied")
+            return real(src, dst)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "state.json"
+            target.write_bytes(b"old")
+            with unittest.mock.patch.object(S.os, "replace", flaky), unittest.mock.patch.object(S.time, "sleep"):
+                try:
+                    S.atomic_write(target, b"new")
+                    outcome = target.read_bytes()
+                except PermissionError:
+                    outcome = ("refused", target.read_bytes(), sorted(p.name for p in Path(tmp).iterdir()))
+        return calls["n"], outcome
+
+    def test_a_refusal_that_passes_is_retried_and_the_write_succeeds(self):
+        self.assertEqual(self.run_with(3), (4, b"new"))
+
+    def test_a_refusal_that_lasts_raises_after_the_attempts_and_leaves_the_old_file_and_no_temp(self):
+        calls, outcome = self.run_with(10 ** 6)
+        self.assertEqual(calls, S.REPLACE_ATTEMPTS)
+        self.assertEqual(outcome, ("refused", b"old", ["state.json"]))
+
+    def test_another_error_is_not_retried(self):
+        calls = {"n": 0}
+
+        def boom(src, dst):
+            calls["n"] += 1
+            raise OSError("disk")
+
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.object(S.os, "replace", boom), self.assertRaises(OSError):
+            S.atomic_write(Path(tmp) / "x.json", b"x")
+        self.assertEqual(calls["n"], 1)
 
 
 if __name__ == "__main__":

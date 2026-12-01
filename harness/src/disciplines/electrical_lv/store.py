@@ -26,6 +26,7 @@ import json
 import os
 import re
 import shutil
+import time
 from pathlib import Path
 
 from disciplines.electrical_lv.intake.hashing import build_manifest, verify_inputs
@@ -91,6 +92,23 @@ def dumps(data):
         raise StoreError(f"data is not plain JSON: {exc}") from exc
 
 
+REPLACE_ATTEMPTS = 12
+REPLACE_WAIT_S = 0.05
+
+
+def replace_with_retry(tmp, target):
+    """`os.replace(tmp, target)`; on Windows the destination can be open for a moment in another process (an antivirus scan, the indexer, a viewer) and the replace is refused with
+    `PermissionError`: it is tried again, with a short wait that grows (about 5 s in all), before the error is raised. Any other error is raised at once."""
+    for attempt in range(REPLACE_ATTEMPTS):
+        try:
+            os.replace(tmp, target)
+            return
+        except PermissionError:
+            if attempt == REPLACE_ATTEMPTS - 1:
+                raise
+            time.sleep(REPLACE_WAIT_S * (attempt + 1))
+
+
 def atomic_write(target, data):
     """Write bytes to `target` through a temp file in the same folder and `os.replace`; no temp file is left behind."""
     target = Path(target)
@@ -101,7 +119,7 @@ def atomic_write(target, data):
             handle.write(data)
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(tmp, target)
+        replace_with_retry(tmp, target)
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
