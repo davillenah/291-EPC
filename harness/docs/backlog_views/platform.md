@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 53, PARTIAL 53, MISSING 111, BLOCKED 0, DEPRECATED 1
+Status: DONE 54, PARTIAL 53, MISSING 125, BLOCKED 0, DEPRECATED 1
 
-## DONE (53)
+## DONE (54)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -90,6 +90,9 @@ Status: DONE 53, PARTIAL 53, MISSING 111, BLOCKED 0, DEPRECATED 1
 - `DEC-10` (line 994) DEC-10 (Critical Path) (2026-11-30) Register technology spike: docs/governance/phase_0/REGISTER_TECHNOLOGY_SPIKE.md. A spreadsheet as the live store passed 8 of 9 criteria (20,000 rows read in 3.1 s, 
 - `DEC-12` (line 996) DEC-12 (Critical Path) (2026-11-30) Baseline: commit 761df7a, tag baseline-pre-discovery-2026-11-30, record in docs/governance/phase_0/BASELINE_SNAPSHOT.md (four reference fingerprints, golden fingerp
 
+**Feature DRS**
+- `DRS-01` (line 1034) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable procedure to research, model and validate a discipline from in
+
 ## PARTIAL (53)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
@@ -165,19 +168,19 @@ Status: DONE 53, PARTIAL 53, MISSING 111, BLOCKED 0, DEPRECATED 1
 - `DEC-11` (line 995) DEC-11 (Critical Path) Scenario library of six scenarios (docs/governance/phase_0/SCENARIO_LIBRARY.md, data in config/discovery/scenarios/). The expected results are proposals pending the owner's conf
 
 **Feature DSC**
-- `DSC-01` (line 998) DSC-01 (Critical Path) (2026-11-30, drafted) Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, deliverables, intake sets, result and scenario 
-- `DSC-02` (line 999) DSC-02 (Critical Path) (2026-11-30, drafted) Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (config/discovery/fact_catalogue.json), genera
-- `DSC-03` (line 1000) DSC-03 (Critical Path) (2026-11-30, drafted) Rule base v1: 64 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, assumptions) in config/discovery/rules.json, 
-- `DSC-04` (line 1001) DSC-04 (Critical Path) (2026-11-30, drafted) Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives and their dependencies (config/discovery/studie
-- `DSC-05` (line 1002) DSC-05 (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (config/discovery/deliverables.json). Pending r
-- `DSC-15` (line 1012) DSC-15 (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (config/discovery/scenarios/sc_01.json to sc_06.json, validated against scenario.schema.json; expected results pending OD-2
+- `DSC-01` (line 999) DSC-01 (Critical Path) (2026-11-30, drafted) Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, deliverables, intake sets, result and scenario 
+- `DSC-02` (line 1000) DSC-02 (Critical Path) (2026-11-30, drafted) Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (config/discovery/fact_catalogue.json), genera
+- `DSC-03` (line 1001) DSC-03 (Critical Path) (2026-11-30, drafted) Rule base v1: 64 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, assumptions) in config/discovery/rules.json, 
+- `DSC-04` (line 1002) DSC-04 (Critical Path) (2026-11-30, drafted) Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives and their dependencies (config/discovery/studie
+- `DSC-05` (line 1003) DSC-05 (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (config/discovery/deliverables.json). Pending r
+- `DSC-15` (line 1013) DSC-15 (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (config/discovery/scenarios/sc_01.json to sc_06.json, validated against scenario.schema.json; expected results pending OD-2
 
 ### Epic: En espera / más adelante
 
 **Feature NAM**
-- `NAM-01` (line 1151) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
+- `NAM-01` (line 1181) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
 
-## MISSING (111)
+## MISSING (125)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -312,31 +315,47 @@ Status: DONE 53, PARTIAL 53, MISSING 111, BLOCKED 0, DEPRECATED 1
 
 **Feature DEC**
 - `DEC-13` (line 997) DEC-13 (Professional Grade) Docs check: every R item of docs/governance/DISCOVERY_PLATFORM_ROADMAP.md has an accepted decision before its phase starts.
+- `DEC-14` (line 998) DEC-14 (Professional Grade) Environment: mypy is not installed in the local virtual environment, so harness/tests/architecture/test_typed_modules.py fails locally although CI installs it (requirements
 
 **Feature DSC**
-- `DSC-06` (line 1003) DSC-06 (Critical Path) Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable facts, contradictions, chains, gates, readiness; fails loudly on a m
-- `DSC-07` (line 1004) DSC-07 (Critical Path) Contradiction detection: conflicting facts and requirements of another project type, from the facts and the reader.
-- `DSC-08` (line 1005) DSC-08 (Critical Path) Dependency chains and decision gates generated from the study catalogue and the rules.
-- `DSC-09` (line 1006) DSC-09 (Critical Path) Engine package, epc discover command and registration in the gate (parallel-safe, ADR-0038 and ADR-0042); the files of config/discovery/ are read through the platform.
-- `DSC-10` (line 1007) DSC-10 (Critical Path) Intake sets and readiness computation (Ready, Partially Ready, Blocked); the schema is in config/discovery/schema/intake_sets.schema.json.
-- `DSC-11` (line 1008) DSC-11 (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum statuses of OD-22.
-- `DSC-12` (line 1009) DSC-12 (Critical Path) Document types of Discovery in the document catalogue: Discovery Report, Information Request List, Study Plan, Deliverables Plan.
-- `DSC-13` (line 1010) DSC-13 (Critical Path) Discovery Report generator in English and Spanish, .docx and .pdf.
-- `DSC-14` (line 1011) DSC-14 (Critical Path) Information Request List generator, with named unreadable-format items that say which format to send instead.
+- `DSC-06` (line 1004) DSC-06 (Critical Path) Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable facts, contradictions, chains, gates, readiness; fails loudly on a m
+- `DSC-07` (line 1005) DSC-07 (Critical Path) Contradiction detection: conflicting facts and requirements of another project type, from the facts and the reader.
+- `DSC-08` (line 1006) DSC-08 (Critical Path) Dependency chains and decision gates generated from the study catalogue and the rules.
+- `DSC-09` (line 1007) DSC-09 (Critical Path) Engine package, epc discover command and registration in the gate (parallel-safe, ADR-0038 and ADR-0042); the files of config/discovery/ are read through the platform.
+- `DSC-10` (line 1008) DSC-10 (Critical Path) Intake sets and readiness computation (Ready, Partially Ready, Blocked); the schema is in config/discovery/schema/intake_sets.schema.json.
+- `DSC-11` (line 1009) DSC-11 (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum statuses of OD-22.
+- `DSC-12` (line 1010) DSC-12 (Critical Path) Document types of Discovery in the document catalogue: Discovery Report, Information Request List, Study Plan, Deliverables Plan.
+- `DSC-13` (line 1011) DSC-13 (Critical Path) Discovery Report generator in English and Spanish, .docx and .pdf.
+- `DSC-14` (line 1012) DSC-14 (Critical Path) Information Request List generator, with named unreadable-format items that say which format to send instead.
 
 **Feature PRJ**
-- `PRJ-01` (line 1013) PRJ-01 (Professional Grade) class (study or calculation) in the document catalogue (schemas/document_catalog.json) and a check; the Discovery catalogues already keep them apart.
+- `PRJ-01` (line 1014) PRJ-01 (Professional Grade) class (study or calculation) in the document catalogue (schemas/document_catalog.json) and a check; the Discovery catalogues already keep them apart.
+
+**Feature DRS**
+- `DRS-02` (line 1035) DRS-02 (Professional Grade) Use the skill on the next discipline; the order is the owner's decision (structures, civil, geotechnical, lightning, earthing, fire detection, fire suppression, SCADA, comm
+- `DRS-03` (line 1036) DRS-03 (Professional Grade) Discipline investigation: structures (stage cards, facts, studies, calculations, deliverables, gates, readiness, validation, backlog).
+- `DRS-04` (line 1037) DRS-04 (Professional Grade) Discipline investigation: civil and foundations.
+- `DRS-05` (line 1038) DRS-05 (Professional Grade) Discipline investigation: geotechnical.
+- `DRS-06` (line 1039) DRS-06 (Professional Grade) Discipline investigation: lightning protection.
+- `DRS-07` (line 1040) DRS-07 (Professional Grade) Discipline investigation: earthing.
+- `DRS-08` (line 1041) DRS-08 (Professional Grade) Discipline investigation: fire detection (detection only).
+- `DRS-09` (line 1042) DRS-09 (Professional Grade) Discipline investigation: fire suppression.
+- `DRS-10` (line 1043) DRS-10 (Professional Grade) Discipline investigation: SCADA.
+- `DRS-11` (line 1044) DRS-11 (Professional Grade) Discipline investigation: communications.
+- `DRS-12` (line 1045) DRS-12 (Professional Grade) Discipline investigation: medium voltage.
+- `DRS-13` (line 1046) DRS-13 (Professional Grade) Discipline investigation: low voltage.
+- `DRS-14` (line 1047) DRS-14 (Professional Grade) Discipline investigation: HVAC.
 
 ### Epic: En espera / más adelante
 
 **Feature AGT**
-- `AGT-02` (line 1026) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
+- `AGT-02` (line 1056) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
 
 **Feature PLG**
-- `PLG-04` (line 1093) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
+- `PLG-04` (line 1123) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
 
 **Feature INP**
-- `INP-01` (line 1153) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
+- `INP-01` (line 1183) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
 
 ## DEPRECATED (1)
 
@@ -373,7 +392,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `DSC-14` [MISSING] Information Request List generator, with named unreadable-format items that say which format to send instead.
 - `DSC-15` [PARTIAL] WAITING_FOR_OWNER The six scenarios as oracle data (`config/discovery/scenarios/sc_01.json` to `sc_06.json`, validated against `
 
-### Professional Grade (12)
+### Professional Grade (26)
 
 - `CAD-02` [MISSING] Build the SolidCraft path (primary CAD path, ADR-0044); FreeCAD is paused.
 - `WND-04` [PARTIAL] Architecture decision: where the structural calculations live
@@ -385,8 +404,22 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `DEC-05` [PARTIAL] WAITING_FOR_OWNER ADR-0049 interface governance and change propagation, drafted 2026-11-30 (Proposed). Acceptance open; needs OD
 - `DEC-06` [PARTIAL] WAITING_FOR_OWNER ADR-0050 traceable reproducibility, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-11.
 - `DEC-13` [MISSING] Docs check: every R item of `docs/governance/DISCOVERY_PLATFORM_ROADMAP.md` has an accepted decision before it
+- `DEC-14` [MISSING] WAITING_FOR_OWNER mypy not installed in the local venv: test_typed_modules fails locally; confirm in CI.
 - `DSC-05` [PARTIAL] Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (`confi
 - `PRJ-01` [MISSING] `class` (study or calculation) in the document catalogue (`schemas/document_catalog.json`) and a check; the Di
+- `DRS-02` [MISSING] WAITING_FOR_OWNER Use the skill on the next discipline; the order is the owner's decision (structures, civil, geotechnical, ligh
+- `DRS-03` [MISSING] WAITING_FOR_OWNER Discipline investigation: structures (stage cards, facts, studies, calculations, deliverables, gates, readines
+- `DRS-04` [MISSING] WAITING_FOR_OWNER Discipline investigation: civil and foundations.
+- `DRS-05` [MISSING] WAITING_FOR_OWNER Discipline investigation: geotechnical.
+- `DRS-06` [MISSING] WAITING_FOR_OWNER Discipline investigation: lightning protection.
+- `DRS-07` [MISSING] WAITING_FOR_OWNER Discipline investigation: earthing.
+- `DRS-08` [MISSING] WAITING_FOR_OWNER Discipline investigation: fire detection (detection only).
+- `DRS-09` [MISSING] WAITING_FOR_OWNER Discipline investigation: fire suppression.
+- `DRS-10` [MISSING] WAITING_FOR_OWNER Discipline investigation: SCADA.
+- `DRS-11` [MISSING] WAITING_FOR_OWNER Discipline investigation: communications.
+- `DRS-12` [MISSING] WAITING_FOR_OWNER Discipline investigation: medium voltage.
+- `DRS-13` [MISSING] WAITING_FOR_OWNER Discipline investigation: low voltage.
+- `DRS-14` [MISSING] WAITING_FOR_OWNER Discipline investigation: HVAC.
 
 ### Production Ready (9)
 
@@ -402,7 +435,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 
 ### Waiting (cannot advance without the owner, a standard or data)
 
-- WAITING_FOR_OWNER (14): `DEC-01`, `DEC-02`, `DEC-03`, `DEC-04`, `DEC-05`, `DEC-06`, `DEC-07`, `DEC-08`, `DEC-11`, `DSC-02`, `DSC-03`, `DSC-06`, `DSC-11`, `DSC-15`
+- WAITING_FOR_OWNER (28): `DEC-01`, `DEC-02`, `DEC-03`, `DEC-04`, `DEC-05`, `DEC-06`, `DEC-07`, `DEC-08`, `DEC-11`, `DEC-14`, `DSC-02`, `DSC-03`, `DSC-06`, `DSC-11`, `DSC-15`, `DRS-02`, `DRS-03`, `DRS-04`, `DRS-05`, `DRS-06`, `DRS-07`, `DRS-08`, `DRS-09`, `DRS-10`, `DRS-11`, `DRS-12`, `DRS-13`, `DRS-14`
 
 ### Not classified
 

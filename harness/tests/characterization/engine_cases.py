@@ -31,6 +31,9 @@ ALREADY_PINNED = {
     "epc_changes": "harness/src/engines/quality/changes/tests",           # hand-checked change summaries asserted in the engine's own tests
     "epc_arrays": "harness/src/engines/geometry/arrays/tests",       # hand-checked positions asserted in the engine's own tests
     "epc_dims": "harness/src/engines/bim/dims/tests",           # hand-checked dimensions asserted in the engine's own tests               # hand-checked geometry asserted in the engine's own tests
+    "epc_structures": "harness/src/engines/calculation/structures/tests",           # hand-checked structural checks asserted in the engine's own tests
+    "epc_lightning": "harness/src/engines/calculation/lightning/tests",           # hand-checked lightning values asserted in the engine's own tests
+    "epc_fire_detection": "harness/src/engines/calculation/fire_detection/tests",           # hand-checked detection values asserted in the engine's own tests
 }
 
 # (engine, "module.function", args, kwargs). Only fictional numbers.

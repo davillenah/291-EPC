@@ -10,7 +10,7 @@ from pathlib import Path
 
 import jsonschema
 
-from disciplines.fire_protection import __main__ as cli
+import importlib.util
 from disciplines.fire_protection import pipeline, spaces
 
 HARNESS = Path(__file__).resolve().parents[3]
@@ -204,6 +204,17 @@ class CauseAndEffect(unittest.TestCase):
         self.assertEqual(rows[0][0], "alarm/Z1")
         self.assertIn("verification_delay 30 s", " ".join(str(c) for c in rows[0]))
         self.assertEqual(len(docs["interface_list"]["report"]["blocks"][1]["rows"]), 7)
+
+
+def _load_cli():
+    path = Path(__file__).resolve().parents[3] / "tools" / "fire_detection_cli.py"
+    spec = importlib.util.spec_from_file_location("fire_detection_cli", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+cli = _load_cli()
 
 
 class Adapter(unittest.TestCase):

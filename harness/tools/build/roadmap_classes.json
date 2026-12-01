@@ -1332,7 +1332,7 @@
   "PVW-01": {
    "class": "PG",
    "chain": "DISC",
-   "note": "PV engineering workflow from client request to as-built: 39 stage cards, 36 gates, Discovery interaction, 13 findings.",
+   "note": "PV engineering workflow from client request to as-built: 39 stage cards, 36 gates, Discovery interaction, 14 findings.",
    "waiting": "WAITING_FOR_OWNER"
   },
   "PVW-02": {
@@ -1351,6 +1351,168 @@
    "class": "CP",
    "chain": "DISC",
    "note": "Readiness with four levels (prepare, preliminary, detailed, IFC) in the intake-set schema; an owner decision before DSC-10.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-05": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Finding F1 of the PV workflow: the engagement role (owner's engineer, contractor's engineer, independent revie"
+  },
+  "PVW-06": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Finding F2: compound projects (two assets sharing a board or a route). The Discovery result gets sub-projects,"
+  },
+  "PVW-07": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Findings F3 and F12: evidence is weighed by clause kind (scope, interface, test, as-built, annex, named drawin"
+  },
+  "PVW-08": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Findings F4 and F5: scope-boundary facts (`pv.subsystem_in_scope`) and interface facts for items supplied by o"
+  },
+  "PVW-09": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F7: a performance guarantee without a verification method; `pv.performance_ratio_target` carries its m",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-10": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F8: contractual review and acceptance rules (response times, no tacit approval, executive-project lead"
+  },
+  "PVW-11": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Findings F9 and F14: documents named in a file tree but not delivered, and lists or annexes that a clause prom"
+  },
+  "PVW-12": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F10: never infer an equipment rating from a cable section or a drawing; the missing PV facts keep the "
+  },
+  "PVW-13": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F11: `utility.operator_kind` (external distributor, plant network operator, both); interconnection is "
+  },
+  "PVW-14": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F13: the concept may be given by the client; S09A has two paths (develop, or verify and adopt a given "
+  },
+  "PVW-15": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Readiness roadmap as a Discovery output: blockers by type (fact, document, decision, study, gate), provider, s"
+  },
+  "PVW-16": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Bridge decisions: an assumption package accepted as a unit at a gate converts blockers into recorded assumptio",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-17": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Load the 36 gates of the PV workflow as `open_gate` rules and decision-log records, with who decides and what ",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-18": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Reader requirement: the document reader handles lists, tables and annexes and reports a promised list that is "
+  },
+  "PVW-19": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Request package and answer tracking as a register view: documents and questions by provider, each with the rea"
+  },
+  "DRS-02": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Use the skill on the next discipline; the order is the owner's decision (structures, civil, geotechnical, ligh",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-03": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: structures (stage cards, facts, studies, calculations, deliverables, gates, readines",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-04": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: civil and foundations.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-05": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: geotechnical.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-06": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: lightning protection.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-07": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: earthing.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-08": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: fire detection (detection only).",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-09": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: fire suppression.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-10": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: SCADA.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-11": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: communications.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-12": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: medium voltage.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-13": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: low voltage.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-14": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: HVAC.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-14": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "mypy not installed in the local venv: test_typed_modules fails locally; confirm in CI.",
    "waiting": "WAITING_FOR_OWNER"
   }
  },

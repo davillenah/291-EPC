@@ -12,7 +12,7 @@ Procedure (the real engineering process, for the owner's review): `docs/FIRE_DET
 | `config/fire_protection/detector_selection.json` | the detector selection rule as data, with its review status |
 | `cause_effect.py` | FDA-11: the cause-and-effect matrix and the interface list from the interfaces the project gives, with their checks |
 | `pipeline.py` | FDA-03: six stages (spaces check, selection, layout and calculations, schedules, cause and effect, documents); pure, no files |
-| `__main__.py` | command-line adapter: `python -m disciplines.fire_protection BUILDING.json --out DIR` |
+| (adapter) | the command line is `harness/tools/fire_detection_cli.py BUILDING.json --out DIR`; it writes files, so it lives outside this folder (MIG-31) |
 | `tests/disciplines/fire_protection/fixtures/office_building.json` | a fictional two-floor office building (example and test fixture) |
 | engine `calculation/fire_detection` | the calculations (`epc_fire_detection`) |
 

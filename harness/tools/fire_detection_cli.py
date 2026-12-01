@@ -1,6 +1,6 @@
-"""Command-line adapter of the fire protection pipeline: `python -m disciplines.fire_protection BUILDING.json --out DIR [--run-id ID]`.
+"""Command-line adapter of the fire protection pipeline: `python harness/tools/fire_detection_cli.py BUILDING.json --out DIR [--run-id ID]` (with `harness/src` and the engine `src` folders on PYTHONPATH).
 
-The adapter is the only place that reads and writes files (ADR-0038); the pipeline itself is pure. It writes `run.json` (stages, findings, summary) and one `<document>.json` per document into DIR.
+The adapter is the only place that reads and writes files (ADR-0038); the pipeline itself is pure. It lives in `harness/tools/` because nothing under `harness/src/disciplines` may write files (MIG-31). It writes `run.json` (stages, findings, summary) and one `<document>.json` per document into DIR.
 Exit 0 when the run reached its last stage, 1 when a stage was blocked (the reasons are printed in English and Spanish), 2 for a usage or file error.
 """
 import argparse
@@ -12,7 +12,7 @@ from disciplines.fire_protection.pipeline import run
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="disciplines.fire_protection", description="Fire detection pipeline over a building description (JSON).")
+    ap = argparse.ArgumentParser(prog="fire_detection_cli", description="Fire detection pipeline over a building description (JSON).")
     ap.add_argument("building")
     ap.add_argument("--out", required=True)
     ap.add_argument("--run-id", default="run-1")

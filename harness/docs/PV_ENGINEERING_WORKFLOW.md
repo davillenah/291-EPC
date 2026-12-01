@@ -1037,6 +1037,7 @@ Project 01 was used as the validation case. The material delivered is the tender
 | F11 | **The 'utility' may be the plant itself.** | An internal network operator and an external distributor can both apply. | `utility.operator_kind`; the interconnection discipline is conditional, not excluded, when a PV system connects. |
 | F12 | **Tests, as-built lists and annexes reveal the scope.** | The as-built and test lists were the clearest statement of the PV scope. | Discovery reads the whole document, including annexes and acceptance lists. |
 | F13 | **The concept may be given by the client.** | A roof layout drawing and a roof-with-panels drawing exist on the client side: the concept is not developed by the engineer but verified and adopted. | S09A has two paths: develop the concept, or verify and adopt a given one (a `decided` fact whose source is the client). |
+| F14 | **A clause may promise a list that does not follow.** | The detail-engineering clause announces a list of minimum documents and the document contains none (the raw file was checked). | Discovery detects clauses that announce a list or an annex that is absent and raises `missing_listed_content` as a blocking request. |
 
 **Correction of the earlier Discovery exercise.** The first validation (scenario SC-01) classified photovoltaic as not applicable and interconnection as excluded because a charger specification carried photovoltaic requirements. Reading the whole specification showed interface clauses (an inverter AC feeder to the board, injection current, anti-islanding test, an as-built of the solar system), so the correct result is photovoltaic `conditional` with a blocking question and interconnection `conditional`. The principle "facts drive Discovery, not keywords" stands; what changed is which facts count as evidence. The scenario, the rule R-EXC-003 and the lesson LL-0007 are corrected accordingly.
 
@@ -1077,7 +1078,7 @@ Critical path: S00, S01, the longest of S04 (utility), S05 (host assessment) and
 | New keys | Fact catalogue entries | `fact_catalogue.json` (DSC-02) |
 | Required deliverables | Deliverables catalogue entries | `deliverables.json` (DSC-05) |
 | Discovery lines | Rule base entries | `rules.json` (DSC-03) |
-| Findings F1 to F12 | Rules, facts and gates, or ADR amendments | DSC-03, DSC-06, ADR-0045, ADR-0046 |
+| Findings F1 to F14 | Rules, facts and gates, or ADR amendments | DSC-03, DSC-06, ADR-0045, ADR-0046 |
 Nothing here is loaded into those files yet; doing so is the next step once the owner reviews this workflow.
 
 ## 12. Open points for the owner
