@@ -1761,6 +1761,21 @@
    "class": "CP",
    "chain": "DISC",
    "note": "Authority ranking of sources; an owner brief closes contradictions between lower sources."
+  },
+  "PVW-64": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[~] [stage] DONE in the workflow document 2026-12-01: stage S08A Meteorological Dataset Acquisition "
+  },
+  "PVW-65": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] PV engine capability map and gaps (`docs/PV_ENGINE_CAPABILITIES.md`): the capabilities as"
+  },
+  "PVW-66": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Weather data step as an engineering action of the workflow: coordinates from the location"
   }
  },
  "waiting_states": {
