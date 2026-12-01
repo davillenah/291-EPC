@@ -31,16 +31,13 @@ def _positive(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0 and value == value and value != float("inf")
 
 
-def _check_space(space: Any, path: str) -> List[Dict[str, str]]:
-    if not isinstance(space, dict):
-        return [_problem("not_object", path)]
+def _space_texts_and_numbers(space: Dict[str, Any], path: str) -> List[Dict[str, str]]:
+    out = [_problem("text", f"{path}.{key}") for key in ("id", "name") if not (isinstance(space.get(key), str) and space[key].strip())]
+    return out + [_problem("number", f"{path}.{key}") for key in ("length_m", "width_m", "ceiling_height_m") if not _positive(space.get(key))]
+
+
+def _space_choices(space: Dict[str, Any], path: str) -> List[Dict[str, str]]:
     out = []
-    for key in ("id", "name"):
-        if not (isinstance(space.get(key), str) and space[key].strip()):
-            out.append(_problem("text", f"{path}.{key}"))
-    for key in ("length_m", "width_m", "ceiling_height_m"):
-        if not _positive(space.get(key)):
-            out.append(_problem("number", f"{path}.{key}"))
     if space.get("ceiling_type", "flat") not in CEILING_TYPES:
         out.append(_problem("choice", f"{path}.ceiling_type", options=", ".join(CEILING_TYPES)))
     env = space.get("environment", [])
@@ -51,18 +48,22 @@ def _check_space(space: Any, path: str) -> List[Dict[str, str]]:
     return out
 
 
-def _check_floor(floor: Any, path: str, seen_floors: set, seen_spaces: set) -> List[Dict[str, str]]:
-    if not isinstance(floor, dict):
+def _check_space(space: Any, path: str) -> List[Dict[str, str]]:
+    if not isinstance(space, dict):
         return [_problem("not_object", path)]
-    out = []
+    return _space_texts_and_numbers(space, path) + _space_choices(space, path)
+
+
+def _floor_id_problem(floor: Dict[str, Any], path: str, seen_floors: set) -> List[Dict[str, str]]:
     if not (isinstance(floor.get("id"), str) and floor["id"].strip()):
-        out.append(_problem("text", f"{path}.id"))
-    elif floor["id"] in seen_floors:
-        out.append(_problem("duplicate", f"{path}.id", value=floor["id"]))
-    seen_floors.add(floor.get("id"))
-    spaces = floor.get("spaces")
-    if not isinstance(spaces, list) or not spaces:
-        return out + [_problem("not_list", f"{path}.spaces")]
+        return [_problem("text", f"{path}.id")]
+    if floor["id"] in seen_floors:
+        return [_problem("duplicate", f"{path}.id", value=floor["id"])]
+    return []
+
+
+def _floor_spaces(floor: Dict[str, Any], spaces: List[Any], path: str, seen_spaces: set) -> List[Dict[str, str]]:
+    out = []
     for j, space in enumerate(spaces):
         out += _check_space(space, f"{path}.spaces[{j}]")
         key = (floor.get("id"), space.get("id")) if isinstance(space, dict) else None
@@ -70,6 +71,17 @@ def _check_floor(floor: Any, path: str, seen_floors: set, seen_spaces: set) -> L
             out.append(_problem("duplicate", f"{path}.spaces[{j}].id", value=space["id"]))
         seen_spaces.add(key)
     return out
+
+
+def _check_floor(floor: Any, path: str, seen_floors: set, seen_spaces: set) -> List[Dict[str, str]]:
+    if not isinstance(floor, dict):
+        return [_problem("not_object", path)]
+    out = _floor_id_problem(floor, path, seen_floors)
+    seen_floors.add(floor.get("id"))
+    spaces = floor.get("spaces")
+    if not isinstance(spaces, list) or not spaces:
+        return out + [_problem("not_list", f"{path}.spaces")]
+    return out + _floor_spaces(floor, spaces, path, seen_spaces)
 
 
 def check_building(data: Any) -> List[Dict[str, str]]:

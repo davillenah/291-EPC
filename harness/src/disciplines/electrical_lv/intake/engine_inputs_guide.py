@@ -45,16 +45,8 @@ def _problem(code, section, en, es):
     return {"code": code, "section": section, "message": en, "i18n": {"es": {"message": es}}}
 
 
-def check(engine_inputs):
-    """Problems of an `engine_inputs` object, each with a code, the section and its message in English (`message`) and Spanish (`i18n.es.message`).
-
-    Empty when the object is sound. It never changes the object and never reads a file; the values inside a section are checked by the stage that reads them
-    (and by the schema of its engine, `epc_engine_schema`)."""
-    if engine_inputs is None:
-        return []
-    if not isinstance(engine_inputs, dict):
-        return [_problem("not_an_object", "", "engine_inputs must be an object of sections.", "engine_inputs debe ser un objeto de secciones.")]
-    known = {s["id"]: s for s in sections()}
+def _section_type_problems(engine_inputs, known):
+    """Unknown sections and sections of the wrong type, in the order of the section names."""
     out = []
     for name in sorted(engine_inputs):
         section = known.get(name)
@@ -66,16 +58,37 @@ def check(engine_inputs):
         value = engine_inputs[name]
         if not isinstance(value, want) or (want is dict and not value and name not in ("documents",)):
             out.append(_problem("wrong_type", name, f"engine_inputs.{name} must be a non-empty {section['type']}.", f"engine_inputs.{name} debe ser {section['type']} no vacio."))
+    return out
+
+
+def _section_content_problems(engine_inputs, known):
+    """The problems inside the sections: fields of an object section, required keys of the items of a list section."""
+    out = []
     for name, value in engine_inputs.items():
         if name in known and isinstance(value, PYTHON_TYPES[known[name]["type"]]) and known[name]["type"] == "object":
             out += _field_problems(name, value, known[name])
         if name in known and "item_required" in known[name] and isinstance(value, list):
             out += _item_problems(name, value, known[name])
-    for source, derived in DERIVED:
-        if source in engine_inputs and derived in engine_inputs:
-            out.append(_problem("derived_twice", derived, f"engine_inputs has both `{source}` and `{derived}`: the `{derived}` section is derived from `{source}`.",
-                                f"engine_inputs tiene `{source}` y `{derived}`: la seccion `{derived}` se deriva de `{source}`."))
     return out
+
+
+def _derived_problems(engine_inputs):
+    return [_problem("derived_twice", derived, f"engine_inputs has both `{source}` and `{derived}`: the `{derived}` section is derived from `{source}`.",
+                     f"engine_inputs tiene `{source}` y `{derived}`: la seccion `{derived}` se deriva de `{source}`.")
+            for source, derived in DERIVED if source in engine_inputs and derived in engine_inputs]
+
+
+def check(engine_inputs):
+    """Problems of an `engine_inputs` object, each with a code, the section and its message in English (`message`) and Spanish (`i18n.es.message`).
+
+    Empty when the object is sound. It never changes the object and never reads a file; the values inside a section are checked by the stage that reads them
+    (and by the schema of its engine, `epc_engine_schema`)."""
+    if engine_inputs is None:
+        return []
+    if not isinstance(engine_inputs, dict):
+        return [_problem("not_an_object", "", "engine_inputs must be an object of sections.", "engine_inputs debe ser un objeto de secciones.")]
+    known = {s["id"]: s for s in sections()}
+    return _section_type_problems(engine_inputs, known) + _section_content_problems(engine_inputs, known) + _derived_problems(engine_inputs)
 
 
 def _typed(value, kind):
@@ -87,8 +100,8 @@ def _typed(value, kind):
     return kind != "date" or (len(value) == 10 and value[4] == "-" and value[7] == "-")
 
 
-def _field_problems(name, value, section):
-    """Missing required fields and fields of the wrong type of a section that lists its fields; a field the list does not know is left alone (the stage reads it or ignores it)."""
+def _listed_problems(name, value, section):
+    """Missing required fields and fields of the wrong type, for the fields the section lists."""
     out = []
     for field in section.get("fields", []):
         key = field["name"]
@@ -97,16 +110,30 @@ def _field_problems(name, value, section):
                 out.append(_problem("missing_field", name, f"engine_inputs.{name}.{key}: required. {field['question']['en']}", f"engine_inputs.{name}.{key}: obligatorio. {field['question']['es']}"))
         elif value[key] is not None and not _typed(value[key], field["type"]):
             out.append(_problem("wrong_field_type", name, f"engine_inputs.{name}.{key} must be of type {field['type']}.", f"engine_inputs.{name}.{key} debe ser de tipo {field['type']}."))
-    if section.get("closed"):
-        known_fields = {field["name"] for field in section.get("fields", [])}
-        for key in sorted(set(value) - known_fields):
-            out.append(_problem("unknown_field", name, f"engine_inputs.{name}.{key}: the stage refuses unknown inputs ({', '.join(sorted(known_fields))}).", f"engine_inputs.{name}.{key}: la etapa rechaza entradas desconocidas ({', '.join(sorted(known_fields))})."))
-    out += _key_problems(name, value, section)
+    return out
+
+
+def _closed_problems(name, value, section):
+    """Fields a closed section does not list."""
+    if not section.get("closed"):
+        return []
+    known_fields = {field["name"] for field in section.get("fields", [])}
+    return [_problem("unknown_field", name, f"engine_inputs.{name}.{key}: the stage refuses unknown inputs ({', '.join(sorted(known_fields))}).", f"engine_inputs.{name}.{key}: la etapa rechaza entradas desconocidas ({', '.join(sorted(known_fields))}).")
+            for key in sorted(set(value) - known_fields)]
+
+
+def _one_of_problems(name, value, section):
+    out = []
     for group in section.get("requires_one_of", []):
         if not any(k in value for k in group):
             names = " or ".join(group)
             out.append(_problem("missing_field", name, f"engine_inputs.{name}: one of {names} is required.", f"engine_inputs.{name}: se requiere uno de {names}."))
     return out
+
+
+def _field_problems(name, value, section):
+    """Missing required fields and fields of the wrong type of a section that lists its fields; a field the list does not know is left alone (the stage reads it or ignores it)."""
+    return _listed_problems(name, value, section) + _closed_problems(name, value, section) + _key_problems(name, value, section) + _one_of_problems(name, value, section)
 
 
 def _unknown(name, valid, where):

@@ -45,17 +45,36 @@ def stage_spaces(ctx: Dict[str, Any]) -> Dict[str, Any]:
     return _result(1, "ok", f"{len(ctx['spaces'])} space(s) on {len(ctx['building']['floors'])} floor(s)", {"spaces": len(ctx["spaces"]), "floors": len(ctx["building"]["floors"])}, [])
 
 
-def _choose(space: Dict[str, Any], r: Dict[str, Any]) -> Dict[str, Any]:
-    """{id, detector, reason} for a space, or {id, excluded: {en, es}} when the research could not give its coverage rules."""
+def _excluded(space: Dict[str, Any], r: Dict[str, Any]):
+    """{id, excluded: {en, es}} when the research could not give the coverage rules of the space, else None."""
     out_ceiling = [c for c in [space["ceiling_type"]] if c in r["not_designed"]["ceiling_types"]]
     out_env = [e for e in space["environment"] if e in r["not_designed"]["environments"]]
-    if out_ceiling or out_env:
-        what = ", ".join(out_ceiling + out_env)
-        return {"id": space["id"], "excluded": {"en": f"{space['id']}: {what}: {r['not_designed']['reason']['en']}", "es": f"{space['id']}: {what}: {r['not_designed']['reason']['es']}"}}
+    if not (out_ceiling or out_env):
+        return None
+    what = ", ".join(out_ceiling + out_env)
+    return {"id": space["id"], "excluded": {"en": f"{space['id']}: {what}: {r['not_designed']['reason']['en']}", "es": f"{space['id']}: {what}: {r['not_designed']['reason']['es']}"}}
+
+
+def _choose(space: Dict[str, Any], r: Dict[str, Any]) -> Dict[str, Any]:
+    """{id, detector, reason} for a space, or {id, excluded: {en, es}} when the research could not give its coverage rules."""
+    excluded = _excluded(space, r)
+    if excluded:
+        return excluded
     if space["detector"]:
         return {"id": space["id"], "detector": space["detector"], "reason": "given by the designer"}
     heat = [e for e in space["environment"] if e in r["heat_environments"]]
     return {"id": space["id"], "detector": "heat" if heat else r["default_detector"], "reason": ("environment: " + ", ".join(heat)) if heat else "default"}
+
+
+def _selection_findings(excluded: List[Dict[str, Any]], selected: List[Dict[str, Any]], run_id: str):
+    """(findings, detectors by type) of the selection stage."""
+    findings = [_finding(i, run_id, f"space/{c['id']}/not_designed", "major", c["excluded"]["en"], c["excluded"]["es"], "a layout by a designer for this space", ["config/fire_protection/detector_selection.json"]) for i, c in enumerate(excluded, start=1)]
+    by_type: Dict[str, int] = {}
+    for c in selected:
+        by_type[c["detector"]] = by_type.get(c["detector"], 0) + 1
+    findings.append(_finding(len(findings) + 1, run_id, "detector_selection/rule", "note", f"Detector selection by the rule of the discipline ({LABEL}): {by_type or 'no space'} spaces by type; {len(excluded)} space(s) not designed.",
+                             f"Seleccion de detectores por la regla de la disciplina ({LABEL}): espacios por tipo {by_type or 'ninguno'}; {len(excluded)} espacio(s) sin proyectar.", "rule verified by the engineer of record", ["config/fire_protection/detector_selection.json"]))
+    return findings, by_type
 
 
 def stage_selection(ctx: Dict[str, Any]) -> Dict[str, Any]:
@@ -63,12 +82,7 @@ def stage_selection(ctx: Dict[str, Any]) -> Dict[str, Any]:
     chosen = [_choose(s, r) for s in ctx["spaces"]]
     selected = [c for c in chosen if "detector" in c]
     excluded = [c for c in chosen if "excluded" in c]
-    findings = [_finding(i, run_id, f"space/{c['id']}/not_designed", "major", c["excluded"]["en"], c["excluded"]["es"], "a layout by a designer for this space", ["config/fire_protection/detector_selection.json"]) for i, c in enumerate(excluded, start=1)]
-    by_type: Dict[str, int] = {}
-    for c in selected:
-        by_type[c["detector"]] = by_type.get(c["detector"], 0) + 1
-    findings.append(_finding(len(findings) + 1, run_id, "detector_selection/rule", "note", f"Detector selection by the rule of the discipline ({LABEL}): {by_type or 'no space'} spaces by type; {len(excluded)} space(s) not designed.",
-                             f"Seleccion de detectores por la regla de la disciplina ({LABEL}): espacios por tipo {by_type or 'ninguno'}; {len(excluded)} espacio(s) sin proyectar.", "rule verified by the engineer of record", ["config/fire_protection/detector_selection.json"]))
+    findings, by_type = _selection_findings(excluded, selected, run_id)
     ctx["selection"] = {c["id"]: c for c in selected}
     if not selected:
         return _result(2, "blocked", "no space can be laid out", {"selected": [], "excluded": excluded}, findings)
@@ -182,11 +196,9 @@ def _table(columns: List[str], rows: List[List[Any]]) -> Dict[str, Any]:
     return {"type": "table", "columns": columns, "rows": [[("" if v is None else v) for v in r] for r in rows]}
 
 
-def _memo_report(memo: Dict[str, Any], project: Any) -> Dict[str, Any]:
-    r, s = memo["results"], memo["summary"]
-    blocks = [{"type": "p", "text": f"{LABEL}. {memo['assumptions'][0]['en']}"}, {"type": "h", "text": "1. Spaces and detector layout"},
-              _table(["space", "detector", "length_m", "width_m", "height_m", "detectors", "max_distance_m"], [[x["id"], x["detector"], x["length_m"], x["width_m"], x["ceiling_height_m"], x["layout"]["count"], x["layout"]["max_distance_m"]] for x in r["rooms"]]),
-              {"type": "p", "text": f"{s['detectors']} detector(s): {r['totals']['detectors_by_type']}."}]
+def _memo_optional(r: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The blocks of the sections that exist only when their result does (zones, battery, notification, audibility), in order."""
+    blocks: List[Dict[str, Any]] = []
     if r["zones"]:
         blocks += [{"type": "h", "text": "2. Zones"}, _table(["zone", "area_m2", "ok"], [[z, v["area_m2"], "yes" if v["ok"] else "no"] for z, v in r["zones"]["zones"].items()])]
     if r["battery"]:
@@ -196,6 +208,15 @@ def _memo_report(memo: Dict[str, Any], project: Any) -> Dict[str, Any]:
     if r["audibility"]:
         a = r["audibility"]
         blocks += [{"type": "h", "text": "5. Audibility"}, {"type": "p", "text": f"Level at the farthest listener {a['level_db']} dB against {a['required_db']} dB required: {'ok' if a['ok'] else 'does not comply'}."}]
+    return blocks
+
+
+def _memo_report(memo: Dict[str, Any], project: Any) -> Dict[str, Any]:
+    r, s = memo["results"], memo["summary"]
+    blocks = [{"type": "p", "text": f"{LABEL}. {memo['assumptions'][0]['en']}"}, {"type": "h", "text": "1. Spaces and detector layout"},
+              _table(["space", "detector", "length_m", "width_m", "height_m", "detectors", "max_distance_m"], [[x["id"], x["detector"], x["length_m"], x["width_m"], x["ceiling_height_m"], x["layout"]["count"], x["layout"]["max_distance_m"]] for x in r["rooms"]]),
+              {"type": "p", "text": f"{s['detectors']} detector(s): {r['totals']['detectors_by_type']}."}]
+    blocks += _memo_optional(r)
     blocks += [{"type": "h", "text": "Warnings"}, {"type": "bullets", "items": memo["warnings"]}, {"type": "h", "text": "Not obtained by the research (inputs of the project)"}, {"type": "bullets", "items": [n["en"] for n in memo["not_obtained"]]},
                {"type": "h", "text": "Sources"}, {"type": "bullets", "items": memo["sources"]}]
     return {"title": "Fire detection calculation memorandum", "subtitle": project, "blocks": blocks}

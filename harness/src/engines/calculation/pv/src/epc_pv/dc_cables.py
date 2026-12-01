@@ -55,14 +55,42 @@ def _positive(value: Any, field: str) -> float:
     return float(value)
 
 
-def size_string_cable(string: Mapping[str, float], *, length_m: float, ambient_c: float, installation: str, resistance_ohm_km: Mapping[int, float],
-                      isc_factor: Optional[float] = None, max_drop_pct: Optional[float] = None) -> Dict[str, Any]:
-    """The cable of one string. `string`: isc_a, imp_a, vmp_v (of the module) and n_series. `resistance_ohm_km`: {section mm2: ohm/km at the conductor temperature}.
-    Returns {ok, section_mm2, design_current_a, ampacity_a, ambient_factor, drop_pct, limit_pct, ...}; `ok` False (and `section_mm2` None) when no section of the table fits."""
+def _cable_inputs(string: Mapping[str, float], length_m: float, installation: str):
+    """(length, isc, imp, vmp, n): the validated inputs of one string cable, checked in the same order as always."""
     if installation not in INSTALLATIONS:
         raise PvError("err_dc_cable_installation", installation=installation, options=", ".join(INSTALLATIONS))
     length = _positive(length_m, "length_m")
     isc, imp, vmp, n = (_positive(string[k], k) for k in ("isc_a", "imp_a", "vmp_v", "n_series"))
+    return length, isc, imp, vmp, n
+
+
+def _first_fit(sections, table, k_amb, length, resistance_ohm_km, imp, n, vmp, design, limit):
+    """(first section that fits or None, everything tried as (section, ampacity, drop))."""
+    tried = []
+    for s in sections:
+        ampacity = table[str(s)] * k_amb
+        drop = 100.0 * 2.0 * length * resistance_ohm_km[s] / 1000.0 * imp / (n * vmp)
+        tried.append((s, ampacity, drop))
+        if ampacity >= design and drop <= limit:
+            return tried[-1], tried
+    return None, tried
+
+
+def _not_sized(tried, sections, design, limit, length, k_amb, installation, factor, ref):
+    """The answer when no section of the table fits."""
+    last = tried[-1] if tried else (None, None, None)
+    reason = "the ampacity of the largest section is below the design current" if last[1] is not None and last[1] < design else "the voltage drop of the largest section is above the limit"
+    return {"ok": False, "section_mm2": None, "design_current_a": round(design, 2), "ampacity_a": None if last[1] is None else round(last[1], 1), "ambient_factor": k_amb,
+            "drop_pct": None if last[2] is None else round(last[2], 3), "limit_pct": limit, "installation": installation, "isc_factor": factor, "largest_checked_mm2": last[0],
+            "reason": reason, "message": text("dc_cable_not_sized", sections=", ".join(str(s) for s in sections), design_a=round(design, 1), limit_pct=limit, length_m=length, reason=reason),
+            "label": ref["label"], "status": ref["status"]}
+
+
+def size_string_cable(string: Mapping[str, float], *, length_m: float, ambient_c: float, installation: str, resistance_ohm_km: Mapping[int, float],
+                      isc_factor: Optional[float] = None, max_drop_pct: Optional[float] = None) -> Dict[str, Any]:
+    """The cable of one string. `string`: isc_a, imp_a, vmp_v (of the module) and n_series. `resistance_ohm_km`: {section mm2: ohm/km at the conductor temperature}.
+    Returns {ok, section_mm2, design_current_a, ampacity_a, ambient_factor, drop_pct, limit_pct, ...}; `ok` False (and `section_mm2` None) when no section of the table fits."""
+    length, isc, imp, vmp, n = _cable_inputs(string, length_m, installation)
     ref = reference()
     factor = float(isc_factor if isc_factor is not None else config.params()["strings"]["isc_factor"])
     limit = float(max_drop_pct if max_drop_pct is not None else ref["design"]["max_drop_pct"])
@@ -70,20 +98,12 @@ def size_string_cable(string: Mapping[str, float], *, length_m: float, ambient_c
     table = ref["ampacity_a_at_60c_ambient"][INSTALLATIONS[installation]]
     sections = sorted(int(s) for s in table if int(s) in resistance_ohm_km)
     design = factor * isc
-    tried = []
-    for s in sections:
-        ampacity = table[str(s)] * k_amb
-        drop = 100.0 * 2.0 * length * resistance_ohm_km[s] / 1000.0 * imp / (n * vmp)
-        tried.append((s, ampacity, drop))
-        if ampacity >= design and drop <= limit:
-            return {"ok": True, "section_mm2": s, "design_current_a": round(design, 2), "ampacity_a": round(ampacity, 1), "ambient_factor": k_amb, "drop_pct": round(drop, 3),
-                    "limit_pct": limit, "installation": installation, "isc_factor": factor, "label": ref["label"], "status": ref["status"]}
-    last = tried[-1] if tried else (None, None, None)
-    reason = "the ampacity of the largest section is below the design current" if last[1] is not None and last[1] < design else "the voltage drop of the largest section is above the limit"
-    return {"ok": False, "section_mm2": None, "design_current_a": round(design, 2), "ampacity_a": None if last[1] is None else round(last[1], 1), "ambient_factor": k_amb,
-            "drop_pct": None if last[2] is None else round(last[2], 3), "limit_pct": limit, "installation": installation, "isc_factor": factor, "largest_checked_mm2": last[0],
-            "reason": reason, "message": text("dc_cable_not_sized", sections=", ".join(str(s) for s in sections), design_a=round(design, 1), limit_pct=limit, length_m=length, reason=reason),
-            "label": ref["label"], "status": ref["status"]}
+    fit, tried = _first_fit(sections, table, k_amb, length, resistance_ohm_km, imp, n, vmp, design, limit)
+    if fit is None:
+        return _not_sized(tried, sections, design, limit, length, k_amb, installation, factor, ref)
+    s, ampacity, drop = fit
+    return {"ok": True, "section_mm2": s, "design_current_a": round(design, 2), "ampacity_a": round(ampacity, 1), "ambient_factor": k_amb, "drop_pct": round(drop, 3),
+            "limit_pct": limit, "installation": installation, "isc_factor": factor, "label": ref["label"], "status": ref["status"]}
 
 
 def string_cable_total_m(strings: int, length_m: float) -> float:

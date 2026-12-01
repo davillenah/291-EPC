@@ -113,16 +113,18 @@ def _suns(latitude_deg: float, longitude_deg: float):
             yield (math.sin(z) * math.sin(a), math.sin(z) * math.cos(a), math.cos(z)), beam
 
 
-def obstacle_shading(plane: Dict[str, Any], latitude_deg: float, longitude_deg: float) -> Dict[str, Any]:
-    """Shading of the modules of one planned roof plane (an element of `plan_roof()["planes"]`, its obstacles with `height_m`).
-
-    Returns {plane, beam_loss_pct (energy-weighted over the modules, direct beam only), modules: [{x, y, loss_pct}], evaluated, not_evaluated (obstacles without a height), warnings, label, status}.
-    """
+def _plane_numbers(plane: Dict[str, Any], latitude_deg: float, longitude_deg: float):
+    """(tilt, azimuth, module width, module depth): the validated numbers of a plane, checked in the same order as always."""
     tilt, azimuth = _number(plane.get("tilt_deg"), "tilt_deg", False), _number(plane.get("azimuth_deg"), "azimuth_deg", False)
     size = plane.get("module") or {}
     mw, md = _number(size.get("width_m"), "module.width_m"), _number(size.get("depth_m"), "module.depth_m")
     _number(latitude_deg, "latitude_deg", False)
     _number(longitude_deg, "longitude_deg", False)
+    return tilt, azimuth, mw, md
+
+
+def _heighted_obstacles(plane: Dict[str, Any]):
+    """(obstacles with a height, the labels of those without one)."""
     evaluated: List[Dict[str, float]] = []
     skipped: List[str] = []
     for i, ob in enumerate(plane.get("obstacles", [])):
@@ -130,22 +132,39 @@ def obstacle_shading(plane: Dict[str, Any], latitude_deg: float, longitude_deg: 
             skipped.append(f"{plane.get('id', '?')}.obstacles[{i}]")
             continue
         evaluated.append({"x": float(ob["x"]), "y": float(ob["y"]), "width_m": float(ob["width_m"]), "depth_m": float(ob["depth_m"]), "height_m": _number(ob["height_m"], f"obstacles[{i}].height_m")})
-    cells = plane.get("cells", [])
-    ex, ey, normal = _frame(tilt, azimuth)
+    return evaluated, skipped
+
+
+def _beam_losses(cells, mw, md, evaluated, frame, latitude_deg, longitude_deg):
+    """(lost, total): the energy-weighted beam lost and received by every module over the sample days."""
+    ex, ey, normal = frame
     lost = [0.0] * len(cells)
     total = [0.0] * len(cells)
-    if evaluated and cells:
-        for sun, beam in _suns(latitude_deg, longitude_deg):
-            cos_in = _dot(sun, normal)
-            if cos_in <= 0.0:
-                continue
-            weight = beam * cos_in
-            shadows = [s for s in (_shadow(o, sun, ex, ey, normal) for o in evaluated) if len(s) >= 3]
-            for k, c in enumerate(cells):
-                total[k] += weight
-                rect = [(c["x"], c["y"]), (c["x"] + mw, c["y"]), (c["x"] + mw, c["y"] + md), (c["x"], c["y"] + md)]
-                share = min(1.0, sum(_area(_clip(rect, s)) for s in shadows) / (mw * md))
-                lost[k] += weight * share
+    if not (evaluated and cells):
+        return lost, total
+    for sun, beam in _suns(latitude_deg, longitude_deg):
+        cos_in = _dot(sun, normal)
+        if cos_in <= 0.0:
+            continue
+        weight = beam * cos_in
+        shadows = [s for s in (_shadow(o, sun, ex, ey, normal) for o in evaluated) if len(s) >= 3]
+        for k, c in enumerate(cells):
+            total[k] += weight
+            rect = [(c["x"], c["y"]), (c["x"] + mw, c["y"]), (c["x"] + mw, c["y"] + md), (c["x"], c["y"] + md)]
+            share = min(1.0, sum(_area(_clip(rect, s)) for s in shadows) / (mw * md))
+            lost[k] += weight * share
+    return lost, total
+
+
+def obstacle_shading(plane: Dict[str, Any], latitude_deg: float, longitude_deg: float) -> Dict[str, Any]:
+    """Shading of the modules of one planned roof plane (an element of `plan_roof()["planes"]`, its obstacles with `height_m`).
+
+    Returns {plane, beam_loss_pct (energy-weighted over the modules, direct beam only), modules: [{x, y, loss_pct}], evaluated, not_evaluated (obstacles without a height), warnings, label, status}.
+    """
+    tilt, azimuth, mw, md = _plane_numbers(plane, latitude_deg, longitude_deg)
+    evaluated, skipped = _heighted_obstacles(plane)
+    cells = plane.get("cells", [])
+    lost, total = _beam_losses(cells, mw, md, evaluated, _frame(tilt, azimuth), latitude_deg, longitude_deg)
     modules = [{"x": c["x"], "y": c["y"], "loss_pct": round(100.0 * lost[k] / total[k], 3) if total[k] else 0.0} for k, c in enumerate(cells)]
     all_total = sum(total)
     warnings = [{"code": "shading_obstacle_height", **text("shading_obstacle_height", obstacles=", ".join(skipped))}] if skipped else []

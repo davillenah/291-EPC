@@ -14,21 +14,34 @@ from epc_fire_detection.reference import number, tag
 LIMIT = 200          # detectors per side searched: far above any room
 
 
-def room_grid(length_m: float, width_m: float, max_radius_m: float, max_area_m2: Optional[float] = None) -> Dict[str, Any]:
-    """{count, nx, ny, spacing_x_m, spacing_y_m, max_distance_m, cell_area_m2, positions: [[x, y]]} of the smallest grid that satisfies the radius and, when given, the area."""
-    length, width = number(length_m, "length_m", positive=True), number(width_m, "width_m", positive=True)
-    radius = number(max_radius_m, "max_radius_m", positive=True)
-    area = None if max_area_m2 is None else number(max_area_m2, "max_area_m2", positive=True)
+def _fits(dx: float, dy: float, radius: float, area: Optional[float]) -> bool:
+    """True when a cell of dx by dy meets the radius and, when given, the area."""
+    if math.hypot(dx / 2.0, dy / 2.0) > radius + 1e-9:
+        return False
+    return area is None or dx * dy <= area + 1e-9
+
+
+def _smallest_grid(length: float, width: float, radius: float, area: Optional[float]):
+    """((count, imbalance), nx, ny) of the smallest grid that fits, or None."""
     best = None
     for nx in range(1, LIMIT + 1):
         for ny in range(1, LIMIT + 1):
             dx, dy = length / nx, width / ny
-            if math.hypot(dx / 2.0, dy / 2.0) > radius + 1e-9 or (area is not None and dx * dy > area + 1e-9):
+            if not _fits(dx, dy, radius, area):
                 continue
             key = (nx * ny, abs(dx - dy))
             if best is None or key < best[0]:
                 best = (key, nx, ny)
             break                                            # more rows only add detectors for this nx
+    return best
+
+
+def room_grid(length_m: float, width_m: float, max_radius_m: float, max_area_m2: Optional[float] = None) -> Dict[str, Any]:
+    """{count, nx, ny, spacing_x_m, spacing_y_m, max_distance_m, cell_area_m2, positions: [[x, y]]} of the smallest grid that satisfies the radius and, when given, the area."""
+    length, width = number(length_m, "length_m", positive=True), number(width_m, "width_m", positive=True)
+    radius = number(max_radius_m, "max_radius_m", positive=True)
+    area = None if max_area_m2 is None else number(max_area_m2, "max_area_m2", positive=True)
+    best = _smallest_grid(length, width, radius, area)
     if best is None:
         raise FireDetectionError("err_no_layout", limit=LIMIT, radius_m=radius, area_m2=area)
     _, nx, ny = best

@@ -39,37 +39,50 @@ def _number(value: Any, field: str, positive: bool = True) -> float:
     return float(value)
 
 
-def string_fuse(isc_a: float, strings_in_parallel: int, *, module_max_series_fuse_a: Optional[float] = None, fuse_ratings_a: Optional[Iterable[float]] = None) -> Dict[str, Any]:
-    """The string fuse of one input. Returns {fuse_needed (True, False or None when it cannot be told), lower_a, upper_a, selected_a, conflict, reasons, ...}."""
+def _fuse_checked(isc_a, strings_in_parallel, module_max_series_fuse_a, fuse_ratings_a):
+    """(isc, limit, ratings): the validated arguments of `string_fuse`."""
     isc = _number(isc_a, "isc_a")
     if isinstance(strings_in_parallel, bool) or not isinstance(strings_in_parallel, int) or strings_in_parallel < 1:
         raise PvError("err_dc_protection_number", field="strings_in_parallel")
     limit = None if module_max_series_fuse_a is None else _number(module_max_series_fuse_a, "module_max_series_fuse_a")
     ratings = None if fuse_ratings_a is None else sorted(_number(r, "fuse_ratings_a") for r in fuse_ratings_a)
+    return isc, limit, ratings
+
+
+def _fuse_need(strings_in_parallel, isc, limit):
+    """(fuse_needed, reason): True, False, or None when the module limit is missing."""
+    if strings_in_parallel == 1:
+        return False, "one string on the input: no reverse current from other strings"
+    if limit is None:
+        return None, "give the module maximum series fuse rating (datasheet) to tell whether a fuse is needed"
+    reverse = (strings_in_parallel - 1) * isc
+    return reverse > limit, f"({strings_in_parallel} - 1) x Isc = {round(reverse, 2)} A against the module limit {limit} A"
+
+
+def _fuse_selection(needed, conflict, ratings, lower, upper):
+    """(selected rating or None, the reasons this step adds)."""
+    if needed is False:
+        return None, []
+    if not ratings:
+        return None, ["give the ratings of the maker's catalogue to choose one"]
+    if conflict:
+        return None, []
+    inside = [r for r in ratings if lower <= r <= upper]
+    return (inside[0], []) if inside else (None, ["no rating of the list lies inside the window"])
+
+
+def string_fuse(isc_a: float, strings_in_parallel: int, *, module_max_series_fuse_a: Optional[float] = None, fuse_ratings_a: Optional[Iterable[float]] = None) -> Dict[str, Any]:
+    """The string fuse of one input. Returns {fuse_needed (True, False or None when it cannot be told), lower_a, upper_a, selected_a, conflict, reasons, ...}."""
+    isc, limit, ratings = _fuse_checked(isc_a, strings_in_parallel, module_max_series_fuse_a, fuse_ratings_a)
     ref = reference()
     sf = ref["string_fuse"]
     lower = max(sf["lower_factor"]["iec_60364_7_712"], sf["lower_factor"]["nec_690_8_690_9"]) * isc
     upper = sf["upper_factor"]["iec_60364_7_712"] * isc
     upper = upper if limit is None else min(upper, limit)
-    reasons: List[str] = []
-    if strings_in_parallel == 1:
-        needed = False
-        reasons.append("one string on the input: no reverse current from other strings")
-    elif limit is None:
-        needed = None
-        reasons.append("give the module maximum series fuse rating (datasheet) to tell whether a fuse is needed")
-    else:
-        needed = (strings_in_parallel - 1) * isc > limit
-        reasons.append(f"({strings_in_parallel} - 1) x Isc = {round((strings_in_parallel - 1) * isc, 2)} A against the module limit {limit} A")
+    needed, reason = _fuse_need(strings_in_parallel, isc, limit)
     conflict = upper < lower
-    selected = None
-    if needed is not False and not conflict and ratings:
-        inside = [r for r in ratings if lower <= r <= upper]
-        selected = inside[0] if inside else None
-        if selected is None:
-            reasons.append("no rating of the list lies inside the window")
-    elif needed is not False and not ratings:
-        reasons.append("give the ratings of the maker's catalogue to choose one")
+    selected, more = _fuse_selection(needed, conflict, ratings, lower, upper)
+    reasons: List[str] = [reason] + more
     if conflict:
         reasons.append("the module limit is below the lower bound: the readings cannot all be met")
     out = {"fuse_needed": needed, "lower_a": round(lower, 2), "upper_a": round(upper, 2), "selected_a": selected, "conflict": conflict, "reasons": reasons,

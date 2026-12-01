@@ -60,67 +60,110 @@ def parse(text, prefixes):
     return tasks
 
 
-def render(tasks, cfg):
-    """{file name: text}: one view per discipline plus INDEX.md."""
-    known = cfg.get("disciplines", [])
-    prio = cfg.get("priority", {})
-    default = cfg.get("default_priority", "P2")
-    mentions = {d: re.compile(rx, re.I) for d, rx in cfg.get("mentions", {}).items()}
-    names = sorted({t["discipline"] for t in tasks} | set(known))
-    files, rows = {}, []
-    for d in names:
-        mine = [t for t in tasks if t["discipline"] == d]
-        counts = {s: sum(1 for t in mine if t["status"] == s) for s in ORDER}
-        pr = prio.get(d, default)
-        rows.append((pr, d, f"| {pr} | [{d}]({d}.md) | " + " | ".join(str(counts[s]) for s in ORDER) + f" | {len(mine)} |"))
-        out = [f"# Backlog report: {d} ({pr})", "",
-               "Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.",
-               "Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.", "",
-               "Status: " + ", ".join(f"{s} {counts[s]}" for s in ORDER), ""]
-        for s in ORDER:
-            sel = [t for t in mine if t["status"] == s]
-            if not sel:
-                continue
+def _epic_block(epic, sel):
+    out = [f"### Epic: {epic}", ""]
+    for feat in dict.fromkeys(t["feature"] for t in sel if t["epic"] == epic):
+        out.append(f"**Feature {feat}**")
+        out += [f"- `{t['id']}` (line {t['line']}) {t['title']}" for t in sel if t["epic"] == epic and t["feature"] == feat]
+        out.append("")
+    return out
+
+
+def _status_sections(mine):
+    """The `## <status>` blocks of one view: epic, then feature, then task."""
+    out = []
+    for s in ORDER:
+        sel = [t for t in mine if t["status"] == s]
+        if sel:
             out += [f"## {s} ({len(sel)})", ""]
             for epic in dict.fromkeys(t["epic"] for t in sel):
-                out += [f"### Epic: {epic}", ""]
-                for feat in dict.fromkeys(t["feature"] for t in sel if t["epic"] == epic):
-                    out.append(f"**Feature {feat}**")
-                    out += [f"- `{t['id']}` (line {t['line']}) {t['title']}" for t in sel if t["epic"] == epic and t["feature"] == feat]
-                    out.append("")
-        cls = cfg.get("roadmap_classes", {})
-        opened = [t for t in mine if t["status"] != "DONE" and t["id"] in cls.get("tasks", {})]
-        unclassified = [t["id"] for t in mine if t["status"] not in ("DONE", "DEPRECATED") and t["id"] not in cls.get("tasks", {})]
-        if opened:
-            out += ["## Roadmap classes of the open tasks", "",
-                    "Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`); status stays in BACKLOG.md. WAITING_FOR_OWNER, WAITING_FOR_STANDARD and WAITING_FOR_DATA mark a task that cannot advance without the owner, a standard or data.", ""]
-            for code, name in cls["classes"].items():
-                sel = [t for t in opened if cls["tasks"][t["id"]]["class"] == code]
-                if sel:
-                    out += [f"### {name} ({len(sel)})", ""]
-                    out += [f"- `{t['id']}` [{t['status']}]{' ' + cls['tasks'][t['id']]['waiting'] if cls['tasks'][t['id']].get('waiting') else ''} {cls['tasks'][t['id']]['note'] or t['title'][:100]}" for t in sel] + [""]
-            waits = {}
-            for t in opened:
-                w = cls["tasks"][t["id"]].get("waiting")
-                if w:
-                    waits.setdefault(w, []).append(t["id"])
-            if waits:
-                out += ["### Waiting (cannot advance without the owner, a standard or data)", ""] + [f"- {w} ({len(ids)}): " + ", ".join(f"`{i}`" for i in ids) for w, ids in sorted(waits.items())] + [""]
-            if unclassified:
-                out += ["### Not classified", ""] + [f"- `{i}`" for i in unclassified] + [""]
-        rx = mentions.get(d)
-        if rx:
-            other = [t for t in tasks if t["discipline"] != d and rx.search(t["text"])]
-            if other:
-                out += [f"## Mentioned by tasks of other disciplines ({len(other)})", "",
-                        "Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task to see how it relates.", ""]
-                out += [f"- `{t['id']}` [{t['status']}] ({t['discipline']}, line {t['line']}) {t['title'][:140]}" for t in other] + [""]
-        files[f"{d}.md"] = "\n".join(out)
+                out += _epic_block(epic, sel)
+    return out
+
+
+def _class_line(t, cls):
+    info = cls["tasks"][t["id"]]
+    waiting = " " + info["waiting"] if info.get("waiting") else ""
+    return f"- `{t['id']}` [{t['status']}]{waiting} {info['note'] or t['title'][:100]}"
+
+
+def _waiting_lines(opened, cls):
+    waits = {}
+    for t in opened:
+        w = cls["tasks"][t["id"]].get("waiting")
+        if w:
+            waits.setdefault(w, []).append(t["id"])
+    if not waits:
+        return []
+    return ["### Waiting (cannot advance without the owner, a standard or data)", ""] + [f"- {w} ({len(ids)}): " + ", ".join(f"`{i}`" for i in ids) for w, ids in sorted(waits.items())] + [""]
+
+
+CLASS_NOTE = "Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`); status stays in BACKLOG.md. WAITING_FOR_OWNER, WAITING_FOR_STANDARD and WAITING_FOR_DATA mark a task that cannot advance without the owner, a standard or data."
+
+
+def _class_groups(opened, cls):
+    out = []
+    for code, name in cls["classes"].items():
+        sel = [t for t in opened if cls["tasks"][t["id"]]["class"] == code]
+        if sel:
+            out += [f"### {name} ({len(sel)})", ""] + [_class_line(t, cls) for t in sel] + [""]
+    return out
+
+
+def _class_sections(mine, cfg):
+    """The roadmap classes of the open tasks of one view (empty when none is classified)."""
+    cls = cfg.get("roadmap_classes", {})
+    known = cls.get("tasks", {})
+    opened = [t for t in mine if t["status"] != "DONE" and t["id"] in known]
+    if not opened:
+        return []
+    unclassified = [t["id"] for t in mine if t["status"] not in ("DONE", "DEPRECATED") and t["id"] not in known]
+    out = ["## Roadmap classes of the open tasks", "", CLASS_NOTE, ""] + _class_groups(opened, cls) + _waiting_lines(opened, cls)
+    if unclassified:
+        out += ["### Not classified", ""] + [f"- `{i}`" for i in unclassified] + [""]
+    return out
+
+
+def _mention_section(d, tasks, rx):
+    other = [t for t in tasks if t["discipline"] != d and rx.search(t["text"])] if rx else []
+    if not other:
+        return []
+    return [f"## Mentioned by tasks of other disciplines ({len(other)})", "",
+            "Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task to see how it relates.", ""] + \
+           [f"- `{t['id']}` [{t['status']}] ({t['discipline']}, line {t['line']}) {t['title'][:140]}" for t in other] + [""]
+
+
+def _view(d, pr, mine, tasks, cfg, rx):
+    counts = {s: sum(1 for t in mine if t["status"] == s) for s in ORDER}
+    out = [f"# Backlog report: {d} ({pr})", "",
+           "Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.",
+           "Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.", "",
+           "Status: " + ", ".join(f"{s} {counts[s]}" for s in ORDER), ""]
+    out += _status_sections(mine) + _class_sections(mine, cfg) + _mention_section(d, tasks, rx)
+    return "\n".join(out), counts
+
+
+def _index(rows):
     rows.sort(key=lambda r: (r[0], r[1]))
-    files["INDEX.md"] = "\n".join(["# Backlog views by discipline", "",
+    return "\n".join(["# Backlog views by discipline", "",
         "Generated from `docs/BACKLOG.md` (single source of truth) by `tools/build/backlog_views.py`. Do not edit.",
         "P0, P1 and P2 are a temporary priority (owner decision 2026-11-29): P0 electrical, P1 photovoltaics, P2 the rest.", "",
         "| Priority | Discipline | " + " | ".join(ORDER) + " | Total |", "|---|---|" + "---|" * (len(ORDER) + 1)] + [r[2] for r in rows] + [""])
+
+
+def render(tasks, cfg):
+    """{file name: text}: one view per discipline plus INDEX.md."""
+    prio = cfg.get("priority", {})
+    default = cfg.get("default_priority", "P2")
+    mentions = {d: re.compile(rx, re.I) for d, rx in cfg.get("mentions", {}).items()}
+    names = sorted({t["discipline"] for t in tasks} | set(cfg.get("disciplines", [])))
+    files, rows = {}, []
+    for d in names:
+        mine = [t for t in tasks if t["discipline"] == d]
+        pr = prio.get(d, default)
+        files[f"{d}.md"], counts = _view(d, pr, mine, tasks, cfg, mentions.get(d))
+        rows.append((pr, d, f"| {pr} | [{d}]({d}.md) | " + " | ".join(str(counts[s]) for s in ORDER) + f" | {len(mine)} |"))
+    files["INDEX.md"] = _index(rows)
     return files
 
 

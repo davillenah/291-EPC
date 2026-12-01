@@ -21,13 +21,16 @@ def _refuse(field: str) -> PvError:
     return PvError("err_economics_input", field=field, max_years=MAX_YEARS)
 
 
+def _check_field(name: str, v: Any) -> None:
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+        raise _refuse(name)
+    if (name in POSITIVE and v <= 0) or (name in ("om_year", "degradation_pct_year") and v < 0):
+        raise _refuse(name)
+
+
 def _check(values: Dict[str, Any]) -> None:
     for name in FIELDS:
-        v = values[name]
-        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
-            raise _refuse(name)
-        if (name in POSITIVE and v <= 0) or (name in ("om_year", "degradation_pct_year") and v < 0):
-            raise _refuse(name)
+        _check_field(name, values[name])
     years = values["years"]
     if years != int(years) or years > MAX_YEARS:
         raise _refuse("years")
@@ -62,25 +65,37 @@ def _payback(capex: float, flows: List[float]) -> Optional[float]:
     return None
 
 
+def _yearly(v: Dict[str, Any]):
+    """(energy, revenue, om, flows, discount factors): the yearly series of the lifetime."""
+    years = v["years"]
+    g, e, eo = v["degradation_pct_year"] / 100.0, v["price_escalation_pct_year"] / 100.0, v["om_escalation_pct_year"] / 100.0
+    energy = [v["energy_kwh_year"] * (1.0 - g) ** (n - 1) for n in range(1, years + 1)]
+    revenue = [en * v["price_kwh"] * (1.0 + e) ** (n - 1) for n, en in enumerate(energy, start=1)]
+    om = [v["om_year"] * (1.0 + eo) ** (n - 1) for n in range(1, years + 1)]
+    flows = [r - o for r, o in zip(revenue, om)]
+    disc = [(1.0 + v["discount_rate_pct"] / 100.0) ** n for n in range(1, years + 1)]
+    return energy, revenue, om, flows, disc
+
+
+def _rows(energy, revenue, om, flows, capex):
+    cumulative, rows = 0.0, []
+    for n in range(len(flows)):
+        cumulative += flows[n]
+        rows.append({"year": n + 1, "energy_kwh": round(energy[n], 3), "revenue": round(revenue[n], 2), "om": round(om[n], 2), "cash_flow": round(flows[n], 2), "cumulative": round(cumulative - capex, 2)})
+    return rows
+
+
 def lifetime(energy_kwh_year: float, capex: float, om_year: float, price_kwh: float, years: int, discount_rate_pct: float, degradation_pct_year: float,
              price_escalation_pct_year: float, om_escalation_pct_year: float) -> Dict[str, Any]:
     """The lifetime economics: {rows [{year, energy_kwh, revenue, om, cash_flow, cumulative}], npv, irr_pct (None without a sign change), lcoe, simple_payback_years, discounted_payback_years, tlcc, assumptions, label, status}."""
     values = dict(zip(FIELDS, (energy_kwh_year, capex, om_year, price_kwh, years, discount_rate_pct, degradation_pct_year, price_escalation_pct_year, om_escalation_pct_year)))
     _check(values)
-    d, g, e, eo = discount_rate_pct / 100.0, degradation_pct_year / 100.0, price_escalation_pct_year / 100.0, om_escalation_pct_year / 100.0
-    energy = [energy_kwh_year * (1.0 - g) ** (n - 1) for n in range(1, years + 1)]
-    revenue = [en * price_kwh * (1.0 + e) ** (n - 1) for n, en in enumerate(energy, start=1)]
-    om = [om_year * (1.0 + eo) ** (n - 1) for n in range(1, years + 1)]
-    flows = [r - o for r, o in zip(revenue, om)]
-    disc = [(1.0 + d) ** n for n in range(1, years + 1)]
-    cumulative, rows = 0.0, []
-    for n in range(years):
-        cumulative += flows[n]
-        rows.append({"year": n + 1, "energy_kwh": round(energy[n], 3), "revenue": round(revenue[n], 2), "om": round(om[n], 2), "cash_flow": round(flows[n], 2), "cumulative": round(cumulative - capex, 2)})
+    d = discount_rate_pct / 100.0
+    energy, revenue, om, flows, disc = _yearly(values)
     pv_om = sum(o / x for o, x in zip(om, disc))
     pv_energy = sum(en / x for en, x in zip(energy, disc))
     irr = _irr(capex, flows)
     discounted = [cf / x for cf, x in zip(flows, disc)]
-    return {"rows": rows, "npv": round(_npv(d, capex, flows), 2), "irr_pct": None if irr is None else round(100.0 * irr, 3), "lcoe": round((capex + pv_om) / pv_energy, 6),
+    return {"rows": _rows(energy, revenue, om, flows, capex), "npv": round(_npv(d, capex, flows), 2), "irr_pct": None if irr is None else round(100.0 * irr, 3), "lcoe": round((capex + pv_om) / pv_energy, 6),
             "simple_payback_years": _payback(capex, flows), "discounted_payback_years": _payback(capex, discounted), "tlcc": round(capex + pv_om, 2),
             "assumptions": [text("economics_assumptions")], "label": LABEL, "status": STATUS}
