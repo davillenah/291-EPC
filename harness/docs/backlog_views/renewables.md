@@ -3,14 +3,15 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 6, PARTIAL 23, MISSING 73, BLOCKED 0, DEPRECATED 1
+Status: DONE 7, PARTIAL 22, MISSING 73, BLOCKED 0, DEPRECATED 1
 
-## DONE (6)
+## DONE (7)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature PVW**
 - `PVW-51` (line 1083) PVW-51 (Professional Grade) [process] DONE 2026-12-01: two build tests failed at HEAD. The review list was regenerated (the impact map had changed from 7 to 4 dependent engines for one unit; no norm v
+- `PVW-64` (line 1096) PVW-64 (Critical Path) [stage] DONE 2026-12-01 (owner approved the stage and the four keys; the keys are in the catalogue as approved): stage S08A Meteorological Dataset Acquisition (engineer obtainab
 
 ### Epic: En espera / más adelante
 
@@ -23,13 +24,12 @@ Status: DONE 6, PARTIAL 23, MISSING 73, BLOCKED 0, DEPRECATED 1
 **Feature PV**
 - `PV-15` (line 1206) DC and AC cables and their voltage drops (done 2026-11-30 for the DC string cable, under the autonomous continuation policy: the approach was chosen and documented, not asked). engine_inputs.pv.dc_cab
 
-## PARTIAL (23)
+## PARTIAL (22)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature PVW**
 - `PVW-01` (line 1015) PVW-01 (Professional Grade) (2026-11-30, drafted) PV engineering workflow from client request to as-built: 39 stage cards with the eleven fields, 36 gates, the Discovery interaction (creates, requests
-- `PVW-64` (line 1096) PVW-64 (Critical Path) [stage] DONE in the workflow document 2026-12-01: stage S08A Meteorological Dataset Acquisition (engineer obtainable; PVGIS default; keys pv.weather_dataset_source, _version, _c
 
 ### Epic: En espera / más adelante
 
@@ -154,7 +154,7 @@ Status: DONE 6, PARTIAL 23, MISSING 73, BLOCKED 0, DEPRECATED 1
 
 Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`); status stays in BACKLOG.md. WAITING_FOR_OWNER, WAITING_FOR_STANDARD and WAITING_FOR_DATA mark a task that cannot advance without the owner, a standard or data.
 
-### Critical Path (Electrical MVP, or PV MVP) (41)
+### Critical Path (Electrical MVP, or PV MVP) (40)
 
 - `PVW-02` [MISSING] WAITING_FOR_OWNER Load the PV workflow into the Discovery assets: 41 proposed fact keys, new studies, calculations and deliverables, rules per stage, PV intake sets.
 - `PVW-04` [MISSING] WAITING_FOR_OWNER Readiness with four levels (prepare, preliminary, detailed, IFC) in the intake-set schema; an owner decision before DSC-10.
@@ -186,7 +186,6 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVW-61` [MISSING] [stage] Engagement role changes the workflow: with `project.engagement_role = owner_engineer` the tender claus
 - `PVW-62` [MISSING] [platform] Off-grid PV on a narrow existing structure: the PV engine proposes layouts for a flat roof or a gro
 - `PVW-63` [MISSING] Authority ranking of sources; an owner brief closes contradictions between lower sources.
-- `PVW-64` [PARTIAL] [~] [stage] DONE in the workflow document 2026-12-01: stage S08A Meteorological Dataset Acquisition 
 - `PVW-65` [MISSING] [platform] PV engine capability map and gaps (`docs/PV_ENGINE_CAPABILITIES.md`): the capabilities as
 - `PV-12` [PARTIAL] WAITING_FOR_DATA Equipment data connected; ambiguous inverters (Symo, SG110CX, SH10RT, SolarEdge, Enphase, Victron) wait for a person; structure choice by site.
 - `PV-10` [PARTIAL] Umbrella of PV-14 to PV-28 (split 2026-11-30); its state follows the children.
