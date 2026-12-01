@@ -13,7 +13,7 @@ sys.path.insert(0, str(REPO / "harness" / "tools" / "build"))
 import impact_map as IM  # noqa: E402
 
 STDLIB_ONLY = ("calc_common", "load_balance", "voltage_drop", "feeder_sizing", "short_circuit", "grounding", "selectivity", "transformer_sizing",
-               "hvac", "receptacles", "boq", "datasheets", "rfq", "terminal_blocks", "design_basis", "descriptive_report", "calc_check", "symbols", "structures")
+               "hvac", "receptacles", "boq", "datasheets", "rfq", "terminal_blocks", "design_basis", "descriptive_report", "calc_check", "symbols", "structures", "lightning")
 NAMESPACE_IMPORTS = {"engines"}            # `engines` is the folder name used in a few path-based imports, not a package to install
 DIST_OF_IMPORT = {"PIL": "pillow", "docx": "python-docx", "yaml": "pyyaml"}
 

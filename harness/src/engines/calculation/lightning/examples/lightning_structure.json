@@ -1,0 +1,10 @@
+{
+ "project": "SIM-PV-01 elevated strip (fictional)",
+ "structure": {"length_m": 134.0, "width_m": 1.5, "height_m": 7.5, "location": "isolated"},
+ "site": {"thunderstorm_days": 30.0},
+ "risk": {"components": [{"name": "injury of people by touch and step voltage (client probability and loss)", "probability": 0.01, "loss": 0.01}]},
+ "protection_level": "III",
+ "rods": {"rod_height_m": 10.0, "point_height_m": 7.5},
+ "earthing": {"fault_current_a": 2000.0, "earthing_resistance_ohm": 5.0, "fault_clearing_time_s": 0.5, "surface_resistivity_ohm_m": 100.0, "surface_layer_factor_cs": 1.0,
+              "single_electrode_resistance_ohm": 30.0, "target_ohm": 10.0, "utilisation_factor": 0.8}
+}

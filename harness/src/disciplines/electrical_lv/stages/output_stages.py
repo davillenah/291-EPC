@@ -403,13 +403,14 @@ class DocumentsStage(Stage):
 
     @staticmethod
     def structure_documents(context):
-        """{"wind_memorandum": document} of the PV structure when stage 3 produced it (research-derived, pending verification); empty otherwise."""
+        """{"wind_memorandum": document, "lightning_memorandum": document} of the PV structure when stage 3 produced them (research-derived, pending verification); empty otherwise."""
         res = context.results.get(3)
         pv = res.outputs.get("pv") if res is not None and res.status == "ok" else None
         out = {}
-        if (pv or {}).get("wind_memorandum"):
-            record = EC.record_for("calculation/structures", "epc_structures.wind_memorandum")
-            out["wind_memorandum"] = {"document": "wind_memorandum", "status": "draft", "engine": {"name": record["engine"], "version": record["version"]}, "result": copy.deepcopy(pv["wind_memorandum"])}
+        for name, engine, function in (("wind_memorandum", "calculation/structures", "epc_structures.wind_memorandum"), ("lightning_memorandum", "calculation/lightning", "epc_lightning.lightning_memorandum")):
+            if (pv or {}).get(name):
+                record = EC.record_for(engine, function)
+                out[name] = {"document": name, "status": "draft", "engine": {"name": record["engine"], "version": record["version"]}, "result": copy.deepcopy(pv[name])}
         return out
 
     @staticmethod

@@ -1,0 +1,39 @@
+{
+ "schema_version": "1.0",
+ "engine": "lightning",
+ "topic": "lightning_reference",
+ "status": "pending review",
+ "label": "Research-Derived, Pending Verification",
+ "_note": {
+  "en": "Constants for the lightning exposure, the rolling sphere and the touch and step voltage checks, from two research passes on 2026-11-30 (docs/governance/RESEARCH_PV_WIND_STRUCTURE.md). No primary standard was read: each `basis` says what the value rests on (a search snippet or the author's memory of a textbook value). Nothing is authoritative; a person verifies every entry. What the research could not obtain is in `not_obtained` and is an input of the calculation.",
+  "es": "Constantes para la exposicion a rayos, la esfera rodante y las verificaciones de tension de contacto y de paso, de dos pasadas de investigacion el 2026-11-30 (docs/governance/RESEARCH_PV_WIND_STRUCTURE.md). No se leyo ninguna norma primaria: cada `basis` dice en que se apoya el valor (un fragmento de busqueda o la memoria del autor de un valor de texto). Nada es autoritativo; una persona verifica cada entrada. Lo que la investigacion no pudo obtener esta en `not_obtained` y es un dato del calculo."
+ },
+ "levels": {
+  "I": {"rolling_sphere_m": 20.0, "min_peak_current_ka": 3.0, "interception_efficiency": 0.98},
+  "II": {"rolling_sphere_m": 30.0, "min_peak_current_ka": 5.0, "interception_efficiency": 0.95},
+  "III": {"rolling_sphere_m": 45.0, "min_peak_current_ka": 10.0, "interception_efficiency": 0.90},
+  "IV": {"rolling_sphere_m": 60.0, "min_peak_current_ka": 16.0, "interception_efficiency": 0.80}
+ },
+ "levels_basis": "search snippets (a Furuno manual and blogs reproducing IEC 62305-1); the IEC table was not read",
+ "ground_flash_density": {"coefficient": 0.04, "exponent": 1.25, "basis": "N_g = 0.04 Td^1.25 flashes per km2 per year: the author's memory; not obtained from a source; the 2024 edition may differ"},
+ "location_factor_cd": {
+  "values": {"surrounded_by_higher": 0.25, "surrounded_by_same_height": 0.5, "isolated": 1.0, "isolated_on_hilltop": 2.0},
+  "basis": "the author's memory of IEC 62305-2 Table A.1; not obtained from a source"
+ },
+ "tolerable_risk": {"loss_of_human_life": 1e-5, "basis": "the author's memory of IEC 62305-2; not obtained from a source"},
+ "collection_area": {"basis": "A_d = L W + 2 (3 H) (L + W) + pi (3 H)^2 for an isolated structure: matches a search snippet that reproduces the standard (garbled); not read in the primary text"},
+ "touch_step": {
+  "body_resistance_ohm": 1000.0,
+  "body_current_coefficient": {"50": 0.116, "70": 0.157},
+  "touch_factor": 1.5,
+  "step_factor": 6.0,
+  "basis": "ELEK page and paper snippets on IEEE Std 80 (secondary): I_B = k / sqrt(t_s) valid 0.03 s to 3 s; E_touch = (1000 + 1.5 Cs rho_s) k / sqrt(t_s); E_step = (1000 + 6 Cs rho_s) k / sqrt(t_s). Cs is an input: its expression was not obtained"
+ },
+ "not_obtained": {
+  "risk_probabilities_and_losses": {"en": "The probability and loss values of IEC 62305-2 (P_x, L_x tables) were not obtained: they are inputs of the risk components.", "es": "Los valores de probabilidad y perdida de IEC 62305-2 (tablas P_x, L_x) no se obtuvieron: son datos de los componentes de riesgo."},
+  "air_termination_rules_for_pv": {"en": "Whether a PV array and its frames need air terminals and how they join the lightning protection: not found in any source read.", "es": "Si un arreglo FV y sus marcos necesitan terminales aereos y como se unen a la proteccion contra rayos: no se hallo en ninguna fuente leida."},
+  "earth_electrode_lengths": {"en": "Earth electrode minimum lengths per protection level and the 10 ohm target of IEC 62305-3: not obtained.", "es": "Largos minimos de electrodo por nivel de proteccion y el objetivo de 10 ohm de IEC 62305-3: no se obtuvieron."},
+  "electrode_resistance_formulas": {"en": "Resistance of rod, strip and ring electrodes and the utilisation factor of rods in parallel: not obtained; the grounding engine holds the rod formula and the utilisation factor is an input.", "es": "Resistencia de electrodos de jabalina, cinta y anillo y el factor de utilizacion de jabalinas en paralelo: no se obtuvieron; el motor de puesta a tierra tiene la formula de la jabalina y el factor es un dato."},
+  "surface_layer_factor_cs": {"en": "The surface-layer derating factor Cs of IEEE Std 80: its expression was not obtained; an input.", "es": "El factor de reduccion de capa superficial Cs de IEEE Std 80: no se obtuvo su expresion; es un dato."}
+ }
+}
