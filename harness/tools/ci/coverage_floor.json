@@ -33,5 +33,6 @@
  "engine-rfq": 100.0,
  "engine-report": 91.0,
  "engine-structures": 97.0,
- "engine-lightning": 99.0
+ "engine-lightning": 99.0,
+ "engine-fire_detection": 95.0
 }

@@ -1,0 +1,183 @@
+{
+ "project": "Fictional two-floor office building",
+ "standard": "bs5839_1",
+ "floors": [
+  {
+   "id": "L01",
+   "name": "Ground floor",
+   "spaces": [
+    {
+     "id": "S01",
+     "name": "Open office",
+     "use": "office",
+     "length_m": 24.0,
+     "width_m": 12.0,
+     "ceiling_height_m": 3.0,
+     "zone": "Z1"
+    },
+    {
+     "id": "S02",
+     "name": "Meeting room",
+     "use": "meeting",
+     "length_m": 6.0,
+     "width_m": 5.0,
+     "ceiling_height_m": 3.0,
+     "zone": "Z1"
+    },
+    {
+     "id": "S03",
+     "name": "Kitchen",
+     "use": "kitchen",
+     "length_m": 5.0,
+     "width_m": 4.0,
+     "ceiling_height_m": 2.8,
+     "zone": "Z2",
+     "environment": [
+      "cooking"
+     ],
+     "heat_class": "A1"
+    },
+    {
+     "id": "S04",
+     "name": "Atrium",
+     "use": "circulation",
+     "length_m": 10.0,
+     "width_m": 8.0,
+     "ceiling_height_m": 9.0,
+     "ceiling_type": "sloped",
+     "zone": "Z2"
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "name": "First floor",
+   "spaces": [
+    {
+     "id": "S01",
+     "name": "Open office",
+     "use": "office",
+     "length_m": 24.0,
+     "width_m": 12.0,
+     "ceiling_height_m": 3.0,
+     "zone": "Z3"
+    },
+    {
+     "id": "S02",
+     "name": "Plant room",
+     "use": "plant",
+     "length_m": 8.0,
+     "width_m": 6.0,
+     "ceiling_height_m": 3.5,
+     "zone": "Z3",
+     "environment": [
+      "dust"
+     ],
+     "heat_class": "other"
+    }
+   ]
+  }
+ ],
+ "zones": {
+  "max_area_m2": 2000.0
+ },
+ "power": {
+  "standby_a": 0.35,
+  "standby_h": 24.0,
+  "alarm_a": 1.8,
+  "alarm_h": 0.5,
+  "ageing_factor": 1.25
+ },
+ "notification": {
+  "panel_voltage_v": 24.0,
+  "appliance_min_voltage_v": 18.0,
+  "circuits": [
+   {
+    "id": "NAC1",
+    "current_a": 0.6,
+    "length_m": 120.0,
+    "section_mm2": 1.5
+   }
+  ]
+ },
+ "audibility": {
+  "level_at_1m_db": 100.0,
+  "farthest_listener_m": 18.0,
+  "ambient_db": 50.0,
+  "margin_above_ambient_db": 5.0,
+  "minimum_db": 65.0
+ },
+ "evacuation_strategy": "simultaneous",
+ "interfaces": [
+  {
+   "id": "NAC1",
+   "system": "notification",
+   "signal": "relay",
+   "direction": "output",
+   "owner": "fire_alarm",
+   "trigger": "any_alarm",
+   "description": "Sounders and beacons of the building"
+  },
+  {
+   "id": "HVAC1",
+   "system": "hvac_shutdown",
+   "signal": "relay",
+   "direction": "output",
+   "owner": "hvac",
+   "trigger": "any_alarm",
+   "confirmation": "single",
+   "description": "Stop the air-handling units"
+  },
+  {
+   "id": "DOOR1",
+   "system": "door_release",
+   "signal": "relay",
+   "direction": "output",
+   "owner": "security",
+   "trigger": "zones",
+   "zones": [
+    "Z1",
+    "Z3"
+   ],
+   "confirmation": "verification_delay",
+   "delay_s": 30,
+   "description": "Release the magnetic locks of the office floors"
+  },
+  {
+   "id": "LIFT1",
+   "system": "lift_recall",
+   "signal": "dry_contact",
+   "direction": "output",
+   "owner": "lifts",
+   "trigger": "any_alarm",
+   "description": "Recall the lifts to the ground floor"
+  },
+  {
+   "id": "ARC1",
+   "system": "arc_transmission",
+   "signal": "network",
+   "direction": "output",
+   "owner": "security",
+   "trigger": "any_alarm",
+   "description": "Fire signal to the alarm receiving centre"
+  },
+  {
+   "id": "FLT1",
+   "system": "arc_transmission",
+   "signal": "network",
+   "direction": "output",
+   "owner": "security",
+   "trigger": "fault",
+   "description": "Fault signal to the monitoring centre"
+  },
+  {
+   "id": "SPK1",
+   "system": "suppression_signal",
+   "signal": "dry_contact",
+   "direction": "input",
+   "owner": "sprinklers",
+   "trigger": "any_alarm",
+   "description": "Sprinkler flow switch status (signal only)"
+  }
+ ]
+}

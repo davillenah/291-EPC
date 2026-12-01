@@ -33,6 +33,7 @@ from disciplines.electrical_lv.stages.calc_check_stage import by_severity, engin
 
 DRAWINGS, DOCUMENTS, LAST_PRODUCER = 10, 11, 11
 DRAWING_SUFFIXES = (".dxf", ".FCMacro", ".sc", ".step", "_solidcraft.json")
+INTERNAL_SUFFIXES = ("_solidcraft.json",)       # the command script of the SolidCraft model: it stays in the package as a supporting file (it is what `solidcraft-cli` runs), never as a drawing of the issue
 # Folders of a transmittal, numbered in reading order (UPPER_CASE, as in the naming proposal): the first level of `deliverables/TR-NNN/`.
 FOLDER_SLD, FOLDER_MLD, FOLDER_ARCHITECTURE = "01_SLD", "02_MLD", "03_ARCHITECTURE"
 FOLDER_PLANS, FOLDER_3D, FOLDER_DOCUMENTS, FOLDER_TABLES, FOLDER_PV = "04_PLANS", "05_3D", "06_DOCUMENTS", "07_TABLES", "08_PV"
@@ -131,18 +132,34 @@ def _architecture(context):
          "recorded": sha256_file(file), "source": str(file), "support": True, "folder": FOLDER_ARCHITECTURE} for s, file in _sheet_files(context)]
 
 
+def drawing_names(paths):
+    """{path: name} of the drawing files: the stem of the file; when several files share a stem (the `.dxf`, `.sc` and `.step` of one 3D model) the format is added, `<stem>_<format>`, so that
+    no two files of a transmittal share a name (PVW-110). A stem that is alone keeps its name, so existing transmittals do not change."""
+    stems = [Path(p).stem for p in paths]
+    return {p: (stem if stems.count(stem) == 1 else f"{stem}_{Path(p).suffix.lstrip('.').lower()}") for p, stem in zip(paths, stems)}
+
+
+def _drawing_item(context, res, f, name):
+    """One drawing file of stage 10 as a deliverable; the command script of a SolidCraft model is a supporting file, not a drawing of the issue."""
+    internal = f["path"].endswith(INTERNAL_SUFFIXES)
+    file = Path(context.work_dir or "") / res.outputs["directory"] / f["path"]
+    item = {"name": name, "title": f"{'Support file' if internal else 'Drawing'} {f['path']}", "path": f["path"], "code": None, "file": file, "recorded": f["sha256"],
+            "source": f"{res.outputs['directory']}/{f['path']}", **({"support": True} if internal else {})}
+    return in_folder(item, drawing_folder(Path(f["path"]).stem))
+
+
+def _drawing_files(res):
+    """The files of stage 10 that are drawings (or models) of the issue."""
+    return [f for f in res.outputs.get("files", []) if f["path"].endswith(DRAWING_SUFFIXES)]
+
+
 def _drawings(context):
     res = _ok(context, DRAWINGS)
     if res is None:
         return []
-    out = []
-    for f in res.outputs.get("files", []):
-        if not f["path"].endswith(DRAWING_SUFFIXES):
-            continue
-        file = Path(context.work_dir or "") / res.outputs["directory"] / f["path"]
-        out.append(in_folder({"name": Path(f["path"]).stem, "title": f"Drawing {f['path']}", "path": f["path"], "code": None, "file": file, "recorded": f["sha256"],
-                              "source": f"{res.outputs['directory']}/{f['path']}"}, drawing_folder(Path(f["path"]).stem)))
-    return out
+    listed = _drawing_files(res)
+    names = drawing_names([f["path"] for f in listed])
+    return [_drawing_item(context, res, f, names[f["path"]]) for f in listed]
 
 
 def _documents(context):

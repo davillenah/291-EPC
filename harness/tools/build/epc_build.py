@@ -88,7 +88,7 @@ def _hashed(p):
 
 def tree_hash(d):
     h = hashlib.sha256()
-    for f in sorted(p for p in d.rglob("*") if _hashed(p)):
+    for f in sorted((p for p in d.rglob("*") if _hashed(p)), key=lambda p: p.relative_to(d).parts):      # case-sensitive on every system: WindowsPath orders by lower case, PosixPath does not, and the hash must not depend on the machine
         h.update(str(f.relative_to(d)).replace("\\", "/").encode())
         h.update(f.read_bytes())
     return h.hexdigest()[:16]
