@@ -1,0 +1,222 @@
+{
+ "design_basis": {
+  "sections": [
+   {
+    "id": "identification",
+    "title": "t",
+    "items": [
+     {
+      "key": "project_code",
+      "label": "project_code",
+      "value": "P-1",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "client_name",
+      "label": "client_name",
+      "value": "Cliente SA",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "site_address",
+      "label": "site_address",
+      "value": "Calle 1",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "site_country",
+      "label": "site_country",
+      "value": "AR",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "site_installation_type",
+      "label": "site_installation_type",
+      "value": "dwelling",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "language",
+      "label": "language",
+      "value": "es",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     }
+    ]
+   },
+   {
+    "id": "supply",
+    "title": "t",
+    "items": [
+     {
+      "key": "supply_source",
+      "label": "supply_source",
+      "value": "utility",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "supply_voltage",
+      "label": "supply_voltage",
+      "value": 400,
+      "unit": "V",
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "earthing_system",
+      "label": "earthing_system",
+      "value": "TN",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "short_circuit_level",
+      "label": "short_circuit_level",
+      "value": 10,
+      "unit": "kA",
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "short_circuit_origin",
+      "label": "short_circuit_origin",
+      "value": "utility letter",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     }
+    ]
+   },
+   {
+    "id": "normative_profile",
+    "title": "t",
+    "items": [
+     {
+      "key": "jurisdiction",
+      "label": "jurisdiction",
+      "value": "AR",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "revision.90364-7-771",
+      "label": "Revision of 90364-7-771",
+      "value": "2006",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "revision.parts",
+      "label": "Revision of parts",
+      "value": "2022",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     }
+    ]
+   },
+   {
+    "id": "design_criteria",
+    "title": "t",
+    "items": [
+     {
+      "key": "criteria_set",
+      "label": "criteria_set",
+      "value": "default",
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     },
+     {
+      "key": "disconnection_time.sectional.TN",
+      "label": "Max time TN",
+      "value": 5,
+      "unit": "s",
+      "source": "x",
+      "review_status": "pending review"
+     },
+     {
+      "key": "c_min",
+      "label": "c_min",
+      "value": 0.95,
+      "unit": null,
+      "source": "x",
+      "review_status": null
+     }
+    ]
+   }
+  ],
+  "open_items": [
+   "R-1",
+   "R-2"
+  ]
+ },
+ "circuits": [
+  {
+   "tag": "C1",
+   "kind": "lighting",
+   "phases": 1,
+   "device_kind": "MCB",
+   "s_mm2": 1.5,
+   "material": "Cu",
+   "insulation": "PVC",
+   "length_m": 10
+  },
+  {
+   "tag": "C2",
+   "kind": "lighting",
+   "phases": 1,
+   "device_kind": "MCB",
+   "s_mm2": 1.5,
+   "material": "Cu",
+   "insulation": "PVC"
+  },
+  {
+   "tag": "C3",
+   "kind": "motor",
+   "phases": 3,
+   "device_kind": "MCCB",
+   "s_mm2": 10,
+   "material": "Cu",
+   "insulation": "XLPE"
+  },
+  {
+   "tag": "F1",
+   "phases": 3,
+   "s_mm2": 25
+  }
+ ],
+ "terminals": {
+  "totals": {
+   "terminals": 12
+  }
+ },
+ "boq": {
+  "totals": {
+   "lines": 7
+  }
+ },
+ "pending_documents": [
+  {
+   "name": "specification",
+   "status": "planned"
+  }
+ ],
+ "unreviewed_norm_records": 9
+}

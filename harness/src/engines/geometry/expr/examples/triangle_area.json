@@ -1,0 +1,7 @@
+{
+ "expression": "w*h/2",
+ "variables": {
+  "w": 4,
+  "h": 3
+ }
+}
