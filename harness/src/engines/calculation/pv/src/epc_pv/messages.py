@@ -131,6 +131,14 @@ MESSAGES: Dict[str, Dict[str, str]] = {
         "en": "DC cable: no section of the table ({sections} mm2) carries {design_a} A and keeps the drop under {limit_pct} % at {length_m} m: {reason}. Parallel or larger cables are not calculated; add the data of the cable bought.",
         "es": "Cable de CC: ninguna sección de la tabla ({sections} mm2) lleva {design_a} A y mantiene la caída bajo {limit_pct} % a {length_m} m: {reason}. No se calculan cables en paralelo ni mayores; agregue los datos del cable comprado.",
     },
+    "err_dc_protection_number": {
+        "en": "DC protection: `{field}` must be a number above 0 (a whole number from 1 for the strings).",
+        "es": "Protección de CC: `{field}` debe ser un número mayor que 0 (un entero desde 1 para los strings).",
+    },
+    "dc_fuse_conflict": {
+        "en": "String fuse: the module maximum series fuse rating is below the lower bound {lower} A (the window is {lower} to {upper} A); the readings of the sources cannot all be met. Decide with the owner and the module datasheet; no fuse is chosen.",
+        "es": "Fusible de string: la corriente máxima de fusible serie del módulo está por debajo de la cota inferior {lower} A (la ventana es de {lower} a {upper} A); no se pueden cumplir todas las lecturas de las fuentes. Decida con el dueño y la hoja de datos del módulo; no se elige fusible.",
+    },
 }
 
 LABELS: Dict[str, Dict[str, str]] = {
