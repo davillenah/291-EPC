@@ -181,16 +181,25 @@ def _ratings(v):
     return ratings
 
 
-def _dc_problem(v):
-    """The first problem of the DC side answers (PV-15 to PV-23): the cable needs its three data together, a choice must be one of its options, the fuse ratings a list of numbers. Nothing is defaulted."""
-    cable = [k for k in ("dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_installation") if k in v]
-    if cable and len(cable) < 3:
-        return {"code": "pv_missing", "detail": ", ".join(k for k in ("dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_installation") if k not in v)}
-    if "dc_cable_max_drop_pct" in v and not cable:
-        return {"code": "pv_missing", "detail": "dc_cable_length_m, dc_cable_ambient_c, dc_cable_installation"}
-    for name, options in (("dc_cable_installation", DC_INSTALLATIONS), ("earthing_material", EARTHING_MATERIALS), ("earthing_lightning", YES_NO), ("om_plan", YES_NO)):
-        if name in v and v[name] not in options:
-            return {"code": "pv_range", "detail": name}
+CABLE_KEYS = ("dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_installation")
+CHOICES = (("dc_cable_installation", DC_INSTALLATIONS), ("earthing_material", EARTHING_MATERIALS), ("earthing_lightning", YES_NO), ("om_plan", YES_NO))
+
+
+def _cable_problem(v):
+    """The cable needs its three data together; the maximum drop alone means nothing."""
+    given = [k for k in CABLE_KEYS if k in v]
+    if given and len(given) < len(CABLE_KEYS):
+        return {"code": "pv_missing", "detail": ", ".join(k for k in CABLE_KEYS if k not in v)}
+    if "dc_cable_max_drop_pct" in v and not given:
+        return {"code": "pv_missing", "detail": ", ".join(CABLE_KEYS)}
+    return None
+
+
+def _choice_problem(v):
+    """The first answer that is not one of its options, or a fuse list that is not a list of numbers above 0."""
+    wrong = next((name for name, options in CHOICES if name in v and v[name] not in options), None)
+    if wrong:
+        return {"code": "pv_range", "detail": wrong}
     try:
         _ratings(v)
     except ValueError:
@@ -198,20 +207,35 @@ def _dc_problem(v):
     return None
 
 
+def _dc_problem(v):
+    """The first problem of the DC side answers (PV-15 to PV-23): the cable needs its three data together, a choice must be one of its options, the fuse ratings a list of numbers. Nothing is defaulted."""
+    return _cable_problem(v) or _choice_problem(v)
+
+
+def _cable_section(v):
+    if "dc_cable_length_m" not in v:
+        return {}
+    cable = {"length_m": v["dc_cable_length_m"], "ambient_c": v["dc_cable_ambient_c"], "installation": v["dc_cable_installation"]}
+    return {"dc_cables": dict(cable, max_drop_pct=v["dc_cable_max_drop_pct"]) if "dc_cable_max_drop_pct" in v else cable}
+
+
+def _protection_section(v):
+    if "fuse_module_max_a" not in v and "fuse_ratings_a" not in v:
+        return {}
+    given = (("module_max_series_fuse_a", v.get("fuse_module_max_a")), ("fuse_ratings_a", _ratings(v)))
+    return {"dc_protection": {k: x for k, x in given if x is not None}}
+
+
+def _earthing_section(v):
+    if "earthing_material" not in v and "earthing_lightning" not in v:
+        return {}
+    given = (("material", v.get("earthing_material")), ("lightning_protection", v["earthing_lightning"] == "yes" if "earthing_lightning" in v else None))
+    return {"earthing": {k: x for k, x in given if x is not None}}
+
+
 def _dc_sections(v):
     """The optional DC side sections of the `pv` section, each only when the person answered it: `dc_cables`, `dc_protection`, `earthing` and `om` (an empty `om` asks for the research plan)."""
-    out = {}
-    if "dc_cable_length_m" in v:
-        out["dc_cables"] = {"length_m": v["dc_cable_length_m"], "ambient_c": v["dc_cable_ambient_c"], "installation": v["dc_cable_installation"]}
-        if "dc_cable_max_drop_pct" in v:
-            out["dc_cables"]["max_drop_pct"] = v["dc_cable_max_drop_pct"]
-    if "fuse_module_max_a" in v or "fuse_ratings_a" in v:
-        out["dc_protection"] = {k: x for k, x in (("module_max_series_fuse_a", v.get("fuse_module_max_a")), ("fuse_ratings_a", _ratings(v))) if x is not None}
-    if "earthing_material" in v or "earthing_lightning" in v:
-        out["earthing"] = {k: x for k, x in (("material", v.get("earthing_material")), ("lightning_protection", None if "earthing_lightning" not in v else v["earthing_lightning"] == "yes")) if x is not None}
-    if v.get("om_plan") == "yes":
-        out["om"] = {}
-    return out
+    return {**_cable_section(v), **_protection_section(v), **_earthing_section(v), **({"om": {}} if v.get("om_plan") == "yes" else {})}
 
 
 def _template(v, modules, inverters):
