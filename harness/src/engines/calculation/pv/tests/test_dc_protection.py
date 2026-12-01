@@ -64,5 +64,19 @@ class Reference(unittest.TestCase):
         self.assertIn("NOT confirmed", notes["dc_isolator"]["en"])
 
 
+class Trace(unittest.TestCase):
+    def test_the_answer_carries_the_arithmetic_of_the_window_and_the_need(self):
+        got = epc_pv.string_fuse(11.5, 3, module_max_series_fuse_a=20, fuse_ratings_a=[10, 15, 20, 25])
+        i = got["inputs"]
+        self.assertEqual((i["isc_a"], i["strings_in_parallel"], i["module_max_series_fuse_a"], i["fuse_ratings_a"]), (11.5, 3, 20.0, [10.0, 15.0, 20.0, 25.0]))
+        self.assertEqual(got["reverse_current_a"], round((3 - 1) * 11.5, 2))
+        self.assertEqual(got["lower_a"], round(got["lower_factor"] * 11.5, 2))
+        self.assertEqual(got["upper_a"], round(min(got["upper_factor"] * 11.5, 20.0), 2))
+
+    def test_one_string_has_no_reverse_current_and_a_missing_limit_is_none(self):
+        got = epc_pv.string_fuse(11.5, 1)
+        self.assertEqual((got["reverse_current_a"], got["inputs"]["module_max_series_fuse_a"], got["inputs"]["fuse_ratings_a"]), (0.0, None, None))
+
+
 if __name__ == "__main__":
     unittest.main()

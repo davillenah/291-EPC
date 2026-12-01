@@ -24,5 +24,27 @@ class EarthingSection(unittest.TestCase):
         self.assertEqual(S.earthing_line("en", {"earthing": ROW}), "frame bonding 6 mm² copper")
 
 
+FULL = {"material": "copper", "lightning_protection": False, "min_mm2": 6.0, "label": "Research-Derived, Pending Verification", "status": "pending review"}
+
+
+class FixedLayout(unittest.TestCase):
+    """PVW-100, C-18: the nine fields of the client standard, in order."""
+
+    def test_the_nine_fields_in_order_with_the_table_lookup_as_the_substitution(self):
+        text = str(S.earthing_blocks("en", {"earthing": FULL}))
+        order = ["Result", "Criterion", "Formula", "Inputs", "Substitution", "Intermediate results", "Evidence", "Normative reference", "Conclusion"]
+        positions = [text.index(f"'{f}'") for f in order]
+        self.assertEqual(positions, sorted(positions))
+        for v in ("S_min = table[copper, lightning protection no] = 6 mm²", "pending review", "PVW-101", "Not verified against the standard"):
+            self.assertIn(v, text, v)
+        es = str(S.earthing_blocks("es", {"earthing": FULL}))
+        self.assertIn("S_mín = tabla[cobre, protección contra rayos no] = 6 mm²", es)
+        self.assertNotIn("material copper", es)
+
+    def test_a_missing_section_is_stated_and_nothing_is_guessed(self):
+        text = str(S.earthing_blocks("en", {"earthing": dict(FULL, material="steel", lightning_protection=True, min_mm2=None)}))
+        self.assertIn("the conductor is not sized", text)
+
+
 if __name__ == "__main__":
     unittest.main()
