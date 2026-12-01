@@ -3,9 +3,14 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 5, PARTIAL 22, MISSING 60, BLOCKED 0, DEPRECATED 1
+Status: DONE 6, PARTIAL 22, MISSING 59, BLOCKED 0, DEPRECATED 1
 
-## DONE (5)
+## DONE (6)
+
+### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
+
+**Feature PVW**
+- `PVW-51` (line 1083) PVW-51 (Professional Grade) [process] DONE 2026-12-01: two build tests failed at HEAD. The review list was regenerated (the impact map had changed from 7 to 4 dependent engines for one unit; no norm v
 
 ### Epic: En espera / más adelante
 
@@ -52,7 +57,7 @@ Status: DONE 5, PARTIAL 22, MISSING 60, BLOCKED 0, DEPRECATED 1
 - `PVX-12` (line 1187) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
 - `PVX-13` (line 1188) Leftovers of the PV work, recorded when the thread closed (2026-11-21). (a) (split 2026-11-30: PV-15 cables, PV-16 protections, PV-18 generation as a load line) DC string cables and DC protections (st
 
-## MISSING (60)
+## MISSING (59)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -105,7 +110,6 @@ Status: DONE 5, PARTIAL 22, MISSING 60, BLOCKED 0, DEPRECATED 1
 - `PVW-48` (line 1080) PVW-48 (Critical Path) [platform] Requirements register with traceability: every requirement of the client's document linked to a stage, a deliverable and a verification; the compliance matrix (yes or
 - `PVW-49` (line 1081) PVW-49 (Professional Grade) [process] Roadmaps and reports are views of the registers: they cite register ids (facts, assumptions, requests, contradictions) and are generated from them; a hand-written
 - `PVW-50` (line 1082) PVW-50 (Professional Grade) [process] Load the items of the older PV gap analysis (docs/PHOTOVOLTAIC_ENGINEERING_PROCEDURE.md section 10.3) that have no backlog item: storage systems, floating systems
-- `PVW-51` (line 1083) PVW-51 (Professional Grade) [process] Two build tests fail at the committed HEAD: test_review_list (the generated norm review list docs/REVISION_NORMAS.md differs in one count) and test_spike_dry_run 
 
 ### Epic: En espera / más adelante
 
@@ -170,7 +174,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PV-18` [MISSING] WAITING_FOR_OWNER Generation as a line of the load list: a design decision on the load schedule and the board.
 - `PV-20` [PARTIAL] PV documents; the DC side follows PV-15 and PV-16.
 
-### Professional Grade (44)
+### Professional Grade (43)
 
 - `PVW-01` [PARTIAL] WAITING_FOR_OWNER PV engineering workflow from client request to as-built: 39 stage cards, 36 gates, Discovery interaction, 14 findings.
 - `PVW-03` [MISSING] WAITING_FOR_DATA Project 01 as the laboratory: re-run Discovery and the workflow as the undelivered documents arrive (PV memora
@@ -199,7 +203,6 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVW-47` [MISSING] [fact] PV technical topics absent from the stage cards: loss-model facts (albedo, bifaciality, clipping, misma
 - `PVW-49` [MISSING] Roadmaps and reports are views of the registers and cite register ids.
 - `PVW-50` [MISSING] Load the PV gap analysis items that have no backlog item (storage, floating, hosting capacity, site instructions).
-- `PVW-51` [MISSING] Two build tests fail at HEAD (review list count, spike stages 12 against 16).
 - `PV-13` [PARTIAL] 2D and 3D equipment detail: braces, brackets, bolts, frame section; roof detail; full detail level.
 - `PVX-02` [PARTIAL] 2D sheets of a 206 MWp plant are 19 MB, not split; probe beyond; open the master in AutoCAD, Revit, FreeCAD.
 - `PVX-03` [PARTIAL] Mixed plants (roof and ground in one project): several plant areas, each with arrays.

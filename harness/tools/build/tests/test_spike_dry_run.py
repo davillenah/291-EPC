@@ -48,7 +48,7 @@ class Evaluation(Base):
         for r in self.results:
             if r["criterion"] != 9:
                 self.assertTrue(r["facts"], r["criterion"])
-        self.assertEqual(self.results[9]["facts"]["stages_total"], 16)
+        self.assertEqual(self.results[9]["facts"]["stages_total"], 12)       # 12 stages since the consolidation of 2026-11-13 (commit 1745018)
 
     def test_criterion_5_compares_two_runs_with_the_drawing_date_pinned_and_notes_the_unpinned_behaviour(self):
         facts = self.results[4]["facts"]

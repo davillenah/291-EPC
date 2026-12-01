@@ -18,7 +18,7 @@ Se revisan en la pantalla de normas (aprobar, corregir o rechazar cada punto). P
 | AEA 90364-7-722 (2018) | 6 | 6 | 15 |
 | AEA 90364-7-770 (2017) | 6 | 6 | 15 |
 | AEA 90364-5-51 (2006) | 4 | 4 | 15 |
-| Cables, canalizaciones y diseño automático · valores típicos (a confirmar) | 7 | 7 | 7 |
+| Cables, canalizaciones y diseño automático · valores típicos (a confirmar) | 7 | 7 | 4 |
 | D351-79 · iluminación (valores por revisar) | 23 | 23 | 1 |
 | Climatización · valores típicos (a confirmar) | 20 | 20 | 1 |
 | Tomacorrientes · valores típicos (a confirmar) | 18 | 18 | 1 |
