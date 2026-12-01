@@ -34,6 +34,8 @@ counterpart of the `lighting` section: the generation side cannot come from the 
                     `outputs["dc_protection"]` and findings; the isolator, surge protection, residual current device and rapid shutdown are not sized (one note says so). See `pv_dc_protection.py`
   `earthing`      `{"material": "copper"|"aluminium"|"steel", "lightning_protection": bool}` (both optional): the minimum frame bonding conductor (`epc_pv.bonding_conductor`, PV-17, research-derived, pending
                     verification) in `outputs["earthing"]` and a note on the DC functional earth and the bonding of frames, which the harness does not decide. See `pv_earthing.py`
+  `om`            `{"intervals_months": {<task>: <months>}, "exclude": [<task>]}`, both optional: the operation and maintenance plan (`epc_pv.om_plan`, PV-23, research-derived, pending verification) in
+                    `outputs["om_plan"]` and one note finding; an interval the research did not give stays empty until the client gives it. See `pv_om.py`
   with `layout`     the plant layout (`epc_pv.plan_layout`: tables, inverters, station, strings on each table) is added as `outputs["layout"]`, one more engine call, a `major` finding when the
                     tables do not fit the site, and stage 10 draws the layout, stringing and cabling plans and the single-line diagram of the plant from it (`pv_drawings.py`)
 
@@ -51,7 +53,7 @@ ENGINE = "calculation/pv"
 FUNCTION = "epc_pv.run"
 LAYOUT_FUNCTION = "epc_pv.plan_layout"
 # `problem`: one line of text the person gives (consumption, tariff, the need); the summary prints it, the stage does not read it.
-KEYS = ("document", "options", "layout", "weather_file", "roof", "flat_roof", "roof_dxf", "economics", "charts", "problem", "structure", "lightning", "dc_cables", "dc_protection", "earthing")
+KEYS = ("document", "options", "layout", "weather_file", "roof", "flat_roof", "roof_dxf", "economics", "charts", "problem", "structure", "lightning", "dc_cables", "dc_protection", "earthing", "om")
 NOT_PROVIDED = "pv inputs not provided"
 
 
@@ -75,10 +77,11 @@ def layout_finding(n, run_id, slug, geometry):
 
 def _check_optional_sections(section):
     """The optional sections (`dc_cables`, `structure`, `lightning`) are checked before the stage uses them: a problem blocks the stage with its reasons."""
-    from disciplines.electrical_lv.stages import pv_dc_cables, pv_dc_protection, pv_earthing, pv_structure
+    from disciplines.electrical_lv.stages import pv_dc_cables, pv_dc_protection, pv_earthing, pv_om, pv_structure
     problems = pv_dc_cables.check(section["dc_cables"]) if section.get("dc_cables") is not None else []
     problems += pv_dc_protection.check(section["dc_protection"]) if section.get("dc_protection") is not None else []
     problems += pv_earthing.check(section["earthing"]) if section.get("earthing") is not None else []
+    problems += pv_om.check(section["om"]) if section.get("om") is not None else []
     for key in pv_structure.KEYS:
         problems += pv_structure.check(section[key], key) if section.get(key) is not None else []
     if problems:
@@ -648,6 +651,15 @@ class PvStage(Stage):
             raise StageInputError([f"{exc} / {exc.es}"]) from exc
         return (dict(result, earthing=rows[0]) if rows else result), findings + extra, calls + used
 
+    def _with_om_plan(self, context, section, result, findings, calls):
+        """The O&M plan when the section gives `om` (PV-23, research-derived, pending verification); unchanged otherwise."""
+        from disciplines.electrical_lv.stages import pv_om
+        try:
+            plan, extra, used = pv_om.compute(section, context.pipeline_run_id, self.spec.slug, len(findings) + 1)
+        except epc_pv_error() as exc:
+            raise StageInputError([f"{exc} / {exc.es}"]) from exc
+        return (dict(result, om_plan=plan) if plan else result), findings + extra, calls + used
+
     def execute(self, context):
         if _section(context) is None:
             return self.result("not_available", message=NOT_PROVIDED, reason="no_pv_inputs")
@@ -668,6 +680,7 @@ class PvStage(Stage):
         result, findings, calls = self._with_dc_cables(context, section, result, findings, calls)
         result, findings, calls = self._with_dc_protection(context, section, result, findings, calls)
         result, findings, calls = self._with_earthing(context, section, result, findings, calls)
+        result, findings, calls = self._with_om_plan(context, section, result, findings, calls)
         result, findings, calls = self._with_structure(context, section, result, findings, calls)
         totals, counts = result["totals"], result["counts"]
         from epc_pv import feasibility

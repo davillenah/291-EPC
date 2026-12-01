@@ -3,6 +3,7 @@
 The text is a template with the values of the engine result filled in; a value that is not there is said to be missing, never guessed.
 """
 from epc_report.pv.economics import _frame, _facts, economic_of
+from epc_report.pv.om_section import om_blocks
 from epc_report.pv.texts import tr
 
 
@@ -19,6 +20,7 @@ def pv_descriptive_report(d, project, problem=None, lang="en"):
               {"type": "h", "text": tr(lang, "h_solution")}, {"type": "p", "text": _plant_text(lang, result)},
               {"type": "h", "text": tr(lang, "h_result")}, {"type": "p", "text": tr(lang, "n_result", kwh=totals["ac_kwh"], yield_=totals["specific_yield_kwh_kwp"])},
               {"type": "h", "text": tr(lang, "h_limits")}, {"type": "p", "text": tr(lang, "n_limits")}]
+    blocks += om_blocks(lang, result)
     return _frame(lang, d, project, "desc_title", blocks, _facts(d))
 
 

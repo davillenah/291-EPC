@@ -147,6 +147,14 @@ MESSAGES: Dict[str, Dict[str, str]] = {
         "en": "No source gave a minimum section for a {material} bonding conductor with lightning protection: it is not sized.",
         "es": "Ninguna fuente dio una sección mínima para un conductor de equipotencialidad de {material} con protección contra rayos: no se dimensiona.",
     },
+    "err_om_input": {
+        "en": "O&M plan: `{field}` is not a task of the plan, or an interval is not a whole number of months from 1 to 120.",
+        "es": "Plan de O&M: `{field}` no es una tarea del plan, o un intervalo no es un número entero de meses de 1 a 120.",
+    },
+    "om_plan_unverified": {
+        "en": "The tasks and intervals are Research-Derived, Pending Verification: no primary document was read. Replace them with the maker's manuals, the contract and the standard; what the research did not find is listed in `not_found`.",
+        "es": "Las tareas y los intervalos son Research-Derived, Pending Verification: no se leyó ningún documento primario. Reemplácelos con los manuales del fabricante, el contrato y la norma; lo que la investigación no encontró figura en `not_found`.",
+    },
 }
 
 LABELS: Dict[str, Dict[str, str]] = {

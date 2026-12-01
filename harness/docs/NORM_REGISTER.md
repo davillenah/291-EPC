@@ -4,9 +4,9 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 
 ## Resumen
 
-- Registros a mano: **338** en 38 archivos.
+- Registros a mano: **346** en 39 archivos.
 - Reglas indexadas automáticamente: **200**.
-- Sin cláusula: **238**.
+- Sin cláusula: **246**.
 - Conflictos o duplicados señalados: **21**.
 
 ### Registros a mano por motor, procedencia y estado
@@ -19,7 +19,7 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 | src | norm | pending | 133 |
 | src | physics | pending | 14 |
 | src | teaching | pending | 6 |
-| src | typical | pending | 100 |
+| src | typical | pending | 108 |
 
 ### Reglas indexadas por motor
 
@@ -532,6 +532,21 @@ Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/earthing.j
 | `pv.earthing.bonding.copper_lightning` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2_with_lightning_protection/copper` | mm2 | typical | low | pending | no clause confirmed |
 | `pv.earthing.bonding.aluminium_lightning` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2_with_lightning_protection/aluminium` | mm2 | typical | low | pending | no clause confirmed |
 
+## pv / om
+
+Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/om.json` (8 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `pv.om.visual_inspection.every_months` | - | - | - | `om_reference.json#/tasks/visual_inspection/every_months` | months | typical | low | pending | no primary document read; no clause confirmed; an NREL draft snippet (not read) gives an annual visual inspection; the shorter interval governs |
+| `pv.om.production_comparison.every_months` | - | - | - | `om_reference.json#/tasks/production_comparison/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.safety_labels.every_months` | - | - | - | `om_reference.json#/tasks/safety_labels/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.connection_torque_check.every_months` | - | - | - | `om_reference.json#/tasks/connection_torque_check/every_months` | months | typical | low | pending | no primary document read; no clause confirmed; monthly (PNNL visual) against annual (NREL snippet) |
+| `pv.om.earthing_electrical_check.every_months` | - | - | - | `om_reference.json#/tasks/earthing_electrical_check/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.thermography.every_months` | - | - | - | `om_reference.json#/tasks/thermography/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.sensor_calibration.every_months` | - | - | - | `om_reference.json#/tasks/sensor_calibration/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.roof_maintenance.every_months` | - | - | - | `om_reference.json#/tasks/roof_maintenance/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+
 ## pv / typical
 
 Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/typical.json` (18 registros)
@@ -824,6 +839,14 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `pv.earthing.bonding.copper_lightning` (-; hand)
 - `pv.earthing.bonding.copper_min` (-; hand)
 - `pv.earthing.bonding.steel_min` (-; hand)
+- `pv.om.connection_torque_check.every_months` (-; hand)
+- `pv.om.earthing_electrical_check.every_months` (-; hand)
+- `pv.om.production_comparison.every_months` (-; hand)
+- `pv.om.roof_maintenance.every_months` (-; hand)
+- `pv.om.safety_labels.every_months` (-; hand)
+- `pv.om.sensor_calibration.every_months` (-; hand)
+- `pv.om.thermography.every_months` (-; hand)
+- `pv.om.visual_inspection.every_months` (-; hand)
 - `pv.typical.faiman.u0` (-; hand)
 - `pv.typical.faiman.u1` (-; hand)
 - `pv.typical.iam_ashrae_b0` (-; hand)

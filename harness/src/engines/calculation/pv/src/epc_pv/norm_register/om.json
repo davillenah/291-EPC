@@ -1,0 +1,281 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "om",
+ "records": [
+  {
+   "id": "pv.om.visual_inspection.every_months",
+   "kind": "typical",
+   "title": {
+    "es": "Intervalo de la tarea de mantenimiento: visual_inspection",
+    "en": "Maintenance task interval: visual_inspection"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "months",
+   "applies_to": "PV operation and maintenance plan",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/om_reference.json",
+    "pointer": "/tasks/visual_inspection/every_months"
+   },
+   "review_point": "table:pv-om-reference|visual_inspection",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary document read",
+    "no clause confirmed",
+    "an NREL draft snippet (not read) gives an annual visual inspection; the shorter interval governs"
+   ],
+   "note": "Research-Derived, Pending Verification (read, secondary: PNNL O&M best-practices page and maintenance checklist for solar PV (a government summary of the NREL guide))"
+  },
+  {
+   "id": "pv.om.production_comparison.every_months",
+   "kind": "typical",
+   "title": {
+    "es": "Intervalo de la tarea de mantenimiento: production_comparison",
+    "en": "Maintenance task interval: production_comparison"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "months",
+   "applies_to": "PV operation and maintenance plan",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/om_reference.json",
+    "pointer": "/tasks/production_comparison/every_months"
+   },
+   "review_point": "table:pv-om-reference|production_comparison",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary document read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (read, secondary: PNNL O&M best-practices page)"
+  },
+  {
+   "id": "pv.om.safety_labels.every_months",
+   "kind": "typical",
+   "title": {
+    "es": "Intervalo de la tarea de mantenimiento: safety_labels",
+    "en": "Maintenance task interval: safety_labels"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "months",
+   "applies_to": "PV operation and maintenance plan",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/om_reference.json",
+    "pointer": "/tasks/safety_labels/every_months"
+   },
+   "review_point": "table:pv-om-reference|safety_labels",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary document read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (read, secondary: PNNL maintenance checklist)"
+  },
+  {
+   "id": "pv.om.connection_torque_check.every_months",
+   "kind": "typical",
+   "title": {
+    "es": "Intervalo de la tarea de mantenimiento: connection_torque_check",
+    "en": "Maintenance task interval: connection_torque_check"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "months",
+   "applies_to": "PV operation and maintenance plan",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/om_reference.json",
+    "pointer": "/tasks/connection_torque_check/every_months"
+   },
+   "review_point": "table:pv-om-reference|connection_torque_check",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary document read",
+    "no clause confirmed",
+    "monthly (PNNL visual) against annual (NREL snippet)"
+   ],
+   "note": "Research-Derived, Pending Verification (search snippet of the NREL guide, not read; the visual part is monthly in the PNNL checklist: the split is an inference, not a source statement)"
+  },
+  {
+   "id": "pv.om.earthing_electrical_check.every_months",
+   "kind": "typical",
+   "title": {
+    "es": "Intervalo de la tarea de mantenimiento: earthing_electrical_check",
+    "en": "Maintenance task interval: earthing_electrical_check"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "months",
+   "applies_to": "PV operation and maintenance plan",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/om_reference.json",
+    "pointer": "/tasks/earthing_electrical_check/every_months"
+   },
+   "review_point": "table:pv-om-reference|earthing_electrical_check",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary document read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (search snippet of the NREL guide, not read)"
+  },
+  {
+   "id": "pv.om.thermography.every_months",
+   "kind": "typical",
+   "title": {
+    "es": "Intervalo de la tarea de mantenimiento: thermography",
+    "en": "Maintenance task interval: thermography"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "months",
+   "applies_to": "PV operation and maintenance plan",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/om_reference.json",
+    "pointer": "/tasks/thermography/every_months"
+   },
+   "review_point": "table:pv-om-reference|thermography",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary document read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (search snippet citing IEC TS 62446-3 as 'every four years at most', not read)"
+  },
+  {
+   "id": "pv.om.sensor_calibration.every_months",
+   "kind": "typical",
+   "title": {
+    "es": "Intervalo de la tarea de mantenimiento: sensor_calibration",
+    "en": "Maintenance task interval: sensor_calibration"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "months",
+   "applies_to": "PV operation and maintenance plan",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/om_reference.json",
+    "pointer": "/tasks/sensor_calibration/every_months"
+   },
+   "review_point": "table:pv-om-reference|sensor_calibration",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary document read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (search snippet of the NREL guide, not read)"
+  },
+  {
+   "id": "pv.om.roof_maintenance.every_months",
+   "kind": "typical",
+   "title": {
+    "es": "Intervalo de la tarea de mantenimiento: roof_maintenance",
+    "en": "Maintenance task interval: roof_maintenance"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "months",
+   "applies_to": "PV operation and maintenance plan",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/om_reference.json",
+    "pointer": "/tasks/roof_maintenance/every_months"
+   },
+   "review_point": "table:pv-om-reference|roof_maintenance",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary document read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (search snippet of the NREL guide, not read)"
+  }
+ ]
+}
