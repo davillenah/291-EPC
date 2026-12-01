@@ -5,7 +5,7 @@ P0, P1 and P2 are a temporary priority (owner decision 2026-11-29): P0 electrica
 
 | Priority | Discipline | DONE | PARTIAL | MISSING | BLOCKED | DEPRECATED | Total |
 |---|---|---|---|---|---|---|---|
-| P0 | [electrical_lv](electrical_lv.md) | 92 | 24 | 121 | 2 | 0 | 239 |
+| P0 | [electrical_lv](electrical_lv.md) | 92 | 24 | 122 | 2 | 0 | 240 |
 | P1 | [renewables](renewables.md) | 15 | 11 | 111 | 0 | 2 | 139 |
 | P2 | [civil_structural](civil_structural.md) | 0 | 0 | 1 | 0 | 0 | 1 |
 | P2 | [electrical_mv](electrical_mv.md) | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -14,5 +14,5 @@ P0, P1 and P2 are a temporary priority (owner decision 2026-11-29): P0 electrica
 | P2 | [instrumentation_control](instrumentation_control.md) | 0 | 0 | 0 | 0 | 0 | 0 |
 | P2 | [mechanical](mechanical.md) | 0 | 0 | 2 | 0 | 0 | 2 |
 | P2 | [piping_plumbing](piping_plumbing.md) | 0 | 0 | 0 | 0 | 0 | 0 |
-| P2 | [platform](platform.md) | 56 | 40 | 137 | 0 | 1 | 234 |
+| P2 | [platform](platform.md) | 56 | 41 | 136 | 0 | 1 | 234 |
 | P2 | [telecommunications](telecommunications.md) | 0 | 0 | 0 | 0 | 0 | 0 |

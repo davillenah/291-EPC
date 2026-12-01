@@ -3,7 +3,7 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 56, PARTIAL 40, MISSING 137, BLOCKED 0, DEPRECATED 1
+Status: DONE 56, PARTIAL 41, MISSING 136, BLOCKED 0, DEPRECATED 1
 
 ## DONE (56)
 
@@ -101,7 +101,7 @@ Status: DONE 56, PARTIAL 40, MISSING 137, BLOCKED 0, DEPRECATED 1
 **Feature DRS**
 - `DRS-01` (line 989) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable procedure to research, model and validate a discipline from in
 
-## PARTIAL (40)
+## PARTIAL (41)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -142,6 +142,11 @@ Status: DONE 56, PARTIAL 40, MISSING 137, BLOCKED 0, DEPRECATED 1
 - `HRN-53` (line 560) (2026-11-10) HRN-53 Zs with minimum Icc, real temperature and one U0; PE section. Decided: D13, D16 (2026-11-10).
 - `HRN-59` (line 598) (2026-11-10) HRN-59 Disconnection-time table, one source. Decided: D25 (2026-11-10).
 
+### Epic: Otras áreas (eléctricas: iluminación, tomacorrientes y el editor de planos)
+
+**Feature STR**
+- `STR-01` (line 926) STR-01 (Critical Path) [electrical_lv] Structure wind memorandum (2026-12-01). Done: dead load of the modules, force sensitivity, the feasibility judged by open major findings, laterally loaded pile i
+
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature DEC**
@@ -166,12 +171,12 @@ Status: DONE 56, PARTIAL 40, MISSING 137, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature NAM**
-- `NAM-01` (line 1219) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
+- `NAM-01` (line 1220) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
 
 **Feature REP**
-- `REP-01` (line 1224) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
+- `REP-01` (line 1225) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
 
-## MISSING (137)
+## MISSING (136)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -301,7 +306,6 @@ Status: DONE 56, PARTIAL 40, MISSING 137, BLOCKED 0, DEPRECATED 1
 - `AGT-03` (line 900) AGT-03 Enlazar los agentes eléctricos a los plugins que los usan (agents en su plugin.json) y probarlos con un proyecto real.
 
 **Feature STR**
-- `STR-01` (line 926) STR-01 (Critical Path) [electrical_lv] Structure wind memorandum, what remains after the port (2026-12-01). (a) judged (SIM-28 of the local line): a major finding such as a failed foundation check mus
 - `STR-02` (line 927) STR-02 (Professional Grade) [platform] The landing form has no wind or structure fields, so the designed path cannot carry engine_inputs.pv.structure: add wind speed, exposure or terrain, net pressure
 
 **Feature LGT**
@@ -361,16 +365,16 @@ Status: DONE 56, PARTIAL 40, MISSING 137, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature AGT**
-- `AGT-02` (line 1109) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
+- `AGT-02` (line 1110) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
 
 **Feature PLG**
-- `PLG-04` (line 1176) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
+- `PLG-04` (line 1177) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
 
 **Feature ENG**
-- `ENG-01` (line 1220) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its children, not one package per discipline: a 2D engine (plans, 
+- `ENG-01` (line 1221) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its children, not one package per discipline: a 2D engine (plans, 
 
 **Feature INP**
-- `INP-01` (line 1222) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
+- `INP-01` (line 1223) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
 
 ## DEPRECATED (1)
 

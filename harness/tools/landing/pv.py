@@ -57,7 +57,7 @@ def form():
         num("target_kwp", False), num("tilt_deg", False), num("azimuth_deg", False), num("dc_ac_ratio", False), num("albedo", False), num("design_t_min_c", False),
         num("roof_width_m", False), num("roof_slope_m", False), num("roof_setback_m", False),
         *[num(f"roof{n}_{k}", False) for n in EXTRA_PLANES for k in PLANE_FIELDS],
-        *[sel(n, list(options), False) for n, options in PSF.SELECTS.items()], *[num(n, False) for n in PSF.NUMBERS],
+        *[sel(n, list(options), False) for n, options in PSF.SELECTS.items()], *[num(n, False) for n in PSF.NUMBERS], *[{"path": f"pv.{n}", "kind": "text", "required": False} for n in PSF.TEXTS],
         *[sel(n, list(options), False) for n, options in PLF.SELECTS.items()], *[num(n, False) for n in PLF.NUMBERS],
         num("dc_cable_length_m", False), num("dc_cable_ambient_c", False), sel("dc_cable_installation", list(DC_INSTALLATIONS), False), num("dc_cable_max_drop_pct", False),
         num("fuse_module_max_a", False), {"path": "pv.fuse_ratings_a", "kind": "text", "required": False}, sel("earthing_material", list(EARTHING_MATERIALS), False), sel("earthing_lightning", list(YES_NO), False),
