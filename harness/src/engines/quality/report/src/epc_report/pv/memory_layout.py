@@ -11,6 +11,11 @@ def entry(lang, ident, name_key, values):
     return [{"type": "h", "text": f"[{ident}] {tr(lang, name_key)}"}, table([tr(lang, "col_calc"), ""], [(tr(lang, k), values[k]) for k in FIELDS])]
 
 
+def entry_titled(lang, ident, title, values):
+    """The same entry with a title written by the caller (a section that has its own texts)."""
+    return [{"type": "h", "text": f"[{ident}] {title}"}, table([tr(lang, "col_calc"), ""], [(tr(lang, k), values[k]) for k in FIELDS])]
+
+
 def number(x):
-    """A number as the memorandum writes it (no trailing zeros); other values are left as they are."""
-    return f"{x:g}" if isinstance(x, (int, float)) and not isinstance(x, bool) else x
+    """A number as the memorandum writes it (up to ten significant figures, no trailing zeros); other values are left as they are."""
+    return format(x, ".10g") if isinstance(x, (int, float)) and not isinstance(x, bool) else x

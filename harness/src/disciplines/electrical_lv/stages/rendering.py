@@ -186,68 +186,10 @@ def _kv(rows):
     return _table(["item", "value"], [[k, v] for k, v in rows])
 
 
-def _wind_foundation_blocks(foundation):
-    blocks = []
-    for name, title in (("pile_pullout", "Pile pull-out"), ("lateral", "Lateral load on a short pile"), ("footing", "Footing pressure")):
-        item = foundation.get(name)
-        if item:
-            blocks += [{"type": "h", "text": f"5. {title}"}, _kv([(k, v) for k, v in item.items() if k not in ("label", "status") and not isinstance(v, (dict, list))])]
-    return blocks
-
-
-def _wind_thermal_blocks(thermal):
-    if not thermal:
-        return []
-    rows = [(k, v) for k, v in thermal["expansion"].items() if k not in ("label", "status")]
-    rows += [(f"joints.{k}", v) for k, v in (thermal.get("joints") or {}).items() if k not in ("label", "status")]
-    return [{"type": "h", "text": "6. Thermal movement"}, _kv(rows)]
-
-
-def _wind_load_blocks(doc):
-    """The dead load of the modules and the sensitivity to the net coefficient (STR-01), when the memorandum has them; a dead load that could not be computed is said, not left out."""
-    blocks = []
-    if "dead_load" in doc:
-        dead = doc["dead_load"]
-        if dead is None:
-            blocks += [{"type": "h", "text": "7. Dead load"}, {"type": "p", "text": "Not computed: the mass of the module was not given and the catalogue has none for it."}]
-        else:
-            rows = [("modules", dead["modules"]), ("mass of one module (kg)", dead["module_mass_kg"]), ("mass given by", dead.get("mass_source", "")), ("weight of the modules (kg)", dead["total_module_mass_kg"]),
-                    ("per metre of table (kg)", dead["per_metre_kg"] if dead["per_metre_kg"] is not None else "not available"), ("racking (kg)", dead["racking_kg"] if dead["racking_kg"] is not None else "not given"),
-                    ("total with racking (kg)", dead["total_kg"] if dead["total_kg"] is not None else "not available")]
-            blocks += [{"type": "h", "text": "7. Dead load"}, _kv(rows)]
-    if doc.get("sensitivity"):
-        s = doc["sensitivity"]
-        blocks += [{"type": "h", "text": "8. Sensitivity to the net pressure coefficient"}, {"type": "p", "text": f"Velocity pressure {s['pressure_pa']} Pa, table area {s['area_m2']} m2. The coefficient is the client's: the table shows how the force moves with it."},
-                   _table(["cp net", "normal (N)", "vertical (N)", "horizontal (N)"], [[r["cp_net"], r["normal_n"], r["vertical_n"], r["horizontal_n"]] for r in s["rows"]])]
-    return blocks
-
-
 def _memo_tail(doc):
     """The warnings, what the research did not obtain and the sources: the closing blocks of the research-derived memoranda."""
     return [{"type": "h", "text": "Warnings"}, {"type": "bullets", "items": doc["warnings"]}, {"type": "h", "text": "Not obtained by the research (inputs of the client)"},
             {"type": "bullets", "items": [n["en"] for n in doc["not_obtained"]]}, {"type": "h", "text": "Sources"}, {"type": "bullets", "items": doc["sources"]}]
-
-
-def _wind_main_blocks(doc):
-    r, s = doc["results"], doc["summary"]
-    g, w, f, st = r["geometry"], r["wind"], r["forces"], r["stability"]
-    pressure = w.get("qp_pa", w.get("q_pa"))
-    return [{"type": "p", "text": f"{PV_DC_LABEL}. {doc['assumptions'][0]['en']}"},
-            {"type": "h", "text": "1. Geometry"}, _kv([("lowest edge height (m)", g["lowest_edge_height_m"]), ("highest edge height (m)", g["highest_edge_height_m"]), ("depth along the slope (m)", g["depth_m"]),
-                                                   ("length (m)", g["length_m"]), ("tilt (deg)", g["tilt_deg"]), ("area (m2)", g["area_m2"])]),
-            {"type": "h", "text": "2. Wind"}, _kv([("method", w["method"]), ("velocity pressure (Pa)", pressure), ("reference height (m)", w["height_m"])]),
-            {"type": "h", "text": "3. Forces on the table"}, _table(["case", "net coefficient", "normal (N)", "vertical (N)", "horizontal (N)"],
-                                                                    [[k, v["cp_net"], v["normal_n"], v["vertical_n"], v["horizontal_n"]] for k, v in f["cases"].items()]),
-            {"type": "h", "text": "4. Stability"}, _table(["check", "utilisation", "ok"], [[k, c["utilisation"], "yes" if c["ok"] else "no"] for k, c in st["checks"].items()]),
-            {"type": "p", "text": f"Resisted by {s['resisted_by']}. Extra weight asked if resisted by weight: {s['required_ballast_kg']} kg (governing: {s['governing']}). "
-                                  f"Per support: tension {s['per_support_tension_n']} N, shear {s['per_support_shear_n']} N."}]
-
-
-def _wind_report(d, project):
-    """The wind calculation memorandum of the PV structure (research-derived, pending verification) as a report: inputs, wind, forces, stability, foundations, thermal, warnings, sources and what was not obtained."""
-    doc = d["result"]
-    blocks = _wind_main_blocks(doc) + _wind_foundation_blocks(doc["results"]["foundation"]) + _wind_thermal_blocks(doc["results"]["thermal"]) + _wind_load_blocks(doc) + _memo_tail(doc)
-    return {"title": "Wind calculation memorandum", "subtitle": project, "footer": f"Wind calculation memorandum - {project}", "page_label": PAGE_LABEL, "blocks": blocks}
 
 
 def _lightning_report(d, project):
@@ -278,7 +220,7 @@ def _pv_cable_blocks(cables):
     return [{"type": "h", "text": "DC string cables"}, {"type": "p", "text": PV_DC_LABEL + "."}, _table(["array", "length_m", "ambient_c", "section_mm2", "design_a", "ampacity_a", "drop_pct"], rows)]
 
 
-OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "wind_memorandum": _wind_report, "lightning_memorandum": _lightning_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
+OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "lightning_memorandum": _lightning_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
 
 
 def _has_sections(document):
@@ -341,6 +283,9 @@ def to_report(name, document, project, language="en"):
         return _descriptive_report_es(document, project)
     if name in PV_TEXT_REPORTS:
         return _pv_text_report(name, document, project, language)                     # the PV memorandum and summary come in English and Spanish from the report engine
+    if name == "wind_memorandum":
+        from epc_report.pv import wind_memo
+        return wind_memo.wind_report(document["result"], project, language)             # the wind memorandum comes in English and Spanish from the report engine
     if name == "pv_yield_study":
         return _pv_report(document, project, language)                                 # the yield study is written in the language of the project, not translated after
     report = _lighting_report(document, project, language) if name == "lighting_study" else _to_report(name, document, project)

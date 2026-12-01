@@ -53,11 +53,12 @@
         "selectivity",
         "short_circuit",
         "sld",
+        "structures",
         "symbols",
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "336f72133bd315cc"
+      "hash": "9f39c34614ccb78b"
     },
     "doc-quality": {
       "version": "0.1.0",
@@ -93,11 +94,12 @@
         "selectivity",
         "short_circuit",
         "sld",
+        "structures",
         "symbols",
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "e36d6a5717167385"
+      "hash": "f0c588afb093dac6"
     },
     "equipment-catalog": {
       "version": "0.1.0",
@@ -131,11 +133,12 @@
         "selectivity",
         "short_circuit",
         "sld",
+        "structures",
         "symbols",
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "1ae02fbdc338c452"
+      "hash": "5cc41a90a186e8a3"
     },
     "intake-analysis": {
       "version": "0.1.0",
@@ -171,11 +174,12 @@
         "selectivity",
         "short_circuit",
         "sld",
+        "structures",
         "symbols",
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "e40daf26ec6cb25e"
+      "hash": "b2f8c4b020a144f9"
     },
     "mld": {
       "version": "0.2.2",
@@ -200,11 +204,12 @@
         "selectivity",
         "short_circuit",
         "sld",
+        "structures",
         "symbols",
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "d17fdebe2b35f70f"
+      "hash": "37ff82a7d51b3197"
     },
     "plan-drawing": {
       "version": "0.1.0",
@@ -229,11 +234,12 @@
         "selectivity",
         "short_circuit",
         "sld",
+        "structures",
         "symbols",
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "85d860d4915f11ca"
+      "hash": "923aa0ee19c4eadb"
     },
     "pm2-docs": {
       "version": "0.1.0",
@@ -286,11 +292,12 @@
         "selectivity",
         "short_circuit",
         "sld",
+        "structures",
         "symbols",
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "90f0a0b0254bd947"
+      "hash": "5b124305945cad53"
     },
     "spec-writer": {
       "version": "0.1.0",

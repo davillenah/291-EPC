@@ -12,15 +12,15 @@ _NEGATIVE_ZERO = re.compile(r"(?<![\w.])-(0(?:\.0+)?)(?![\w.]|\d)")
 _NUMBER = re.compile(r"\d{4}-\d{2}-\d{2}|(?<![\w.,])(\d+)(?:\.(\d+))?(?![\w]|\.\d)")
 
 
-def _write(match, lang):
+def _write(match, lang, decimals=DECIMALS):
     whole, frac = match.group(1), match.group(2)
     if whole is None:
         return match.group(0)                              # a date
     if len(whole) > 1 and whole.startswith("0"):
         return match.group(0)                              # a code such as 001 or 05
     thousands, decimal = SEPARATORS.get(lang, SEPARATORS["en"])
-    if frac is not None and len(frac) > DECIMALS:
-        rounded = f"{float(match.group(0)):.{DECIMALS}f}".rstrip("0").rstrip(".")
+    if frac is not None and len(frac) > decimals:
+        rounded = f"{float(match.group(0)):.{decimals}f}".rstrip("0").rstrip(".")
         whole, _, frac = rounded.partition(".")
         frac = frac or None
     text = f"{int(whole):,}".replace(",", thousands) if len(whole) > 4 else whole
@@ -33,35 +33,36 @@ def _plain(value):
     return _NEGATIVE_ZERO.sub(lambda m: m.group(1), value)
 
 
-def text(value, lang):
-    """One string with its numbers written for `lang`."""
-    return _NUMBER.sub(lambda m: _write(m, lang), _plain(value))
+def text(value, lang, decimals=DECIMALS):
+    """One string with its numbers written for `lang`, long decimals rounded to `decimals` places."""
+    return _NUMBER.sub(lambda m: _write(m, lang, decimals), _plain(value))
 
 
-def _walk(value, lang):
+def _walk(value, lang, decimals=DECIMALS):
     if isinstance(value, str):
-        return text(value, lang)
+        return text(value, lang, decimals)
     if isinstance(value, (list, tuple)):
-        return type(value)(_walk(v, lang) for v in value)
+        return type(value)(_walk(v, lang, decimals) for v in value)
     if isinstance(value, dict):
-        return {k: _walk(v, lang) for k, v in value.items()}
+        return {k: _walk(v, lang, decimals) for k, v in value.items()}
     return value
 
 
-def _figure(block, lang):
+def _figure(block, lang, decimals=DECIMALS):
     """A figure with its caption and its text labels written for `lang`; colours, sizes and coordinates are left alone."""
     out = dict(block)
     if isinstance(out.get("caption"), str):
-        out["caption"] = text(out["caption"], lang)
-    out["shapes"] = [dict(s, text=text(s["text"], lang)) if isinstance(s.get("text"), str) else s for s in block.get("shapes", [])]
+        out["caption"] = text(out["caption"], lang, decimals)
+    out["shapes"] = [dict(s, text=text(s["text"], lang, decimals)) if isinstance(s.get("text"), str) else s for s in block.get("shapes", [])]
     return out
 
 
-def localize(report, lang):
-    """The report with the numbers of its text written for `lang` (title, subtitle, footer and every block, figure captions and labels included)."""
+def localize(report, lang, decimals=DECIMALS):
+    """The report with the numbers of its text written for `lang` (title, subtitle, footer and every block, figure captions and labels included); a memorandum whose substitutions must be
+    repeatable asks for more `decimals`."""
     out = dict(report)
     for key in ("title", "subtitle", "footer"):
         if isinstance(out.get(key), str):
-            out[key] = text(out[key], lang)
-    out["blocks"] = [_figure(b, lang) if b.get("type") == "figure" else _walk(b, lang) for b in report["blocks"]]
+            out[key] = text(out[key], lang, decimals)
+    out["blocks"] = [_figure(b, lang, decimals) if b.get("type") == "figure" else _walk(b, lang, decimals) for b in report["blocks"]]
     return out
