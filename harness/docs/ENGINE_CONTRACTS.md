@@ -560,6 +560,7 @@ These engines do not yet validate their input against a schema at the entry poin
 - `epc_aea90364`
 - `epc_calc_common`
 - `epc_feeder_sizing`
+- `epc_fire_detection`
 - `epc_grounding`
 - `epc_lightning`
 - `epc_load_balance`

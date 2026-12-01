@@ -1,0 +1,279 @@
+{
+ "schema_version": "1.0",
+ "engine": "fire_detection",
+ "topic": "fire_detection",
+ "records": [
+  {
+   "id": "fire_detection.coverage.nfpa72.smoke",
+   "kind": "typical",
+   "title": {
+    "es": "NFPA 72 smoke detector nominal spacing and maximum distance factor",
+    "en": "NFPA 72 smoke detector nominal spacing and maximum distance factor"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "m",
+   "applies_to": "fire_detection engine (detection and alarm)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/fire_detection/src/epc_fire_detection/data/fire_detection_reference.json",
+    "pointer": "/coverage/nfpa72/smoke/spacing_m"
+   },
+   "review_point": "table:fire-detection-reference|coverage.nfpa72.smoke",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /coverage/nfpa72/smoke/basis of the data file"
+  },
+  {
+   "id": "fire_detection.coverage.bs5839_1.smoke",
+   "kind": "typical",
+   "title": {
+    "es": "BS 5839-1 smoke detector horizontal coverage radius",
+    "en": "BS 5839-1 smoke detector horizontal coverage radius"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "m",
+   "applies_to": "fire_detection engine (detection and alarm)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/fire_detection/src/epc_fire_detection/data/fire_detection_reference.json",
+    "pointer": "/coverage/bs5839_1/smoke/radius_m"
+   },
+   "review_point": "table:fire-detection-reference|coverage.bs5839_1.smoke",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /coverage/bs5839_1/smoke/basis of the data file"
+  },
+  {
+   "id": "fire_detection.coverage.bs5839_1.heat",
+   "kind": "typical",
+   "title": {
+    "es": "BS 5839-1 heat detector horizontal coverage radius and maximum ceiling height",
+    "en": "BS 5839-1 heat detector horizontal coverage radius and maximum ceiling height"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "m",
+   "applies_to": "fire_detection engine (detection and alarm)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/fire_detection/src/epc_fire_detection/data/fire_detection_reference.json",
+    "pointer": "/coverage/bs5839_1/heat/radius_m"
+   },
+   "review_point": "table:fire-detection-reference|coverage.bs5839_1.heat",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /coverage/bs5839_1/heat/basis of the data file"
+  },
+  {
+   "id": "fire_detection.mcp.bs5839_1",
+   "kind": "typical",
+   "title": {
+    "es": "BS 5839-1 manual call point travel distance and mounting height",
+    "en": "BS 5839-1 manual call point travel distance and mounting height"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "m",
+   "applies_to": "fire_detection engine (detection and alarm)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/fire_detection/src/epc_fire_detection/data/fire_detection_reference.json",
+    "pointer": "/manual_call_points/bs5839_1/max_travel_m"
+   },
+   "review_point": "table:fire-detection-reference|mcp.bs5839_1",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /manual_call_points/bs5839_1/basis of the data file"
+  },
+  {
+   "id": "fire_detection.power.nfpa72",
+   "kind": "typical",
+   "title": {
+    "es": "NFPA 72 standby and alarm durations",
+    "en": "NFPA 72 standby and alarm durations"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "h",
+   "applies_to": "fire_detection engine (detection and alarm)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/fire_detection/src/epc_fire_detection/data/fire_detection_reference.json",
+    "pointer": "/power/nfpa72/standby_h"
+   },
+   "review_point": "table:fire-detection-reference|power.nfpa72",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /power/nfpa72/basis of the data file"
+  },
+  {
+   "id": "fire_detection.power.nac_voltage",
+   "kind": "typical",
+   "title": {
+    "es": "Notification circuit voltage budget example",
+    "en": "Notification circuit voltage budget example"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "V",
+   "applies_to": "fire_detection engine (detection and alarm)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/fire_detection/src/epc_fire_detection/data/fire_detection_reference.json",
+    "pointer": "/power/nac_voltage/allowable_drop_v"
+   },
+   "review_point": "table:fire-detection-reference|power.nac_voltage",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /power/nac_voltage/basis of the data file"
+  },
+  {
+   "id": "fire_detection.audibility.nfpa72_sleeping",
+   "kind": "typical",
+   "title": {
+    "es": "NFPA 72 sleeping area audible level",
+    "en": "NFPA 72 sleeping area audible level"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "dBA",
+   "applies_to": "fire_detection engine (detection and alarm)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/fire_detection/src/epc_fire_detection/data/fire_detection_reference.json",
+    "pointer": "/audibility/nfpa72_sleeping/minimum_dba"
+   },
+   "review_point": "table:fire-detection-reference|audibility.nfpa72_sleeping",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /audibility/nfpa72_sleeping/basis of the data file"
+  },
+  {
+   "id": "fire_detection.audibility.bs5839_1",
+   "kind": "typical",
+   "title": {
+    "es": "BS 5839-1 audible level rule of thumb",
+    "en": "BS 5839-1 audible level rule of thumb"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "dBA",
+   "applies_to": "fire_detection engine (detection and alarm)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/fire_detection/src/epc_fire_detection/data/fire_detection_reference.json",
+    "pointer": "/audibility/bs5839_1/rule_of_thumb_dba"
+   },
+   "review_point": "table:fire-detection-reference|audibility.bs5839_1",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /audibility/bs5839_1/basis of the data file"
+  }
+ ]
+}
