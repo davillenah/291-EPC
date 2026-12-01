@@ -1746,6 +1746,16 @@
    "class": "PG",
    "chain": "DISC",
    "note": "[process] Readiness roadmaps classify every blocker as owner required, engineer obtainable, engineer derived, "
+  },
+  "PVW-61": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[stage] Engagement role changes the workflow: with `project.engagement_role = owner_engineer` the tender claus"
+  },
+  "PVW-62": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Off-grid PV on a narrow existing structure: the PV engine proposes layouts for a flat roof or a gro"
   }
  },
  "waiting_states": {
