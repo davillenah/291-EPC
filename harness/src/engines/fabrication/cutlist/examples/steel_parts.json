@@ -1,0 +1,24 @@
+{
+ "kerf_mm": 3,
+ "stock": {
+  "steel": [
+   6000,
+   {
+    "length_mm": 3000,
+    "count": 2
+   }
+  ]
+ },
+ "parts": [
+  {
+   "id": "A",
+   "material": "steel",
+   "length_mm": 1200,
+   "quantity": 2,
+   "size": "L50",
+   "angle_1_deg": 45,
+   "angle_2_deg": -45,
+   "angle_source": "given"
+  }
+ ]
+}
