@@ -171,10 +171,10 @@ Status: DONE 56, PARTIAL 41, MISSING 135, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature NAM**
-- `NAM-01` (line 1218) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
+- `NAM-01` (line 1219) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
 
 **Feature REP**
-- `REP-01` (line 1223) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
+- `REP-01` (line 1224) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
 
 ## MISSING (135)
 
@@ -362,16 +362,16 @@ Status: DONE 56, PARTIAL 41, MISSING 135, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature AGT**
-- `AGT-02` (line 1108) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
+- `AGT-02` (line 1109) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
 
 **Feature PLG**
-- `PLG-04` (line 1175) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
+- `PLG-04` (line 1176) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
 
 **Feature ENG**
-- `ENG-01` (line 1219) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its children, not one package per discipline: a 2D engine (plans, 
+- `ENG-01` (line 1220) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its children, not one package per discipline: a 2D engine (plans, 
 
 **Feature INP**
-- `INP-01` (line 1221) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
+- `INP-01` (line 1222) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
 
 ## DEPRECATED (1)
 
