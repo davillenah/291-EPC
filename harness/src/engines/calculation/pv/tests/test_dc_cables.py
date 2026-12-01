@@ -27,6 +27,16 @@ class SizeStringCable(unittest.TestCase):
         self.assertEqual((got["ampacity_a"], got["ambient_factor"]), (98.0, 1.0))
         self.assertEqual(got["label"], "Research-Derived, Pending Verification")
 
+    def test_the_answer_carries_what_a_memorandum_needs_to_repeat_the_arithmetic(self):
+        got = size()
+        i = got["inputs"]
+        self.assertEqual((i["length_m"], i["ambient_c"], i["isc_a"], i["imp_a"], i["vmp_v"], i["n_series"]), (100.0, 40.0, 11.5, 10.9, 41.5, 20))
+        self.assertEqual((got["resistance_ohm_km"], got["conductor_temp_c"], got["ampacity_table_a"]), (2.4, epc_pv.dc_cable_conductor_temp_c(), 98.0))
+        again = 100.0 * 2.0 * i["length_m"] * got["resistance_ohm_km"] / 1000.0 * i["imp_a"] / (i["n_series"] * i["vmp_v"])      # the substitution a reader can redo with the returned values
+        self.assertEqual(round(again, 3), got["drop_pct"])
+        self.assertEqual(got["drop_margin_pct"], round(got["limit_pct"] - again, 3))
+        self.assertEqual(got["ampacity_margin_a"], round(got["ampacity_a"] - got["design_current_a"], 1))
+
     def test_a_shorter_run_takes_a_smaller_section(self):
         self.assertEqual(size(length_m=50)["section_mm2"], 4)
         self.assertEqual(size(length_m=70)["section_mm2"], 6)

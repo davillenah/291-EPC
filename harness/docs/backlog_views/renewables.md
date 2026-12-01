@@ -3,7 +3,7 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
+Status: DONE 15, PARTIAL 12, MISSING 110, BLOCKED 0, DEPRECATED 2
 
 ## DONE (15)
 
@@ -32,12 +32,13 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 - `PVX-07` (line 1218) FreeCAD export from the harness model. Done 2026-11-20: stage 10 writes <name>_pv_model_3d_freecad.FCMacro (epc_drawing.pv_freecad) in 05_3D: every distinct table and inverter is one part, every insta
 - `PVX-08` (line 1219) The time zone needs timezonefinder. Done 2026-11-20: the form says pv_timezone (en/es) naming the missing package, or that the point has no zone, and asks for utc_offset_h.
 
-## PARTIAL (11)
+## PARTIAL (12)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature PVW**
 - `PVW-01` (line 970) PVW-01 (Professional Grade) (2026-11-30, drafted) PV engineering workflow from client request to as-built: 39 stage cards with the eleven fields, 36 gates, the Discovery interaction (creates, requests
+- `PVW-100` (line 1087) PVW-100 (2026-12-01, branch feat/calc-memory-cable) first entry done: C-16 DC string cable in the fixed layout. Left: the same layout for the string fuse (C-17), the frame bonding (C-18), the wind mem
 - `PVW-105` (line 1092) PVW-105 (Critical Path) [platform] Stage 12 of the designed path stopped on the reference project with two files of one transmittal share a name (stages 1 to 11 ran): find the colliding names (two PV 
 - `PVW-110` (line 1097) PVW-110 (Critical Path) [platform] Transmittal naming: name each file by its full file name (stem and format) or group the formats of one drawing under one entry, so that .dxf, .sc and .step of one mo
 
@@ -55,7 +56,7 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 - `PVX-12` (line 1223) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
 - `PVX-14` (line 1225) PV engine, what is done and what waits (2026-11-26, owner: "all that does not depend on me"). Done, each with tests and no golden touched: shading of the direct beam (far horizon site.horizon, row to 
 
-## MISSING (111)
+## MISSING (110)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -149,7 +150,6 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 - `PVW-96` (line 1083) PVW-96 (Professional Grade) [process] Report consistency: one module count per report (the yield study showed 56 fitting and 52 designed), one language per document or full bilingual text (documents m
 - `PVW-97` (line 1084) PVW-97 (Critical Path) [process] Final-user path rule: a simulation or a project package must use the designed interfaces (landing form, epc CLI, agents); the 2026-12-01 preliminary package of the ref
 - `PVW-99` (line 1086) PVW-99 (Critical Path) [deliverable] Client-oriented documents: every document opens, before any equation or engine output, with what is being built, why, the assumptions, the risks, what the customer
-- `PVW-100` (line 1087) PVW-100 (Critical Path) [platform] Calculation memory per result: selected value, inputs with source, length or other geometry, intermediate results, criterion, formula, normative reference with its r
 - `PVW-101` (line 1088) PVW-101 (Critical Path) [platform] Evidence chain navigable in both directions: conclusion, calculation, evidence, drawing, assumptions, source, traceability; from a result to its evidence and from an
 - `PVW-102` (line 1089) PVW-102 (Professional Grade) [deliverable] Decision package: what the customer must decide, the options, the consequence of each and a recommendation (for example the storage size or the charger power
 - `PVW-103` (line 1090) PVW-103 (Professional Grade) [deliverable] Installer execution package: scope, sequence, details and acceptance tests the contractor executes, derived from the design; part of the documentation the ow
@@ -242,7 +242,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVW-95` [MISSING] [platform] PV modes of the guided form: add an elevated or existing structure mode with a heading, e
 - `PVW-97` [MISSING] [process] Final-user path rule: a simulation or a project package must use the designed interfaces (
 - `PVW-99` [MISSING] [deliverable] Client-oriented documents: every document opens, before any equation or engine output,
-- `PVW-100` [MISSING] [platform] Calculation memory per result: selected value, inputs with source, length or other geomet
+- `PVW-100` [PARTIAL] [platform] Calculation memory per result: selected value, inputs with source, length or other geomet
 - `PVW-101` [MISSING] [platform] Evidence chain navigable in both directions: conclusion, calculation, evidence, drawing, 
 - `PVW-105` [PARTIAL] [platform] Stage 12 of the designed path stopped on the reference project with `two files of one tra
 - `PVW-106` [MISSING] [process] Re-verify every capability gap recorded between 2026-11-30 and 2026-12-01 (PVW-62 to PVW-9
