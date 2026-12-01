@@ -86,6 +86,14 @@ def _not_sized(tried, sections, design, limit, length, k_amb, installation, fact
             "label": ref["label"], "status": ref["status"]}
 
 
+def _trace(section, table, resistance_ohm_km, given, design, ampacity, drop, limit):
+    """What a calculation memorandum needs to show the arithmetic of the chosen section: the inputs as the function used them, the resistance and the temperature it was taken at, the ampacity of the
+    table before the ambient factor, and the two margins (drop under its limit, ampacity over the design current)."""
+    length, isc, imp, vmp, n, ambient = given
+    return {"inputs": {"length_m": length, "ambient_c": ambient, "isc_a": isc, "imp_a": imp, "vmp_v": vmp, "n_series": int(n)}, "resistance_ohm_km": resistance_ohm_km[section],
+            "conductor_temp_c": conductor_temp_c(), "ampacity_table_a": table[str(section)], "drop_margin_pct": round(limit - drop, 3), "ampacity_margin_a": round(ampacity - design, 1)}
+
+
 def size_string_cable(string: Mapping[str, float], *, length_m: float, ambient_c: float, installation: str, resistance_ohm_km: Mapping[int, float],
                       isc_factor: Optional[float] = None, max_drop_pct: Optional[float] = None) -> Dict[str, Any]:
     """The cable of one string. `string`: isc_a, imp_a, vmp_v (of the module) and n_series. `resistance_ohm_km`: {section mm2: ohm/km at the conductor temperature}.
@@ -103,7 +111,8 @@ def size_string_cable(string: Mapping[str, float], *, length_m: float, ambient_c
         return _not_sized(tried, sections, design, limit, length, k_amb, installation, factor, ref)
     s, ampacity, drop = fit
     return {"ok": True, "section_mm2": s, "design_current_a": round(design, 2), "ampacity_a": round(ampacity, 1), "ambient_factor": k_amb, "drop_pct": round(drop, 3),
-            "limit_pct": limit, "installation": installation, "isc_factor": factor, "label": ref["label"], "status": ref["status"]}
+            "limit_pct": limit, "installation": installation, "isc_factor": factor, "label": ref["label"], "status": ref["status"],
+            **_trace(s, table, resistance_ohm_km, (length, isc, imp, vmp, n, float(ambient_c)), design, ampacity, drop, limit)}
 
 
 def string_cable_total_m(strings: int, length_m: float) -> float:
