@@ -128,10 +128,10 @@ class LoadsAndSensitivity(unittest.TestCase):
         from types import SimpleNamespace as NS
         from disciplines.electrical_lv.stages import output_stages
         docs = output_stages.DocumentsStage.structure_documents(NS(results={3: NS(status="ok", outputs={"pv": self.stage_with(module_mass_kg=38.3, cp_sensitivity=[1.0]).outputs["pv"]})}))
-        heads = [b["text"] for b in rendering._wind_report(docs["wind_memorandum"], "P")["blocks"] if b["type"] == "h"]
-        self.assertTrue({"7. Dead load", "8. Sensitivity to the net pressure coefficient"} <= set(heads), heads)
+        heads = [b["text"] for b in rendering.to_report("wind_memorandum", docs["wind_memorandum"], "P", "en")["blocks"] if b["type"] == "h"]
+        self.assertTrue({"[W-04] Dead load of the modules", "Sensitivity to the net pressure coefficient"} <= set(heads), heads)
         plain = output_stages.DocumentsStage.structure_documents(NS(results={3: NS(status="ok", outputs={"pv": self.stage_with(module_mass_kg=38.3).outputs["pv"]})}))
-        self.assertNotIn("8. Sensitivity to the net pressure coefficient", [b["text"] for b in rendering._wind_report(plain["wind_memorandum"], "P")["blocks"] if b["type"] == "h"])
+        self.assertNotIn("Sensitivity to the net pressure coefficient", [b["text"] for b in rendering.to_report("wind_memorandum", plain["wind_memorandum"], "P", "en")["blocks"] if b["type"] == "h"])
 
 
 class Documents(unittest.TestCase):
@@ -141,9 +141,11 @@ class Documents(unittest.TestCase):
         pv = stage().outputs["pv"]
         docs = output_stages.DocumentsStage.structure_documents(NS(results={3: NS(status="ok", outputs={"pv": pv})}))
         self.assertEqual(set(docs), {"wind_memorandum", "lightning_memorandum"})
-        wind = rendering._wind_report(docs["wind_memorandum"], "P")
+        wind = rendering.to_report("wind_memorandum", docs["wind_memorandum"], "P", "en")
         heads = [b["text"] for b in wind["blocks"] if b["type"] == "h"]
-        self.assertTrue({"1. Geometry", "2. Wind", "3. Forces on the table", "4. Stability", "Warnings", "Sources"} <= set(heads), heads)
+        self.assertTrue({"1. Geometry of the table", "[W-01] Velocity pressure", "[W-02] Wind forces on the table", "[W-03] Stability of the structure", "Warnings", "Sources"} <= set(heads), heads)
+        es = [b["text"] for b in rendering.to_report("wind_memorandum", docs["wind_memorandum"], "P", "es")["blocks"] if b["type"] == "h"]
+        self.assertIn("[W-01] Presión de velocidad del viento", es)
         light = rendering._lightning_report(docs["lightning_memorandum"], "P")
         self.assertIn("1. Exposure", [b["text"] for b in light["blocks"] if b["type"] == "h"])
         self.assertEqual(output_stages.DocumentsStage.structure_documents(NS(results={})), {})

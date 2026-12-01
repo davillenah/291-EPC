@@ -80,4 +80,4 @@ def stability(weight_n: float, horizontal_n: float, uplift_n: float, *, wind_hei
     windward = max((m_over - m_stab) / v["base_width_m"], 0.0)
     return tag({"checks": checks, "required_ballast_kg": round(max(extra.values()) / G, 2), "extra_weight_by_check_n": {k: round(x, 2) for k, x in extra.items()}, "governing": governing,
                 "net_uplift_n": round(max(net_up, 0.0), 2), "per_support_shear_n": round(gw * v["horizontal_n"] / (2.0 * v["supports_per_line"]), 2), "windward_line_tension_n": round(windward, 2), "per_support_tension_n": round(windward / v["supports_per_line"], 2),
-                "inputs": {k: v[k] for k in ("gamma_g", "gamma_w", "friction")}})
+                "inputs": dict(v)})

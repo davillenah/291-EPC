@@ -37,7 +37,8 @@ def en_velocity_pressure(basic_speed_ms: float, height_m: float, terrain: str, *
     iv = ref["turbulence_kI"] / (c0 * ln_z)
     qp = (1.0 + ref["peak_factor_k"] * iv) * 0.5 * rho * vm * vm
     return tag({"method": "en1991-1-4", "terrain": terrain, "height_m": z, "effective_height_m": zeff, "kr": round(kr, 5), "cr": round(cr, 5), "vm_ms": round(vm, 4), "iv": round(iv, 5),
-                "qp_pa": round(qp, 3), "qb_pa": round(0.5 * rho * (vb * cdir * cseason) ** 2, 3), "air_density_kg_m3": rho})
+                "qp_pa": round(qp, 3), "qb_pa": round(0.5 * rho * (vb * cdir * cseason) ** 2, 3), "air_density_kg_m3": rho,
+                "basic_speed_ms": vb, "z0_m": cat["z0_m"], "orography_c0": c0, "directional_factor": cdir, "season_factor": cseason, "peak_factor_k": ref["peak_factor_k"]})
 
 
 def asce_velocity_pressure(basic_speed_ms: float, height_m: float, exposure: str, *, kzt: float = 1.0, ke: float = 1.0, kd: Optional[float] = None) -> Dict[str, Any]:
@@ -50,7 +51,8 @@ def asce_velocity_pressure(basic_speed_ms: float, height_m: float, exposure: str
     zeff = max(z, ref["z_floor_m"])
     kz = 2.01 * (zeff / exp["zg_m"]) ** (2.0 / exp["alpha"])
     q = ref["velocity_pressure_coefficient_si"] * kz * kzt * kd * ke * v * v
-    return tag({"method": "asce7", "exposure": exposure, "height_m": z, "effective_height_m": zeff, "kz": round(kz, 5), "kzt": kzt, "kd": kd, "ke": ke, "q_pa": round(q, 3)})
+    return tag({"method": "asce7", "exposure": exposure, "height_m": z, "effective_height_m": zeff, "kz": round(kz, 5), "kzt": kzt, "kd": kd, "ke": ke, "q_pa": round(q, 3),
+                "basic_speed_ms": v, "zg_m": exp["zg_m"], "alpha": exp["alpha"], "q_coefficient": ref["velocity_pressure_coefficient_si"]})
 
 
 def table_geometry(lowest_edge_height_m: float, depth_m: float, length_m: float, tilt_deg: float) -> Dict[str, float]:

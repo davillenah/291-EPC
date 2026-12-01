@@ -37,5 +37,31 @@ class Sensitivity(unittest.TestCase):
                 S.force_sensitivity(1000.0, self.GEOMETRY, cps)
 
 
+class Trace(unittest.TestCase):
+    """The answers carry the numbers a memorandum needs to show the substitution: it can be redone from what is returned."""
+
+    def test_the_asce_pressure_can_be_redone_from_the_answer(self):
+        r = S.asce_velocity_pressure(45.0, 7.2, "C")
+        kz = 2.01 * (r["effective_height_m"] / r["zg_m"]) ** (2.0 / r["alpha"])
+        self.assertAlmostEqual(kz, r["kz"], places=4)
+        self.assertAlmostEqual(r["q_coefficient"] * r["kz"] * r["kzt"] * r["kd"] * r["ke"] * r["basic_speed_ms"] ** 2, r["q_pa"], delta=0.01)
+        self.assertEqual(r["q_pa"], 985.54)                                               # the benchmark of the reference project
+
+    def test_the_en_pressure_can_be_redone_from_the_answer(self):
+        import math
+        r = S.en_velocity_pressure(30.0, 6.0, "II")
+        vm = r["kr"] * math.log(r["effective_height_m"] / r["z0_m"]) * r["orography_c0"] * r["directional_factor"] * r["season_factor"] * r["basic_speed_ms"]
+        self.assertAlmostEqual(vm, r["vm_ms"], places=3)
+        self.assertAlmostEqual((1.0 + r["peak_factor_k"] * r["iv"]) * 0.5 * r["air_density_kg_m3"] * r["vm_ms"] ** 2, r["qp_pa"], delta=0.02)
+
+    def test_the_stability_returns_every_input_it_used(self):
+        r = S.stability(19530.9, 78280.49, 135585.79, wind_height_m=6.3258, base_width_m=1.0, weight_lever_m=0.5, uplift_lever_m=0.5, friction=0.3, gamma_g=0.9, gamma_w=1.5, supports_per_line=28)
+        i = r["inputs"]
+        for key in ("weight_n", "horizontal_n", "uplift_n", "wind_height_m", "base_width_m", "weight_lever_m", "uplift_lever_m", "friction", "gamma_g", "gamma_w", "supports_per_line"):
+            self.assertIn(key, i, key)
+        m_over = i["gamma_w"] * (i["horizontal_n"] * i["wind_height_m"] + i["uplift_n"] * i["uplift_lever_m"])
+        self.assertEqual(round(m_over, 2), r["checks"]["overturning"]["demand_nm"])
+
+
 if __name__ == "__main__":
     unittest.main()
