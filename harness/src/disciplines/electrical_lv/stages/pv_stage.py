@@ -69,6 +69,16 @@ def layout_finding(n, run_id, slug, geometry):
             "evidence": [f"engine {FUNCTION} / {LAYOUT_FUNCTION}"], "status": "open"}
 
 
+def _check_optional_sections(section):
+    """The optional sections (`dc_cables`, `structure`, `lightning`) are checked before the stage uses them: a problem blocks the stage with its reasons."""
+    from disciplines.electrical_lv.stages import pv_dc_cables, pv_structure
+    problems = pv_dc_cables.check(section["dc_cables"]) if section.get("dc_cables") is not None else []
+    for key in pv_structure.KEYS:
+        problems += pv_structure.check(section[key], key) if section.get(key) is not None else []
+    if problems:
+        raise StageInputError(problems)
+
+
 def _section(context):
     section = (context.engine_inputs or {}).get("pv")
     if section is None:
@@ -80,14 +90,7 @@ def _section(context):
         raise StageInputError([f"unknown input(s) {', '.join(unknown)}"])
     if not isinstance(section.get("options", {}), dict):
         raise StageInputError(["`options` must be an object"])
-    from disciplines.electrical_lv.stages import pv_dc_cables, pv_structure
-    problems = pv_dc_cables.check(section["dc_cables"]) if section.get("dc_cables") is not None else []
-    if problems:
-        raise StageInputError(problems)
-    for key in pv_structure.KEYS:
-        problems = pv_structure.check(section[key], key) if section.get(key) is not None else []
-        if problems:
-            raise StageInputError(problems)
+    _check_optional_sections(section)
     return section
 
 
