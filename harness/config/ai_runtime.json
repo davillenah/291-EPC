@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "note": "Execution policy and runtime switches only (REC-02). Model, effort, tools and skills are NOT here: they come from harness/.claude/roster.json and roster.disciplines.json (ADR-0012). Research-derived values are recorded as `pending review` with a citation; no agent writes a number by hand.",
+  "multi_agent": false,
+  "autonomy_mode": "aggressive",
+  "research": {
+    "enabled": true,
+    "max_agents": 2,
+    "record_as": "pending review"
+  },
+  "blocked_workstream": "select_another_executable_task",
+  "disciplines": {
+    "parallel": false,
+    "isolation": "per_discipline_backlog_view"
+  }
+}
