@@ -1706,6 +1706,16 @@
    "class": "PG",
    "chain": "DISC",
    "note": "One state vocabulary and one count for norm values (pending, approved) used by gate, review list and D21."
+  },
+  "PVW-53": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Scenario oracle as a tested helper; state resolution rule."
+  },
+  "PVW-54": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Split structure.exists from structure.description."
   }
  },
  "waiting_states": {
