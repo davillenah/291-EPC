@@ -42,17 +42,24 @@ def _core_problem(v):
     return {"code": "pv_missing", "detail": ", ".join(absent)} if absent else None
 
 
-def problem(v, mode):
-    """The first problem of the wind and structure answers as {code, detail}, or None."""
+def _value_problem(v):
+    """The first answer that is not one of its options or is out of its range."""
     wrong = next((n for n, options in SELECTS.items() if n in v and v[n] not in options), None)
     if wrong:
         return {"code": "pv_range", "detail": wrong}
-    out = next(({"code": "pv_range", "detail": f"{n} {lo}..{hi}"} for n, (lo, hi) in RANGES.items() if n in v and not lo <= v[n] <= hi), None)
-    if out:
-        return out
-    if _given(v, FIELDS) and mode != "ground" and any(k in v for k in CORE + PILE):
+    return next(({"code": "pv_range", "detail": f"{n} {lo}..{hi}"} for n, (lo, hi) in RANGES.items() if n in v and not lo <= v[n] <= hi), None)
+
+
+def _mode_problem(v, mode):
+    """The structure answers are for a ground plant: the table height comes from the ground layout."""
+    if mode != "ground" and any(k in v for k in CORE + PILE):
         return {"code": "pv_range", "detail": "wind and structure answers are for a ground plant (the table height comes from the ground layout)"}
-    return _core_problem(v) or _group_problem(v, PILE)
+    return None
+
+
+def problem(v, mode):
+    """The first problem of the wind and structure answers as {code, detail}, or None."""
+    return _value_problem(v) or _mode_problem(v, mode) or _core_problem(v) or _group_problem(v, PILE)
 
 
 def _pile(v):
