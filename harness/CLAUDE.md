@@ -10,7 +10,7 @@ The generation platform for automated electrical engineering (low voltage in Pha
 
 - **No git writes**, except the standing release authorizations below (feature release, and release without asking when the gate and CI pass). Otherwise only `status`, `diff`, `log`, `show`, `ls-files`, `check-ignore`, `rev-parse`. Never read, edit, move or delete `.git`.
 - **No deletes.** Superseded files are replaced through a reviewed change, not removed silently.
-- **`local/` is off limits** (read and write). Standards PDFs are never copied, versioned or deleted.
+- **`local/` is off limits** (read and write), and so is `.local/` with the same protection, unless the owner asks for a specific use in the current session (owner decision 2026-11-30: real project material never goes into the platform repository). Standards PDFs are never copied, versioned or deleted.
 - **Copyright material (owner rule, 2026-11-18):** whenever a `.pdf` or any other copyright-protected information is delivered (standards, data sheets, books, reports), extract only the data and build a `.json` that feeds the engines (the format each engine consumes: its `schema/*.schema.json` and `data/`). **Never store** the PDF or the protected content (text, tables, figures) anywhere persistent: not in the repo, not in `local/`, not in project files, not in memory. The `.json` is our own extracted data, not protected, and may be committed to `main` (through the normal release flow). Record the origin in the `.json` as a short citation only (title, edition, clause or page), values stay `pending review` until a person approves them.
 - **Norm values:** never approve, change or "fix" one. New values a task needs are recorded as `pending review` in the norm register, with their clause or "no clause". Only a person approves norm values or signs.
 - **Golden files** are never edited (D27). **D15** (raceway fill) and **D26** (rod formula) stay frozen.
@@ -67,6 +67,8 @@ Always, before closing a thread and before the owner is told it can be closed (a
 3. The working tree is clean, the local clone and the remote are identical, and `dev` and `main` are in sync (`dev` edit, `main` production).
 4. The generated files are fresh (`python harness/tools/build/regen_all.py` rewrites them all; `regen_all.py --check` is the pre-commit check) and the BACKLOG and CHANGELOG say what was done and what is left.
 5. The closing report states the gate and CI results and the commits of `dev` and `main`. If any step fails or cannot be done, the thread stays open and the report says why.
+
+- **Single source preserved (owner rule, 2026-11-29, ADR-0053):** where an authoritative artifact exists (backlog, PRD, ADR, roadmap, decision register) never create a parallel version; generate views and reports from it (`tools/build/backlog_views.py`). Research-derived values are marked `Research-Derived, Pending Verification` with references and never become authoritative by themselves.
 
 ## Language and i18n (owner rule, 2026-11-14)
 
