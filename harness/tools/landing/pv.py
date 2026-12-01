@@ -8,6 +8,8 @@ Module, inverter (`auto`), DC/AC ratio, time zone and the rest are advanced fiel
 import json
 from pathlib import Path
 
+import pv_structure_form as PSF
+
 DEFAULTS = json.loads(Path(__file__).with_name("pv_defaults.json").read_text(encoding="utf-8"))
 WEATHER_FILE = "weather/weather_pvgis.json"
 MODES = ("ground", "rooftop")
@@ -16,7 +18,7 @@ ROOF_TYPES = ("flat", "pitched")
 EXTRA_PLANES = (2, 3, 4)      # a pitched roof can have up to four planes: the first one is the `roof_*` fields, the others `roof2_*` to `roof4_*`
 PLANE_FIELDS = ("width_m", "slope_m", "tilt_deg", "azimuth_deg")
 NUMBERS = ("latitude_deg", "longitude_deg", "utc_offset_h", "target_kwp", "tilt_deg", "azimuth_deg", "dc_ac_ratio", "albedo", "design_t_min_c", "isc_max_input_a", "energy_price", "investment",
-           "aux_load_kw", "aux_phases", "aux_length_m", "feeder_phases", "feeder_length_m", "board_fp", "roof_width_m", "roof_slope_m", "roof_setback_m", "site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "module_gap_m", "table_gap_m", "road_width_m", "dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_max_drop_pct", "fuse_module_max_a") + tuple(f"roof{n}_{k}" for n in EXTRA_PLANES for k in PLANE_FIELDS)
+           "aux_load_kw", "aux_phases", "aux_length_m", "feeder_phases", "feeder_length_m", "board_fp", "roof_width_m", "roof_slope_m", "roof_setback_m", "site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "module_gap_m", "table_gap_m", "road_width_m", "dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_max_drop_pct", "fuse_module_max_a") + PSF.NUMBERS + tuple(f"roof{n}_{k}" for n in EXTRA_PLANES for k in PLANE_FIELDS)
 DC_INSTALLATIONS = ("free_in_air", "single_on_surface", "touching_on_surface")
 EARTHING_MATERIALS = ("copper", "aluminium", "steel")
 YES_NO = ("yes", "no")
@@ -24,7 +26,7 @@ DC_FIELDS = ("dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_installation",
 GROUND_ONLY = ("site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m")
 REQUIRED = ("mode", "latitude_deg", "longitude_deg")
 ADVANCED = ("model3d_format", "structure_id", "currency", "utc_offset_h", "module", "inverter", "isc_max_input_a", "aux_load_kw", "aux_phases", "aux_length_m", "feeder_phases", "feeder_length_m", "board_fp", "target_kwp", "tilt_deg", "azimuth_deg", "dc_ac_ratio", "albedo", "design_t_min_c",
-            "roof_setback_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m") + DC_FIELDS
+            "roof_setback_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m") + DC_FIELDS + PSF.FIELDS
 RANGES = {"dc_cable_length_m": (0.001, 1e5), "dc_cable_ambient_c": (-50, 90), "dc_cable_max_drop_pct": (0.001, 100), "fuse_module_max_a": (0.001, 1e4), "energy_price": (0, 1e9), "investment": (0, 1e15), "target_kwp": (0.001, 1e6), "tilt_deg": (0, 90), "azimuth_deg": (0, 360), "latitude_deg": (-90, 90), "longitude_deg": (-180, 180), "utc_offset_h": (-14, 14),
           **{f"roof{n}_{k}": r for n in EXTRA_PLANES for k, r in (("tilt_deg", (0, 90)), ("azimuth_deg", (0, 360)), ("width_m", (0.001, 1e4)), ("slope_m", (0.001, 1e4)))}}
 
@@ -54,6 +56,7 @@ def form():
         num("target_kwp", False), num("tilt_deg", False), num("azimuth_deg", False), num("dc_ac_ratio", False), num("albedo", False), num("design_t_min_c", False),
         num("roof_width_m", False), num("roof_slope_m", False), num("roof_setback_m", False),
         *[num(f"roof{n}_{k}", False) for n in EXTRA_PLANES for k in PLANE_FIELDS],
+        *[sel(n, list(options), False) for n, options in PSF.SELECTS.items()], *[num(n, False) for n in PSF.NUMBERS],
         num("dc_cable_length_m", False), num("dc_cable_ambient_c", False), sel("dc_cable_installation", list(DC_INSTALLATIONS), False), num("dc_cable_max_drop_pct", False),
         num("fuse_module_max_a", False), {"path": "pv.fuse_ratings_a", "kind": "text", "required": False}, sel("earthing_material", list(EARTHING_MATERIALS), False), sel("earthing_lightning", list(YES_NO), False),
         sel("om_plan", list(YES_NO), False),
@@ -168,7 +171,7 @@ def check(flat, building=False):
     out = next(({"code": "pv_range", "detail": f"{n} {lo}..{hi}"} for n, (lo, hi) in RANGES.items() if n in v and not lo <= v[n] <= hi), None)
     if v["mode"] not in MODES:
         out = {"code": "pv_range", "detail": "mode"}
-    return out or _site_problem(v) or _catalog_problem(v) or _dc_problem(v) or _missing(v, building)
+    return out or _site_problem(v) or _catalog_problem(v) or _dc_problem(v) or PSF.problem(v, v["mode"]) or _missing(v, building)
 
 
 def _ratings(v):
@@ -334,7 +337,10 @@ def section(flat):
     site = {"latitude_deg": v["latitude_deg"], "longitude_deg": v["longitude_deg"], "albedo": v.get("albedo", DEFAULTS["albedo"])}
     if "design_t_min_c" in v:
         site["design_t_min_c"] = v["design_t_min_c"]
-    return {**_plant(v, modules, inverters, site), **economics(v), **_dc_sections(v)}
+    out = {**_plant(v, modules, inverters, site), **economics(v), **_dc_sections(v), **PSF.structure(v)}
+    if "front_clearance_m" in v and "layout" in out:
+        out["layout"] = dict(out["layout"], front_clearance_m=v["front_clearance_m"])      # the lowest edge of the tables: the wind memorandum takes its table from the layout
+    return out
 
 
 def _plant(v, modules, inverters, site):
