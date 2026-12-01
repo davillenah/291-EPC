@@ -1,0 +1,8 @@
+{
+ "board_name": "TG-1",
+ "allowance_pct": 5,
+ "circuits": [
+  {"tag": "C1", "phases": 1, "s_mm2": 2.5, "neutral_mm2": 2.5, "pe_mm2": 2.5, "length_m": 18.0, "material": "cu", "insulation": "pvc", "device_kind": "mcb", "in_a": 16, "poles": 2, "breaking_capacity_ka": 6},
+  {"tag": "C2", "phases": 3, "s_mm2": 6, "neutral_mm2": 6, "pe_mm2": 6, "length_m": 32.0, "material": "cu", "insulation": "pvc", "device_kind": "mcb", "in_a": 32, "poles": 4, "breaking_capacity_ka": 6}
+ ]
+}
