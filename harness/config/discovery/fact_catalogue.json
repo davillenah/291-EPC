@@ -2782,6 +2782,98 @@
    },
    "interface": true,
    "custodian": "per asset"
+  },
+  {
+   "key": "pv.weather_dataset_source",
+   "kind": "choice",
+   "owner_discipline": "pv",
+   "supplier": "research",
+   "min_status": "given",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Weather dataset source",
+    "es": "Fuente del conjunto de datos meteorológicos"
+   },
+   "question": {
+    "en": "Engineering obtains this (not asked of the owner): weather dataset source (default PVGIS).",
+    "es": "La ingeniería lo obtiene (no se pregunta al dueño): fuente del conjunto de datos meteorológicos (por defecto PVGIS)."
+   },
+   "review": {
+    "status": "approved",
+    "basis": "Owner approval in session 2026-12-01 (workflow stage S08A); values are recorded as pending review per project",
+    "source": "docs/PV_ENGINEERING_WORKFLOW.md S08A; BACKLOG PVW-64"
+   }
+  },
+  {
+   "key": "pv.weather_dataset_version",
+   "kind": "text",
+   "owner_discipline": "pv",
+   "supplier": "research",
+   "min_status": "given",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Weather dataset version",
+    "es": "Versión del conjunto de datos meteorológicos"
+   },
+   "question": {
+    "en": "Engineering obtains this (not asked of the owner): weather dataset version and years used.",
+    "es": "La ingeniería lo obtiene (no se pregunta al dueño): versión del conjunto de datos meteorológicos y años usados."
+   },
+   "review": {
+    "status": "approved",
+    "basis": "Owner approval in session 2026-12-01 (workflow stage S08A); values are recorded as pending review per project",
+    "source": "docs/PV_ENGINEERING_WORKFLOW.md S08A; BACKLOG PVW-64"
+   }
+  },
+  {
+   "key": "pv.weather_dataset_coordinates",
+   "kind": "text",
+   "owner_discipline": "pv",
+   "supplier": "research",
+   "min_status": "given",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Weather dataset coordinates",
+    "es": "Coordenadas del conjunto de datos meteorológicos"
+   },
+   "question": {
+    "en": "Engineering obtains this (not asked of the owner): latitude and longitude of the weather request.",
+    "es": "La ingeniería lo obtiene (no se pregunta al dueño): latitud y longitud de la consulta meteorológica."
+   },
+   "review": {
+    "status": "approved",
+    "basis": "Owner approval in session 2026-12-01 (workflow stage S08A); values are recorded as pending review per project",
+    "source": "docs/PV_ENGINEERING_WORKFLOW.md S08A; BACKLOG PVW-64"
+   }
+  },
+  {
+   "key": "pv.weather_dataset_date",
+   "kind": "text",
+   "owner_discipline": "pv",
+   "supplier": "research",
+   "min_status": "given",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Weather dataset request date",
+    "es": "Fecha de consulta del conjunto de datos meteorológicos"
+   },
+   "question": {
+    "en": "Engineering obtains this (not asked of the owner): date of the weather request.",
+    "es": "La ingeniería lo obtiene (no se pregunta al dueño): fecha de la consulta meteorológica."
+   },
+   "review": {
+    "status": "approved",
+    "basis": "Owner approval in session 2026-12-01 (workflow stage S08A); values are recorded as pending review per project",
+    "source": "docs/PV_ENGINEERING_WORKFLOW.md S08A; BACKLOG PVW-64"
+   }
   }
  ]
 }
