@@ -21,6 +21,7 @@ REPO = HERE.parents[2]
 
 # Engines whose behaviour is already pinned by their own golden files (do not repeat them here).
 ALREADY_PINNED = {
+    "epc_structures": "harness/src/engines/calculation/structures/tests",           # hand-checked structural checks asserted in the engine's own tests
     "epc_drawing": "harness/src/engines/cad/drawing/tests/golden",
     "epc_documents": "harness/src/engines/quality/documents/tests/golden",
     "epc_aea90364": "harness/src/engines/calculation/aea90364/tests/golden",

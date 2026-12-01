@@ -42,6 +42,7 @@ Cómo leerlo: **Usa** = de qué depende la unidad; **Lo usan** = quién se rompe
 | `short_circuit` | `aea90364`, `calc_common`, `feeder_sizing` | `aea90364`, `design_basis`, `transformer_sizing` | `aea90364`, `arch`, `boq`, `calc_check`, `calc_common`, `design_basis`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `lighting`, `load_balance`, `mld`, `plan`, `report`, `rfq`, `selectivity`, `sld`, `symbols`, `titleblock`, `transformer_sizing`, `voltage_drop` |
 | `sld` | `draw` | `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `symbols`, `titleblock` |
 | `standards` | — | — | — |
+| `structures` | — | — | — |
 | `symbols` | `draw` | `draw`, `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `sld`, `titleblock` |
 | `terminal_blocks` | — | — | — |
 | `titleblock` | `draw` | `draw`, `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `sld`, `symbols` |
@@ -94,6 +95,7 @@ Lo declarado en `pyproject.toml` frente a lo que el código importa de verdad.
 | `short_circuit` | — | `epc-calc-common`, `epc-feeder-sizing` | — |
 | `sld` | — | `epc-draw` | — |
 | `standards` | `engines`, `jsonschema`, `pypdf`, `pypdfium2` | `jsonschema`, `pillow`, `pypdf`, `pypdfium2` | `engines` |
+| `structures` | — | — | — |
 | `symbols` | — | `epc-draw` | — |
 | `terminal_blocks` | — | — | — |
 | `titleblock` | — | `epc-draw` | — |

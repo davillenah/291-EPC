@@ -4,9 +4,9 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 
 ## Resumen
 
-- Registros a mano: **302** en 33 archivos.
+- Registros a mano: **317** en 34 archivos.
 - Reglas indexadas automáticamente: **200**.
-- Sin cláusula: **202**.
+- Sin cláusula: **217**.
 - Conflictos o duplicados señalados: **21**.
 
 ### Registros a mano por motor, procedencia y estado
@@ -19,7 +19,7 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 | src | norm | pending | 133 |
 | src | physics | pending | 14 |
 | src | teaching | pending | 6 |
-| src | typical | pending | 66 |
+| src | typical | pending | 81 |
 
 ### Reglas indexadas por motor
 
@@ -545,6 +545,28 @@ Archivo: `harness/src/engines/calculation/receptacles/src/epc_receptacles/norm_r
 | `receptacles.params.corner_clearance_m` | - | - | - | `params.json#/corner_clearance_m` | m | design-default | low | pending | algorithm setting, no clause |
 | `receptacles.params.default_mount_height_m` | - | - | - | `params.json#/default_mount_height_m` | m | design-default | low | pending | 0.3 m vs 771 min 0.15 and 770 band 0.2-0.3; criterion socket_height_m default 0.3 (aea90364 design-criteria): duplicated value |
 
+## structures / structures
+
+Archivo: `harness/src/engines/calculation/structures/src/epc_structures/norm_register/structures.json` (15 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `structures.wind.en.terrain_categories` | - | - | - | `structures_reference.json#/wind_en1991_1_4/terrain_categories` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.kr_factor` | - | - | - | `structures_reference.json#/wind_en1991_1_4/kr_factor` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.z0_ii` | - | - | - | `structures_reference.json#/wind_en1991_1_4/z0_ii_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.air_density` | - | - | - | `structures_reference.json#/wind_en1991_1_4/air_density_kg_m3` | kg/m3 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.peak_factor` | - | - | - | `structures_reference.json#/wind_en1991_1_4/peak_factor_k` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.orography_turbulence_factors` | - | - | - | `structures_reference.json#/wind_en1991_1_4/orography_c0` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.asce.exposures` | - | - | - | `structures_reference.json#/wind_asce7/exposures` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.asce.velocity_pressure_coefficient` | - | - | - | `structures_reference.json#/wind_asce7/velocity_pressure_coefficient_si` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.asce.kd` | - | - | - | `structures_reference.json#/wind_asce7/kd_default` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.thermal.aluminium` | - | - | - | `structures_reference.json#/thermal_expansion_per_k/aluminium/value` | 1/K | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.thermal.carbon_steel` | - | - | - | `structures_reference.json#/thermal_expansion_per_k/carbon_steel/value` | 1/K | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.thermal.stainless_304` | - | - | - | `structures_reference.json#/thermal_expansion_per_k/stainless_304/value` | 1/K | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.thermal.stainless_316` | - | - | - | `structures_reference.json#/thermal_expansion_per_k/stainless_316/value` | 1/K | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.stability.partial_factors` | - | - | - | `structures_reference.json#/stability/partial_factor_wind` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.stability.friction` | - | - | - | `structures_reference.json#/stability/friction_concrete_soil_unknown` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+
 ## terminal_blocks / params
 
 Archivo: `harness/src/engines/quality/terminal_blocks/src/epc_terminal_blocks/norm_register/params.json` (1 registros)
@@ -759,6 +781,21 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `receptacles.data.uses.workshop` (-; hand)
 - `receptacles.params.corner_clearance_m` (-; hand)
 - `receptacles.params.default_mount_height_m` (-; hand)
+- `structures.stability.friction` (-; hand)
+- `structures.stability.partial_factors` (-; hand)
+- `structures.thermal.aluminium` (-; hand)
+- `structures.thermal.carbon_steel` (-; hand)
+- `structures.thermal.stainless_304` (-; hand)
+- `structures.thermal.stainless_316` (-; hand)
+- `structures.wind.asce.exposures` (-; hand)
+- `structures.wind.asce.kd` (-; hand)
+- `structures.wind.asce.velocity_pressure_coefficient` (-; hand)
+- `structures.wind.en.air_density` (-; hand)
+- `structures.wind.en.kr_factor` (-; hand)
+- `structures.wind.en.orography_turbulence_factors` (-; hand)
+- `structures.wind.en.peak_factor` (-; hand)
+- `structures.wind.en.terrain_categories` (-; hand)
+- `structures.wind.en.z0_ii` (-; hand)
 - `terminal_blocks.params.terminal_sizes` (-; hand)
 - `titleblock.code.t25` (IRAM 4503; hand)
 - `titleblock.layout.default_block` (IRAM 4508; hand)

@@ -1,0 +1,100 @@
+{
+ "schema_version": "1.0",
+ "engine": "structures",
+ "topic": "structures_reference",
+ "status": "pending review",
+ "label": "Research-Derived, Pending Verification",
+ "_note": {
+  "en": "Constants for the wind, stability, foundation and thermal calculations of exposed structures, from two research passes on 2026-11-30 (see docs/governance/RESEARCH_PV_WIND_STRUCTURE.md). No primary standard was read: `basis` of each entry says what it rests on (secondary page, search snippet, or the author's memory of a textbook value). Nothing here is authoritative; a person verifies every entry. Values the research could NOT obtain are not recorded: they are in `not_obtained` and the calculations take them as inputs.",
+  "es": "Constantes para los calculos de viento, estabilidad, fundaciones y dilatacion termica de estructuras expuestas, de dos pasadas de investigacion el 2026-11-30 (ver docs/governance/RESEARCH_PV_WIND_STRUCTURE.md). No se leyo ninguna norma primaria: el `basis` de cada entrada dice en que se apoya (pagina secundaria, fragmento de busqueda o la memoria del autor de un valor de texto). Nada es autoritativo; una persona verifica cada entrada. Los valores que la investigacion NO obtuvo no se registran: estan en `not_obtained` y los calculos los reciben como datos."
+ },
+ "wind_en1991_1_4": {
+  "terrain_categories": {
+   "0": {"z0_m": 0.003, "zmin_m": 1.0},
+   "I": {"z0_m": 0.01, "zmin_m": 1.0},
+   "II": {"z0_m": 0.05, "zmin_m": 2.0},
+   "III": {"z0_m": 0.3, "zmin_m": 5.0},
+   "IV": {"z0_m": 1.0, "zmin_m": 10.0}
+  },
+  "terrain_basis": "zmin: search snippet of a slideshow on EN 1991-1-4 Table 4.1 (hard to read); z0: the author's memory of the Eurocode table, not verified here",
+  "z0_ii_m": 0.05,
+  "z0_ii_basis": "search snippet of the SkyCiv EN 1991-1-4 note; consistent with the table above",
+  "kr_exponent": 0.07,
+  "kr_factor": 0.19,
+  "kr_basis": "kr = 0.19 (z0 / z0,II)^0.07: search snippet of the SkyCiv EN 1991-1-4 note, not read in full",
+  "zmax_m": 200.0,
+  "zmax_basis": "search snippet of the SkyCiv note",
+  "orography_c0": 1.0,
+  "turbulence_kI": 1.0,
+  "directional_factor": 1.0,
+  "season_factor": 1.0,
+  "air_density_kg_m3": 1.25,
+  "peak_factor_k": 7.0,
+  "other_basis": "c0 = 1, kI = 1, cdir = cseason = 1, rho = 1.25 kg/m3 and the factor 7 of qp = (1 + 7 Iv) 0.5 rho vm^2: the author's memory of the recommended values; the research could not read clause 4.5 or the national annex"
+ },
+ "wind_asce7": {
+  "exposures": {
+   "B": {"alpha": 7.0, "zg_m": 365.76},
+   "C": {"alpha": 9.5, "zg_m": 274.32},
+   "D": {"alpha": 11.5, "zg_m": 213.36}
+  },
+  "exposures_basis": "search snippet of SkyCiv ASCE 7 pages attributing the values to ASCE 7-16 Table 26.11-1 (zg converted from 1200, 900 and 700 ft); not read in the primary text",
+  "z_floor_m": 4.572,
+  "z_floor_basis": "the author's memory: Kz is evaluated with z not below 15 ft (4.572 m); not verified here",
+  "velocity_pressure_coefficient_si": 0.613,
+  "velocity_pressure_basis": "q = 0.613 Kz Kzt Kd Ke V^2 in N/m2 with V in m/s: stated in search snippets; the 0.00256 form (psf, mph) is the same equation",
+  "kd_default": 0.85,
+  "kd_basis": "the author's memory of the wind directionality factor for buildings; not verified here"
+ },
+ "thermal_expansion_per_k": {
+  "aluminium": {"value": 23e-6, "basis": "Engineering Toolbox page (secondary); AmesWeb gives 22.9 to 23.6e-6 for 6061 and 2024"},
+  "carbon_steel": {"value": 12e-6, "basis": "Engineering Toolbox page (secondary): 10.8 to 12.5e-6; 12e-6 is a mid value chosen here"},
+  "stainless_304": {"value": 17.3e-6, "basis": "Engineering Toolbox page (secondary)"},
+  "stainless_316": {"value": 16.0e-6, "basis": "Engineering Toolbox page (secondary)"}
+ },
+ "stability": {
+  "partial_factor_permanent_favourable": 0.9,
+  "partial_factor_wind": 1.5,
+  "basis": "the author's memory of the EN 1990 and EN 1997 combination for stability (0.9 G favourable, 1.5 Q unfavourable); the research could not read them. Use an owner value (the functions take them as inputs)",
+  "friction_concrete_soil_unknown": 0.3,
+  "friction_basis": "a UK guidance page for ballasted roofs suggests 0.3 where the surface is unknown, with a partial factor of 1.35 (secondary); not authoritative"
+ },
+ "foundations": {
+  "bearing_pile_note": "pull-out of a vertical pile: Q = pi d L f_s + self weight (standard statics; f_s by soil was not obtained)",
+  "broms_short_cohesionless": "Hu = 0.5 gamma d L^3 Kp / (e + L), Kp = tan^2(45 + phi/2): the author's memory of Broms (1964) for a short free-head pile in cohesionless soil; search snippets only classify short and long piles"
+ },
+ "lightning": {
+  "levels": {
+   "I": {"rolling_sphere_m": 20.0, "min_peak_current_ka": 3.0, "interception_efficiency": 0.98},
+   "II": {"rolling_sphere_m": 30.0, "min_peak_current_ka": 5.0, "interception_efficiency": 0.95},
+   "III": {"rolling_sphere_m": 45.0, "min_peak_current_ka": 10.0, "interception_efficiency": 0.90},
+   "IV": {"rolling_sphere_m": 60.0, "min_peak_current_ka": 16.0, "interception_efficiency": 0.80}
+  },
+  "levels_basis": "search snippets (a Furuno manual and blogs reproducing IEC 62305-1); the IEC table was not read",
+  "ng_coefficient": 0.04,
+  "ng_exponent": 1.25,
+  "ng_basis": "N_g = 0.04 Td^1.25 (flashes per km2 per year, Td thunderstorm days): the author's memory; not obtained from a source; the 2024 edition may differ",
+  "location_factor_cd": {"surrounded_by_higher": 0.25, "surrounded_by_same_height": 0.5, "isolated": 1.0, "isolated_on_hilltop": 2.0},
+  "cd_basis": "the author's memory of IEC 62305-2 Table A.1; not obtained from a source",
+  "tolerable_risk_life": 1e-5,
+  "tolerable_risk_basis": "the author's memory of IEC 62305-2 (loss of human life); not obtained from a source"
+ },
+ "touch_step": {
+  "body_resistance_ohm": 1000.0,
+  "body_resistance_basis": "ELEK page on IEEE Std 80 (secondary)",
+  "body_current_coefficient": {"50": 0.116, "70": 0.157},
+  "body_current_basis": "I_B = k / sqrt(t_s), k = 0.116 (50 kg) or 0.157 (70 kg), valid 0.03 s to 3 s: IEEE slides and an ELEK page (secondary, Dalziel basis)",
+  "touch_factor": 1.5,
+  "step_factor": 6.0,
+  "factors_basis": "E_touch = (1000 + 1.5 Cs rho_s) k / sqrt(t_s) and E_step = (1000 + 6 Cs rho_s) k / sqrt(t_s): paper and blog snippets of IEEE Std 80; Cs is an input because its exact expression was not obtained"
+ },
+ "not_obtained": {
+  "net_pressure_coefficients": {"en": "Net pressure coefficients of an open monopitch PV table by tilt, zone and blockage (EN 1991-1-4 Table 7.6, ASCE 7-22 ground-mounted arrays, wind-tunnel studies): not obtained; they are inputs.", "es": "Coeficientes de presion neta de una mesa FV abierta de un agua por inclinacion, zona y obstruccion (EN 1991-1-4 Tabla 7.6, ASCE 7-22, ensayos en tunel): no se obtuvieron; son datos."},
+  "basic_wind_speed": {"en": "Basic wind speed and return period of the site (CIRSOC 102 map, EN national annex, ASCE map): not obtained; an input.", "es": "Velocidad basica del viento y periodo de retorno del sitio (mapa CIRSOC 102, anexo nacional EN, mapa ASCE): no se obtuvo; es un dato."},
+  "array_factors": {"en": "Edge and pressure-equalization factors and row shielding: not obtained.", "es": "Factores de borde y de ecualizacion de presiones y apantallamiento entre filas: no se obtuvieron."},
+  "friction_and_safety_factors": {"en": "Authoritative friction coefficients and safety factors for ballast: not obtained.", "es": "Coeficientes de friccion y factores de seguridad autoritativos para el lastre: no se obtuvieron."},
+  "skin_friction_by_soil": {"en": "Skin friction ranges by soil and the closed forms of Broms for cohesive soils and long piles: not obtained.", "es": "Rangos de friccion lateral por suelo y las formas cerradas de Broms para suelos cohesivos y pilotes largos: no se obtuvieron."},
+  "lightning_tables": {"en": "IEC 62305-2 location factors, tolerable risks and the 62305-3 earth electrode lengths: not obtained from a source (values above are the author's memory).", "es": "Factores de ubicacion y riesgos tolerables de IEC 62305-2 y largos de electrodo de IEC 62305-3: no se obtuvieron de una fuente (los valores de arriba son de memoria del autor)."},
+  "cs_surface_layer": {"en": "The surface-layer derating factor Cs of IEEE Std 80: its expression was not obtained; an input.", "es": "El factor de reduccion de capa superficial Cs de IEEE Std 80: no se obtuvo su expresion; es un dato."}
+ }
+}

@@ -564,6 +564,7 @@ These engines do not yet validate their input against a schema at the entry poin
 - `epc_load_balance`
 - `epc_selectivity`
 - `epc_short_circuit`
+- `epc_structures`
 - `epc_transformer_sizing`
 - `epc_voltage_drop`
 - `epc_documents`
