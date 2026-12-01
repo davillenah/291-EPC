@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "project_code": "P-1",
+  "language": "en",
+  "client": {
+   "name": "Client"
+  },
+  "site": {
+   "address": "Street 1",
+   "country": "AR",
+   "installation_type": "office"
+  },
+  "supply": {
+   "source": "utility",
+   "voltage": {
+    "value": 400,
+    "unit": "V"
+   },
+   "earthing_system": "TT",
+   "short_circuit_level": {
+    "value": 10,
+    "unit": "kA",
+    "origin": "utility letter"
+   }
+  }
+ },
+ "assumptions": [
+  {
+   "text": "Ambient 40 C",
+   "reason": "typical"
+  }
+ ],
+ "norm_status": {
+  "AEA-1": "pending review"
+ }
+}

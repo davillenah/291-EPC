@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "discipline": "piping_plumbing",
+  "status": "planned",
+  "scope": "Process and utility piping, water supply, drainage.",
+  "lead_agent": "piping_plumbing_lead",
+  "backlog_view": "piping_plumbing",
+  "existing_engines": [],
+  "extension_points": {
+    "stages": "src/disciplines/piping_plumbing/stages/ (one module per pipeline stage, none yet)",
+    "engines": "src/engines/<kind>/ (called functions, ADR-0038); register them in existing_engines",
+    "rules": "src/disciplines/piping_plumbing/rules/ (rules as data with source and status)",
+    "norm_records": "config/normative/<country>/piping_plumbing/ (every value pending review)",
+    "templates": "config/pmo/templates and document catalog entries for this discipline",
+    "catalogs": "catalogs/manufacturers (data only, own nomenclature)",
+    "agents": "roster.disciplines.json (model and effort come from the roster only)",
+    "tests": "tests/disciplines/piping_plumbing/ (independent of every other discipline)"
+  },
+  "isolation": {
+    "imports_other_disciplines": false,
+    "owns_backlog": false,
+    "cross_discipline_coordination": "orchestrator"
+  },
+  "norm_records": {
+    "path": "config/normative/AR/piping_plumbing",
+    "status": "none yet"
+  },
+  "note": "Skeleton (REC-03). Pending work is in docs/BACKLOG.md; this discipline's derived view is docs/backlog_views/<backlog_view>.md. Research-derived content is recorded as pending review."
+}
