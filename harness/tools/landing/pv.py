@@ -19,16 +19,16 @@ ROOF_TYPES = ("flat", "pitched")
 EXTRA_PLANES = (2, 3, 4)      # a pitched roof can have up to four planes: the first one is the `roof_*` fields, the others `roof2_*` to `roof4_*`
 PLANE_FIELDS = ("width_m", "slope_m", "tilt_deg", "azimuth_deg")
 NUMBERS = ("latitude_deg", "longitude_deg", "utc_offset_h", "target_kwp", "tilt_deg", "azimuth_deg", "dc_ac_ratio", "albedo", "design_t_min_c", "isc_max_input_a", "energy_price", "investment",
-           "aux_load_kw", "aux_phases", "aux_length_m", "feeder_phases", "feeder_length_m", "board_fp", "roof_width_m", "roof_slope_m", "roof_setback_m", "site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "module_gap_m", "table_gap_m", "road_width_m", "dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_max_drop_pct", "fuse_module_max_a") + PSF.NUMBERS + PLF.NUMBERS + tuple(f"roof{n}_{k}" for n in EXTRA_PLANES for k in PLANE_FIELDS)
+           "aux_load_kw", "aux_phases", "aux_length_m", "feeder_phases", "feeder_length_m", "board_fp", "roof_width_m", "roof_slope_m", "roof_setback_m", "site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "module_gap_m", "table_gap_m", "road_width_m", "station_width_m", "station_depth_m", "pad_width_m", "pad_depth_m", "dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_max_drop_pct", "fuse_module_max_a") + PSF.NUMBERS + PLF.NUMBERS + tuple(f"roof{n}_{k}" for n in EXTRA_PLANES for k in PLANE_FIELDS)
 DC_INSTALLATIONS = ("free_in_air", "single_on_surface", "touching_on_surface")
 EARTHING_MATERIALS = ("copper", "aluminium", "steel")
 YES_NO = ("yes", "no")
 DC_FIELDS = ("dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_installation", "dc_cable_max_drop_pct", "fuse_module_max_a", "fuse_ratings_a", "earthing_material", "earthing_lightning", "om_plan")
-GROUND_ONLY = ("site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m")
+GROUND_ONLY = ("site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m", "station_width_m", "station_depth_m", "pad_width_m", "pad_depth_m")
 REQUIRED = ("mode", "latitude_deg", "longitude_deg")
 ADVANCED = ("model3d_format", "structure_id", "currency", "utc_offset_h", "module", "inverter", "isc_max_input_a", "aux_load_kw", "aux_phases", "aux_length_m", "feeder_phases", "feeder_length_m", "board_fp", "target_kwp", "tilt_deg", "azimuth_deg", "dc_ac_ratio", "albedo", "design_t_min_c",
-            "roof_setback_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m") + DC_FIELDS + PSF.FIELDS + PLF.FIELDS
-RANGES = {"dc_cable_length_m": (0.001, 1e5), "dc_cable_ambient_c": (-50, 90), "dc_cable_max_drop_pct": (0.001, 100), "fuse_module_max_a": (0.001, 1e4), "energy_price": (0, 1e9), "investment": (0, 1e15), "target_kwp": (0.001, 1e6), "tilt_deg": (0, 90), "azimuth_deg": (0, 360), "latitude_deg": (-90, 90), "longitude_deg": (-180, 180), "utc_offset_h": (-14, 14),
+            "roof_setback_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m", "station_width_m", "station_depth_m", "pad_width_m", "pad_depth_m") + DC_FIELDS + PSF.FIELDS + PLF.FIELDS
+RANGES = {"station_width_m": (0.1, 100), "station_depth_m": (0.1, 100), "pad_width_m": (0.1, 50), "pad_depth_m": (0.1, 50), "dc_cable_length_m": (0.001, 1e5), "dc_cable_ambient_c": (-50, 90), "dc_cable_max_drop_pct": (0.001, 100), "fuse_module_max_a": (0.001, 1e4), "energy_price": (0, 1e9), "investment": (0, 1e15), "target_kwp": (0.001, 1e6), "tilt_deg": (0, 90), "azimuth_deg": (0, 360), "latitude_deg": (-90, 90), "longitude_deg": (-180, 180), "utc_offset_h": (-14, 14),
           **{f"roof{n}_{k}": r for n in EXTRA_PLANES for k, r in (("tilt_deg", (0, 90)), ("azimuth_deg", (0, 360)), ("width_m", (0.001, 1e4)), ("slope_m", (0.001, 1e4)))}}
 
 
@@ -62,7 +62,7 @@ def form():
         num("dc_cable_length_m", False), num("dc_cable_ambient_c", False), sel("dc_cable_installation", list(DC_INSTALLATIONS), False), num("dc_cable_max_drop_pct", False),
         num("fuse_module_max_a", False), {"path": "pv.fuse_ratings_a", "kind": "text", "required": False}, sel("earthing_material", list(EARTHING_MATERIALS), False), sel("earthing_lightning", list(YES_NO), False),
         sel("om_plan", list(YES_NO), False),
-        num("site_width_m", False), num("site_length_m", False), num("setback_m", False), num("table_rows", False), num("table_modules_per_row", False),
+        num("site_width_m", False), num("site_length_m", False), num("setback_m", False), num("station_width_m", False), num("station_depth_m", False), num("pad_width_m", False), num("pad_depth_m", False), num("table_rows", False), num("table_modules_per_row", False),
         sel("table_orientation", list(ORIENTATIONS), False), num("module_gap_m", False), num("table_gap_m", False), num("road_width_m", False)]}
     for f in out["fields"]:
         if f["path"] in proposals():
@@ -162,9 +162,18 @@ def _missing(v, building):
     return {"code": "pv_missing", "detail": ", ".join(gap)} if gap else None
 
 
+def _layout_pair_problem(v):
+    """The station and the inverter pad are given with their width and depth together."""
+    for name in ("station", "pad"):
+        given = [k for k in (f"{name}_width_m", f"{name}_depth_m") if k in v]
+        if len(given) == 1:
+            return {"code": "pv_missing", "detail": ", ".join(k for k in (f"{name}_width_m", f"{name}_depth_m") if k not in v)}
+    return None
+
+
 def _engineering_problem(v):
     """The first problem of the answers of the engineering sections: the DC side, the wind and structure, the lightning."""
-    return _dc_problem(v) or PSF.problem(v, v["mode"]) or PLF.problem(v, v["mode"])
+    return _layout_pair_problem(v) or _dc_problem(v) or PSF.problem(v, v["mode"]) or PLF.problem(v, v["mode"])
 
 
 def check(flat, building=False):
@@ -316,7 +325,13 @@ def _layout(v, module):
     pick = lambda k: v.get(k, lay[k])      # noqa: E731
     return {"site": {"width_m": v["site_width_m"], "length_m": v["site_length_m"], "setback_m": pick("setback_m")}, "module_dimensions_mm": list(module["dimensions_mm"][:2]),
             "module_gap_m": pick("module_gap_m"), "table": {"rows": int(pick("table_rows")), "modules_per_row": int(pick("table_modules_per_row")), "orientation": v.get("table_orientation", lay["table_orientation"])},
-            "table_gap_m": pick("table_gap_m"), "road_width_m": pick("road_width_m"), "station": dict(lay["station"]), "inverter_pad": dict(lay["inverter_pad"])}
+            "table_gap_m": pick("table_gap_m"), "road_width_m": pick("road_width_m"), "station": _pair(v, "station", lay), "inverter_pad": _pair(v, "pad", lay, "inverter_pad")}
+
+
+def _pair(v, name, lay, key=None):
+    """A width and a depth of the layout: the answers when both were typed, the proposal of the form otherwise (they are asked together)."""
+    given = {"width_m": v[f"{name}_width_m"], "depth_m": v[f"{name}_depth_m"]} if f"{name}_width_m" in v else {}
+    return given or dict(lay[key or name])
 
 
 def _structure(v):
