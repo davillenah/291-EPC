@@ -1701,6 +1701,11 @@
    "class": "PG",
    "chain": "DISC",
    "note": "Two build tests fail at HEAD (review list count, spike stages 12 against 16)."
+  },
+  "PVW-52": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "One state vocabulary and one count for norm values (pending, approved) used by gate, review list and D21."
   }
  },
  "waiting_states": {
