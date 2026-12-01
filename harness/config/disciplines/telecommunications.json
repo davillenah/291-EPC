@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "discipline": "telecommunications",
+  "status": "planned",
+  "scope": "Structured cabling, networks, CCTV, access control.",
+  "lead_agent": "telecommunications_lead",
+  "backlog_view": "telecommunications",
+  "existing_engines": [],
+  "extension_points": {
+    "stages": "src/disciplines/telecommunications/stages/ (one module per pipeline stage, none yet)",
+    "engines": "src/engines/<kind>/ (called functions, ADR-0038); register them in existing_engines",
+    "rules": "src/disciplines/telecommunications/rules/ (rules as data with source and status)",
+    "norm_records": "config/normative/<country>/telecommunications/ (every value pending review)",
+    "templates": "config/pmo/templates and document catalog entries for this discipline",
+    "catalogs": "catalogs/manufacturers (data only, own nomenclature)",
+    "agents": "roster.disciplines.json (model and effort come from the roster only)",
+    "tests": "tests/disciplines/telecommunications/ (independent of every other discipline)"
+  },
+  "isolation": {
+    "imports_other_disciplines": false,
+    "owns_backlog": false,
+    "cross_discipline_coordination": "orchestrator"
+  },
+  "norm_records": {
+    "path": "config/normative/AR/telecommunications",
+    "status": "none yet"
+  },
+  "note": "Skeleton (REC-03). Pending work is in docs/BACKLOG.md; this discipline's derived view is docs/backlog_views/<backlog_view>.md. Research-derived content is recorded as pending review."
+}

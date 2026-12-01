@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "discipline": "fire_protection",
+  "status": "in development",
+  "scope": "Detection, alarm, suppression, evacuation. Detection and alarm first (FDA items); suppression is a later, separate workstream.",
+  "lead_agent": "fire_protection_lead",
+  "backlog_view": "fire_protection",
+  "existing_engines": [
+    "calculation/fire_detection"
+  ],
+  "extension_points": {
+    "stages": "src/disciplines/fire_protection/stages/ (one module per pipeline stage, none yet)",
+    "engines": "src/engines/<kind>/ (called functions, ADR-0038); register them in existing_engines",
+    "rules": "config/fire_protection/ (rules as data with source and status; the discipline folder holds only code and READMEs)",
+    "norm_records": "config/normative/<country>/fire_protection/ (every value pending review)",
+    "templates": "config/pmo/templates and document catalog entries for this discipline",
+    "catalogs": "catalogs/manufacturers (data only, own nomenclature)",
+    "agents": "roster.disciplines.json (model and effort come from the roster only)",
+    "tests": "tests/disciplines/fire_protection/ (independent of every other discipline)"
+  },
+  "isolation": {
+    "imports_other_disciplines": false,
+    "owns_backlog": false,
+    "cross_discipline_coordination": "orchestrator"
+  },
+  "norm_records": {
+    "path": "config/normative/AR/fire_protection",
+    "status": "none yet"
+  },
+  "note": "Skeleton (REC-03). Pending work is in docs/BACKLOG.md; this discipline's derived view is docs/backlog_views/<backlog_view>.md. Research-derived content is recorded as pending review. Procedure: docs/FIRE_DETECTION_ENGINEERING_PROCEDURE.md."
+}
