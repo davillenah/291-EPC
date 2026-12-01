@@ -178,7 +178,7 @@ Status: DONE 54, PARTIAL 53, MISSING 129, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature NAM**
-- `NAM-01` (line 1220) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
+- `NAM-01` (line 1226) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
 
 ## MISSING (129)
 
@@ -353,13 +353,13 @@ Status: DONE 54, PARTIAL 53, MISSING 129, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature AGT**
-- `AGT-02` (line 1095) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
+- `AGT-02` (line 1101) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
 
 **Feature PLG**
-- `PLG-04` (line 1162) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
+- `PLG-04` (line 1168) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
 
 **Feature INP**
-- `INP-01` (line 1222) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
+- `INP-01` (line 1228) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
 
 ## DEPRECATED (1)
 

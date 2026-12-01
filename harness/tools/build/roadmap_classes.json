@@ -1716,6 +1716,36 @@
    "class": "PG",
    "chain": "DISC",
    "note": "Split structure.exists from structure.description."
+  },
+  "PVW-55": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[fact] Obtainability class of every fact: `obtained_by` = owner_required (objectives, scope, acceptance, prior"
+  },
+  "PVW-56": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[rule] Operating mode of the PV system: fact `pv.operating_mode` (off-grid, grid-connected, hybrid); off-grid "
+  },
+  "PVW-57": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Project brief intake: a plain-language owner brief (a short numbered text) is a valid project sourc"
+  },
+  "PVW-58": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Intake reader gaps found on the reference project: a vector PDF drawing is read as text only (no pa"
+  },
+  "PVW-59": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Site visit pack generated from the open engineer-obtainable facts: a checklist of photographs, n"
+  },
+  "PVW-60": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Readiness roadmaps classify every blocker as owner required, engineer obtainable, engineer derived, "
   }
  },
  "waiting_states": {
