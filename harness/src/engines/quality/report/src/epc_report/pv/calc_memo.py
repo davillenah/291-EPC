@@ -62,6 +62,11 @@ def _shading(lang, result, specs):
     return shading_blocks(lang, result, specs)
 
 
+def _dc_cable(lang, result):
+    from epc_report.pv.dc_cable_section import dc_cable_blocks      # imported here: the section reads `_calc` of this module
+    return dc_cable_blocks(lang, result)
+
+
 def verifications(lang, arrays):
     """The rows of the summary table: one per array and calculation, with the verdict the sections reached."""
     rows = []
@@ -95,6 +100,7 @@ def pv_calc_memo(d, inputs, project, lang="en"):
     for a in result["arrays"]:
         blocks += _energy(lang, a)
     blocks += [{"type": "p", "text": tr(lang, "t_energy")}] + _shading(lang, result, specs)
+    blocks += _dc_cable(lang, result)
     blocks += [{"type": "h", "text": tr(lang, "h_pending")}, {"type": "p", "text": tr(lang, "pending_list")},
                {"type": "p", "text": tr(lang, "t_pending")}, {"type": "h", "text": tr(lang, "h_summary")},
                table([tr(lang, k) for k in ("col_calc", "col_mag", "col_val", "col_lim", "col_state")], verifications(lang, result["arrays"]))]

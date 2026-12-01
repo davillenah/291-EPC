@@ -4,9 +4,9 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 
 ## Resumen
 
-- Registros a mano: **322** en 35 archivos.
+- Registros a mano: **329** en 36 archivos.
 - Reglas indexadas automáticamente: **200**.
-- Sin cláusula: **222**.
+- Sin cláusula: **229**.
 - Conflictos o duplicados señalados: **21**.
 
 ### Registros a mano por motor, procedencia y estado
@@ -14,12 +14,12 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 | Motor | Procedencia | Estado | Registros |
 |---|---|---|---:|
 | src | convention | pending | 23 |
-| src | design-default | pending | 57 |
+| src | design-default | pending | 59 |
 | src | illustrative | pending | 3 |
 | src | norm | pending | 133 |
 | src | physics | pending | 14 |
 | src | teaching | pending | 6 |
-| src | typical | pending | 86 |
+| src | typical | pending | 91 |
 
 ### Reglas indexadas por motor
 
@@ -495,6 +495,20 @@ Archivo: `harness/src/engines/calculation/lightning/src/epc_lightning/norm_regis
 | `lightning.tolerable_risk` | - | - | - | `lightning_reference.json#/tolerable_risk/loss_of_human_life` | 1/year | typical | low | pending | no primary standard read; no clause confirmed |
 | `lightning.touch_step` | - | - | - | `lightning_reference.json#/touch_step/body_current_coefficient` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
 
+## pv / dc_cables
+
+Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/dc_cables.json` (7 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `pv.dc_cable.ampacity.free_in_air` | - | - | - | `dc_cable_reference.json#/ampacity_a_at_60c_ambient/free_in_air` | A | typical | medium | pending | no clause; a manufacturer value, not a standard value; only 4, 6 and 10 mm2 were found in a primary document |
+| `pv.dc_cable.ampacity.single_on_surface` | - | - | - | `dc_cable_reference.json#/ampacity_a_at_60c_ambient/single_cable_on_surface` | A | typical | medium | pending | no clause; a manufacturer value, not a standard value |
+| `pv.dc_cable.ampacity.touching_on_surface` | - | - | - | `dc_cable_reference.json#/ampacity_a_at_60c_ambient/two_loaded_cables_touching_on_surface` | A | typical | medium | pending | no clause; a manufacturer value, not a standard value |
+| `pv.dc_cable.ambient_factor` | - | - | - | `dc_cable_reference.json#/ambient_factor` | 1 | typical | medium | pending | no clause; a manufacturer value; differs from the table of a second maker by 0.01 to 0.04 |
+| `pv.dc_cable.max_conductor_temp` | - | - | - | `dc_cable_reference.json#/cable/max_conductor_temp_c` | C | typical | medium | pending | no clause; a manufacturer value |
+| `pv.dc_cable.design.max_drop_pct` | - | - | - | `dc_cable_reference.json#/design/max_drop_pct` | % | design-default | low | pending | no clause; a design default of the harness; sources differ: 1 %, 1.5 %, 2 %, 3 % |
+| `pv.dc_cable.design.conductor_temp_for_drop` | - | - | - | `dc_cable_reference.json#/design/conductor_temp_c_for_drop` | C | design-default | low | pending | no clause; a design default of the harness |
+
 ## pv / typical
 
 Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/typical.json` (18 registros)
@@ -771,6 +785,13 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `plan.typical.sizing.conduit_mm` (-; hand)
 - `plan.typical.sizing.tray_fill_max_pct` (-; hand)
 - `plan.typical.tray_catalogue` (-; hand)
+- `pv.dc_cable.ambient_factor` (-; hand)
+- `pv.dc_cable.ampacity.free_in_air` (-; hand)
+- `pv.dc_cable.ampacity.single_on_surface` (-; hand)
+- `pv.dc_cable.ampacity.touching_on_surface` (-; hand)
+- `pv.dc_cable.design.conductor_temp_for_drop` (-; hand)
+- `pv.dc_cable.design.max_drop_pct` (-; hand)
+- `pv.dc_cable.max_conductor_temp` (-; hand)
 - `pv.typical.faiman.u0` (-; hand)
 - `pv.typical.faiman.u1` (-; hand)
 - `pv.typical.iam_ashrae_b0` (-; hand)

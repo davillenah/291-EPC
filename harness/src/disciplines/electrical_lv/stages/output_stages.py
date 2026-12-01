@@ -193,7 +193,16 @@ def pv_equipment(context):
         out += [{"description": f"PV module, array {a['id']}", "unit": "un", "quantity": a["modules"], "source": [a["id"]]},
                 {"description": f"PV string of {st['n_series']} modules in series, array {a['id']}", "unit": "un", "quantity": st["strings"], "source": [a["id"]]},
                 {"description": f"PV inverter, array {a['id']}", "unit": "un", "quantity": a["inverters"], "source": [a["id"]]}]
+    out += pv_cable_equipment(pv)
     return out
+
+
+def pv_cable_equipment(pv):
+    """The DC string cable lines of the BOQ (PV-20, research-derived, pending verification): one line per array whose cable was sized by stage 3; the length is the engine's (`epc_pv.dc_cable_total_m`)."""
+    import epc_pv
+    strings = {a["id"]: a["strings"]["strings"] for a in pv.get("arrays") or []}
+    return [{"description": f"PV string cable {c['section_mm2']} mm2 copper, array {c['array']} (Research-Derived, Pending Verification)", "unit": "m",
+             "quantity": epc_pv.dc_cable_total_m(strings[c["array"]], c["length_m"]), "source": [c["array"]]} for c in pv.get("dc_cables") or [] if c.get("ok") and c["array"] in strings]
 
 
 def tray_equipment(context):

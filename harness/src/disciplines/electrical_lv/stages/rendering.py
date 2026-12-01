@@ -253,6 +253,11 @@ def _lightning_report(d, project):
     return {"title": "Lightning and earthing memorandum", "subtitle": project, "footer": f"Lightning and earthing memorandum - {project}", "page_label": PAGE_LABEL, "blocks": blocks}
 
 
+def _pv_cable_blocks(cables):
+    rows = [[c["array"], c["length_m"], c["ambient_c"], c["section_mm2"] if c["ok"] else "not sized", c["design_current_a"], c["ampacity_a"], c.get("drop_pct", "")] for c in cables]
+    return [{"type": "h", "text": "DC string cables"}, {"type": "p", "text": PV_DC_LABEL + "."}, _table(["array", "length_m", "ambient_c", "section_mm2", "design_a", "ampacity_a", "drop_pct"], rows)]
+
+
 OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "wind_memorandum": _wind_report, "lightning_memorandum": _lightning_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
 
 
