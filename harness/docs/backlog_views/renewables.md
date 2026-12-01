@@ -3,7 +3,7 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 12, PARTIAL 22, MISSING 113, BLOCKED 0, DEPRECATED 2
+Status: DONE 12, PARTIAL 24, MISSING 111, BLOCKED 0, DEPRECATED 2
 
 ## DONE (12)
 
@@ -29,12 +29,14 @@ Status: DONE 12, PARTIAL 22, MISSING 113, BLOCKED 0, DEPRECATED 2
 **Feature PV**
 - `PV-15` (line 1252) DC and AC cables and their voltage drops (done 2026-11-30 for the DC string cable, under the autonomous continuation policy: the approach was chosen and documented, not asked). engine_inputs.pv.dc_cab
 
-## PARTIAL (22)
+## PARTIAL (24)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature PVW**
 - `PVW-01` (line 1015) PVW-01 (Professional Grade) (2026-11-30, drafted) PV engineering workflow from client request to as-built: 39 stage cards with the eleven fields, 36 gates, the Discovery interaction (creates, requests
+- `PVW-105` (line 1137) PVW-105 (Critical Path) [platform] Stage 12 of the designed path stopped on the reference project with two files of one transmittal share a name (stages 1 to 11 ran): find the colliding names (two PV 
+- `PVW-110` (line 1142) PVW-110 (Critical Path) [platform] Transmittal naming: name each file by its full file name (stem and format) or group the formats of one drawing under one entry, so that .dxf, .sc and .step of one mo
 
 ### Epic: En espera / más adelante
 
@@ -63,7 +65,7 @@ Status: DONE 12, PARTIAL 22, MISSING 113, BLOCKED 0, DEPRECATED 2
 - `PVX-12` (line 1248) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
 - `PVX-13` (line 1249) Leftovers of the PV work, recorded when the thread closed (2026-11-21). (a) (split 2026-11-30: PV-15 cables, PV-16 protections, PV-18 generation as a load line) DC string cables and DC protections (st
 
-## MISSING (113)
+## MISSING (111)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -162,12 +164,10 @@ Status: DONE 12, PARTIAL 22, MISSING 113, BLOCKED 0, DEPRECATED 2
 - `PVW-102` (line 1134) PVW-102 (Professional Grade) [deliverable] Decision package: what the customer must decide, the options, the consequence of each and a recommendation (for example the storage size or the charger power
 - `PVW-103` (line 1135) PVW-103 (Professional Grade) [deliverable] Installer execution package: scope, sequence, details and acceptance tests the contractor executes, derived from the design; part of the documentation the ow
 - `PVW-104` (line 1136) PVW-104 (Professional Grade) [process] Readability acceptance: a checklist and review for every client document (audience, plain language, glossary, one language per file or full bilingual text, no in
-- `PVW-105` (line 1137) PVW-105 (Critical Path) [platform] Stage 12 of the designed path stopped on the reference project with two files of one transmittal share a name (stages 1 to 11 ran): find the colliding names (two PV 
 - `PVW-106` (line 1138) PVW-106 (Critical Path) [process] Re-verify every capability gap recorded between 2026-11-30 and 2026-12-01 (PVW-62 to PVW-97) against origin/dev and origin/main, not against the local clone; close th
 - `PVW-107` (line 1139) PVW-107 (Critical Path) [process] Synchronise the working branch with the remote before any audit or implementation: the local branch baseline/pre-discovery is 133 commits behind and 37 ahead of origi
 - `PVW-108` (line 1140) PVW-108 (Professional Grade) [platform] The guided form has no field for the objective of the project: the PV descriptive report says the client did not describe the need; add the objective, the opera
 - `PVW-109` (line 1141) PVW-109 (Critical Path) [deliverable] FreeCAD to a legacy role (owner, 2026-12-01; platform decision 2026-11-27: FreeCAD paused, SolidCraft strategic, MCP preferred). Where it is written: epc_draw.pv.
-- `PVW-110` (line 1142) PVW-110 (Critical Path) [platform] Transmittal naming: name each file by its full file name (stem and format) or group the formats of one drawing under one entry, so that .dxf, .sc and .step of one mo
 - `PVW-111` (line 1143) PVW-111 (Professional Grade) [deliverable] Own nomenclature of PV sheets: the files carry the board name (<board>_pv_layout_sheet.dxf) although the project is a PV plant, and no document code; apply t
 - `PVW-112` (line 1144) PVW-112 (Critical Path) [deliverable] Deliverables index in the transmittal and the package: for each file its plain-language title, what it shows, which calculation or run produced it, its stage and 
 
@@ -254,11 +254,11 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVW-99` [MISSING] [deliverable] Client-oriented documents: every document opens, before any equation or engine output,
 - `PVW-100` [MISSING] [platform] Calculation memory per result: selected value, inputs with source, length or other geomet
 - `PVW-101` [MISSING] [platform] Evidence chain navigable in both directions: conclusion, calculation, evidence, drawing, 
-- `PVW-105` [MISSING] [platform] Stage 12 of the designed path stopped on the reference project with `two files of one tra
+- `PVW-105` [PARTIAL] [platform] Stage 12 of the designed path stopped on the reference project with `two files of one tra
 - `PVW-106` [MISSING] [process] Re-verify every capability gap recorded between 2026-11-30 and 2026-12-01 (PVW-62 to PVW-9
 - `PVW-107` [MISSING] WAITING_FOR_OWNER [process] Synchronise the working branch with the remote before any audit or implementation: the loc
 - `PVW-109` [MISSING] [deliverable] FreeCAD to a legacy role (owner, 2026-12-01; platform decision 2026-11-27: FreeCAD pau
-- `PVW-110` [MISSING] [platform] Transmittal naming: name each file by its full file name (stem and format) or group the f
+- `PVW-110` [PARTIAL] [platform] Transmittal naming: name each file by its full file name (stem and format) or group the f
 - `PVW-112` [MISSING] [deliverable] Deliverables index in the transmittal and the package: for each file its plain-languag
 - `PV-12` [PARTIAL] WAITING_FOR_DATA Equipment data connected; ambiguous inverters (Symo, SG110CX, SH10RT, SolarEdge, Enphase, Victron) wait for a person; structure choice by site.
 - `PV-10` [PARTIAL] Umbrella of PV-14 to PV-28 (split 2026-11-30); its state follows the children.
