@@ -13,6 +13,8 @@ CORE = {"pv.wind_method": "asce7", "pv.wind_exposure": "C", "pv.wind_speed_ms": 
         "pv.struct_weight_lever_m": "0.5", "pv.struct_friction": "0.3", "pv.struct_gamma_g": "0.9", "pv.struct_gamma_w": "1.5", "pv.front_clearance_m": "6"}
 PILE = {"pv.pile_diameter_m": "0.2", "pv.pile_length_m": "2.5", "pv.pile_skin_friction_pa": "20000", "pv.pile_safety_factor": "2"}
 
+LATERAL = {"pv.lateral_diameter_m": "0.2", "pv.lateral_length_m": "2.5", "pv.lateral_unit_weight_n_m3": "18000", "pv.lateral_friction_angle_deg": "30", "pv.lateral_load_height_m": "6", "pv.lateral_safety_factor": "2"}
+
 
 def answers(*parts, **extra):
     out = dict(BASE)
@@ -63,6 +65,14 @@ class StructureFields(unittest.TestCase):
         self.assertEqual(pv.check(answers(CORE, {"pv.wind_cp_sensitivity": "0.5, x"}))["code"], "pv_number")
         self.assertEqual(pv.check(answers(CORE, {"pv.wind_cp_sensitivity": "0, 1"}))["code"], "pv_number")
         self.assertEqual(pv.check(answers({"pv.module_mass_kg": "38.3"}))["code"], "pv_missing")        # no wind and structure answers to hang it on
+
+    def test_the_laterally_loaded_pile_joins_the_foundation_and_is_asked_whole(self):
+        both = pv.section(answers(CORE, PILE, LATERAL))["structure"]["foundation"]
+        self.assertEqual(set(both), {"pile", "lateral"})
+        self.assertEqual(both["lateral"]["friction_angle_deg"], 30.0)
+        self.assertEqual(set(pv.section(answers(CORE, LATERAL))["structure"]["foundation"]), {"lateral"})
+        part = {k: v for k, v in LATERAL.items() if k != "pv.lateral_load_height_m"}
+        self.assertEqual(pv.check(answers(CORE, part))["code"], "pv_missing")
 
     def test_what_is_missing_is_asked_not_filled(self):
         for name in ("pv.wind_speed_ms", "pv.struct_friction", "pv.front_clearance_m", "pv.wind_exposure"):
