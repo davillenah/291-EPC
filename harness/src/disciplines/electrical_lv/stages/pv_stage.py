@@ -25,8 +25,9 @@ counterpart of the `lighting` section: the generation side cannot come from the 
   `economics`     `{"energy_price": <client price per kWh>, "currency": <text>, "investment": <optional client cost>}`: the saving is the yearly kWh of the engine times the client's price (all the energy is assumed
                     used on site, no export, no degradation, no price escalation); with an investment the simple payback is investment / saving. Every value is the client's own: none is recorded or invented here.
   without tilt or azimuth   the harness chooses them (`epc_pv.orient.optimal`: facing the equator, tilt searched on the weather year) and says so in one `note` finding.
-  `structure`     the wind memorandum of the structure (`epc_structures.wind_memorandum`, WND-05, research-derived, pending verification): `outputs["wind_memorandum"]`, one more engine call and findings; the wind speed,
-                    the net pressure coefficients, the supports and the soil are the client's; the table geometry is taken from the ground layout when not given. See `pv_structure.py`
+  `structure`, `lightning`   the wind memorandum (`epc_structures`) and the lightning and earthing memorandum (`epc_lightning`) of the structure (WND-05, WND-11, WND-12, research-derived, pending verification): `outputs["wind_memorandum"]`,
+                    `outputs["lightning_memorandum"]`, one more engine call each and findings; the wind speed, the net pressure coefficients, the supports, the soil and the risk data are the client's; the table geometry
+                    is taken from the ground layout when not given. See `pv_structure.py`
   with `layout`     the plant layout (`epc_pv.plan_layout`: tables, inverters, station, strings on each table) is added as `outputs["layout"]`, one more engine call, a `major` finding when the
                     tables do not fit the site, and stage 10 draws the layout, stringing and cabling plans and the single-line diagram of the plant from it (`pv_drawings.py`)
 
@@ -44,7 +45,7 @@ ENGINE = "calculation/pv"
 FUNCTION = "epc_pv.run"
 LAYOUT_FUNCTION = "epc_pv.plan_layout"
 # `problem`: one line of text the person gives (consumption, tariff, the need); the summary prints it, the stage does not read it.
-KEYS = ("document", "options", "layout", "weather_file", "roof", "flat_roof", "roof_dxf", "economics", "charts", "problem", "structure")
+KEYS = ("document", "options", "layout", "weather_file", "roof", "flat_roof", "roof_dxf", "economics", "charts", "problem", "structure", "lightning")
 NOT_PROVIDED = "pv inputs not provided"
 
 
@@ -593,7 +594,7 @@ class PvStage(Stage):
         return dict(result, layout=geometry), warnings + geometry["warnings"], calls + [EC.record_for(ENGINE, LAYOUT_FUNCTION)], findings
 
     def _with_structure(self, context, section, result, findings, calls):
-        """The wind memorandum of `structure` (WND-05, research-derived, pending verification); unchanged without it."""
+        """The wind memorandum of `structure` and the lightning memorandum of `lightning` (WND-05, WND-11, WND-12, research-derived, pending verification); unchanged without them."""
         from disciplines.electrical_lv.stages import pv_structure
         try:
             docs, extra, used = pv_structure.compute(section, result, context.pipeline_run_id, self.spec.slug, len(findings) + 1)

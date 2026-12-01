@@ -29,6 +29,7 @@ Cómo leerlo: **Usa** = de qué depende la unidad; **Lo usan** = quién se rompe
 | `grounding` | `aea90364`, `calc_common`, `feeder_sizing` | `aea90364`, `design_basis`, `selectivity` | `aea90364`, `arch`, `boq`, `calc_check`, `calc_common`, `design_basis`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `lighting`, `load_balance`, `mld`, `plan`, `report`, `rfq`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `transformer_sizing`, `voltage_drop` |
 | `hvac` | — | — | — |
 | `lighting` | `aea90364` | — | — |
+| `lightning` | `structures` | — | — |
 | `load_balance` | `aea90364`, `calc_common` | `aea90364`, `design_basis`, `selectivity` | `aea90364`, `arch`, `boq`, `calc_check`, `calc_common`, `design_basis`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `lighting`, `mld`, `plan`, `report`, `rfq`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `transformer_sizing`, `voltage_drop` |
 | `mld` | `draw` | `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `plan`, `report`, `rfq`, `sld`, `symbols`, `titleblock` |
 | `plan` | `draw` | `boq`, `draw` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `report`, `rfq`, `sld`, `symbols`, `titleblock` |
@@ -42,7 +43,7 @@ Cómo leerlo: **Usa** = de qué depende la unidad; **Lo usan** = quién se rompe
 | `short_circuit` | `aea90364`, `calc_common`, `feeder_sizing` | `aea90364`, `design_basis`, `transformer_sizing` | `aea90364`, `arch`, `boq`, `calc_check`, `calc_common`, `design_basis`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `lighting`, `load_balance`, `mld`, `plan`, `report`, `rfq`, `selectivity`, `sld`, `symbols`, `titleblock`, `transformer_sizing`, `voltage_drop` |
 | `sld` | `draw` | `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `symbols`, `titleblock` |
 | `standards` | — | — | — |
-| `structures` | — | — | — |
+| `structures` | — | `lightning` | `lightning` |
 | `symbols` | `draw` | `draw`, `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `sld`, `titleblock` |
 | `terminal_blocks` | — | — | — |
 | `titleblock` | `draw` | `draw`, `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `sld`, `symbols` |
@@ -82,6 +83,7 @@ Lo declarado en `pyproject.toml` frente a lo que el código importa de verdad.
 | `grounding` | — | `epc-calc-common`, `epc-feeder-sizing` | — |
 | `hvac` | — | — | — |
 | `lighting` | `engines` | — | `engines` |
+| `lightning` | — | — | — |
 | `load_balance` | — | `epc-calc-common` | — |
 | `mld` | — | `epc-draw` | — |
 | `plan` | — | `epc-draw` | — |

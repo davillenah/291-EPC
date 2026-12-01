@@ -4,9 +4,9 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 
 ## Resumen
 
-- Registros a mano: **317** en 34 archivos.
+- Registros a mano: **322** en 35 archivos.
 - Reglas indexadas automáticamente: **200**.
-- Sin cláusula: **217**.
+- Sin cláusula: **222**.
 - Conflictos o duplicados señalados: **21**.
 
 ### Registros a mano por motor, procedencia y estado
@@ -19,7 +19,7 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 | src | norm | pending | 133 |
 | src | physics | pending | 14 |
 | src | teaching | pending | 6 |
-| src | typical | pending | 81 |
+| src | typical | pending | 86 |
 
 ### Reglas indexadas por motor
 
@@ -483,6 +483,18 @@ Archivo: `harness/src/engines/calculation/lighting/src/epc_lighting/norm_registe
 | `lighting.params.point_grid` | - | - | - | `params.json#/point_grid` | m | design-default | low | pending | numerical setting; not a norm value |
 | `lighting.params.photometry_max_output_ratio` | - | - | - | `params.json#/photometry_max_output_ratio` | ratio | design-default | low | pending | tolerance setting, no source |
 
+## lightning / lightning
+
+Archivo: `harness/src/engines/calculation/lightning/src/epc_lightning/norm_register/lightning.json` (5 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `lightning.levels` | - | - | - | `lightning_reference.json#/levels` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `lightning.ground_flash_density` | - | - | - | `lightning_reference.json#/ground_flash_density/coefficient` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `lightning.location_factor_cd` | - | - | - | `lightning_reference.json#/location_factor_cd/values` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `lightning.tolerable_risk` | - | - | - | `lightning_reference.json#/tolerable_risk/loss_of_human_life` | 1/year | typical | low | pending | no primary standard read; no clause confirmed |
+| `lightning.touch_step` | - | - | - | `lightning_reference.json#/touch_step/body_current_coefficient` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+
 ## pv / typical
 
 Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/typical.json` (18 registros)
@@ -740,6 +752,11 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `lighting.params.point_grid` (-; hand)
 - `lighting.params.uniformity_limits` (-; hand)
 - `lighting.standard.d351-79.edition` (Decreto 351/79 (Ley 19587), Cap. 12, Anexo IV; hand)
+- `lightning.ground_flash_density` (-; hand)
+- `lightning.levels` (-; hand)
+- `lightning.location_factor_cd` (-; hand)
+- `lightning.tolerable_risk` (-; hand)
+- `lightning.touch_step` (-; hand)
 - `plan.clash.rules` (-; hand)
 - `plan.knowledge.sanitaria_cloacas.pendiente_minima` (-; hand)
 - `plan.params.coordination.story_height_m` (-; hand)

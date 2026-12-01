@@ -1,19 +1,20 @@
-"""The wind memorandum of the PV structure in stage 3 (WND-05): `engine_inputs["pv"]["structure"]` -> `outputs["wind_memorandum"]` and findings.
+"""The wind and the lightning memoranda of the PV structure in stage 3 (WND-05, WND-11, WND-12): `engine_inputs["pv"]["structure"]` and `["lightning"]` -> `outputs["wind_memorandum"]`, `outputs["lightning_memorandum"]` and findings.
 
-Research-Derived, Pending Verification (`epc_structures`, data registered in its `norm_register/`): no primary standard was read. The discipline calculates nothing; it hands the client's section to
-`epc_structures.wind_memorandum`. The net pressure coefficients, the wind speed, the soil data and the factors are the client's:
+Research-Derived, Pending Verification (`epc_structures` and `epc_lightning`, data registered in their `norm_register/`): no primary standard was read. The discipline calculates nothing; it hands the client's section to
+`epc_structures.wind_memorandum` and `epc_lightning.lightning_memorandum`. The net pressure coefficients, the wind speed, the soil data, the factors, the risk probabilities and the earthing data are the client's:
 
-    "structure": {"method": "en1991-1-4" or "asce7", "site": {...}, "coefficients": {...}, "structure": {...}, "foundation": {...}, "thermal": {...}}      the keys of `examples/wind_table.json` of the engine
+    "structure": {"method": "en1991-1-4", "site": {...}, "coefficients": {...}, "structure": {...}, "foundation": {...}, "thermal": {...}}      the keys of `examples/wind_table.json` of the engine
+    "lightning": {"structure": {"location": "isolated"}, "site": {...}, "risk": {...}, "protection_level": "III", "rods": {...}, "earthing": {...}}      the keys of `examples/lightning_structure.json`
 
-The geometry is taken from the ground layout of the run when the section does not give it (`table` from the layout tables, `front_clearance_m` of the layout). The lightning memorandum comes with the lightning port.
+The geometry is taken from the ground layout of the run when the section does not give it (`table` from the layout tables, `front_clearance_m` of the layout; the lightning structure from the site and the highest edge).
 A failed stability or foundation check is a `major` finding; everything else is a `note`. The texts carry both languages in `value` (the project state schema has no `i18n` field).
 """
 import copy
 
-ENGINE_WIND = "calculation/structures"
-FUNCTION_WIND = "epc_structures.wind_memorandum"
+ENGINE_WIND, ENGINE_LIGHTNING = "calculation/structures", "calculation/lightning"
+FUNCTION_WIND, FUNCTION_LIGHTNING = "epc_structures.wind_memorandum", "epc_lightning.lightning_memorandum"
 LABEL = "Research-Derived, Pending Verification"
-KEYS = ("structure",)
+KEYS = ("structure", "lightning")
 
 
 def check(given, name):
@@ -46,6 +47,18 @@ def wind_spec(section, result, slug):
     return spec
 
 
+def lightning_spec(section, wind, result):
+    """The input of `lightning_memorandum`: the client's `lightning` section with the structure size taken from the site and the highest edge when it gives none."""
+    spec = copy.deepcopy(section["lightning"])
+    structure = spec.setdefault("structure", {})
+    site = (result.get("layout") or {}).get("site") or {}
+    height = ((wind or {}).get("results", {}).get("geometry") or {}).get("highest_edge_height_m")
+    for key, value in (("length_m", site.get("width_m")), ("width_m", site.get("length_m")), ("height_m", height)):
+        if key not in structure and value is not None:
+            structure[key] = value
+    return spec
+
+
 def _finding(n, run_id, slug, field, severity, en, es, expected, evidence):
     return {"id": f"F-{n:04d}", "run_id": run_id, "verifier": "calc-check", "severity": severity, "document": slug, "field": field, "value": {"en": en, "es": es}, "expected": expected,
             "clause": "WND: research-derived, pending verification", "action": "Verify the formulas, the coefficients and the inputs with the standards and the structure data / Verifique las fórmulas, los coeficientes y los datos con las normas y los datos de la estructura.",
@@ -67,11 +80,34 @@ def _wind_findings(doc, n, run_id, slug):
     return out
 
 
+def _lightning_findings(doc, n, run_id, slug):
+    s, r = doc["summary"], doc["results"]
+    parts_en = [f"collection area {r['exposure']['collection_area']['collection_area_m2']:g} m2, {r['exposure']['events']['nd_per_year']:.4g} dangerous events per year"]
+    parts_es = [f"área de captación {r['exposure']['collection_area']['collection_area_m2']:g} m2, {r['exposure']['events']['nd_per_year']:.4g} eventos peligrosos por año"]
+    if s["protection_needed"] is not None:
+        parts_en.append("lightning protection is needed" if s["protection_needed"] else "the risk is under the tolerable one")
+        parts_es.append("se necesita protección contra rayos" if s["protection_needed"] else "el riesgo está bajo el tolerable")
+    if s["earthing_screening_ok"] is not None:
+        parts_en.append("the ground potential rise passes the touch-voltage screening" if s["earthing_screening_ok"] else "the ground potential rise exceeds the tolerable touch voltage: the real touch and step voltages must be studied")
+        parts_es.append("la elevación de potencial pasa el control de tensión de contacto" if s["earthing_screening_ok"] else "la elevación de potencial supera la tensión de contacto tolerable: deben estudiarse las tensiones reales de contacto y de paso")
+    return [_finding(n, run_id, slug, "lightning/memorandum", "note", "Lightning and earthing memorandum: " + "; ".join(parts_en) + f". {LABEL}.", "Memoria de rayos y puesta a tierra: " + "; ".join(parts_es) + f". {LABEL}.",
+                     "values verified by the engineer of record", [f"engine {FUNCTION_LIGHTNING}"])]
+
+
 def compute(section, result, run_id, slug, first_number):
-    """(documents, findings, calls): `{"wind_memorandum": doc}` when the section gives `structure` ({} otherwise); a bad section raises ValueError with the reason."""
-    if section.get("structure") is None:
-        return {}, [], []
+    """(documents, findings, calls): `{"wind_memorandum": doc, "lightning_memorandum": doc}` for the sections given ({} otherwise); a bad section raises ValueError with the reason."""
+    docs, findings, calls = {}, [], []
+    if section.get("structure") is None and section.get("lightning") is None:
+        return docs, findings, calls
     from disciplines.electrical_lv.stages import engine_calls as EC
-    import epc_structures
-    doc = epc_structures.wind_memorandum(wind_spec(section, result, slug))
-    return {"wind_memorandum": doc}, _wind_findings(doc, first_number, run_id, slug), [EC.record_for(ENGINE_WIND, FUNCTION_WIND)]
+    if section.get("structure") is not None:
+        import epc_structures
+        docs["wind_memorandum"] = epc_structures.wind_memorandum(wind_spec(section, result, slug))
+        findings += _wind_findings(docs["wind_memorandum"], first_number + len(findings), run_id, slug)
+        calls.append(EC.record_for(ENGINE_WIND, FUNCTION_WIND))
+    if section.get("lightning") is not None:
+        import epc_lightning
+        docs["lightning_memorandum"] = epc_lightning.lightning_memorandum(lightning_spec(section, docs.get("wind_memorandum"), result))
+        findings += _lightning_findings(docs["lightning_memorandum"], first_number + len(findings), run_id, slug)
+        calls.append(EC.record_for(ENGINE_LIGHTNING, FUNCTION_LIGHTNING))
+    return docs, findings, calls

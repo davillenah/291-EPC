@@ -230,7 +230,30 @@ def _wind_report(d, project):
     return {"title": "Wind calculation memorandum", "subtitle": project, "footer": f"Wind calculation memorandum - {project}", "page_label": PAGE_LABEL, "blocks": blocks}
 
 
-OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "wind_memorandum": _wind_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
+def _lightning_report(d, project):
+    """The lightning and earthing memorandum of the PV structure (research-derived, pending verification) as a report."""
+    doc = d["result"]
+    r, s = doc["results"], doc["summary"]
+    e = r["exposure"]
+    blocks = [{"type": "p", "text": f"{PV_DC_LABEL}. {doc['assumptions'][0]['en']}"},
+              {"type": "h", "text": "1. Exposure"}, _kv([("ground flash density (per km2 and year)", e["ng_per_km2_year"]), ("collection area (m2)", e["collection_area"]["collection_area_m2"]), ("location factor", e["events"]["cd"]),
+                                                       ("dangerous events per year", f"{e['events']['nd_per_year']:.4g}")])]
+    if e.get("risk"):
+        blocks += [{"type": "h", "text": "2. Risk"}, _kv([("total risk", f"{e['risk']['total_risk']:.4g}"), ("tolerable risk", e["risk"]["tolerable_risk"]), ("protection needed", "yes" if e["risk"]["protection_needed"] else "no")])]
+    if r["protection"]:
+        pr = r["protection"]
+        blocks += [{"type": "h", "text": "3. Protection"}, _kv([("level", pr["level"]["level"]), ("rolling sphere (m)", pr["level"]["rolling_sphere_m"])] + ([("radius protected by the rod (m)", pr["rod"]["protected_radius_m"])] if pr.get("rod") else []))]
+    if r["earthing"]:
+        a = r["earthing"]
+        rows = [("tolerable touch voltage (V)", a["limits"]["touch_v"]), ("tolerable step voltage (V)", a["limits"]["step_v"]), ("ground potential rise (V)", a["gpr"]["gpr_v"]), ("screening ok", "yes" if a["gpr"]["screening_ok"] else "no")]
+        if a.get("electrodes"):
+            rows += [("electrodes in parallel", a["electrodes"]["electrodes"]), ("resulting resistance (ohm)", a["electrodes"]["resistance_ohm"])]
+        blocks += [{"type": "h", "text": "4. Earthing"}, _kv(rows)]
+    blocks += _memo_tail(doc)
+    return {"title": "Lightning and earthing memorandum", "subtitle": project, "footer": f"Lightning and earthing memorandum - {project}", "page_label": PAGE_LABEL, "blocks": blocks}
+
+
+OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "wind_memorandum": _wind_report, "lightning_memorandum": _lightning_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
 
 
 def _has_sections(document):

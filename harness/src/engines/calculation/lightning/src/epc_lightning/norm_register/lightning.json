@@ -1,0 +1,177 @@
+{
+ "schema_version": "1.0",
+ "engine": "lightning",
+ "topic": "lightning",
+ "records": [
+  {
+   "id": "lightning.levels",
+   "kind": "typical",
+   "title": {
+    "es": "Protection levels: rolling sphere radius, minimum peak current, interception efficiency",
+    "en": "Protection levels: rolling sphere radius, minimum peak current, interception efficiency"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "m",
+   "applies_to": "lightning engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/lightning/src/epc_lightning/data/lightning_reference.json",
+    "pointer": "/levels"
+   },
+   "review_point": "table:lightning-reference|levels",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /levels_basis of the data file"
+  },
+  {
+   "id": "lightning.ground_flash_density",
+   "kind": "typical",
+   "title": {
+    "es": "Ground flash density N_g = 0.04 Td^1.25",
+    "en": "Ground flash density N_g = 0.04 Td^1.25"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "lightning engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/lightning/src/epc_lightning/data/lightning_reference.json",
+    "pointer": "/ground_flash_density/coefficient"
+   },
+   "review_point": "table:lightning-reference|ground_flash_density",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /ground_flash_density/basis of the data file"
+  },
+  {
+   "id": "lightning.location_factor_cd",
+   "kind": "typical",
+   "title": {
+    "es": "Location factor C_d",
+    "en": "Location factor C_d"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "lightning engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/lightning/src/epc_lightning/data/lightning_reference.json",
+    "pointer": "/location_factor_cd/values"
+   },
+   "review_point": "table:lightning-reference|location_factor_cd",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /location_factor_cd/basis of the data file"
+  },
+  {
+   "id": "lightning.tolerable_risk",
+   "kind": "typical",
+   "title": {
+    "es": "Tolerable risk, loss of human life",
+    "en": "Tolerable risk, loss of human life"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1/year",
+   "applies_to": "lightning engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/lightning/src/epc_lightning/data/lightning_reference.json",
+    "pointer": "/tolerable_risk/loss_of_human_life"
+   },
+   "review_point": "table:lightning-reference|tolerable_risk",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /tolerable_risk/basis of the data file"
+  },
+  {
+   "id": "lightning.touch_step",
+   "kind": "typical",
+   "title": {
+    "es": "Body current coefficient, touch and step factors and body resistance",
+    "en": "Body current coefficient, touch and step factors and body resistance"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "lightning engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/lightning/src/epc_lightning/data/lightning_reference.json",
+    "pointer": "/touch_step/body_current_coefficient"
+   },
+   "review_point": "table:lightning-reference|touch_step",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /touch_step/basis of the data file"
+  }
+ ]
+}
