@@ -1,0 +1,19 @@
+{
+ "records": [
+  {
+   "a": 1
+  },
+  {
+   "a": 2
+  }
+ ],
+ "conditions": [
+  {
+   "field": "a",
+   "op": "gt",
+   "value": 1
+  }
+ ],
+ "match": "all",
+ "max_results": 10
+}

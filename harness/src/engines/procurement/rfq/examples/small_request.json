@@ -1,0 +1,8 @@
+{
+ "board_name": "TG-1",
+ "boq": {"items": [
+  {"item_id": "CAB-001", "category": "cable", "description": "Cable 2.5 mm2 copper PVC", "unit": "m", "quantity": 18.9, "source": ["C1"], "issues": []},
+  {"item_id": "DEV-001", "category": "protective_device", "description": "Miniature circuit breaker 2P 16 A 6 kA", "unit": "un", "quantity": 1, "source": ["C1"], "issues": []}
+ ]},
+ "terms": {"suppliers": [{"name": "Supplier A"}, {"name": "Supplier B", "contact": "sales@example.invalid"}], "currency": "ARS", "response_deadline": "2026-12-31", "delivery_site": "Example site", "validity_days": 30}
+}
