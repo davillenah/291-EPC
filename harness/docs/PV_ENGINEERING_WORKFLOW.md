@@ -5,7 +5,7 @@
 **Reference project:** the private material of Project 01 (`.local/01`, never in this repository) was used as the validation case; its stage-by-stage record is private. The generic findings it exposed are in section 8.
 
 ## 1. How to read it
-Each of the 39 stages is a card with the eleven fields requested: objective, entry criteria, input facts, missing facts, required studies, required calculations, required decisions, required deliverables, required registers, decision gates and exit criteria; and six lines on the interaction with Discovery: the facts Discovery creates, the facts it requests, the blocking facts and what they block (the full list of missing facts is the row above), the facts that unlock preliminary engineering, those that unlock detailed engineering and those that unlock IFC issuance.
+Each of the 40 stages is a card with the eleven fields requested: objective, entry criteria, input facts, missing facts, required studies, required calculations, required decisions, required deliverables, required registers, decision gates and exit criteria; and six lines on the interaction with Discovery: the facts Discovery creates, the facts it requests, the blocking facts and what they block (the full list of missing facts is the row above), the facts that unlock preliminary engineering, those that unlock detailed engineering and those that unlock IFC issuance.
 Conventions: `code` is a fact key of `config/discovery/fact_catalogue.json` or, when marked new, a proposed addition (section 6); study and calculation ids are those of `config/discovery/studies.json` or proposed (marked new); statuses are `unknown`, `given`, `observed`, `measured`, `derived`, `assumed`, `decided`, `not_applicable`. **Owner decisions [OD]** are marked where a person must supply a value, a threshold or a standard.
 
 ## 2. The four levels of engineering readiness
@@ -23,7 +23,7 @@ Today the intake sets have two levels (`prepare`, `calculate`); this workflow ne
 **Project types** (S02): rooftop low-rise, rooftop high-rise, ground-mounted, elevated structure, and **carport or canopy**; and the connection types: behind a load board, grid-connected, off-grid. A compound project is split into sub-projects, each classified from its own facts. The activities specific to each type are in `PHOTOVOLTAIC_ENGINEERING_PROCEDURE.md` section 5.
 **Disciplines** (the discipline manifests): general and project management, HSE, survey, geotechnical, civil, structures, architecture, PV, MV, LV, earthing, lightning, cable systems, fire, communications and SCADA, interconnection. Their roles are in the earlier procedure.
 
-## 4. The 39 stages at a glance
+## 4. The 40 stages at a glance
 
 | Stage | Title | Phase | Gates | Main deliverables |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@ Today the intake sets have two levels (`prepare`, `calculate`); this workflow ne
 | S06 | Geotechnical Assessment | P2 to P5 | **G-GEO** geotechnical report accepted. | Soil report review |
 | S07 | Wind and Environmental Assessment | P4 to P6 | **G-ENV** environmental basis confirmed by the engineer of record. | Wind assessment report |
 | S08 | Energy Yield Assessment | P1 to P5 | **G-YIELD** yield basis accepted by the client. | Yield report |
+| S08A | Meteorological Dataset Acquisition | P2 to P5 | none (a data step; its record is part of G-YIELD) | Weather dataset record |
 | S09 | Shading Assessment | P2 to P5 | Part of G-CONCEPT. | Shading report and map. |
 | S09A | Concept Design | P4 | **G-CONCEPT** concept approved by the client. | Concept report |
 | S10 | Equipment Selection | P4 to P6 | **G-EQUIP** equipment basis approved by the client. | Equipment list |
@@ -273,21 +274,43 @@ Today the intake sets have two levels (`prepare`, `calculate`); this workflow ne
 |---|---|
 | **Objective** | Estimate energy production and the performance ratio; basis for sizing, economics and the contractual guarantee. |
 | **Entry criteria** | Location, orientation options, weather data, preliminary layout and loss assumptions. |
-| **Input facts** | `site.location`, `pv.module_data`, `pv.inverter_data`, `pv.tilt`, `pv.azimuth`, `pv.shading_loss`, `pv.degradation_rate`, `pv.performance_ratio_target`, `climate.temperature_range`, `site.soiling_conditions`; new: `pv.weather_dataset`, `pv.availability_assumption`. |
-| **Missing facts** | Weather source; module and inverter data; loss assumptions; the performance guarantee basis. |
+| **Input facts** | `site.location`, `pv.module_data`, `pv.inverter_data`, `pv.tilt`, `pv.azimuth`, `pv.shading_loss`, `pv.degradation_rate`, `pv.performance_ratio_target`, `climate.temperature_range`, `site.soiling_conditions`; new: `pv.weather_dataset` (obtained in S08A), `pv.availability_assumption`. |
+| **Missing facts** | Weather dataset (S08A); module and inverter data; loss assumptions; the performance guarantee basis. |
 | **Required studies** | `pv_yield_study`. |
 | **Required calculations** | Yield engine run. |
-| **Required decisions** | Weather source and year basis; loss assumptions; probability level (P50, P90) policy (owner). |
+| **Required decisions** | Loss assumptions (the weather source and year basis are settled in S08A); probability level (P50, P90) policy (owner). |
 | **Required deliverables** | Yield report; yield sheet. |
 | **Required registers** | Fact (`derived`: `pv.energy_yield`, performance ratio); assumptions (losses); decision log. |
 | **Decision gates** | **G-YIELD** yield basis accepted by the client. |
 | **Exit criteria** | Yield with its basis and uncertainty; ratio comparable with the contractual target. |
 | *Facts Discovery creates* | `pv.energy_yield` and the performance ratio as `derived`. |
-| *Facts Discovery requests* | Module and inverter choice; weather source; guarantee basis. |
+| *Facts Discovery requests* | Module and inverter choice; guarantee basis (the weather dataset is obtained by engineering in S08A). |
 | *Blocking facts and what they block* | Economics and the guarantee until equipment and shading are known. |
 | *Facts that unlock preliminary engineering* | Generic equipment, horizon-only shading. |
 | *Facts that unlock detailed engineering* | Selected equipment, the shading result and an accepted weather basis. |
 | *Facts that unlock IFC issuance* | Yield basis accepted (G-YIELD) with the selected equipment and the measured shading; guarantee basis consistent. |
+
+### S08A · Meteorological Dataset Acquisition (P2 to P5)
+
+| Field | Content |
+|---|---|
+| **Objective** | Turn the project location into the weather data the yield needs: the typical meteorological year (hourly irradiance and air temperature), the monthly solar resource and the long-term averages, with the source recorded. Engineering work, like a survey or an inspection: it is never asked of the owner. |
+| **Entry criteria** | `site.location` with coordinates (an approximate town position is enough for a first pass; the surveyed position replaces it). |
+| **Input facts** | `site.location`, `site.altitude`; new: `pv.weather_dataset_coordinates`. |
+| **Missing facts** | The dataset itself and its record. |
+| **Required studies** | none. |
+| **Required calculations** | none: a data step (`epc_pv.weather`, one query per project to the default public source, PVGIS, unless another approved source is chosen; the engine itself never reads the network). |
+| **Required decisions** | Source and year basis (default PVGIS typical year); whether a measured year replaces it. A query that sends a project location to an external service needs the owner's go-ahead once. |
+| **Required deliverables** | Weather dataset record (appendix of the yield report). |
+| **Required registers** | Fact (`obtained`: source, version, coordinates, date, files); decision log. |
+| **Decision gates** | none; accepted with the yield basis at **G-YIELD**. |
+| **Exit criteria** | The dataset is stored with provider, database, years, coordinates, request date and retrieved file, status `pending review`; the yield uses exactly that file. |
+| *Facts Discovery creates* | `pv.weather_dataset`, `pv.weather_dataset_source`, `pv.weather_dataset_version`, `pv.weather_dataset_coordinates`, `pv.weather_dataset_date` as engineer-obtainable facts. |
+| *Facts Discovery requests* | none from the owner; a task for engineering. |
+| *Blocking facts and what they block* | The dataset blocks the yield (S08) and the performance estimate. |
+| *Facts that unlock preliminary engineering* | Location with approximate coordinates and a retrieved typical year. |
+| *Facts that unlock detailed engineering* | The surveyed coordinates and the dataset retrieved for them; a decision on measured data if available. |
+| *Facts that unlock IFC issuance* | Dataset record complete and unchanged since the yield run. |
 
 ### S09 · Shading Assessment (P2 to P5)
 
@@ -977,7 +1000,7 @@ Gates that already exist in the rule base (`config/discovery/rules.json`): `stru
 
 ## 7. Proposed additions to the fact catalogue, studies and deliverables
 
-41 keys (the catalogue has 106). They are proposals; the owner approves them and then they are added to the catalogue (DSC-02) with a bilingual question each.
+45 keys (the catalogue has 106). They are proposals; the owner approves them and then they are added to the catalogue (DSC-02) with a bilingual question each.
 
 | Key | Kind | Owner | Supplier | Stage | Note |
 |---|---|---|---|---|---|
@@ -1011,7 +1034,11 @@ Gates that already exist in the rule base (`config/discovery/rules.json`): `stru
 | `pv.inverter_data` | dataset | pv | vendor | S08, S10 | from the datasheet |
 | `pv.tilt` | scalar | pv | discipline | S11 | design value |
 | `pv.azimuth` | scalar | pv | discipline | S11 | design value |
-| `pv.weather_dataset` | dataset | pv | research | S08 | source and year basis stated |
+| `pv.weather_dataset` | dataset | pv | research | S08A | the file used by the yield, stored with its source record |
+| `pv.weather_dataset_source` | choice | pv | research | S08A | provider and database (default PVGIS) |
+| `pv.weather_dataset_version` | text | pv | research | S08A | service version and years used |
+| `pv.weather_dataset_coordinates` | text | pv | research | S08A | latitude and longitude of the request |
+| `pv.weather_dataset_date` | scalar | pv | research | S08A | date of the request |
 | `pv.availability_assumption` | scalar | pv | discipline | S08 | assumption with a record |
 | `pv.mounting_system` | choice | structures | vendor | S10 | ballasted, anchored, driven, other |
 | `pv.equipment_warranty_basis` | text | pv | vendor | S10 |  |

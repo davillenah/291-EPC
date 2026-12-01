@@ -1,6 +1,6 @@
 # Photovoltaic Engineering Procedure
 
-> **See also (2026-11-30):** `PV_ENGINEERING_WORKFLOW.md` states the same process as 39 stage cards with facts, gates and the interaction with Discovery, and is the source of the future PV discipline manifest. This document stays the reference for the project types and the technical annex.
+> **See also (2026-11-30):** `PV_ENGINEERING_WORKFLOW.md` states the same process as 40 stage cards with facts, gates and the interaction with Discovery, and is the source of the future PV discipline manifest. This document stays the reference for the project types and the technical annex.
 
 **Status:** DRAFT for the owner's review and approval (2026-11-30). Nothing in this document has been approved. After the review the owner decides whether the Harness needs adjustments before photovoltaic development continues.
 
