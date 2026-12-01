@@ -178,7 +178,59 @@ def _rfq_report(d, project):
                        {"type": "h", "text": "Lines"}, _table(["line", "item", "description", "unit", "quantity"], rows)] + _notes(d)}
 
 
-OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
+PV_DC_LABEL = "Research-Derived, Pending Verification / Derivado de investigación, pendiente de verificación"
+
+
+def _kv(rows):
+    return _table(["item", "value"], [[k, v] for k, v in rows])
+
+
+def _wind_foundation_blocks(foundation):
+    blocks = []
+    for name, title in (("pile_pullout", "Pile pull-out"), ("lateral", "Lateral load on a short pile"), ("footing", "Footing pressure")):
+        item = foundation.get(name)
+        if item:
+            blocks += [{"type": "h", "text": f"5. {title}"}, _kv([(k, v) for k, v in item.items() if k not in ("label", "status") and not isinstance(v, (dict, list))])]
+    return blocks
+
+
+def _wind_thermal_blocks(thermal):
+    if not thermal:
+        return []
+    rows = [(k, v) for k, v in thermal["expansion"].items() if k not in ("label", "status")]
+    rows += [(f"joints.{k}", v) for k, v in (thermal.get("joints") or {}).items() if k not in ("label", "status")]
+    return [{"type": "h", "text": "6. Thermal movement"}, _kv(rows)]
+
+
+def _memo_tail(doc):
+    """The warnings, what the research did not obtain and the sources: the closing blocks of the research-derived memoranda."""
+    return [{"type": "h", "text": "Warnings"}, {"type": "bullets", "items": doc["warnings"]}, {"type": "h", "text": "Not obtained by the research (inputs of the client)"},
+            {"type": "bullets", "items": [n["en"] for n in doc["not_obtained"]]}, {"type": "h", "text": "Sources"}, {"type": "bullets", "items": doc["sources"]}]
+
+
+def _wind_main_blocks(doc):
+    r, s = doc["results"], doc["summary"]
+    g, w, f, st = r["geometry"], r["wind"], r["forces"], r["stability"]
+    pressure = w.get("qp_pa", w.get("q_pa"))
+    return [{"type": "p", "text": f"{PV_DC_LABEL}. {doc['assumptions'][0]['en']}"},
+            {"type": "h", "text": "1. Geometry"}, _kv([("lowest edge height (m)", g["lowest_edge_height_m"]), ("highest edge height (m)", g["highest_edge_height_m"]), ("depth along the slope (m)", g["depth_m"]),
+                                                   ("length (m)", g["length_m"]), ("tilt (deg)", g["tilt_deg"]), ("area (m2)", g["area_m2"])]),
+            {"type": "h", "text": "2. Wind"}, _kv([("method", w["method"]), ("velocity pressure (Pa)", pressure), ("reference height (m)", w["height_m"])]),
+            {"type": "h", "text": "3. Forces on the table"}, _table(["case", "net coefficient", "normal (N)", "vertical (N)", "horizontal (N)"],
+                                                                    [[k, v["cp_net"], v["normal_n"], v["vertical_n"], v["horizontal_n"]] for k, v in f["cases"].items()]),
+            {"type": "h", "text": "4. Stability"}, _table(["check", "utilisation", "ok"], [[k, c["utilisation"], "yes" if c["ok"] else "no"] for k, c in st["checks"].items()]),
+            {"type": "p", "text": f"Resisted by {s['resisted_by']}. Extra weight asked if resisted by weight: {s['required_ballast_kg']} kg (governing: {s['governing']}). "
+                                  f"Per support: tension {s['per_support_tension_n']} N, shear {s['per_support_shear_n']} N."}]
+
+
+def _wind_report(d, project):
+    """The wind calculation memorandum of the PV structure (research-derived, pending verification) as a report: inputs, wind, forces, stability, foundations, thermal, warnings, sources and what was not obtained."""
+    doc = d["result"]
+    blocks = _wind_main_blocks(doc) + _wind_foundation_blocks(doc["results"]["foundation"]) + _wind_thermal_blocks(doc["results"]["thermal"]) + _memo_tail(doc)
+    return {"title": "Wind calculation memorandum", "subtitle": project, "footer": f"Wind calculation memorandum - {project}", "page_label": PAGE_LABEL, "blocks": blocks}
+
+
+OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "wind_memorandum": _wind_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
 
 
 def _has_sections(document):

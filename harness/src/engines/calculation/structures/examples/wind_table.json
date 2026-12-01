@@ -1,0 +1,13 @@
+{
+ "project": "SIM-PV-01 elevated strip (fictional)",
+ "method": "en1991-1-4",
+ "site": {"basic_wind_speed_ms": 30.0, "terrain": "II"},
+ "table": {"lowest_edge_height_m": 6.0, "depth_m": 1.5, "length_m": 134.0, "tilt_deg": 5.0},
+ "coefficients": {"cp_net_pressure": 0.8, "cp_net_suction": 1.2},
+ "structure": {"weight_n": 60000.0, "base_width_m": 1.0, "weight_lever_m": 0.5, "friction": 0.3, "gamma_g": 0.9, "gamma_w": 1.5, "supports_per_line": 28, "resisted_by": "foundations"},
+ "foundation": {
+  "pile": {"diameter_m": 0.2, "length_m": 2.5, "skin_friction_pa": 20000.0, "safety_factor": 2.0},
+  "lateral": {"diameter_m": 0.2, "length_m": 2.5, "unit_weight_n_m3": 18000.0, "friction_angle_deg": 30.0, "load_height_m": 6.0, "safety_factor": 2.0}
+ },
+ "thermal": {"material": "aluminium", "temperature_swing_k": 50.0, "movement_per_joint_mm": 40.0}
+}
