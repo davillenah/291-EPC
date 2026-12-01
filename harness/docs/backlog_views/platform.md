@@ -299,7 +299,7 @@ Status: DONE 53, PARTIAL 40, MISSING 135, BLOCKED 0, DEPRECATED 1
 - `LGT-01` (line 928) LGT-01 (Professional Grade) [electrical_lv] Lightning memorandum, what remains after the port (2026-12-01): the landing form has no lightning fields (risk probabilities, protection level, earthing dat
 
 **Feature FDT**
-- `FDT-01` (line 929) FDT-01 (Professional Grade) [fire_protection] Fire detection, what remains after the engine port (2026-12-01): no stage or discipline calls epc_fire_detection on origin/dev (the fire protection discip
+- `FDT-01` (line 929) FDT-01 (Professional Grade) [fire_protection] Fire detection, what remains after the engine port (2026-12-01): no stage or discipline calls epc_fire_detection on origin/dev (2026-12-01: the fire prote
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
