@@ -23,3 +23,5 @@ Rules of the data:
 3. A discipline that no rule activates is excluded with the reason "no fact calls for it" (a default of the reasoning function).
 4. Study and calculation stay separate; a study quotes numbers by the id of the calculation that gives them.
 5. No client, site or maker name appears in any file; the scenarios are generic.
+6. (Draft semantics, pending review, PVW-22 and PVW-24.) When several rules set the state of one discipline, the strongest wins: core, conditional, limited, interface only, not applicable, excluded. A fact with more than one active value is conflicted and blocks like a missing fact. A threshold with no value fails loudly only when the fact it tests is present.
+7. A scenario may carry `threshold_fixtures`: values for owner-pending thresholds used only to evaluate that scenario. They are not the owner's values and never feed an engine.
