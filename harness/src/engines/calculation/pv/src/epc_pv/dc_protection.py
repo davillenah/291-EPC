@@ -86,7 +86,10 @@ def string_fuse(isc_a: float, strings_in_parallel: int, *, module_max_series_fus
     if conflict:
         reasons.append("the module limit is below the lower bound: the readings cannot all be met")
     out = {"fuse_needed": needed, "lower_a": round(lower, 2), "upper_a": round(upper, 2), "selected_a": selected, "conflict": conflict, "reasons": reasons,
-           "strings_in_parallel": strings_in_parallel, "label": ref["label"], "status": ref["status"]}
+           "strings_in_parallel": strings_in_parallel, "label": ref["label"], "status": ref["status"],
+           "inputs": {"isc_a": isc, "strings_in_parallel": strings_in_parallel, "module_max_series_fuse_a": limit, "fuse_ratings_a": ratings},
+           "lower_factor": max(sf["lower_factor"]["iec_60364_7_712"], sf["lower_factor"]["nec_690_8_690_9"]), "upper_factor": sf["upper_factor"]["iec_60364_7_712"],
+           "reverse_current_a": round((strings_in_parallel - 1) * isc, 2)}
     if conflict:
         out["message"] = text("dc_fuse_conflict", lower=round(lower, 2), upper=round(upper, 2))
     return out
