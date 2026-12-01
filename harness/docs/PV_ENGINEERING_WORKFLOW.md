@@ -104,7 +104,7 @@ Today the intake sets have two levels (`prepare`, `calculate`); this workflow ne
 | **Required decisions** | Acceptance of the recorded assumptions; review of proposed facts; answers to the thresholds that the rules need (owner). |
 | **Required deliverables** | Discovery Report; Information Request List; Study Plan; Deliverables Plan. |
 | **Required registers** | All registers are opened: fact, information request, assumptions, risk, decision log, document, received files. |
-| **Decision gates** | **G-DISC** Discovery Report reviewed and issued (revision A) by the engineer of record. |
+| **Decision gates** | **G-DISC** Discovery Report reviewed and issued (revision A) by the engineer of record. **fire_standard_confirmed** when a fire system is in scope. |
 | **Exit criteria** | Readiness stated per discipline (Ready, Partially Ready, Blocked) with the reason; every blocking fact has a request and a supplier; contradictions and unreadable inputs are listed. |
 | *Facts Discovery creates* | All the facts above; contradictions; assumptions with the rule that raised them; the dependency chains and gates of the Study Plan. |
 | *Facts Discovery requests* | Every blocking and refinable fact, to its supplier (client, surveyor, structural engineer, geotechnical engineer, utility, authority). |
@@ -126,7 +126,7 @@ Today the intake sets have two levels (`prepare`, `calculate`); this workflow ne
 | **Required decisions** | Confirm the classification and select the variant of the procedure (sections of the project types). A compound project is split into sub-projects with their own classification. |
 | **Required deliverables** | Classification record inside the Discovery Report (revision B). |
 | **Required registers** | Fact (`pv.mounting_type`, `pv.connection_type`); decision log. |
-| **Decision gates** | Part of G-DISC. |
+| **Decision gates** | Part of G-DISC. **source_data_confirmed** when an existing source feeds the work. |
 | **Exit criteria** | Classification stated with its basis (the facts), the variant selected, sub-projects identified. |
 | *Facts Discovery creates* | `pv.mounting_type` and `pv.connection_type` as `derived` facts with the rule. |
 | *Facts Discovery requests* | Host type and connection type when missing. |
@@ -148,7 +148,7 @@ Today the intake sets have two levels (`prepare`, `calculate`); this workflow ne
 | **Required decisions** | Scope of the site information to collect; extra investigations (services, environment). |
 | **Required deliverables** | Site information report; photograph record with scale; services map. |
 | **Required registers** | Received files; fact (`measured`, `observed`); information request; risk. |
-| **Decision gates** | **G-SITE** site information accepted. |
+| **Decision gates** | **G-SITE** site information accepted. **land_permit** when land use or a permit applies. |
 | **Exit criteria** | Site information reviewed; access, services, environment and restrictions recorded with their source. |
 | *Facts Discovery creates* | `site.*` facts as `given` or `observed` with source. |
 | *Facts Discovery requests* | Client: access, services, restrictions, permissions. Surveyor: photographs with scale (geometry is requested in S03A). |
@@ -929,6 +929,8 @@ Today the intake sets have two levels (`prepare`, `calculate`); this workflow ne
 
 ## 6. Decision gates
 
+The table lists the gates of the workflow and, in the last rows, the gates of the rule base that were found missing from it by the consistency check (finding L-001). The rule-base names (lower case with underscores) are the ids used by the rules; PVW-20 unifies the two lists in one catalogue.
+
 | Gate | After | Question | Decided by | Unlocks |
 |---|---|---|---|---|
 | G-REQ | S00 | Is the requirements baseline accepted? | client | Discovery |
@@ -967,6 +969,9 @@ Today the intake sets have two levels (`prepare`, `calculate`); this workflow ne
 | G-PERF | S33 | Is the performance accepted? | client | handover |
 | G-HAND | S34 | Is the handover accepted? | client, operator | as-built closure |
 | G-ASB | S35 | Is the as-built accepted? | client | project closure |
+| source_data_confirmed | S02 | Is the data of the existing source (rating, fault level, neutral scheme) confirmed? | owner of the source | every design that connects to it |
+| land_permit | S03 | Are the permit and the land use confirmed? | authorities, land owner | site works, civil design |
+| fire_standard_confirmed | S01 | Has a person confirmed the applicable standard (when a fire system is in scope)? | engineer of record | the fire detection design |
 
 Gates that already exist in the rule base (`config/discovery/rules.json`): `structure_assessable`, `structure_capacity`, `export_allowed`, `source_data_confirmed`, `rack_reuse`, `land_permit`, `fire_standard_confirmed`. The others are proposed. A gate outcome is a record in the decision log with the fact versions it relied on (ADR-0047, ADR-0049).
 
