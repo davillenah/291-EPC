@@ -171,10 +171,10 @@ Status: DONE 56, PARTIAL 41, MISSING 136, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature NAM**
-- `NAM-01` (line 1233) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
+- `NAM-01` (line 1235) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
 
 **Feature REP**
-- `REP-01` (line 1238) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
+- `REP-01` (line 1240) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
 
 ## MISSING (136)
 
@@ -360,21 +360,21 @@ Status: DONE 56, PARTIAL 41, MISSING 136, BLOCKED 0, DEPRECATED 1
 - `DRS-15` (line 1025) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, rule evaluator), contract extraction, responsibility matrix,
 
 **Feature PLT**
-- `PLT-01` (line 1100) PLT-01 (platform, independent of the structures work, owner 2026-12-01) The default run mode file harness/config/default_run_mode says production on origin/dev and on origin/main; the policy of ADR-00
+- `PLT-01` (line 1102) PLT-01 (platform, independent of the structures work, owner 2026-12-01) The default run mode file harness/config/default_run_mode says production on origin/dev and on origin/main; the policy of ADR-00
 
 ### Epic: En espera / más adelante
 
 **Feature AGT**
-- `AGT-02` (line 1123) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
+- `AGT-02` (line 1125) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
 
 **Feature PLG**
-- `PLG-04` (line 1190) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
+- `PLG-04` (line 1192) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
 
 **Feature ENG**
-- `ENG-01` (line 1234) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its children, not one package per discipline: a 2D engine (plans, 
+- `ENG-01` (line 1236) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its children, not one package per discipline: a 2D engine (plans, 
 
 **Feature INP**
-- `INP-01` (line 1236) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
+- `INP-01` (line 1238) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
 
 ## DEPRECATED (1)
 

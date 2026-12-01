@@ -299,6 +299,13 @@ def document_entry(name, document):
 PV_TEXT_DOCUMENTS = ("pv_calc_memo", "pv_summary", "pv_descriptive_report", "pv_savings_memo", "pv_economic_memo", "pv_savings_descriptive", "pv_economic_descriptive")
 
 
+def cls_trace(context):
+    """The data of the trace index of the PV memorandum: the catalogue of support, the norm records, the findings of stage 3 and the PV sheets of stage 10 with their plain titles."""
+    import json
+    from disciplines.electrical_lv.stages import evidence, rendering
+    return evidence.trace_for(context, json.loads(rendering.DELIVERABLE_INDEX.read_text(encoding="utf-8"))["entries"])
+
+
 class DocumentsStage(Stage):
     """Stage 11: calculation memo and project summary from the engine, the terminal-block list (MIG-39b); the other documents are reported as planned."""
 
@@ -434,8 +441,11 @@ class DocumentsStage(Stage):
         inputs = copy.deepcopy(result.get("inputs_used") or {})                    # what the engine ran with (the module and the inverter it chose), not the template the person gave
         problem = ((context.engine_inputs or {}).get("pv") or {}).get("problem")
         base = {"status": "draft", "engine": engine, "result": copy.deepcopy(result)}
-        return {"pv_yield_study": dict(base, document="pv_yield_study"),
-                **{n: dict(base, document=n, inputs=inputs, problem=problem) for n in PV_TEXT_DOCUMENTS}}
+        docs = {"pv_yield_study": dict(base, document="pv_yield_study"), **{n: dict(base, document=n, inputs=inputs, problem=problem) for n in PV_TEXT_DOCUMENTS}}
+        trace = cls_trace(context)
+        if trace is not None and "pv_calc_memo" in docs:                       # the trace index (PVW-101) is a section of the calculation memorandum
+            docs["pv_calc_memo"] = dict(docs["pv_calc_memo"], trace=trace)
+        return docs
 
     @staticmethod
     def routing(context):
