@@ -36,6 +36,7 @@ counterpart of the `lighting` section: the generation side cannot come from the 
                     verification) in `outputs["earthing"]` and a note on the DC functional earth and the bonding of frames, which the harness does not decide. See `pv_earthing.py`
   `om`            `{"intervals_months": {<task>: <months>}, "exclude": [<task>]}`, both optional: the operation and maintenance plan (`epc_pv.om_plan`, PV-23, research-derived, pending verification) in
                     `outputs["om_plan"]` and one note finding; an interval the research did not give stays empty until the client gives it. See `pv_om.py`
+  `roof` with `layout`   a mixed plant (PVX-03): the arrays of `document` are the ground arrays (placed by the layout) and the roof planes add theirs; ids must differ.
   with `layout`     the plant layout (`epc_pv.plan_layout`: tables, inverters, station, strings on each table) is added as `outputs["layout"]`, one more engine call, a `major` finding when the
                     tables do not fit the site, and stage 10 draws the layout, stringing and cabling plans and the single-line diagram of the plant from it (`pv_drawings.py`)
 
@@ -463,6 +464,16 @@ def _dxf_planes(section, inputs_dir):
     return dict(roof, planes=read["planes"]), read["warnings"]
 
 
+def _mixed_arrays(section, document, result):
+    """The arrays of the plant (PVX-03): those of the roof planes; when the section also has a ground `layout`, the arrays of `document` stay (a mixed plant) and the ids must differ."""
+    if section.get("layout") is None or not document.get("arrays"):
+        return result["arrays"]
+    clash = sorted({str(a["id"]) for a in document["arrays"]} & {str(a["id"]) for a in result["arrays"]})
+    if clash:
+        raise StageInputError([f"a mixed plant needs different array ids on the roof and on the ground: {', '.join(clash)} / una planta mixta necesita ids de arreglo distintos en cubierta y en terreno: {', '.join(clash)}"])
+    return list(document["arrays"]) + list(result["arrays"])
+
+
 def _with_roof(section, inputs_dir=None):
     """(section, roof result or None, orientation chosen or None): the arrays come from the roof planes; tilt and azimuth missing are chosen by the engine."""
     if section.get("roof") is None:
@@ -485,7 +496,7 @@ def _with_roof(section, inputs_dir=None):
         raise StageInputError([f"roof: {exc} / {exc.es}"]) from exc
     if not result["arrays"]:
         raise StageInputError(["roof: no module fits on the planes (smaller than one module plus the setbacks) / ningún módulo cabe en los planos (menores que un módulo más los retiros)"])
-    return dict(section, document=dict(document, arrays=result["arrays"])), dict(result, warnings=warned + result["warnings"] + picked), chosen
+    return dict(section, document=dict(document, arrays=_mixed_arrays(section, document, result))), dict(result, warnings=warned + result["warnings"] + picked), chosen
 
 
 def _with_orientation(section):
@@ -606,12 +617,22 @@ class PvStage(Stage):
             out += [fn(first + len(out) + 1, context.pipeline_run_id, self.spec.slug, value)] if value else []
         return out + [equipment_finding(first + len(out) + k, context.pipeline_run_id, self.spec.slug, w) for k, w in enumerate(equipment, start=1)]
 
+    @staticmethod
+    def _ground_only(document, result):
+        """(document, result) with only the arrays the layout places: the arrays of the roof planes of a mixed plant (PVX-03) are left out."""
+        roof_ids = {str(a["id"]) for a in (result.get("roof") or {}).get("arrays", [])}
+        if not roof_ids:
+            return document, result
+        return (dict(document, arrays=[a for a in document["arrays"] if str(a["id"]) not in roof_ids]),
+                dict(result, arrays=[a for a in result["arrays"] if str(a["id"]) not in roof_ids]))
+
     def _with_layout(self, context, section, result, state):
         """(result, warnings, calls, findings) with the plant layout added when the section has one."""
         warnings, calls, findings = state
         if section.get("layout") is None:
             return result, warnings, calls, findings
-        geometry = _layout(section, _document_of(section), result)
+        document, ground = self._ground_only(_document_of(section), result)
+        geometry = _layout(section, document, ground)
         findings = findings + ([layout_finding(1, context.pipeline_run_id, self.spec.slug, geometry)] if not geometry["fits"] else [])
         return dict(result, layout=geometry), warnings + geometry["warnings"], calls + [EC.record_for(ENGINE, LAYOUT_FUNCTION)], findings
 
