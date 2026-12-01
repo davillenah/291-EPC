@@ -162,6 +162,11 @@ def _missing(v, building):
     return {"code": "pv_missing", "detail": ", ".join(gap)} if gap else None
 
 
+def _engineering_problem(v):
+    """The first problem of the answers of the engineering sections: the DC side, the wind and structure, the lightning."""
+    return _dc_problem(v) or PSF.problem(v, v["mode"]) or PLF.problem(v, v["mode"])
+
+
 def check(flat, building=False):
     """The first problem of the form as {code, detail}, or None. Catalog gaps are asked, never filled: a null `isc_max_input_a` must be typed by the person."""
     v, problem = values_of(flat)
@@ -173,7 +178,7 @@ def check(flat, building=False):
     out = next(({"code": "pv_range", "detail": f"{n} {lo}..{hi}"} for n, (lo, hi) in RANGES.items() if n in v and not lo <= v[n] <= hi), None)
     if v["mode"] not in MODES:
         out = {"code": "pv_range", "detail": "mode"}
-    return out or _site_problem(v) or _catalog_problem(v) or _dc_problem(v) or PSF.problem(v, v["mode"]) or PLF.problem(v, v["mode"]) or _missing(v, building)
+    return out or _site_problem(v) or _catalog_problem(v) or _engineering_problem(v) or _missing(v, building)
 
 
 def _ratings(v):

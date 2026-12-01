@@ -30,14 +30,23 @@ def _value_problem(v):
     return next(({"code": "pv_range", "detail": f"{n} {lo}..{hi}"} for n, (lo, hi) in RANGES.items() if n in v and not lo <= v[n] <= hi), None)
 
 
-def _group_problem(v):
-    """A group is given whole or not at all; the electrodes need the earthing."""
+def _whole_group_problem(v):
+    """A group (a risk component, a rod, the earthing, the electrodes) is given whole or not at all."""
     for names in GROUPS.values():
         given = [k for k in names if k in v]
         if given and len(given) < len(names):
             return {"code": "pv_missing", "detail": ", ".join(k for k in names if k not in v)}
-    if all(k in v for k in GROUPS["electrodes"]) and not all(k in v for k in GROUPS["earthing"]):
-        return {"code": "pv_missing", "detail": ", ".join(GROUPS["earthing"])}
+    return None
+
+
+def _group_problem(v):
+    """The groups are whole, and the electrodes need the earthing they belong to."""
+    whole = _whole_group_problem(v)
+    if whole:
+        return whole
+    electrodes, earthing = GROUPS["electrodes"], GROUPS["earthing"]
+    if all(k in v for k in electrodes) and not all(k in v for k in earthing):
+        return {"code": "pv_missing", "detail": ", ".join(earthing)}
     return None
 
 
