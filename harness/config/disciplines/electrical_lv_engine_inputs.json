@@ -1,0 +1,1246 @@
+{
+ "schema_version": 1,
+ "note": "Catalogue of the sections of `engine_inputs` that the electrical pipeline reads (SIM-05, AUD-05), built from the stage code on 2026-11-29. A test fails when a stage reads a section that is not listed. The input contract of an engine, where it publishes one, comes from epc_engine_schema (`related_engine`; only for `section_is_engine_input` sections is the engine schema the contract of the section itself). `fields` (name, type, required, bilingual question) exist only for the sections whose keys were read from the stage code and are checked by a test; the others list none yet (SIM-05). A section with no `fields` has a `fields_status`: derived (built from another section), engine_input (the engine schema is the section), pass_through (handed to the engine as given), scalar, map_of_entries (`entry_fields`) or not_traced_yet.",
+ "sections": [
+  {
+   "id": "board",
+   "stages": [
+    3,
+    6
+   ],
+   "purpose": {
+    "en": "Board name and options (frequency, feeder length, supply name, default power factor).",
+    "es": "Nombre y opciones del tablero (frecuencia, largo del alimentador, nombre de la fuente, factor de potencia por defecto)."
+   },
+   "needed_when": "Optional; the profile gives the rest.",
+   "example": {
+    "name": "TGBT-01",
+    "fp_default": 0.9
+   },
+   "type": "object",
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "Name of the board (default: the project code).",
+      "es": "Nombre del tablero (por defecto: el codigo del proyecto)."
+     }
+    },
+    {
+     "name": "frequency_hz",
+     "type": "number",
+     "required": false,
+     "question": {
+      "en": "Network frequency in hertz.",
+      "es": "Frecuencia de la red en hertz."
+     }
+    },
+    {
+     "name": "feeder_length_m",
+     "type": "number",
+     "required": false,
+     "question": {
+      "en": "Length of the board feeder in metres.",
+      "es": "Largo del alimentador del tablero en metros."
+     }
+    },
+    {
+     "name": "supply_name",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "Name of the supply (the source of the feeder).",
+      "es": "Nombre de la fuente (origen del alimentador)."
+     }
+    },
+    {
+     "name": "fp_default",
+     "type": "number",
+     "required": false,
+     "question": {
+      "en": "Default power factor of the loads that give none.",
+      "es": "Factor de potencia por defecto de las cargas que no lo dan."
+     }
+    }
+   ]
+  },
+  {
+   "id": "building",
+   "stages": [
+    3
+   ],
+   "purpose": {
+    "en": "The building: floors with rooms, walls, openings, the plan file or architecture of each floor, special rooms, emergency lighting and exterior areas. Per room: `coefficient_of_utilisation` for the lighting study.",
+    "es": "El edificio: pisos con ambientes, muros, aberturas, el archivo de plano o la arquitectura de cada piso, ambientes especiales, iluminacion de emergencia y areas exteriores. Por ambiente: `coefficient_of_utilisation` para el estudio de iluminacion."
+   },
+   "needed_when": "A building run. Derives the lighting loads, the lighting section and the routing.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "luminaires",
+     "type": "array",
+     "required": true,
+     "question": {
+      "en": "Luminaires of the project (epc_lighting luminaires: id, lamps, lamp_flux_lm, power_w...). At least one.",
+      "es": "Luminarias del proyecto (luminarias de epc_lighting: id, lamps, lamp_flux_lm, power_w...). Al menos una."
+     }
+    },
+    {
+     "name": "floors",
+     "type": "array",
+     "required": true,
+     "question": {
+      "en": "Floors, each with id, name, phases, length {value, unit m} (or a riser when `main_board` is given), the plan file (`plan`) or the `architecture`, the data of each room (`rooms`, `by_name`, `exclude`: activity, luminaire, height_m and coefficient_of_utilisation, none defaulted), and optionally board, shaft, emergency, special, receptacles_load, circuits, elevation_m. At least one.",
+      "es": "Pisos, cada uno con id, name, phases, length {value, unit m} (o una subida cuando se da `main_board`), el archivo de plano (`plan`) o la `architecture`, los datos de cada ambiente (`rooms`, `by_name`, `exclude`: activity, luminaire, height_m y coefficient_of_utilisation, ninguno por defecto) y opcionalmente board, shaft, emergency, special, receptacles_load, circuits, elevation_m. Al menos uno."
+     }
+    },
+    {
+     "name": "options",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Options of the lighting engine (epc_lighting.Options fields).",
+      "es": "Opciones del motor de iluminacion (campos de epc_lighting.Options)."
+     }
+    },
+    {
+     "name": "tolerance_pct",
+     "type": "number",
+     "required": false,
+     "question": {
+      "en": "With it, stage 3 compares each lighting load with its rooms; a number of 0 or more, no default.",
+      "es": "Con ella, la etapa 3 compara cada carga de iluminacion con sus ambientes; un numero de 0 o mas, sin valor por defecto."
+     }
+    },
+    {
+     "name": "receptacles",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Catalogue of receptacles (epc_receptacles); each room's data then carries its receptacles.",
+      "es": "Catalogo de tomacorrientes (epc_receptacles); los datos de cada ambiente llevan entonces sus tomacorrientes."
+     }
+    },
+    {
+     "name": "exterior",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Exterior areas with their load: id, area_m2, luminaire and load {area, phases, length}.",
+      "es": "Areas exteriores con su carga: id, area_m2, luminaire y load {area, phases, length}."
+     }
+    },
+    {
+     "name": "main_board",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Where the main board is: {floor, x_m, y_m}; the riser of every floor is then routed.",
+      "es": "Donde esta el tablero general: {floor, x_m, y_m}; la subida de cada piso se rutea entonces."
+     }
+    },
+    {
+     "name": "presentation_sheets",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Other sheets of the architecture in `inputs/plans/` (isometric, elevations, sections): a list of .dxf files.",
+      "es": "Otras laminas de la arquitectura en `inputs/plans/` (isometrico, alzados, cortes): una lista de archivos .dxf."
+     }
+    }
+   ],
+   "closed": true
+  },
+  {
+   "id": "circuits",
+   "stages": [
+    3,
+    6
+   ],
+   "purpose": {
+    "en": "Per-circuit options of the derived loads (lighting, receptacles).",
+    "es": "Opciones por circuito de las cargas derivadas (iluminacion, tomacorrientes)."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields_status": "map_of_entries",
+   "entry_keys": [
+    "parent_tag",
+    "topology",
+    "phase_assigned",
+    "fp",
+    "efficiency",
+    "kind",
+    "notes",
+    "cable_type",
+    "method",
+    "insulation",
+    "material",
+    "grouped",
+    "d2_column",
+    "spacing",
+    "route",
+    "moments",
+    "symbols",
+    "length_m",
+    "destination"
+   ]
+  },
+  {
+   "id": "extra_circuits",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "Circuits that are not loads (feeders, groups); each row has a tag.",
+    "es": "Circuitos que no son cargas (alimentadores, grupos); cada fila lleva una etiqueta."
+   },
+   "needed_when": "Optional.",
+   "type": "array",
+   "fields_status": "pass_through",
+   "item_required": [
+    "tag"
+   ]
+  },
+  {
+   "id": "feeders",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "Board feeders (acometidas); `together` splits the head current only among feeders given no `load_a`.",
+    "es": "Acometidas del tablero; `together` reparte la corriente de cabecera solo entre las acometidas sin `load_a`."
+   },
+   "needed_when": "Optional; passed to the engine as given.",
+   "type": "array",
+   "fields_status": "pass_through"
+  },
+  {
+   "id": "upstream",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "The upstream supply of the board when it is not part of the project.",
+    "es": "La alimentacion aguas arriba del tablero cuando no es parte del proyecto."
+   },
+   "needed_when": "Optional; passed to the engine as given.",
+   "type": "object",
+   "fields_status": "pass_through"
+  },
+  {
+   "id": "titleblock",
+   "stages": [
+    10
+   ],
+   "purpose": {
+    "en": "Title block data of the drawings.",
+    "es": "Datos del rotulo de los planos."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields_status": "pass_through"
+  },
+  {
+   "id": "criteria_validated",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "True when the design criteria were validated by a person.",
+    "es": "Verdadero cuando una persona valido los criterios de diseno."
+   },
+   "needed_when": "Optional; default false.",
+   "type": "boolean",
+   "fields_status": "scalar"
+  },
+  {
+   "id": "criteria",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "Design criteria of the project that replace the catalogue defaults (installation type, insulation, limits). Values stay pending review.",
+    "es": "Criterios de diseno del proyecto que reemplazan los del catalogo (tipo de instalacion, aislacion, limites). Los valores siguen pendientes de revision."
+   },
+   "needed_when": "Optional; with `criteria_validated` true once a person validated them.",
+   "type": "object",
+   "fields_status": "map_of_entries",
+   "keys_from_file": "config/normative/AR/electrical/aea90364/design-criteria.json"
+  },
+  {
+   "id": "transformer",
+   "stages": [
+    4
+   ],
+   "purpose": {
+    "en": "Transformer sizing: demand (`demand_kva` or the word board), reserve_pct, secondary_v. All explicit: no default.",
+    "es": "Dimensionamiento del transformador: demanda (`demand_kva` o la palabra board), reserve_pct, secondary_v. Todo explicito: sin valores por defecto."
+   },
+   "needed_when": "A project with a transformer.",
+   "example": {
+    "demand": "board",
+    "reserve_pct": 20,
+    "secondary_v": 400
+   },
+   "type": "object",
+   "fields": [
+    {
+     "name": "demand_kva",
+     "type": "number",
+     "required": false,
+     "question": {
+      "en": "Demand in kVA, typed by the engineer.",
+      "es": "Demanda en kVA, ingresada por el ingeniero."
+     }
+    },
+    {
+     "name": "demand",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "The word `board` to take the demand from the board (head current with simultaneity).",
+      "es": "La palabra `board` para tomar la demanda del tablero (corriente de cabecera con simultaneidad)."
+     }
+    },
+    {
+     "name": "reserve_pct",
+     "type": "number",
+     "required": true,
+     "question": {
+      "en": "Reserve of the transformer in percent. No default: the engineer decides.",
+      "es": "Reserva del transformador en porcentaje. Sin valor por defecto: lo decide el ingeniero."
+     }
+    },
+    {
+     "name": "secondary_v",
+     "type": "number",
+     "required": true,
+     "question": {
+      "en": "Secondary voltage in volts.",
+      "es": "Tension secundaria en volts."
+     }
+    }
+   ],
+   "requires_one_of": [
+    [
+     "demand_kva",
+     "demand"
+    ]
+   ],
+   "related_engine": "transformer_sizing"
+  },
+  {
+   "id": "lighting",
+   "stages": [
+    3
+   ],
+   "purpose": {
+    "en": "Lighting study. Normally derived from `building`; do not give both.",
+    "es": "Estudio de iluminacion. Normalmente se deriva de `building`; no dar ambos."
+   },
+   "needed_when": "Derived; give only without `building`.",
+   "type": "object",
+   "related_engine": "lighting",
+   "fields_status": "derived"
+  },
+  {
+   "id": "receptacles",
+   "stages": [
+    3
+   ],
+   "purpose": {
+    "en": "Receptacles: outlets per use, layout, mounting height and load, one finding per failed check.",
+    "es": "Tomacorrientes: bocas por uso, disposicion, altura de montaje y carga, un hallazgo por verificacion fallida."
+   },
+   "needed_when": "When the rooms need a receptacle study.",
+   "type": "object",
+   "related_engine": "receptacles",
+   "section_is_engine_input": true,
+   "fields_status": "engine_input"
+  },
+  {
+   "id": "hvac",
+   "stages": [
+    3
+   ],
+   "purpose": {
+    "en": "HVAC power study: spaces and design conditions, circuits of the equipment.",
+    "es": "Estudio de potencia de climatizacion: espacios y condiciones de diseno, circuitos de los equipos."
+   },
+   "needed_when": "When there is air conditioning.",
+   "type": "object",
+   "related_engine": "hvac",
+   "section_is_engine_input": true,
+   "fields_status": "engine_input"
+  },
+  {
+   "id": "studies",
+   "stages": [
+    3,
+    6
+   ],
+   "purpose": {
+    "en": "Names of the optional studies to run on a building run: motors, reactive, panel_thermal.",
+    "es": "Nombres de los estudios opcionales a correr en una corrida de edificio: motors, reactive, panel_thermal."
+   },
+   "needed_when": "Optional.",
+   "type": "array",
+   "fields_status": "scalar"
+  },
+  {
+   "id": "panel_thermal",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "Data of the panel thermal study (`p_admissible_w` to verify against).",
+    "es": "Datos del estudio termico del tablero (`p_admissible_w` para verificar)."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "p_admissible_w",
+     "type": "number",
+     "required": false,
+     "question": {
+      "en": "Admissible dissipated power of the panel in watts, to verify the total against it.",
+      "es": "Potencia disipada admisible del tablero en watts, para verificar el total contra ella."
+     }
+    }
+   ]
+  },
+  {
+   "id": "reactive",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "Reactive compensation data.",
+    "es": "Datos de compensacion de reactiva."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "target_fp",
+     "type": "number",
+     "required": false,
+     "question": {
+      "en": "Target power factor. Without it the engine default is used and the result says so (pending review).",
+      "es": "Factor de potencia objetivo. Sin el, se usa el del motor y el resultado lo dice (pendiente de revision)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "backup",
+   "stages": [
+    3
+   ],
+   "purpose": {
+    "en": "Generator, UPS and transfer switch for the named loads.",
+    "es": "Grupo electrogeno, UPS e interruptor de transferencia para las cargas nombradas."
+   },
+   "needed_when": "When there is backup supply.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "genset",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Generator: `loads`, the ids of the loads it supplies.",
+      "es": "Grupo electrogeno: `loads`, los ids de las cargas que alimenta."
+     }
+    },
+    {
+     "name": "ups",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "UPS: `loads`, the ids of the loads it supplies, and `autonomy_min`, the autonomy in minutes.",
+      "es": "UPS: `loads`, los ids de las cargas que alimenta, y `autonomy_min`, la autonomia en minutos."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lightning",
+   "stages": [
+    3
+   ],
+   "purpose": {
+    "en": "Lightning protection: data of the structure; no default for any datum.",
+    "es": "Proteccion contra descargas: datos de la estructura; sin valores por defecto."
+   },
+   "needed_when": "When the structure needs it.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "length_m",
+     "type": "number",
+     "required": true,
+     "question": {
+      "en": "Length of the structure in metres. No default.",
+      "es": "Largo de la estructura en metros. Sin valor por defecto."
+     }
+    },
+    {
+     "name": "width_m",
+     "type": "number",
+     "required": true,
+     "question": {
+      "en": "Width of the structure in metres. No default.",
+      "es": "Ancho de la estructura en metros. Sin valor por defecto."
+     }
+    },
+    {
+     "name": "height_m",
+     "type": "number",
+     "required": true,
+     "question": {
+      "en": "Height of the structure in metres. No default.",
+      "es": "Altura de la estructura en metros. Sin valor por defecto."
+     }
+    },
+    {
+     "name": "ng",
+     "type": "number",
+     "required": true,
+     "question": {
+      "en": "Ground flash density in 1/(km2 year) of the place. No default.",
+      "es": "Densidad de descargas a tierra en 1/(km2 ano) del lugar. Sin valor por defecto."
+     }
+    },
+    {
+     "name": "environment",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "Environment of the structure: the key of a table of the engine; if it is wrong the engine answers with the valid options.",
+      "es": "Entorno de la estructura: la clave de una tabla del motor; si es incorrecta el motor responde con las opciones validas."
+     }
+    },
+    {
+     "name": "structure",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "Type of structure: the key of a table of the engine; if it is wrong the engine answers with the valid options.",
+      "es": "Tipo de estructura: la clave de una tabla del motor; si es incorrecta el motor responde con las opciones validas."
+     }
+    },
+    {
+     "name": "content",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "Content of the structure: the key of a table of the engine; if it is wrong the engine answers with the valid options.",
+      "es": "Contenido de la estructura: la clave de una tabla del motor; si es incorrecta el motor responde con las opciones validas."
+     }
+    },
+    {
+     "name": "occupancy",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "Occupancy of the structure: the key of a table of the engine; if it is wrong the engine answers with the valid options.",
+      "es": "Ocupacion de la estructura: la clave de una tabla del motor; si es incorrecta el motor responde con las opciones validas."
+     }
+    },
+    {
+     "name": "consequences",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "Consequences of a lightning strike: the key of a table of the engine; if it is wrong the engine answers with the valid options.",
+      "es": "Consecuencias de una descarga: la clave de una tabla del motor; si es incorrecta el motor responde con las opciones validas."
+     }
+    }
+   ]
+  },
+  {
+   "id": "icc_decay",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "Peak current and generator decay of the short circuit.",
+    "es": "Corriente de cresta y decaimiento del generador del cortocircuito."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "peak",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Short-circuit loop for the peak current: r_ohm and x_ohm (both required, no default).",
+      "es": "Lazo de cortocircuito para la corriente de cresta: r_ohm y x_ohm (ambos obligatorios, sin valor por defecto)."
+     }
+    },
+    {
+     "name": "generator",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Generator data: e2, e1, e, x_d2, x_d1, x_d, t2_0, t1_0, t_min.",
+      "es": "Datos del generador: e2, e1, e, x_d2, x_d1, x_d, t2_0, t1_0, t_min."
+     }
+    }
+   ],
+   "closed": true
+  },
+  {
+   "id": "earthing",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "Electrode resistances and the Ra check.",
+    "es": "Resistencias de electrodos y verificacion de Ra."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "soil_resistivity_ohm_m",
+     "type": "number",
+     "required": true,
+     "question": {
+      "en": "Soil resistivity in ohm metres. No default.",
+      "es": "Resistividad del suelo en ohm metro. Sin valor por defecto."
+     }
+    },
+    {
+     "name": "electrodes",
+     "type": "array",
+     "required": true,
+     "question": {
+      "en": "Electrodes, each with a type: rod (length_m, diameter_m), horizontal (length_m, diameter_m, depth_m), plate (diameter_m, depth_m) or mesh (area_m2, conductor_length_m). At least one.",
+      "es": "Electrodos, cada uno con un tipo: rod (length_m, diameter_m), horizontal (length_m, diameter_m, depth_m), plate (diameter_m, depth_m) o mesh (area_m2, conductor_length_m). Al menos uno."
+     }
+    }
+   ]
+  },
+  {
+   "id": "special_locations",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "Bathrooms and electric-vehicle charging; derived from the rooms of `building` (do not give both).",
+    "es": "Banos y carga de vehiculos electricos; se derivan de los ambientes de `building` (no dar ambos)."
+   },
+   "needed_when": "Derived.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "locations",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Special locations, each with room and type: bathroom (conductor_current_a, distance_m; optional partition_width_m) or ev_charging (outlets, points, circuit_current_a, max_point_current_a; optional max_demand with installed_load). Normally derived from `building`.",
+      "es": "Locales especiales, cada uno con room y type: bathroom (conductor_current_a, distance_m; opcional partition_width_m) o ev_charging (outlets, points, circuit_current_a, max_point_current_a; opcional max_demand con installed_load). Normalmente se derivan de `building`."
+     }
+    }
+   ]
+  },
+  {
+   "id": "coordination",
+   "stages": [
+    6
+   ],
+   "purpose": {
+    "en": "Documents of other disciplines to check clashes against the routed floors (`documents`).",
+    "es": "Documentos de otras disciplinas para verificar interferencias con los pisos ruteados (`documents`)."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "documents",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Plans of other disciplines to check clashes against, each with `document` and `sheet`.",
+      "es": "Planos de otras disciplinas contra los que verificar interferencias, cada uno con `document` y `sheet`."
+     }
+    },
+    {
+     "name": "rules",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Clearance rules for the clash check; the engine takes its own when not given.",
+      "es": "Reglas de separacion para la verificacion de interferencias; el motor usa las suyas si no se dan."
+     }
+    }
+   ]
+  },
+  {
+   "id": "routing",
+   "stages": [
+    3
+   ],
+   "purpose": {
+    "en": "Routing of the floors; normally derived from `building`.",
+    "es": "Ruteo de los pisos; normalmente se deriva de `building`."
+   },
+   "needed_when": "Derived.",
+   "type": "object",
+   "fields_status": "derived"
+  },
+  {
+   "id": "drawings",
+   "stages": [
+    10
+   ],
+   "purpose": {
+    "en": "Which diagrams to draw (`diagrams`: sld, mld) and drawing options.",
+    "es": "Que diagramas dibujar (`diagrams`: sld, mld) y opciones de dibujo."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "date",
+     "type": "date",
+     "required": false,
+     "question": {
+      "en": "Date pinned on the drawings, YYYY-MM-DD (the same inputs then give identical files).",
+      "es": "Fecha fijada en los planos, AAAA-MM-DD (las mismas entradas dan archivos identicos)."
+     }
+    },
+    {
+     "name": "diagrams",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Diagrams to draw: sld, mld.",
+      "es": "Diagramas a dibujar: sld, mld."
+     }
+    },
+    {
+     "name": "sheet_format",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "Sheet format of the plans: A0, A1, A2, A3 or A4 (A1 when not given).",
+      "es": "Formato de lamina de los planos: A0, A1, A2, A3 o A4 (A1 si no se da)."
+     }
+    },
+    {
+     "name": "paper_scale",
+     "type": "integer",
+     "required": false,
+     "question": {
+      "en": "Scale of the plans as the N of 1:N (the largest standard scale that fits when not given).",
+      "es": "Escala de los planos como la N de 1:N (la mayor escala normalizada que cabe si no se da)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "model3d",
+   "stages": [
+    10
+   ],
+   "purpose": {
+    "en": "3D model of the building and services.",
+    "es": "Modelo 3D del edificio y los servicios."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "floors",
+     "type": "object",
+     "required": true,
+     "question": {
+      "en": "Per routed floor, every height in metres (wall_height_m, door_head_m, window_sill_m, window_head_m, slab_m, elevation_m). None is assumed.",
+      "es": "Por piso ruteado, todas las alturas en metros (wall_height_m, door_head_m, window_sill_m, window_head_m, slab_m, elevation_m). Ninguna se supone."
+     }
+    },
+    {
+     "name": "supports",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Support spacing (`spacing_m`); without it no support is drawn.",
+      "es": "Separacion de soportes (`spacing_m`); sin ella no se dibuja ningun soporte."
+     }
+    },
+    {
+     "name": "ladder_trays",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "How the trays are drawn (layers, kinds, cover).",
+      "es": "Como se dibujan las bandejas (capas, tipos, tapa)."
+     }
+    },
+    {
+     "name": "sections",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Detail sections to cut (name, axis, at_m, look, depth_m).",
+      "es": "Cortes de detalle (name, axis, at_m, look, depth_m)."
+     }
+    },
+    {
+     "name": "elevations",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Elevations of the building (floor and side N, S, E or W).",
+      "es": "Alzados del edificio (piso y lado N, S, E u O)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "boq",
+   "stages": [
+    11
+   ],
+   "purpose": {
+    "en": "Bill of quantities (wastage allowance and categories).",
+    "es": "Computo de materiales (margen de desperdicio y categorias)."
+   },
+   "needed_when": "When the bill of quantities is wanted.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "allowance_pct",
+     "type": "number",
+     "required": true,
+     "question": {
+      "en": "Wastage allowance of the bill of quantities in percent (0 is allowed). Never defaulted.",
+      "es": "Margen de desperdicio del computo en porcentaje (0 se permite). Nunca por defecto."
+     }
+    }
+   ],
+   "related_engine": "boq"
+  },
+  {
+   "id": "datasheets",
+   "stages": [
+    11
+   ],
+   "purpose": {
+    "en": "Data sheets of the equipment (catalogue folder).",
+    "es": "Hojas de datos de los equipos (carpeta de catalogo)."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "catalog_dir",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "Folder of the equipment catalogue to build the data sheets from. The stage never searches for one.",
+      "es": "Carpeta del catalogo de equipos para armar las hojas de datos. La etapa nunca busca una."
+     }
+    },
+    {
+     "name": "voltage_v",
+     "type": "number",
+     "required": false,
+     "question": {
+      "en": "Voltage the data sheets refer to, in volts.",
+      "es": "Tension a la que se refieren las hojas de datos, en volts."
+     }
+    }
+   ],
+   "related_engine": "datasheets"
+  },
+  {
+   "id": "rfq",
+   "stages": [
+    11
+   ],
+   "purpose": {
+    "en": "Request for quotation: suppliers, currency, response_deadline, delivery_site, validity_days.",
+    "es": "Pedido de cotizacion: proveedores, moneda, plazo de respuesta, lugar de entrega, validez en dias."
+   },
+   "needed_when": "When quotations are wanted. Needs commercial terms.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "suppliers",
+     "type": "array",
+     "required": true,
+     "question": {
+      "en": "Suppliers to ask (names are unique, case-insensitive).",
+      "es": "Proveedores a consultar (los nombres son unicos, sin distinguir mayusculas)."
+     }
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "Currency of the offers.",
+      "es": "Moneda de las ofertas."
+     }
+    },
+    {
+     "name": "response_deadline",
+     "type": "date",
+     "required": true,
+     "question": {
+      "en": "Deadline to answer, a date YYYY-MM-DD.",
+      "es": "Fecha limite de respuesta, AAAA-MM-DD."
+     }
+    },
+    {
+     "name": "delivery_site",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "Delivery site.",
+      "es": "Lugar de entrega."
+     }
+    },
+    {
+     "name": "validity_days",
+     "type": "integer",
+     "required": true,
+     "question": {
+      "en": "Days the offers stay valid.",
+      "es": "Dias de validez de las ofertas."
+     }
+    },
+    {
+     "name": "payment_terms",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "Payment terms.",
+      "es": "Condiciones de pago."
+     }
+    },
+    {
+     "name": "notes",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "Notes for the suppliers.",
+      "es": "Notas para los proveedores."
+     }
+    },
+    {
+     "name": "requestable_categories",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Categories of the bill of quantities that can be requested.",
+      "es": "Categorias del computo que se pueden cotizar."
+     }
+    }
+   ],
+   "related_engine": "rfq"
+  },
+  {
+   "id": "documents",
+   "stages": [
+    11
+   ],
+   "purpose": {
+    "en": "Documents to render: `formats`, a subset of pdf, docx, xlsx.",
+    "es": "Documentos a emitir: `formats`, subconjunto de pdf, docx, xlsx."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "formats",
+     "type": "array",
+     "required": false,
+     "question": {
+      "en": "Files to write for the documents: any of pdf, docx, xlsx.",
+      "es": "Archivos a escribir para los documentos: cualquiera de pdf, docx, xlsx."
+     }
+    }
+   ]
+  },
+  {
+   "id": "deliverable_names",
+   "stages": [
+    12
+   ],
+   "purpose": {
+    "en": "Own-nomenclature entry of every deliverable (see naming.py); without it the names are automatic.",
+    "es": "Entrada de nomenclatura propia de cada entregable (ver naming.py); sin ella los nombres son automaticos."
+   },
+   "needed_when": "Optional.",
+   "type": "object",
+   "fields_status": "map_of_entries",
+   "entry_fields": [
+    {
+     "name": "type",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "Document type, three letters: ANL, CAL, CIR, DET, ELV, LST, MLD, PLN, RPT, SCH, SEC, SLD, SPC or TAB.",
+      "es": "Tipo de documento, tres letras: ANL, CAL, CIR, DET, ELV, LST, MLD, PLN, RPT, SCH, SEC, SLD, SPC o TAB."
+     }
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "required": true,
+     "question": {
+      "en": "Number of the document within its type (SLD-001 is the general single-line diagram).",
+      "es": "Numero del documento dentro de su tipo (SLD-001 es el unifilar general)."
+     }
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": true,
+     "question": {
+      "en": "English description, lower case, words joined by underscores, at most 40 characters, specific to the content.",
+      "es": "Descripcion en ingles, en minusculas, palabras unidas con guion bajo, hasta 40 caracteres, propia del contenido."
+     }
+    },
+    {
+     "name": "level",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "Only for a document of one level: L00 ground floor, L01 and up, LS01 and down.",
+      "es": "Solo para un documento de un nivel: L00 planta baja, L01 en adelante, LS01 hacia abajo."
+     }
+    },
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "question": {
+      "en": "Page of a plan or diagram (default 1).",
+      "es": "Pagina de un plano o diagrama (por defecto 1)."
+     }
+    },
+    {
+     "name": "sub",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "Subdiscipline: LV (default) or MV.",
+      "es": "Subdisciplina: LV (por defecto) o MV."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pv",
+   "stages": [
+    3
+   ],
+   "purpose": {
+    "en": "Photovoltaic plant section (layout, roof or flat roof; module, inverter, structure).",
+    "es": "Seccion de planta fotovoltaica (layout, cubierta o cubierta plana; modulo, inversor, estructura)."
+   },
+   "needed_when": "A PV project.",
+   "type": "object",
+   "related_engine": "pv",
+   "closed": true,
+   "fields": [
+    {
+     "name": "document",
+     "type": "any",
+     "required": true,
+     "question": {
+      "en": "The input of epc_pv: site, hourly weather and the arrays with their module and inverter data (an object, or a file).",
+      "es": "La entrada de epc_pv: sitio, clima horario y los arreglos con los datos de su modulo e inversor (un objeto, o un archivo)."
+     }
+    },
+    {
+     "name": "options",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Options of the PV engine (epc_pv.Options fields).",
+      "es": "Opciones del motor FV (campos de epc_pv.Options)."
+     }
+    },
+    {
+     "name": "layout",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Input of epc_pv.plan_layout: tables, inverters, station and the strings on each table.",
+      "es": "Entrada de epc_pv.plan_layout: mesas, inversores, estacion y los strings de cada mesa."
+     }
+    },
+    {
+     "name": "weather_file",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "Path inside the project inputs of the PVGIS weather file; its weather replaces the one of `document`.",
+      "es": "Ruta dentro de las entradas del proyecto del archivo de clima de PVGIS; su clima reemplaza al de `document`."
+     }
+    },
+    {
+     "name": "roof",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Roof planes with the module size, the gap and the array (a roof plant).",
+      "es": "Faldones de cubierta con el tamano del modulo, la separacion y el arreglo (planta en cubierta)."
+     }
+    },
+    {
+     "name": "flat_roof",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Flat roof specification filled with modules by the engine (a flat roof plant).",
+      "es": "Especificacion de cubierta plana que el motor llena con modulos (planta en cubierta plana)."
+     }
+    },
+    {
+     "name": "roof_dxf",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "`file` (a DXF of the roof inside the project inputs) and `setback_m` (the margin); `roof` then gives the rest and no `planes`.",
+      "es": "`file` (un DXF de la cubierta dentro de las entradas del proyecto) y `setback_m` (el margen); `roof` da entonces el resto y no `planes`."
+     }
+    },
+    {
+     "name": "economics",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "`energy_price` (the client's price per kWh), `currency` and, optionally, `investment` (the client's cost). Nothing is invented.",
+      "es": "`energy_price` (el precio por kWh del cliente), `currency` y, opcionalmente, `investment` (el costo del cliente). No se inventa nada."
+     }
+    },
+    {
+     "name": "charts",
+     "type": "boolean",
+     "required": false,
+     "question": {
+      "en": "`false` switches off the irradiation disk and the shading abacus of the site (they are made by default and shown in the PV sheets and the calculation memorandum).",
+      "es": "`false` desactiva el disco de irradiación y el ábaco de sombras del sitio (se hacen por defecto y se muestran en las láminas FV y en la memoria de cálculo)."
+     }
+    },
+    {
+     "name": "problem",
+     "type": "string",
+     "required": false,
+     "question": {
+      "en": "One line with the need of the client (consumption, tariff, objective); the summary and the descriptive report print it, no stage calculates with it.",
+      "es": "Una línea con la necesidad del cliente (consumo, tarifa, objetivo); el resumen y el informe descriptivo la imprimen, ninguna etapa calcula con ella."
+     }
+    },
+    {
+     "name": "dc_cables",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "The DC string cable (Research-Derived, Pending Verification): `length_m` (the longest string cable, one way), `ambient_c`, `installation` (free_in_air, single_on_surface or touching_on_surface) and optionally `max_drop_pct`. No length is invented.",
+      "es": "El cable de string de CC (Research-Derived, Pending Verification): `length_m` (el cable de string mas largo, de ida), `ambient_c`, `installation` (free_in_air, single_on_surface o touching_on_surface) y opcionalmente `max_drop_pct`. No se inventa ninguna longitud."
+     }
+    },
+    {
+     "name": "dc_protection",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "The DC string protection (Research-Derived, Pending Verification): optionally `module_max_series_fuse_a` (the module datasheet) and `fuse_ratings_a` (the maker's catalogue); an empty object asks for the fuse window alone. Isolators, SPD, RCD and rapid shutdown are not sized.",
+      "es": "La proteccion de strings de CC (Research-Derived, Pending Verification): opcionalmente `module_max_series_fuse_a` (la hoja de datos del modulo) y `fuse_ratings_a` (el catalogo del fabricante); un objeto vacio pide solo la ventana del fusible. No se dimensionan seccionadores, DPS, diferenciales ni parada rapida."
+     }
+    },
+    {
+     "name": "earthing",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "The array earthing (Research-Derived, Pending Verification): optionally `material` (copper, aluminium or steel) and `lightning_protection` (true or false); an empty object asks for the minimum section of the frame bonding conductor. The DC side earthing is not decided.",
+      "es": "La puesta a tierra del arreglo (Research-Derived, Pending Verification): opcionalmente `material` (copper, aluminium o steel) y `lightning_protection` (true o false); un objeto vacio pide la seccion minima del conductor de equipotencialidad de marcos. No se decide la puesta a tierra del lado de CC."
+     }
+    },
+    {
+     "name": "om",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Operation and maintenance plan (research-derived, pending verification): optional `intervals_months` {task: months} and `exclude` [task]; an empty object asks for the research plan.",
+      "es": "Plan de operacion y mantenimiento (derivado de investigacion, pendiente de verificacion): `intervals_months` {tarea: meses} y `exclude` [tarea] opcionales; un objeto vacio pide el plan de la investigacion."
+     }
+    },
+    {
+     "name": "structure",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Wind calculation of the structure (research-derived, pending verification): method, site wind speed and terrain, net pressure coefficients, supports, foundation and thermal data (keys of epc_structures examples/wind_table.json); the table is taken from the ground layout when not given.",
+      "es": "Calculo de viento de la estructura (derivado de investigacion, pendiente de verificacion): metodo, velocidad de viento y terreno del sitio, coeficientes de presion neta, apoyos, fundacion y datos termicos (claves de epc_structures examples/wind_table.json); la mesa se toma del layout en terreno si no se da."
+     }
+    },
+    {
+     "name": "lightning",
+     "type": "object",
+     "required": false,
+     "question": {
+      "en": "Lightning and earthing of the structure (research-derived, pending verification): location, flash density or thunderstorm days, risk probabilities and losses, protection level, rod and earthing data (keys of epc_lightning examples/lightning_structure.json).",
+      "es": "Rayos y puesta a tierra de la estructura (derivado de investigacion, pendiente de verificacion): ubicacion, densidad de rayos o dias de tormenta, probabilidades y perdidas de riesgo, nivel de proteccion, datos de captor y de puesta a tierra (claves de epc_lightning examples/lightning_structure.json)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pv_feeders",
+   "stages": [
+    3
+   ],
+   "purpose": {
+    "en": "Phases and run length of the AC feeders of a PV plant (proposals pending review).",
+    "es": "Fases y largo de los alimentadores de CA de una planta PV (propuestas pendientes de revision)."
+   },
+   "needed_when": "A plant-only project.",
+   "type": "object",
+   "fields": [
+    {
+     "name": "phases",
+     "type": "integer",
+     "required": true,
+     "question": {
+      "en": "Phases of the AC feeder of each inverter: 1 or 3 (a proposal, pending review).",
+      "es": "Fases del alimentador de CA de cada inversor: 1 o 3 (propuesta, pendiente de revision)."
+     }
+    },
+    {
+     "name": "length_m",
+     "type": "number",
+     "required": true,
+     "question": {
+      "en": "Run length of the AC feeder of each inverter in metres (a proposal, pending review).",
+      "es": "Largo del alimentador de CA de cada inversor en metros (propuesta, pendiente de revision)."
+     }
+    },
+    {
+     "name": "fp",
+     "type": "number",
+     "required": false,
+     "question": {
+      "en": "Power factor of the inverter feeders (optional).",
+      "es": "Factor de potencia de los alimentadores de los inversores (opcional)."
+     }
+    }
+   ]
+  }
+ ]
+}

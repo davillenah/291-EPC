@@ -154,6 +154,12 @@ def _start_stage(store, inputs, from_stage, resume, mode="production"):
     return _resume_stage(store, *inputs, mode)
 
 
+def _shape_warnings(engine_inputs):
+    """AUD-05: the messages about the shape of `engine_inputs` (a section no stage reads is told, not ignored). The run refuses `derived_twice` by itself, so it is left out."""
+    from disciplines.electrical_lv.intake import engine_inputs_guide      # imported when used, as the other API modules do with the discipline
+    return [problem["message"] for problem in engine_inputs_guide.check(engine_inputs) if problem["code"] != "derived_twice"]
+
+
 @api_call
 def run_pipeline(project_dir, *, loads=None, engine_inputs=None, stop_after=None, run_id=None, clock, actor, revision="R0", detail=True, rng=None, from_stage=None, resume=False, mode=None):
     """Run the pipeline in the project. `loads` and `engine_inputs` are the load list and the extra calculation inputs (see the stage docs).
@@ -170,6 +176,7 @@ def run_pipeline(project_dir, *, loads=None, engine_inputs=None, stop_after=None
     trail = _trail(log, clock, run_id, rng)
     _authorise(trail, who, root)
     store, answers = _prepare(root, who, loads, engine_inputs)
+    shape = _shape_warnings(engine_inputs)
     loads, engine_inputs = _with_building(loads, engine_inputs, store.inputs_dir)
     mode = _check_mode(mode)
     _check_stop_after(stop_after)
@@ -182,4 +189,4 @@ def run_pipeline(project_dir, *, loads=None, engine_inputs=None, stop_after=None
     if result.summary["ok"] and result.summary["stages_run"] == len(STAGES):
         flow.apply(workflow, "finish_run", who, trail.run_id)
     run = result.to_dict()
-    return ok({"pipeline_run_id": trail.run_id, "workflow_state": workflow.state, "run": run if detail else _brief(run), "audit": trail.summary(), **_mode_answer(mode)})
+    return ok({"pipeline_run_id": trail.run_id, "workflow_state": workflow.state, "run": run if detail else _brief(run), "audit": trail.summary(), **_mode_answer(mode)}, shape)

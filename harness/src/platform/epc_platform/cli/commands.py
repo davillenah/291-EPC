@@ -111,6 +111,11 @@ def _engines_schema(session, args):
     return api.engine_schema(args.name, **_scope(session, args))
 
 
+def _engines_inputs(session, args):
+    given = load_json(args.check, "engine_inputs") if args.check else None
+    return api.engine_inputs_guide(args.section, given, **_scope(session, args))
+
+
 def _norms(session, args):
     return api.norm_records(args.package, **_scope(session, args))
 
@@ -150,6 +155,8 @@ COMMANDS = {c.key: c for c in (
             ((("name",), {"help": "engine package (epc_sld) or area (sld)"}), PROJECT_OPT)),
     Command("engines schema", "the JSON schemas an engine publishes (its input contract)", "engine_schema", _engines_schema,
             ((("name",), {"help": "engine package (epc_boq) or area (boq)"}), PROJECT_OPT)),
+    Command("engines inputs", "the sections of engine_inputs a run reads, or check a file of them", "engine_inputs_guide", _engines_inputs,
+            ((("--section",), {"metavar": "NAME", "help": "describe one section"}), (("--check",), {"metavar": "FILE.json", "help": "check an engine_inputs file (shape only)"}), PROJECT_OPT)),
     Command("norms", "norm records and their review status", "norm_records", _norms,
             ((("package",), {"nargs": "?", "help": "engine package; all engines when omitted"}), PROJECT_OPT)),
     Command("norms-pending", "norm points still to be reviewed (units and totals)", "norms_pending", _norms_pending,

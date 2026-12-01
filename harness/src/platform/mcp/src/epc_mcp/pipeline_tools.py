@@ -60,6 +60,10 @@ def epc_norms_pending(ctx: Context, args: dict):
     return _api().norms_pending(bool(args.get("detail", False)), **_query_scope(ctx, args))
 
 
+def epc_engine_inputs_guide(ctx: Context, args: dict):
+    return _api().engine_inputs_guide(args.get("section"), args.get("engine_inputs"), **_query_scope(ctx, args))
+
+
 def epc_project_status(ctx: Context, args: dict):
     return _api().status(_dir(ctx, args), clock=ctx.now, actor=ctx.who())
 
@@ -100,6 +104,8 @@ def register(reg: Registry) -> None:
                       dict(OPTIONAL_PROJECT, name=TEXT), ["name"], both))
     reg.register(Tool("epc_engine_schema", "The JSON schemas an engine publishes (its input contract: types, required keys, limits). Read only.", epc_engine_schema,
                       dict(OPTIONAL_PROJECT, name=TEXT), ["name"], both))
+    reg.register(Tool("epc_engine_inputs_guide", "The sections of engine_inputs that a run reads (purpose, stages, engine schema); one section with `section`; with `engine_inputs` it also checks the shape of that object. Read only.",
+                      epc_engine_inputs_guide, dict(OPTIONAL_PROJECT, section=TEXT, engine_inputs={"type": "object"}), [], both))
     reg.register(Tool("epc_norm_records", "Norm records and their review status for one engine package, or all of them. Read only.", epc_norm_records,
                       dict(OPTIONAL_PROJECT, package=TEXT), [], both))
     reg.register(Tool("epc_norms_pending", "Norm points still to be reviewed: units, units with pending points and the pending total (units with detail=true). Platform-wide, read only.",
