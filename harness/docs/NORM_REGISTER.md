@@ -4,9 +4,9 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 
 ## Resumen
 
-- Registros a mano: **329** en 36 archivos.
+- Registros a mano: **333** en 37 archivos.
 - Reglas indexadas automáticamente: **200**.
-- Sin cláusula: **229**.
+- Sin cláusula: **233**.
 - Conflictos o duplicados señalados: **21**.
 
 ### Registros a mano por motor, procedencia y estado
@@ -19,7 +19,7 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 | src | norm | pending | 133 |
 | src | physics | pending | 14 |
 | src | teaching | pending | 6 |
-| src | typical | pending | 91 |
+| src | typical | pending | 95 |
 
 ### Reglas indexadas por motor
 
@@ -509,6 +509,17 @@ Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/dc_cables.
 | `pv.dc_cable.design.max_drop_pct` | - | - | - | `dc_cable_reference.json#/design/max_drop_pct` | % | design-default | low | pending | no clause; a design default of the harness; sources differ: 1 %, 1.5 %, 2 %, 3 % |
 | `pv.dc_cable.design.conductor_temp_for_drop` | - | - | - | `dc_cable_reference.json#/design/conductor_temp_c_for_drop` | C | design-default | low | pending | no clause; a design default of the harness |
 
+## pv / dc_protection
+
+Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/dc_protection.json` (4 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `pv.dc_protection.fuse.lower_factor_iec` | - | - | - | `dc_protection_reference.json#/string_fuse/lower_factor/iec_60364_7_712` | 1 | typical | low | pending | no clause confirmed; another reading gives 1.5 x NG x Isc |
+| `pv.dc_protection.fuse.lower_factor_nec` | - | - | - | `dc_protection_reference.json#/string_fuse/lower_factor/nec_690_8_690_9` | 1 | typical | low | pending | no clause confirmed; open conflict DGM-05 |
+| `pv.dc_protection.fuse.upper_factor_iec` | - | - | - | `dc_protection_reference.json#/string_fuse/upper_factor/iec_60364_7_712` | 1 | typical | low | pending | no clause confirmed; not found in IEC 62548 |
+| `pv.dc_protection.fuse.needed_when` | - | - | - | `dc_protection_reference.json#/string_fuse/needed_when` | text | typical | low | pending | no clause confirmed |
+
 ## pv / typical
 
 Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/typical.json` (18 registros)
@@ -792,6 +803,10 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `pv.dc_cable.design.conductor_temp_for_drop` (-; hand)
 - `pv.dc_cable.design.max_drop_pct` (-; hand)
 - `pv.dc_cable.max_conductor_temp` (-; hand)
+- `pv.dc_protection.fuse.lower_factor_iec` (-; hand)
+- `pv.dc_protection.fuse.lower_factor_nec` (-; hand)
+- `pv.dc_protection.fuse.needed_when` (-; hand)
+- `pv.dc_protection.fuse.upper_factor_iec` (-; hand)
 - `pv.typical.faiman.u0` (-; hand)
 - `pv.typical.faiman.u1` (-; hand)
 - `pv.typical.iam_ashrae_b0` (-; hand)

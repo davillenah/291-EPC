@@ -30,6 +30,8 @@ counterpart of the `lighting` section: the generation side cannot come from the 
                     is taken from the ground layout when not given. See `pv_structure.py`
   `dc_cables`     `{"length_m", "ambient_c", "installation", "max_drop_pct"}`: the DC string cable of every array (`epc_pv.size_string_cable`, PV-15, research-derived, pending verification): section, design current, ampacity and drop in
                     `outputs["dc_cables"]`, a note finding and a major finding when no section of the table serves the string; the length, the ambient and the installation are the engineer's. See `pv_dc_cables.py`
+  `dc_protection`   `{"module_max_series_fuse_a", "fuse_ratings_a"}` (both optional): the string fuse window, need and rating of every array (`epc_pv.string_fuse`, PV-16, research-derived, pending verification) in
+                    `outputs["dc_protection"]` and findings; the isolator, surge protection, residual current device and rapid shutdown are not sized (one note says so). See `pv_dc_protection.py`
   with `layout`     the plant layout (`epc_pv.plan_layout`: tables, inverters, station, strings on each table) is added as `outputs["layout"]`, one more engine call, a `major` finding when the
                     tables do not fit the site, and stage 10 draws the layout, stringing and cabling plans and the single-line diagram of the plant from it (`pv_drawings.py`)
 
@@ -47,7 +49,7 @@ ENGINE = "calculation/pv"
 FUNCTION = "epc_pv.run"
 LAYOUT_FUNCTION = "epc_pv.plan_layout"
 # `problem`: one line of text the person gives (consumption, tariff, the need); the summary prints it, the stage does not read it.
-KEYS = ("document", "options", "layout", "weather_file", "roof", "flat_roof", "roof_dxf", "economics", "charts", "problem", "structure", "lightning", "dc_cables")
+KEYS = ("document", "options", "layout", "weather_file", "roof", "flat_roof", "roof_dxf", "economics", "charts", "problem", "structure", "lightning", "dc_cables", "dc_protection")
 NOT_PROVIDED = "pv inputs not provided"
 
 
@@ -71,8 +73,9 @@ def layout_finding(n, run_id, slug, geometry):
 
 def _check_optional_sections(section):
     """The optional sections (`dc_cables`, `structure`, `lightning`) are checked before the stage uses them: a problem blocks the stage with its reasons."""
-    from disciplines.electrical_lv.stages import pv_dc_cables, pv_structure
+    from disciplines.electrical_lv.stages import pv_dc_cables, pv_dc_protection, pv_structure
     problems = pv_dc_cables.check(section["dc_cables"]) if section.get("dc_cables") is not None else []
+    problems += pv_dc_protection.check(section["dc_protection"]) if section.get("dc_protection") is not None else []
     for key in pv_structure.KEYS:
         problems += pv_structure.check(section[key], key) if section.get(key) is not None else []
     if problems:
@@ -624,6 +627,15 @@ class PvStage(Stage):
             raise StageInputError([f"{exc} / {exc.es}"]) from exc
         return (dict(result, dc_cables=rows) if rows else result), findings + extra, calls + used
 
+    def _with_dc_protection(self, context, section, result, findings, calls):
+        """The string fuse window and the research notes when the section gives `dc_protection` (PV-16, research-derived, pending verification); unchanged otherwise."""
+        from disciplines.electrical_lv.stages import pv_dc_protection
+        try:
+            rows, extra, used = pv_dc_protection.compute(section, result, context.pipeline_run_id, self.spec.slug, len(findings) + 1)
+        except epc_pv_error() as exc:
+            raise StageInputError([f"{exc} / {exc.es}"]) from exc
+        return (dict(result, dc_protection=rows) if rows else result), findings + extra, calls + used
+
     def execute(self, context):
         if _section(context) is None:
             return self.result("not_available", message=NOT_PROVIDED, reason="no_pv_inputs")
@@ -642,6 +654,7 @@ class PvStage(Stage):
         findings += self._notes(context, found, len(findings))
         findings += [warning_finding(len(findings) + n, context.pipeline_run_id, self.spec.slug, w) for n, w in enumerate(warnings, start=1)]
         result, findings, calls = self._with_dc_cables(context, section, result, findings, calls)
+        result, findings, calls = self._with_dc_protection(context, section, result, findings, calls)
         result, findings, calls = self._with_structure(context, section, result, findings, calls)
         totals, counts = result["totals"], result["counts"]
         from epc_pv import feasibility
