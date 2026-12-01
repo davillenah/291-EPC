@@ -4,9 +4,9 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 
 ## Resumen
 
-- Registros a mano: **333** en 37 archivos.
+- Registros a mano: **341** en 38 archivos.
 - Reglas indexadas automáticamente: **200**.
-- Sin cláusula: **233**.
+- Sin cláusula: **241**.
 - Conflictos o duplicados señalados: **21**.
 
 ### Registros a mano por motor, procedencia y estado
@@ -19,7 +19,7 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 | src | norm | pending | 133 |
 | src | physics | pending | 14 |
 | src | teaching | pending | 6 |
-| src | typical | pending | 95 |
+| src | typical | pending | 103 |
 
 ### Reglas indexadas por motor
 
@@ -402,6 +402,21 @@ Archivo: `harness/src/engines/cad/drawing/src/epc_drawing/norm_register/plan_she
 | `drawing.code.gap` | - | - | - | `5.0` | mm | design-default | low | pending | duplicates arch sheet_iram.GAP (5.0): duplicates a value defined elsewhere (ADR-0012 single source); no clause |
 | `drawing.code.unit_mm` | - | - | - | `{"4": 1.0, "5": 10.0, "6": 1000.0}` | mm per unit | physics | medium | pending | codes 4/5/6 = mm/cm/m of DXF $INSUNITS |
 
+## fire_detection / fire_detection
+
+Archivo: `harness/src/engines/calculation/fire_detection/src/epc_fire_detection/norm_register/fire_detection.json` (8 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `fire_detection.coverage.nfpa72.smoke` | - | - | - | `fire_detection_reference.json#/coverage/nfpa72/smoke/spacing_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.coverage.bs5839_1.smoke` | - | - | - | `fire_detection_reference.json#/coverage/bs5839_1/smoke/radius_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.coverage.bs5839_1.heat` | - | - | - | `fire_detection_reference.json#/coverage/bs5839_1/heat/radius_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.mcp.bs5839_1` | - | - | - | `fire_detection_reference.json#/manual_call_points/bs5839_1/max_travel_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.power.nfpa72` | - | - | - | `fire_detection_reference.json#/power/nfpa72/standby_h` | h | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.power.nac_voltage` | - | - | - | `fire_detection_reference.json#/power/nac_voltage/allowable_drop_v` | V | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.audibility.nfpa72_sleeping` | - | - | - | `fire_detection_reference.json#/audibility/nfpa72_sleeping/minimum_dba` | dBA | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.audibility.bs5839_1` | - | - | - | `fire_detection_reference.json#/audibility/bs5839_1/rule_of_thumb_dba` | dBA | typical | low | pending | no primary standard read; no clause confirmed |
+
 ## hvac / constants
 
 Archivo: `harness/src/engines/calculation/hvac/src/epc_hvac/norm_register/constants.json` (3 registros)
@@ -741,6 +756,14 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `dxf.code.fs_rotulo` (-; hand)
 - `dxf.code.px_por_mm` (-; hand)
 - `dxf.layers.lineweights` (-; hand)
+- `fire_detection.audibility.bs5839_1` (-; hand)
+- `fire_detection.audibility.nfpa72_sleeping` (-; hand)
+- `fire_detection.coverage.bs5839_1.heat` (-; hand)
+- `fire_detection.coverage.bs5839_1.smoke` (-; hand)
+- `fire_detection.coverage.nfpa72.smoke` (-; hand)
+- `fire_detection.mcp.bs5839_1` (-; hand)
+- `fire_detection.power.nac_voltage` (-; hand)
+- `fire_detection.power.nfpa72` (-; hand)
 - `hvac.code.air_latent_w_per_ls_kgkg` (-; hand)
 - `hvac.code.air_sensible_w_per_ls_k` (-; hand)
 - `hvac.code.watts_per_refrigeration_ton` (-; hand)

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI runtime policy (execution policy only; never model or effort)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "multi_agent", "autonomy_mode", "research", "blocked_workstream", "disciplines"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "note": {"type": "string"},
+    "multi_agent": {"type": "boolean"},
+    "autonomy_mode": {"enum": ["conservative", "balanced", "aggressive"]},
+    "research": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "max_agents", "record_as"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "max_agents": {"type": "integer", "minimum": 0, "maximum": 8},
+        "record_as": {"const": "pending review"}
+      }
+    },
+    "blocked_workstream": {"enum": ["select_another_executable_task", "stop"]},
+    "disciplines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parallel", "isolation"],
+      "properties": {
+        "parallel": {"type": "boolean"},
+        "isolation": {"const": "per_discipline_backlog_view"}
+      }
+    }
+  }
+}
