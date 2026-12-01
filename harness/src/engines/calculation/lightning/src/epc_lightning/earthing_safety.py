@@ -21,14 +21,15 @@ def tolerable_voltages(fault_clearing_time_s: float, surface_resistivity_ohm_m: 
     k = ref["body_current_coefficient"][choice(body_weight_kg, "body_weight_kg", ref["body_current_coefficient"])]
     ib = k / math.sqrt(t)
     rb = ref["body_resistance_ohm"]
-    return tag({"body_current_a": round(ib, 5), "touch_v": round((rb + ref["touch_factor"] * cs * rho) * ib, 2), "step_v": round((rb + ref["step_factor"] * cs * rho) * ib, 2), "body_weight_kg": body_weight_kg})
+    return tag({"body_current_a": round(ib, 5), "touch_v": round((rb + ref["touch_factor"] * cs * rho) * ib, 2), "step_v": round((rb + ref["step_factor"] * cs * rho) * ib, 2), "body_weight_kg": body_weight_kg,
+                "body_current_coefficient": k, "fault_clearing_time_s": t, "surface_resistivity_ohm_m": rho, "surface_layer_factor_cs": cs, "body_resistance_ohm": rb, "touch_factor": ref["touch_factor"], "step_factor": ref["step_factor"]})
 
 
 def ground_potential_rise(fault_current_a: float, earthing_resistance_ohm: float, *, touch_limit_v: float) -> Dict[str, Any]:
     """GPR = I R and the first screening against the tolerable touch voltage (a GPR below it needs no further study; above it the touch and step voltages of the real layout must be calculated)."""
     i, r, limit = number(fault_current_a, "fault_current_a", positive=True), number(earthing_resistance_ohm, "earthing_resistance_ohm", positive=True), number(touch_limit_v, "touch_limit_v", positive=True)
     gpr = i * r
-    return tag({"gpr_v": round(gpr, 2), "touch_limit_v": limit, "screening_ok": gpr <= limit, "further_study_needed": gpr > limit})
+    return tag({"gpr_v": round(gpr, 2), "touch_limit_v": limit, "screening_ok": gpr <= limit, "further_study_needed": gpr > limit, "fault_current_a": i, "earthing_resistance_ohm": r})
 
 
 def electrodes_needed(single_electrode_resistance_ohm: float, target_ohm: float, utilisation_factor: float) -> Dict[str, Any]:
@@ -37,4 +38,4 @@ def electrodes_needed(single_electrode_resistance_ohm: float, target_ohm: float,
     if eta > 1.0:
         raise LightningError("err_number", field="utilisation_factor", rule="up to 1", value=eta)
     n = max(int(math.ceil(r1 / (eta * target))), 1)
-    return tag({"electrodes": n, "resistance_ohm": round(r1 / (n * eta), 4), "target_ohm": target})
+    return tag({"electrodes": n, "resistance_ohm": round(r1 / (n * eta), 4), "target_ohm": target, "single_electrode_resistance_ohm": r1, "utilisation_factor": eta})

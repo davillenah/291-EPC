@@ -40,10 +40,10 @@ def risk_components(nd_per_year: float, components: Iterable[Dict[str, Any]]) ->
         p, loss = number(c.get("probability"), "probability", non_negative=True), number(c.get("loss"), "loss", non_negative=True)
         if p > 1.0 or loss > 1.0:
             raise LightningError("err_number", field="probability or loss", rule="from 0 to 1", value=max(p, loss))
-        rows.append({"name": c.get("name"), "risk": nd * p * loss})
+        rows.append({"name": c.get("name"), "risk": nd * p * loss, "probability": p, "loss": loss})
         total += nd * p * loss
     tolerable = reference()["tolerable_risk"]["loss_of_human_life"]
-    return tag({"components": rows, "total_risk": total, "tolerable_risk": tolerable, "protection_needed": total > tolerable, "tolerable_basis": "the author's memory; verify"})
+    return tag({"components": rows, "nd_per_year": nd, "total_risk": total, "tolerable_risk": tolerable, "protection_needed": total > tolerable, "tolerable_basis": "the author's memory; verify"})
 
 
 def rolling_sphere(level: str) -> Dict[str, Any]:
@@ -58,5 +58,5 @@ def rod_protection_radius(rod_height_m: float, point_height_m: float, sphere_rad
     if big_h > r:
         raise LightningError("err_number", field="rod_height_m", rule=f"not above the sphere radius {r:g}", value=big_h)
     if h > big_h:
-        return tag({"protected_radius_m": 0.0, "rod_height_m": big_h, "point_height_m": h})
-    return tag({"protected_radius_m": round(max(math.sqrt(big_h * (2 * r - big_h)) - math.sqrt(h * (2 * r - h)), 0.0), 4), "rod_height_m": big_h, "point_height_m": h})
+        return tag({"protected_radius_m": 0.0, "rod_height_m": big_h, "point_height_m": h, "sphere_radius_m": r})
+    return tag({"protected_radius_m": round(max(math.sqrt(big_h * (2 * r - big_h)) - math.sqrt(h * (2 * r - h)), 0.0), 4), "rod_height_m": big_h, "point_height_m": h, "sphere_radius_m": r})
