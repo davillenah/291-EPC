@@ -14,5 +14,5 @@ P0, P1 and P2 are a temporary priority (owner decision 2026-11-29): P0 electrica
 | P2 | [instrumentation_control](instrumentation_control.md) | 0 | 0 | 0 | 0 | 0 | 0 |
 | P2 | [mechanical](mechanical.md) | 0 | 0 | 2 | 0 | 0 | 2 |
 | P2 | [piping_plumbing](piping_plumbing.md) | 0 | 0 | 0 | 0 | 0 | 0 |
-| P2 | [platform](platform.md) | 53 | 40 | 134 | 0 | 1 | 228 |
+| P2 | [platform](platform.md) | 53 | 40 | 135 | 0 | 1 | 229 |
 | P2 | [telecommunications](telecommunications.md) | 0 | 0 | 0 | 0 | 0 | 0 |
