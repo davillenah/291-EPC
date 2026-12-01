@@ -9,7 +9,7 @@ Authorization (owner, 2026-11-30): ADR drafts 0045 to 0051, scenario library, ba
 | 1 | ADR drafts 0045 to 0051 (Proposed) | `docs/architecture/decisions/ADR-0045` to `ADR-0051` and their rows in the decisions `README.md` | draft |
 | 2 | Scenario library: six scenarios with expected results | `docs/governance/phase_0/SCENARIO_LIBRARY.md` | draft, expected results pending owner confirmation (OD-20) |
 | 3 | Fact model, formally defined | `docs/governance/phase_0/FACT_MODEL_SPEC.md` | draft |
-| 4 | Fact catalogue (104 keys) | `docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md` | draft, owner completes (OD-21, OD-22) |
+| 4 | Fact catalogue (106 keys) | `docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md` | draft, owner completes (OD-21, OD-22) |
 | 5 | Register technology spike and recommendation | `docs/governance/phase_0/REGISTER_TECHNOLOGY_SPIKE.md` | done; recommendation Option A with a write protocol, fallback B (OD-02) |
 | 6 | Intake-reader audit | `docs/governance/phase_0/INTAKE_READER_AUDIT.md` | done |
 | 7 | Baseline snapshot | `docs/governance/phase_0/BASELINE_SNAPSHOT.md` | done |
@@ -22,7 +22,7 @@ Authorization (owner, 2026-11-30): ADR drafts 0045 to 0051, scenario library, ba
 | All ADR drafts available | yes: 0045 to 0051, each with Context, Decision, Consequences, Alternatives, Compatibility and rollback, open points |
 | All open owner decisions isolated and documented | yes: `OWNER_DECISIONS.md` (section B for the architecture, C for the data, D for earlier items, E for what Phase 1 needs) |
 | Scenario library completed | drafted: six scenarios (charger feed, existing structure, EPC, greenfield PV, fire detection, simple LV) with classification, disciplines, missing facts, contradictions, studies, gates, readiness. The expected results need the owner's confirmation before they are the oracle |
-| Fact model formally defined | yes: statuses, fields, lifecycle, invariants, relation to registers, Discovery, disciplines and interfaces; the catalogue draft has 104 keys; its completion needs the owner |
+| Fact model formally defined | yes: statuses, fields, lifecycle, invariants, relation to registers, Discovery, disciplines and interfaces; the catalogue draft has 106 keys; its completion needs the owner |
 | Register strategy recommendation documented | yes: Option A (spreadsheet as the live store) with a write protocol; criteria AC1 to AC8 passed in the spike; AC9 (Excel locking, co-authoring, real users) is to be tested in the Phase 2 pilot; fallback documented |
 | Implementation risks updated | yes, section 3 |
 
@@ -31,7 +31,7 @@ Authorization (owner, 2026-11-30): ADR drafts 0045 to 0051, scenario library, ba
 |---|---|---|---|---|
 | 1 | The register store (a spreadsheet) behaves badly under real use: locking, co-authoring, pasted rows | refined by the spike: the library round trip and tamper detection work; Excel locking and co-authoring are untested | medium to high | one file per register, write by replacement with a base-hash check, audit log, pilot with real people in Phase 2, fallback Option B |
 | 2 | The platform decoupling (FDA-20) touches the core of the working product | unchanged; 18 coupling sites known | high | Phase 4a alone, reference runs identical, own release and revert |
-| 3 | Rules, thresholds and the fact catalogue depend on the owner | confirmed: the catalogue has 104 keys but no thresholds; intake-set minimum statuses are missing | medium | the engine fails loudly; first scenarios show which thresholds come first (OD-22, OD-23) |
+| 3 | Rules, thresholds and the fact catalogue depend on the owner | confirmed: the catalogue has 106 keys but no thresholds; intake-set minimum statuses are missing | medium | the engine fails loudly; first scenarios show which thresholds come first (OD-22, OD-23) |
 | 4 | **The intake readers do not exist in the pipeline.** Only DXF plans are read; DWG, DOCX, XLSX, PPTX, photographs and text give a generic error that does not say what to send | new weight: the audit shows that Phase 3 is larger than it looked, and that the Discovery front end depends on it | medium to high | start with the named, bilingual requests in Phase 1 (small), readers in Phase 3 by priority (OD in the audit) |
 | 5 | A photograph is refused as "not a drawing" although it is a valid source of `observed` facts | new | medium | a separate path for photographs in Phase 3, with review |
 | 6 | ~~The baseline was taken on a working tree with uncommitted changes~~ | **closed 2026-11-30** | resolved | owner authorized a baseline commit and a tag: commit `761df7a`, annotated tag `baseline-pre-discovery-2026-11-30`, branch `baseline/pre-discovery`, not pushed (`BASELINE_SNAPSHOT.md`, section 0) |

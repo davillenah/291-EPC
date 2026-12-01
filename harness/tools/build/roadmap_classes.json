@@ -1184,6 +1184,150 @@
    "class": "PG",
    "chain": "A",
    "note": "A shared document renderer for the report blocks of every discipline."
+  },
+  "DEC-01": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0045 Engineering Discovery as a first-class component, drafted 2026-11-30 (`docs/architecture/decisions/AD",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-02": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0046 fact register and fact ownership, drafted 2026-11-30 (Proposed). Acceptance open.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-03": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0047 register model, single source and authored judgement, drafted 2026-11-30 (Proposed). Acceptance open;",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-04": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0048 project layout v2, transmittal references and revisions in file names, drafted 2026-11-30 (Proposed; ",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-05": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "ADR-0049 interface governance and change propagation, drafted 2026-11-30 (Proposed). Acceptance open; needs OD",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-06": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "ADR-0050 traceable reproducibility, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-11.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-07": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0051 the multi-discipline platform (resolves FDA-20), drafted 2026-11-30 (Proposed). Acceptance open; need",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-08": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Owner decisions prepared (`docs/governance/phase_0/OWNER_DECISIONS.md`: OD-01 to OD-13 architecture, OD-20 to ",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-11": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Scenario library of six scenarios (`docs/governance/phase_0/SCENARIO_LIBRARY.md`, data in `config/discovery/sc",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-13": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Docs check: every R item of `docs/governance/DISCOVERY_PLATFORM_ROADMAP.md` has an accepted decision before it"
+  },
+  "DSC-01": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, de"
+  },
+  "DSC-02": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DSC-03": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Rule base v1: 63 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, ",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DSC-04": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives an"
+  },
+  "DSC-05": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (`confi"
+  },
+  "DSC-06": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable f",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DSC-07": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Contradiction detection: conflicting facts and requirements of another project type, from the facts and the re"
+  },
+  "DSC-08": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Dependency chains and decision gates generated from the study catalogue and the rules."
+  },
+  "DSC-09": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Engine package, `epc discover` command and registration in the gate (parallel-safe, ADR-0038 and ADR-0042); th"
+  },
+  "DSC-10": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Intake sets and readiness computation (Ready, Partially Ready, Blocked); the schema is in `config/discovery/sc"
+  },
+  "DSC-11": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the m",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DSC-12": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Document types of Discovery in the document catalogue: Discovery Report, Information Request List, Study Plan,"
+  },
+  "DSC-13": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Discovery Report generator in English and Spanish, `.docx` and `.pdf`."
+  },
+  "DSC-14": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Information Request List generator, with named unreadable-format items that say which format to send instead."
+  },
+  "DSC-15": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "The six scenarios as oracle data (`config/discovery/scenarios/sc_01.json` to `sc_06.json`, validated against `",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PRJ-01": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "`class` (study or calculation) in the document catalogue (`schemas/document_catalog.json`) and a check; the Di"
   }
  },
  "waiting_states": {

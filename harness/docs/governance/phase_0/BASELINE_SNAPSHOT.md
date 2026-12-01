@@ -12,6 +12,14 @@
 | Not included on purpose | `.local/`, `tmp/` and the stray `CLAUDE.md.mi-copia-local` (the owner's file, still untracked) |
 This is the unique point in history that all later validation and migration work references. The fingerprints below were taken on the working tree that this commit contains; the documents of this folder describe it.
 
+**Correction found after the commit (2026-11-30).** The gate of section 4 was run when the 229 files were still untracked. Two checks read only tracked files, so committing the baseline exposed two failures that were hidden before: `file-names` (three hyphenated governance files made a folder mix `-` and `_`) and `complexity` (17 functions above 10 written in earlier threads). The literal gate of commit `761df7a` is therefore **58 of 61** (`file-names`, `complexity` and the known `harness-tests` characterization failure). They were fixed in three commits on top, without touching the tag:
+| Commit | Change |
+|---|---|
+| `25bdcb2` | three governance files renamed to snake_case (references updated: the BACKLOG, one generated view, two comments) |
+| `a208d80` | 17 functions split into helpers, behaviour-preserving: compared with `761df7a` on grids and random inputs (about 70,000 cases, 0 differences); no test, check or baseline file changed |
+| `229feb4` | the plugin registry regenerated after the helper splits |
+At the branch tip the full gate gives **60 of 61** (only the known `harness-tests` failure: 8 failed, 1,002 passed) and the four reference projects reproduce the fingerprints of section 2 exactly. The behavioural reference stays `761df7a` (tag `baseline-pre-discovery-2026-11-30`); the tip carries gate fixes only. If the owner prefers the tag on the corrected commit, moving it is a decision for the owner.
+
 ## 1. Repository state when the snapshot was taken
 | Item | Value |
 |---|---|

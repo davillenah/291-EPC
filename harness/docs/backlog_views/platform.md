@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 50, PARTIAL 38, MISSING 100, BLOCKED 0, DEPRECATED 1
+Status: DONE 53, PARTIAL 53, MISSING 111, BLOCKED 0, DEPRECATED 1
 
-## DONE (50)
+## DONE (53)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -83,7 +83,14 @@ Status: DONE 50, PARTIAL 38, MISSING 100, BLOCKED 0, DEPRECATED 1
 **Feature AGT**
 - `AGT-01` (line 899) AGT-01 (2026-11-09) Agentes especialistas de la disciplina eléctrica en harness/.claude/agents/ (12 electrical-: cargas, conductores, protecciones, tierra y descargas, iluminación, fuerza motriz, resp
 
-## PARTIAL (38)
+### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
+
+**Feature DEC**
+- `DEC-09` (line 993) DEC-09 (Critical Path) (2026-11-30) Intake reader audit per format: docs/governance/phase_0/INTAKE_READER_AUDIT.md. Only DXF plans are read by the pipeline; DWG, DOCX, XLSX, PPTX, text and photographs
+- `DEC-10` (line 994) DEC-10 (Critical Path) (2026-11-30) Register technology spike: docs/governance/phase_0/REGISTER_TECHNOLOGY_SPIKE.md. A spreadsheet as the live store passed 8 of 9 criteria (20,000 rows read in 3.1 s, 
+- `DEC-12` (line 996) DEC-12 (Critical Path) (2026-11-30) Baseline: commit 761df7a, tag baseline-pre-discovery-2026-11-30, record in docs/governance/phase_0/BASELINE_SNAPSHOT.md (four reference fingerprints, golden fingerp
+
+## PARTIAL (53)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -144,12 +151,33 @@ Status: DONE 50, PARTIAL 38, MISSING 100, BLOCKED 0, DEPRECATED 1
 - `WND-12` (line 947) WND-12 (Production Ready) Grounding of an elevated metallic structure: an electrode per column or a ring, equipotential bonding between columns, step and touch voltage, soil resistivity as an input; A
 - `WND-13` (line 948) WND-13 (Professional Grade) Warnings before a full implementation (executable now): separate notes for the lightning exposure and the grounding of an elevated metallic structure, for the dynamic effec
 
+### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
+
+**Feature DEC**
+- `DEC-01` (line 985) DEC-01 (Critical Path) ADR-0045 Engineering Discovery as a first-class component, drafted 2026-11-30 (docs/architecture/decisions/ADR-0045-engineering-discovery-first-class-component.md, Proposed). Ac
+- `DEC-02` (line 986) DEC-02 (Critical Path) ADR-0046 fact register and fact ownership, drafted 2026-11-30 (Proposed). Acceptance open.
+- `DEC-03` (line 987) DEC-03 (Critical Path) ADR-0047 register model, single source and authored judgement, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-02 and OD-03.
+- `DEC-04` (line 988) DEC-04 (Critical Path) ADR-0048 project layout v2, transmittal references and revisions in file names, drafted 2026-11-30 (Proposed; reverses PRD 10.3 once accepted). Acceptance open; needs OD-01, OD-
+- `DEC-05` (line 989) DEC-05 (Professional Grade) ADR-0049 interface governance and change propagation, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-05.
+- `DEC-06` (line 990) DEC-06 (Professional Grade) ADR-0050 traceable reproducibility, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-11.
+- `DEC-07` (line 991) DEC-07 (Critical Path) ADR-0051 the multi-discipline platform (resolves FDA-20), drafted 2026-11-30 (Proposed). Acceptance open; needs OD-10.
+- `DEC-08` (line 992) DEC-08 (Critical Path) Owner decisions prepared (docs/governance/phase_0/OWNER_DECISIONS.md: OD-01 to OD-13 architecture, OD-20 to OD-25 data). To record in this backlog as decisions when the owner an
+- `DEC-11` (line 995) DEC-11 (Critical Path) Scenario library of six scenarios (docs/governance/phase_0/SCENARIO_LIBRARY.md, data in config/discovery/scenarios/). The expected results are proposals pending the owner's conf
+
+**Feature DSC**
+- `DSC-01` (line 998) DSC-01 (Critical Path) (2026-11-30, drafted) Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, deliverables, intake sets, result and scenario 
+- `DSC-02` (line 999) DSC-02 (Critical Path) (2026-11-30, drafted) Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (config/discovery/fact_catalogue.json), genera
+- `DSC-03` (line 1000) DSC-03 (Critical Path) (2026-11-30, drafted) Rule base v1: 63 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, assumptions) in config/discovery/rules.json, 
+- `DSC-04` (line 1001) DSC-04 (Critical Path) (2026-11-30, drafted) Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives and their dependencies (config/discovery/studie
+- `DSC-05` (line 1002) DSC-05 (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (config/discovery/deliverables.json). Pending r
+- `DSC-15` (line 1012) DSC-15 (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (config/discovery/scenarios/sc_01.json to sc_06.json, validated against scenario.schema.json; expected results pending OD-2
+
 ### Epic: En espera / más adelante
 
 **Feature NAM**
-- `NAM-01` (line 1113) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
+- `NAM-01` (line 1147) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
 
-## MISSING (100)
+## MISSING (111)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -280,16 +308,35 @@ Status: DONE 50, PARTIAL 38, MISSING 100, BLOCKED 0, DEPRECATED 1
 - `WND-14` (line 949) WND-14 (Professional Grade) Access at height: fall protection for cleaning and maintenance (EN 795 and EN 353 were named, not read); an O&M task and a design note for structures with a clearance above
 - `WND-15` (line 950) WND-15 (Professional Grade) What is left after the implementation of 2026-11-30: (a) an ADR for the structural split and the two engines; (b) verify with a person every formula, constant and coefficie
 
+### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
+
+**Feature DEC**
+- `DEC-13` (line 997) DEC-13 (Professional Grade) Docs check: every R item of docs/governance/DISCOVERY_PLATFORM_ROADMAP.md has an accepted decision before its phase starts.
+
+**Feature DSC**
+- `DSC-06` (line 1003) DSC-06 (Critical Path) Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable facts, contradictions, chains, gates, readiness; fails loudly on a m
+- `DSC-07` (line 1004) DSC-07 (Critical Path) Contradiction detection: conflicting facts and requirements of another project type, from the facts and the reader.
+- `DSC-08` (line 1005) DSC-08 (Critical Path) Dependency chains and decision gates generated from the study catalogue and the rules.
+- `DSC-09` (line 1006) DSC-09 (Critical Path) Engine package, epc discover command and registration in the gate (parallel-safe, ADR-0038 and ADR-0042); the files of config/discovery/ are read through the platform.
+- `DSC-10` (line 1007) DSC-10 (Critical Path) Intake sets and readiness computation (Ready, Partially Ready, Blocked); the schema is in config/discovery/schema/intake_sets.schema.json.
+- `DSC-11` (line 1008) DSC-11 (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum statuses of OD-22.
+- `DSC-12` (line 1009) DSC-12 (Critical Path) Document types of Discovery in the document catalogue: Discovery Report, Information Request List, Study Plan, Deliverables Plan.
+- `DSC-13` (line 1010) DSC-13 (Critical Path) Discovery Report generator in English and Spanish, .docx and .pdf.
+- `DSC-14` (line 1011) DSC-14 (Critical Path) Information Request List generator, with named unreadable-format items that say which format to send instead.
+
+**Feature PRJ**
+- `PRJ-01` (line 1013) PRJ-01 (Professional Grade) class (study or calculation) in the document catalogue (schemas/document_catalog.json) and a check; the Discovery catalogues already keep them apart.
+
 ### Epic: En espera / más adelante
 
 **Feature AGT**
-- `AGT-02` (line 988) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
+- `AGT-02` (line 1022) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
 
 **Feature PLG**
-- `PLG-04` (line 1055) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
+- `PLG-04` (line 1089) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
 
 **Feature INP**
-- `INP-01` (line 1115) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
+- `INP-01` (line 1149) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
 
 ## DEPRECATED (1)
 
@@ -302,7 +349,31 @@ Status: DONE 50, PARTIAL 38, MISSING 100, BLOCKED 0, DEPRECATED 1
 
 Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`); status stays in BACKLOG.md. WAITING_FOR_OWNER, WAITING_FOR_STANDARD and WAITING_FOR_DATA mark a task that cannot advance without the owner, a standard or data.
 
-### Professional Grade (7)
+### Critical Path (Electrical MVP, or PV MVP) (21)
+
+- `DEC-01` [PARTIAL] WAITING_FOR_OWNER ADR-0045 Engineering Discovery as a first-class component, drafted 2026-11-30 (`docs/architecture/decisions/AD
+- `DEC-02` [PARTIAL] WAITING_FOR_OWNER ADR-0046 fact register and fact ownership, drafted 2026-11-30 (Proposed). Acceptance open.
+- `DEC-03` [PARTIAL] WAITING_FOR_OWNER ADR-0047 register model, single source and authored judgement, drafted 2026-11-30 (Proposed). Acceptance open;
+- `DEC-04` [PARTIAL] WAITING_FOR_OWNER ADR-0048 project layout v2, transmittal references and revisions in file names, drafted 2026-11-30 (Proposed; 
+- `DEC-07` [PARTIAL] WAITING_FOR_OWNER ADR-0051 the multi-discipline platform (resolves FDA-20), drafted 2026-11-30 (Proposed). Acceptance open; need
+- `DEC-08` [PARTIAL] WAITING_FOR_OWNER Owner decisions prepared (`docs/governance/phase_0/OWNER_DECISIONS.md`: OD-01 to OD-13 architecture, OD-20 to 
+- `DEC-11` [PARTIAL] WAITING_FOR_OWNER Scenario library of six scenarios (`docs/governance/phase_0/SCENARIO_LIBRARY.md`, data in `config/discovery/sc
+- `DSC-01` [PARTIAL] Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, de
+- `DSC-02` [PARTIAL] WAITING_FOR_OWNER Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (
+- `DSC-03` [PARTIAL] WAITING_FOR_OWNER Rule base v1: 63 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, 
+- `DSC-04` [PARTIAL] Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives an
+- `DSC-06` [MISSING] WAITING_FOR_OWNER Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable f
+- `DSC-07` [MISSING] Contradiction detection: conflicting facts and requirements of another project type, from the facts and the re
+- `DSC-08` [MISSING] Dependency chains and decision gates generated from the study catalogue and the rules.
+- `DSC-09` [MISSING] Engine package, `epc discover` command and registration in the gate (parallel-safe, ADR-0038 and ADR-0042); th
+- `DSC-10` [MISSING] Intake sets and readiness computation (Ready, Partially Ready, Blocked); the schema is in `config/discovery/sc
+- `DSC-11` [MISSING] WAITING_FOR_OWNER Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the m
+- `DSC-12` [MISSING] Document types of Discovery in the document catalogue: Discovery Report, Information Request List, Study Plan,
+- `DSC-13` [MISSING] Discovery Report generator in English and Spanish, `.docx` and `.pdf`.
+- `DSC-14` [MISSING] Information Request List generator, with named unreadable-format items that say which format to send instead.
+- `DSC-15` [PARTIAL] WAITING_FOR_OWNER The six scenarios as oracle data (`config/discovery/scenarios/sc_01.json` to `sc_06.json`, validated against `
+
+### Professional Grade (12)
 
 - `CAD-02` [MISSING] Build the SolidCraft path (primary CAD path, ADR-0044); FreeCAD is paused.
 - `WND-04` [PARTIAL] Architecture decision: where the structural calculations live
@@ -311,6 +382,11 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `WND-13` [PARTIAL] Warnings before a full implementation (executable now): separate notes for the lightning exposure and the grounding of an elevated metallic structure,
 - `WND-14` [MISSING] Access at height: fall protection for cleaning and maintenance (EN 795 and EN 353 were named, not read); an O&M task and a design note for structures 
 - `WND-15` [MISSING] What is left of the wind, structure and lightning engines after the implementation.
+- `DEC-05` [PARTIAL] WAITING_FOR_OWNER ADR-0049 interface governance and change propagation, drafted 2026-11-30 (Proposed). Acceptance open; needs OD
+- `DEC-06` [PARTIAL] WAITING_FOR_OWNER ADR-0050 traceable reproducibility, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-11.
+- `DEC-13` [MISSING] Docs check: every R item of `docs/governance/DISCOVERY_PLATFORM_ROADMAP.md` has an accepted decision before it
+- `DSC-05` [PARTIAL] Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (`confi
+- `PRJ-01` [MISSING] `class` (study or calculation) in the document catalogue (`schemas/document_catalog.json`) and a check; the Di
 
 ### Production Ready (9)
 
@@ -323,6 +399,10 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `WND-09` [PARTIAL] Dynamic response of long slender PV tables: torsional flutter and galloping at low tilt (about 0 to 30 degrees), vortex shedding at high tilt, natural
 - `WND-11` [PARTIAL] Lightning exposure of an elevated metallic structure: IEC 62305 risk assessment (parts 1 to 4), whether the array needs air terminals and how frames a
 - `WND-12` [PARTIAL] Grounding of an elevated metallic structure: an electrode per column or a ring, equipotential bonding between columns, step and touch voltage, soil re
+
+### Waiting (cannot advance without the owner, a standard or data)
+
+- WAITING_FOR_OWNER (14): `DEC-01`, `DEC-02`, `DEC-03`, `DEC-04`, `DEC-05`, `DEC-06`, `DEC-07`, `DEC-08`, `DEC-11`, `DSC-02`, `DSC-03`, `DSC-06`, `DSC-11`, `DSC-15`
 
 ### Not classified
 

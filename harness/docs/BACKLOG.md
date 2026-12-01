@@ -978,6 +978,40 @@ Origen: `BUGS-Y-TEMPORALES.md` de la simulación (proyecto ficticio, modo edici�
 - [x] **SIM-18** (B-15) Probar si una nueva corrida marca como cambiado el acta de `inputs/minutes/` editada después de la corrida. **Hecho 2026-11-17:** verificado: `inputs/minutes/` es una entrada más; editarla después de la corrida da el hallazgo IM-01 `changed` (test `test_a_minutes_file_edited_after_the_freeze_is_a_changed_input`).
 - [x] **SIM-19** (B-06) Cinco entradas del manifiesto no tienen archivo (`boq`, `datasheets`, `lighting_study`, `rfq`, `terminal_block_list`): decidir si se renderizan o se quitan.
 
+## Discovery-centric platform program (`DEC`, `DSC`, `FCT`, `RGS`, `PLT`, `TRC`, `PRJ`, `INT`, `MGR`)
+
+Owner decision 2026-11-30: the implementation sequence of `docs/governance/DISCOVERY_PLATFORM_IMPLEMENTATION_PROGRAM.md` is accepted (Phase 0, 1, 2, 3, 4a, 4b, 5, 6, 7, with the pilots and the cross-cutting track). Phase 0 (documentation and governance) is done as drafts; the items of Phase 1 are loaded below; the other phases enter this backlog when they start. Rules: additive only, existing outputs, goldens and workflows unchanged, version 1 of the project layout stays the default until Phase 7, no production behaviour changes before the phase that plans them.
+
+- [~] **DEC-01** (Critical Path) ADR-0045 Engineering Discovery as a first-class component, drafted 2026-11-30 (`docs/architecture/decisions/ADR-0045-engineering-discovery-first-class-component.md`, Proposed). Acceptance by the owner is open.
+- [~] **DEC-02** (Critical Path) ADR-0046 fact register and fact ownership, drafted 2026-11-30 (Proposed). Acceptance open.
+- [~] **DEC-03** (Critical Path) ADR-0047 register model, single source and authored judgement, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-02 and OD-03.
+- [~] **DEC-04** (Critical Path) ADR-0048 project layout v2, transmittal references and revisions in file names, drafted 2026-11-30 (Proposed; reverses PRD 10.3 once accepted). Acceptance open; needs OD-01, OD-06 and OD-07.
+- [~] **DEC-05** (Professional Grade) ADR-0049 interface governance and change propagation, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-05.
+- [~] **DEC-06** (Professional Grade) ADR-0050 traceable reproducibility, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-11.
+- [~] **DEC-07** (Critical Path) ADR-0051 the multi-discipline platform (resolves FDA-20), drafted 2026-11-30 (Proposed). Acceptance open; needs OD-10.
+- [~] **DEC-08** (Critical Path) Owner decisions prepared (`docs/governance/phase_0/OWNER_DECISIONS.md`: OD-01 to OD-13 architecture, OD-20 to OD-25 data). To record in this backlog as decisions when the owner answers.
+- [x] **DEC-09** (Critical Path) (2026-11-30) Intake reader audit per format: `docs/governance/phase_0/INTAKE_READER_AUDIT.md`. Only DXF plans are read by the pipeline; DWG, DOCX, XLSX, PPTX, text and photographs give a generic error that does not name the format to send. Input of INP-01 and of the Phase 3 items.
+- [x] **DEC-10** (Critical Path) (2026-11-30) Register technology spike: `docs/governance/phase_0/REGISTER_TECHNOLOGY_SPIKE.md`. A spreadsheet as the live store passed 8 of 9 criteria (20,000 rows read in 3.1 s, written in 2.9 s, validated in 0.07 s); Excel locking and co-authoring with real users are for the Phase 2 pilot.
+- [~] **DEC-11** (Critical Path) Scenario library of six scenarios (`docs/governance/phase_0/SCENARIO_LIBRARY.md`, data in `config/discovery/scenarios/`). The expected results are proposals pending the owner's confirmation (OD-20).
+- [x] **DEC-12** (Critical Path) (2026-11-30) Baseline: commit `761df7a`, tag `baseline-pre-discovery-2026-11-30`, record in `docs/governance/phase_0/BASELINE_SNAPSHOT.md` (four reference fingerprints, golden fingerprints, gate). Gate fixes on top: `25bdcb2`, `a208d80`, `229feb4`; branch `baseline/pre-discovery`, not pushed.
+- [ ] **DEC-13** (Professional Grade) Docs check: every R item of `docs/governance/DISCOVERY_PLATFORM_ROADMAP.md` has an accepted decision before its phase starts.
+- [~] **DSC-01** (Critical Path) (2026-11-30, drafted) Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, deliverables, intake sets, result and scenario in `config/discovery/schema/`, checked by `tests/unit/test_discovery_assets.py`. No production code reads them yet. Owner review of the shape is open.
+- [~] **DSC-02** (Critical Path) (2026-11-30, drafted) Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (`config/discovery/fact_catalogue.json`), generated from `docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md`. Pending review; the owner completes it (OD-21, OD-22).
+- [~] **DSC-03** (Critical Path) (2026-11-30, drafted) Rule base v1: 63 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, assumptions) in `config/discovery/rules.json`, all `pending_review`, and six thresholds in `thresholds.json` that are `owner_pending` (OD-23): the engine fails loudly without a value.
+- [~] **DSC-04** (Critical Path) (2026-11-30, drafted) Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives and their dependencies (`config/discovery/studies.json`). Pending review.
+- [~] **DSC-05** (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (`config/discovery/deliverables.json`). Pending review.
+- [ ] **DSC-06** (Critical Path) Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable facts, contradictions, chains, gates, readiness; fails loudly on a missing rule or threshold. Needs the owner's answers to OD-01 to OD-07 and OD-10 (ADRs 0045 to 0048, 0051).
+- [ ] **DSC-07** (Critical Path) Contradiction detection: conflicting facts and requirements of another project type, from the facts and the reader.
+- [ ] **DSC-08** (Critical Path) Dependency chains and decision gates generated from the study catalogue and the rules.
+- [ ] **DSC-09** (Critical Path) Engine package, `epc discover` command and registration in the gate (parallel-safe, ADR-0038 and ADR-0042); the files of `config/discovery/` are read through the platform.
+- [ ] **DSC-10** (Critical Path) Intake sets and readiness computation (Ready, Partially Ready, Blocked); the schema is in `config/discovery/schema/intake_sets.schema.json`.
+- [ ] **DSC-11** (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum statuses of OD-22.
+- [ ] **DSC-12** (Critical Path) Document types of Discovery in the document catalogue: Discovery Report, Information Request List, Study Plan, Deliverables Plan.
+- [ ] **DSC-13** (Critical Path) Discovery Report generator in English and Spanish, `.docx` and `.pdf`.
+- [ ] **DSC-14** (Critical Path) Information Request List generator, with named unreadable-format items that say which format to send instead.
+- [~] **DSC-15** (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (`config/discovery/scenarios/sc_01.json` to `sc_06.json`, validated against `scenario.schema.json`; expected results pending OD-20). The oracle test that runs the reasoning function against them comes with DSC-06.
+- [ ] **PRJ-01** (Professional Grade) `class` (study or calculation) in the document catalogue (`schemas/document_catalog.json`) and a check; the Discovery catalogues already keep them apart.
+
 ## En espera / más adelante
 Nada de esto se hace hasta que el dueño lo pida.
 

@@ -22,7 +22,8 @@
     "NORM": "electrical_lv",
     "S1": "electrical_lv",
     "ARQ": "electrical_lv",
-    "PV": "renewables", "FDA": "fire_protection",
+    "PV": "renewables",
+    "FDA": "fire_protection",
     "PVX": "renewables",
     "CIV": "civil_structural",
     "MEP": "mechanical",
@@ -38,7 +39,16 @@
     "LND": "platform",
     "PLG": "platform",
     "REC": "platform",
-    "SPC": "electrical_lv"
+    "SPC": "electrical_lv",
+    "DEC": "platform",
+    "DSC": "platform",
+    "FCT": "platform",
+    "RGS": "platform",
+    "PLT": "platform",
+    "TRC": "platform",
+    "PRJ": "platform",
+    "INT": "platform",
+    "MGR": "platform"
   },
   "disciplines": [
     "electrical_lv",

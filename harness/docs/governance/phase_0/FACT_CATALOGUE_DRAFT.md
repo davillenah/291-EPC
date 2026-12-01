@@ -4,7 +4,7 @@
 
 Columns: **key** (`domain.name`); **kind** (S scalar, T text, C choice, D dataset, R reference); **owner** (one discipline, section 2); **supplier** (who gives it); **min status** (minimum accepted status for the discipline that needs it most; `m` measured, `g` given reviewed, `d` derived, `a` any); **used by** (consumers). Disciplines: GEN general, HSE, GEO geotechnical, CIV civil, STR structures, ARC architecture, PV, MV, LV, ERT earthing, LPS lightning, CAB cable systems, FDT fire detection, FSP fire suppression, COM communications and SCADA, SVY survey, UTL interconnection.
 
-## 1. Catalogue (104 keys, a first set the owner extends)
+## 1. Catalogue (106 keys, a first set the owner extends)
 
 ### Project and objective (owner GEN)
 | Key | Kind | Supplier | Min | Used by |
@@ -124,6 +124,12 @@ Columns: **key** (`domain.name`); **kind** (S scalar, T text, C choice, D datase
 | foundation.earth_electrode_requirement | D | ERT | ERT | d | CIV |
 | foundation.earth_electrode_provision | D | CIV | CIV | d | ERT |
 | room.dimensions_and_clearances | D | ARC | ARC | d | MV, LV, COM, FDT |
+
+### Photovoltaic results (owner PV)
+| Key | Kind | Supplier | Min | Used by |
+|---|---|---|---|---|
+| pv.energy_yield | S | rule | d | PV, UTL |
+| pv.shading_loss | S | rule | d | PV |
 
 ### Building and fire (owner FDT unless noted)
 | Key | Kind | Supplier | Min | Used by |
