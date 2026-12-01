@@ -2012,67 +2012,67 @@
   "PRB-05": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "PRB-06": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "SIM-05": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "SIM-13": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "SIM-16": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "PVX-14": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "PVX-15": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "PVX-16": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "AUD-02": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "AUD-05": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "PVX-19": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "PVX-20": {
    "class": "NH",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   },
   "PV-FAULTS": {
    "class": "PG",
    "chain": "G",
-   "note": "classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)"
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
   }
  },
  "waiting_states": {

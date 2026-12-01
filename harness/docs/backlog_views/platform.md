@@ -349,7 +349,7 @@ Status: DONE 53, PARTIAL 40, MISSING 130, BLOCKED 0, DEPRECATED 1
 ### Epic: Recovery (REC)
 
 **Feature REC**
-- `REC-04` (line 188) Classify the seven empty engines (classes approved 2026-11-29, ADR-0043; pmo deprecated with its folder kept). Left: the pmo removal (owner's request, after traceability) and the designs of the cost p
+- `REC-04` (line 188) Classify the seven empty engines (classes approved 2026-11-29, ADR-0053; pmo deprecated with its folder kept). Left: the pmo removal (owner's request, after traceability) and the designs of the cost p
 
 ## Roadmap classes of the open tasks
 

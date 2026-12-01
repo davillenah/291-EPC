@@ -386,8 +386,8 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 
 ### Professional Grade (56)
 
-- `PRB-05` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
-- `PRB-06` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
+- `PRB-05` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
+- `PRB-06` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
 - `SYM-01` [PARTIAL] One symbol engine; each phase needs the golden review.
 - `DGM-16` [MISSING] Mostly done (SLD, MLD, plan, PV, 3D, architecture are called functions). What is left is the purity baseline (24 uses in 14 files) and the dynamic test of DRW-02 (a); no byte may change.
 - `DRW-01` [PARTIAL] One drawing engine over one kernel (ADR-0042).
@@ -421,9 +421,9 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `TOM-04` [MISSING] Receptacles: clause quantities, placement by doors and furniture, special rules, special circuits.
 - `TOM-05` [MISSING] Receptacles: clause quantities, placement by doors and furniture, special rules, special circuits.
 - `TOM-06` [MISSING] Receptacles: clause quantities, placement by doors and furniture, special rules, special circuits.
-- `SIM-05` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
-- `SIM-13` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
-- `SIM-16` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
+- `SIM-05` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
+- `SIM-13` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
+- `SIM-16` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
 - `ARQ-24` [MISSING] Architecture authoring and review, board against a wall, IRAM sheet from backend.
 - `ARQ-25` [MISSING] WAITING_FOR_OWNER PRD changes awaiting approval.
 - `ARQ-35` [MISSING] Architecture authoring and review, board against a wall, IRAM sheet from backend.
@@ -438,9 +438,9 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `ARQ-40` [MISSING] Architecture authoring and review, board against a wall, IRAM sheet from backend.
 - `ARQ-41` [MISSING] Architecture authoring and review, board against a wall, IRAM sheet from backend.
 - `ESP-02` [MISSING] Single 2D/3D model with IFC export (ADR-0032).
-- `AUD-02` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
+- `AUD-02` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
 - `AUD-04` [MISSING] WAITING_FOR_DATA Manufacturer catalogues and one luminaire source.
-- `AUD-05` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
+- `AUD-05` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
 - `DRW-02` [PARTIAL] One drawing engine over one kernel (ADR-0042).
 
 ### Production Ready (22)

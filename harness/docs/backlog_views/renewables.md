@@ -312,16 +312,16 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVX-05` [MISSING] Inverters in the row gap: needs a design decision (row end, outside the field or central station).
 - `PVX-09` [PARTIAL] Compare foundation and cost, choose the structure automatically, vary pitch and table shape.
 - `PVX-10` [PARTIAL] Part library: features and positions missing in 35 records; accessory selection rule needs the owner.
-- `PVX-15` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
-- `PVX-14` [PARTIAL] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
-- `PVX-19` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
-- `PVX-16` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
-- `PV-FAULTS` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
+- `PVX-15` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
+- `PVX-14` [PARTIAL] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
+- `PVX-19` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
+- `PVX-16` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
+- `PV-FAULTS` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
 
 ### Nice To Have (2)
 
 - `PVX-11` [MISSING] Local web viewer of the part library.
-- `PVX-20` [MISSING] classified when the roadmap classes were ported onto origin/dev (2026-12-01); to be confirmed by the owner (REC-09)
+- `PVX-20` [MISSING] Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09.
 
 ### Waiting (cannot advance without the owner, a standard or data)
 
