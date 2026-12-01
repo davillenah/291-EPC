@@ -2334,6 +2334,79 @@
     "basis": "Research-Derived, Pending Verification",
     "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
    }
+  },
+  {
+   "id": "R-ACT-022",
+   "group": "activation",
+   "when": {
+    "discipline": "pv",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "lv"
+    },
+    {
+     "do": "activate",
+     "discipline": "earthing"
+    },
+    {
+     "do": "activate",
+     "discipline": "civil"
+    }
+   ],
+   "reason": {
+    "en": "A photovoltaic plant needs its low-voltage and DC circuits, its earthing and its civil works (foundations, trenches, supports' bases)",
+    "es": "Una planta fotovoltaica necesita sus circuitos de baja tensión y de corriente continua, su puesta a tierra y su obra civil (fundaciones, zanjas, bases de soportes)"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_03",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-008, L-009); docs/governance/PV_VALIDATION_LOOP.md"
+   }
+  },
+  {
+   "id": "R-ACT-023",
+   "group": "activation",
+   "when": {
+    "discipline": "fire_detection",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "limited",
+     "discipline": "lv"
+    },
+    {
+     "do": "limited",
+     "discipline": "communications_scada"
+    }
+   ],
+   "reason": {
+    "en": "A fire detection system needs a supply circuit and a signal path to its panel, limited to what the system itself requires",
+    "es": "Un sistema de detección de incendio necesita un circuito de alimentación y una vía de señal hasta su central, limitados a lo que el sistema requiere"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_03",
+    "sc_05"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-008, L-009); docs/governance/PV_VALIDATION_LOOP.md"
+   }
   }
  ]
 }
