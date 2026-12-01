@@ -139,6 +139,14 @@ MESSAGES: Dict[str, Dict[str, str]] = {
         "en": "String fuse: the module maximum series fuse rating is below the lower bound {lower} A (the window is {lower} to {upper} A); the readings of the sources cannot all be met. Decide with the owner and the module datasheet; no fuse is chosen.",
         "es": "Fusible de string: la corriente máxima de fusible serie del módulo está por debajo de la cota inferior {lower} A (la ventana es de {lower} a {upper} A); no se pueden cumplir todas las lecturas de las fuentes. Decida con el dueño y la hoja de datos del módulo; no se elige fusible.",
     },
+    "err_earthing_input": {
+        "en": "Earthing: `material` must be one of {materials} and `lightning_protection` true or false.",
+        "es": "Puesta a tierra: `material` debe ser uno de {materials} y `lightning_protection` verdadero o falso.",
+    },
+    "earthing_not_sized": {
+        "en": "No source gave a minimum section for a {material} bonding conductor with lightning protection: it is not sized.",
+        "es": "Ninguna fuente dio una sección mínima para un conductor de equipotencialidad de {material} con protección contra rayos: no se dimensiona.",
+    },
 }
 
 LABELS: Dict[str, Dict[str, str]] = {

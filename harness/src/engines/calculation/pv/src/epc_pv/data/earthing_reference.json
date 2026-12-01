@@ -1,0 +1,89 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "earthing",
+ "status": "pending review",
+ "label": "Research-Derived, Pending Verification",
+ "_note": "Earthing and bonding of a PV array, found by research on 2026-11-30 (two low-effort research agents, then compared). Every source is secondary: no standard text was read and none was supplied by the owner. The owner replaces or confirms the values.",
+ "bonding_conductor": {
+  "min_mm2": {
+   "copper": 6.0,
+   "aluminium": 16.0,
+   "steel": 50.0
+  },
+  "min_mm2_with_lightning_protection": {
+   "copper": 16.0,
+   "aluminium": 25.0,
+   "steel": null
+  },
+  "steel_with_lightning_note": "No source gave a steel value with lightning protection: not sized.",
+  "conflicting_reading": {
+   "copper_mm2": 4.0,
+   "note": "One blog cites 4 mm2 copper (clause 712.542.103, not confirmed); the stricter 6 mm2 governs."
+  },
+  "not_confirmed": [
+   "the split between a mechanically protected and an unprotected conductor",
+   "that the conductor follows the DC cables",
+   "the AEA 90364-7-712 text"
+  ],
+  "source": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "notes": {
+  "dc_functional_earth": {
+   "en": "DC side earthing: protective earthing of a DC conductor of the array is not allowed; functional earthing of one conductor is allowed only with at least simple separation from the mains earth (inside the inverter or by a transformer), at a single point near the DC input, with insulation monitoring when it is made through a resistor. Not confirmed from the standard text.",
+   "es": "Puesta a tierra del lado de CC: no se permite la puesta a tierra de protección de un conductor de CC del arreglo; la puesta a tierra funcional de un conductor se admite solo con al menos separación simple de la tierra de la red (dentro del inversor o por transformador), en un único punto cerca de la entrada de CC, con monitoreo de aislación si se hace por resistencia. No confirmado con el texto de la norma.",
+   "source": [
+    "S4"
+   ]
+  },
+  "frame_bonding": {
+   "en": "Frames and structure: sources disagree on whether every exposed conductive part must be bonded to the protective earth or only where necessary (in practice almost always with transformerless inverters). The harness bonds all of them in the drawings of the plant and does not decide: check the standard. Values such as 0.1 ohm between frames were not confirmed.",
+   "es": "Marcos y estructura: las fuentes discrepan sobre si toda parte conductora expuesta debe unirse a la tierra de protección o solo donde sea necesario (en la práctica casi siempre con inversores sin transformador). El harness no lo decide: verifique la norma. Valores como 0,1 ohm entre marcos no se confirmaron.",
+   "source": [
+    "S5"
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "title": "KBE Elektrotechnik, protective equipotential bonding in solar systems (cites DIN VDE 0100-540)",
+   "kind": "maker article, secondary",
+   "url": "https://www.kbe-elektrotechnik.com/en/ratgeber/protective-equipotential-bonding-in-solar-systems/"
+  },
+  {
+   "id": "S2",
+   "title": "SFlex, recommendations for equipotential bonding and lightning protection",
+   "kind": "maker document, secondary",
+   "url": "https://www.sflex.de/wp-content/uploads/Recommendations-for-equipotential-bonding-and-lightning-protection.pdf"
+  },
+  {
+   "id": "S3",
+   "title": "SIS preview of a draft of IEC 62548 (6 mm2 copper frame conductor, snippet only)",
+   "kind": "draft standard text, search snippet",
+   "url": "https://www.sis.se/api/document/preview/8022708/"
+  },
+  {
+   "id": "S4",
+   "title": "IEC 60364-7-712:2017 copy hosted by LSP (fragmentary extraction)",
+   "kind": "standard text, partial",
+   "url": "https://lsp.global/wp-content/uploads/2025/10/IEC-60364-7-712-2017-Part-7-712-Requirements-for-special-installations-or-locations-Solar-photovoltaic-PV-power-supply-systems.pdf"
+  },
+  {
+   "id": "S5",
+   "title": "Solar-stack and Econo-solar grounding articles",
+   "kind": "secondary articles",
+   "url": "https://www.solar-stack.com/en/blog/solar-panel-grounding"
+  }
+ ],
+ "doubts": [
+  "No clause of IEC 62548, IEC 60364-7-712 or AEA 90364-7-712 was read in full; all figures come from secondary sources and snippets.",
+  "One source gives 4 mm2 copper; two give 6 mm2: the harness uses 6 mm2.",
+  "A newer draft (FprHD 60364-7-712:2025) exists and may change the 2017 requirements.",
+  "The general AEA table for protective conductors (dwellings, 771) was found only in student notes and is not applied here."
+ ]
+}

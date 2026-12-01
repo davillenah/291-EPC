@@ -4,9 +4,9 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 
 ## Resumen
 
-- Registros a mano: **341** en 38 archivos.
+- Registros a mano: **346** en 39 archivos.
 - Reglas indexadas automáticamente: **200**.
-- Sin cláusula: **241**.
+- Sin cláusula: **246**.
 - Conflictos o duplicados señalados: **21**.
 
 ### Registros a mano por motor, procedencia y estado
@@ -19,7 +19,7 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 | src | norm | pending | 133 |
 | src | physics | pending | 14 |
 | src | teaching | pending | 6 |
-| src | typical | pending | 103 |
+| src | typical | pending | 108 |
 
 ### Reglas indexadas por motor
 
@@ -535,6 +535,18 @@ Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/dc_protect
 | `pv.dc_protection.fuse.upper_factor_iec` | - | - | - | `dc_protection_reference.json#/string_fuse/upper_factor/iec_60364_7_712` | 1 | typical | low | pending | no clause confirmed; not found in IEC 62548 |
 | `pv.dc_protection.fuse.needed_when` | - | - | - | `dc_protection_reference.json#/string_fuse/needed_when` | text | typical | low | pending | no clause confirmed |
 
+## pv / earthing
+
+Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/earthing.json` (5 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `pv.earthing.bonding.copper_min` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2/copper` | mm2 | typical | low | pending | no clause confirmed; one source gives 4 mm2 |
+| `pv.earthing.bonding.aluminium_min` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2/aluminium` | mm2 | typical | low | pending | no clause confirmed |
+| `pv.earthing.bonding.steel_min` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2/steel` | mm2 | typical | low | pending | no clause confirmed; single source |
+| `pv.earthing.bonding.copper_lightning` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2_with_lightning_protection/copper` | mm2 | typical | low | pending | no clause confirmed |
+| `pv.earthing.bonding.aluminium_lightning` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2_with_lightning_protection/aluminium` | mm2 | typical | low | pending | no clause confirmed |
+
 ## pv / typical
 
 Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/typical.json` (18 registros)
@@ -830,6 +842,11 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `pv.dc_protection.fuse.lower_factor_nec` (-; hand)
 - `pv.dc_protection.fuse.needed_when` (-; hand)
 - `pv.dc_protection.fuse.upper_factor_iec` (-; hand)
+- `pv.earthing.bonding.aluminium_lightning` (-; hand)
+- `pv.earthing.bonding.aluminium_min` (-; hand)
+- `pv.earthing.bonding.copper_lightning` (-; hand)
+- `pv.earthing.bonding.copper_min` (-; hand)
+- `pv.earthing.bonding.steel_min` (-; hand)
 - `pv.typical.faiman.u0` (-; hand)
 - `pv.typical.faiman.u1` (-; hand)
 - `pv.typical.iam_ashrae_b0` (-; hand)
