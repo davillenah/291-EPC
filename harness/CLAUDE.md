@@ -68,6 +68,8 @@ Always, before closing a thread and before the owner is told it can be closed (a
 4. The generated files are fresh (`python harness/tools/build/regen_all.py` rewrites them all; `regen_all.py --check` is the pre-commit check) and the BACKLOG and CHANGELOG say what was done and what is left.
 5. The closing report states the gate and CI results and the commits of `dev` and `main`. If any step fails or cannot be done, the thread stays open and the report says why.
 
+- **Single source preserved (owner rule, 2026-11-29, ADR-0053):** where an authoritative artifact exists (backlog, PRD, ADR, roadmap, decision register) never create a parallel version; generate views and reports from it (`tools/build/backlog_views.py`). Research-derived values are marked `Research-Derived, Pending Verification` with references and never become authoritative by themselves.
+
 ## Language and i18n (owner rule, 2026-11-14)
 
 - **Everything is written in English**: code, identifiers, comments, docs, ADRs, commit messages and branch names. Only the explanations to the owner in the chat are in Spanish.

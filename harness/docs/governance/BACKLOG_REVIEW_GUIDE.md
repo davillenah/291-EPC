@@ -1,6 +1,6 @@
 # Where to review the backlog, and the temporary reprioritization (2026-11-29)
 
-`docs/BACKLOG.md` is the only source (ADR-0012, ADR-0043). Everything else below is generated from it by `python harness/tools/build/backlog_views.py` (also run by `regen_all.py`); never edit a view.
+`docs/BACKLOG.md` is the only source (ADR-0012, ADR-0053). Everything else below is generated from it by `python harness/tools/build/backlog_views.py` (also run by `regen_all.py`); never edit a view.
 
 ## Files to open
 
@@ -14,7 +14,7 @@
 | Maturity (existing, functional, partial, missing, MVP, production ready) and gap analysis | `harness/docs/governance/ELECTRICAL_ASSESSMENT.md`, `harness/docs/governance/PV_ASSESSMENT.md` | written analysis of 2026-11-29 |
 | The full text of one task | `harness/docs/BACKLOG.md` at the line printed next to the ID in a view | source |
 | Why the discipline of a prefix | `harness/tools/build/backlog_disciplines.json` | data |
-| Empty engines and their classes | `harness/docs/governance/ENGINE_CLASSIFICATION_REPORT.md`, ADR-0043 | report, ADR |
+| Empty engines and their classes | `harness/docs/governance/ENGINE_CLASSIFICATION_REPORT.md`, ADR-0053 | report, ADR |
 | Audit of the repository | `harness/docs/governance/RECOVERY_AUDIT.md` | report |
 
 Status meanings: DONE `[x]`; PARTIAL `[~]`; MISSING `[ ]` (open work, called "Pending" in the requests); BLOCKED (not done and marked as an owner task); DEPRECATED (the text says superseded or obsolete; none today).
@@ -45,4 +45,4 @@ A blocked workstream does not stop the platform: take the next executable task (
 5. Later: mixed plants (PVX-03), inverters between rows (PVX-05), viewer (PVX-11).
 
 ### P2
-Civil (CIV-01), mechanical (MEP-02), `platform` items that do not unlock P0 or P1, the seven empty engines (ADR-0043), HVAC, fire, piping, instrumentation, telecommunications, electrical MV.
+Civil (CIV-01), mechanical (MEP-02), `platform` items that do not unlock P0 or P1, the seven empty engines (ADR-0053), HVAC, fire, piping, instrumentation, telecommunications, electrical MV.

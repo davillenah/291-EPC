@@ -21,16 +21,16 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 ### Epic: En espera / más adelante
 
 **Feature PV**
-- `PV-15` (line 1183) The automatic inverter must carry the module current and a plant that cannot string must not issue (sim-02, 2026-11-27). Done 2026-11-27: pick_inverter skips an input that admits no string of the modu
-- `PV-16` (line 1184) Own file names and number format in the documents of a run (sim-02, 2026-11-27). Done 2026-11-27: files carry the project code (own_file_name), numbers are written per language (epc_report.core.number
-- `PV-17` (line 1185) Shading and the irradiation disk inside the PV calculation memorandum (owner, 2026-11-27). Done 2026-11-27: section 5 of the memorandum (epc_report.pv.shading_section, C-14 and C-15) reads result.char
-- `PV-18` (line 1186) The disk grid layer lost its 80 % transparency on the IRAM sheet (owner, 2026-11-27). Done 2026-11-27: plan_sheet.compose gives each sheet layer the transparency the plan layer has (the ezdxf importer
+- `PV-15` (line 1184) The automatic inverter must carry the module current and a plant that cannot string must not issue (sim-02, 2026-11-27). Done 2026-11-27: pick_inverter skips an input that admits no string of the modu
+- `PV-16` (line 1185) Own file names and number format in the documents of a run (sim-02, 2026-11-27). Done 2026-11-27: files carry the project code (own_file_name), numbers are written per language (epc_report.core.number
+- `PV-17` (line 1186) Shading and the irradiation disk inside the PV calculation memorandum (owner, 2026-11-27). Done 2026-11-27: section 5 of the memorandum (epc_report.pv.shading_section, C-14 and C-15) reads result.char
+- `PV-18` (line 1187) The disk grid layer lost its 80 % transparency on the IRAM sheet (owner, 2026-11-27). Done 2026-11-27: plan_sheet.compose gives each sheet layer the transparency the plan layer has (the ezdxf importer
 
 **Feature PVX**
-- `PVX-01` (line 1188) Fixes from the PV stress test (pvmax, 2026-11-20). inverter: auto raised for the MPPT input current now says the installed count and the real DC/AC (inverters_raised, en/es; before, inverter_auto said
-- `PVX-04` (line 1191) Roof plants: 3D, equipment detail sheet and plant single-line. Done 2026-11-21: 3D model (pv_roof_model3d), equipment detail sheet and plant single-line (pv_roof._sld, inverters without positions, lib
-- `PVX-07` (line 1194) FreeCAD export from the harness model. Done 2026-11-20: stage 10 writes <name>_pv_model_3d_freecad.FCMacro (epc_drawing.pv_freecad) in 05_3D: every distinct table and inverter is one part, every insta
-- `PVX-08` (line 1195) The time zone needs timezonefinder. Done 2026-11-20: the form says pv_timezone (en/es) naming the missing package, or that the point has no zone, and asks for utc_offset_h.
+- `PVX-01` (line 1189) Fixes from the PV stress test (pvmax, 2026-11-20). inverter: auto raised for the MPPT input current now says the installed count and the real DC/AC (inverters_raised, en/es; before, inverter_auto said
+- `PVX-04` (line 1192) Roof plants: 3D, equipment detail sheet and plant single-line. Done 2026-11-21: 3D model (pv_roof_model3d), equipment detail sheet and plant single-line (pv_roof._sld, inverters without positions, lib
+- `PVX-07` (line 1195) FreeCAD export from the harness model. Done 2026-11-20: stage 10 writes <name>_pv_model_3d_freecad.FCMacro (epc_drawing.pv_freecad) in 05_3D: every distinct table and inverter is one part, every insta
+- `PVX-08` (line 1196) The time zone needs timezonefinder. Done 2026-11-20: the form says pv_timezone (en/es) naming the missing package, or that the point has no zone, and asks for utc_offset_h.
 
 ## PARTIAL (11)
 
@@ -44,16 +44,16 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 ### Epic: En espera / más adelante
 
 **Feature PV**
-- `PV-12` (line 1180) Conectar epc_pv a los datos de equipos (2026-11-20). Hecho: epc_pv.equipment (inversores derivados de las 10 fichas, estructuras, formatos y tecnologías de módulos, accesorios, referencias de factibil
-- `PV-13` (line 1181) Detalle 2D y 3D del equipamiento PV desde los JSON (2026-11-20). Hecho: módulo (marco, caja de conexiones, celdas), inversor (envolvente, bornes, display, interruptor) y postes con el perfil del regis
+- `PV-12` (line 1181) Conectar epc_pv a los datos de equipos (2026-11-20). Hecho: epc_pv.equipment (inversores derivados de las 10 fichas, estructuras, formatos y tecnologías de módulos, accesorios, referencias de factibil
+- `PV-13` (line 1182) Detalle 2D y 3D del equipamiento PV desde los JSON (2026-11-20). Hecho: módulo (marco, caja de conexiones, celdas), inversor (envolvente, bornes, display, interruptor) y postes con el perfil del regis
 
 **Feature PVX**
-- `PVX-02` (line 1189) Stage 10 memory and size on big plants. Done: the 3D in blocks, sectors and a master (see PVX-01), and a clear bilingual error when the system kills a run (cli_killed, 2026-11-20). Left: the 2D sheets
-- `PVX-06` (line 1193) The board, the memorandum and the terminal list do not grow with the plant. A 49 MWp plant with 512 inverters still produces one 3-terminal auxiliary circuit (E-AUX-01). Done 2026-11-21: the PV yield 
-- `PVX-09` (line 1196) The harness compares alternatives and builds the best one (owner request, 2026-11-20). Done 2026-11-21: a ground plant filled to its site already tried every module, both orientations and the tilts; n
-- `PVX-10` (line 1197) Part library from the equipment records (owner request, 2026-11-20). Done 2026-11-21: epc_drawing.part_library draws any record with a geometry (50 parts of 85 records today) as DXF blocks and a FreeC
-- `PVX-12` (line 1199) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
-- `PVX-14` (line 1201) PV engine, what is done and what waits (2026-11-26, owner: "all that does not depend on me"). Done, each with tests and no golden touched: shading of the direct beam (far horizon site.horizon, row to 
+- `PVX-02` (line 1190) Stage 10 memory and size on big plants. Done: the 3D in blocks, sectors and a master (see PVX-01), and a clear bilingual error when the system kills a run (cli_killed, 2026-11-20). Left: the 2D sheets
+- `PVX-06` (line 1194) The board, the memorandum and the terminal list do not grow with the plant. A 49 MWp plant with 512 inverters still produces one 3-terminal auxiliary circuit (E-AUX-01). Done 2026-11-21: the PV yield 
+- `PVX-09` (line 1197) The harness compares alternatives and builds the best one (owner request, 2026-11-20). Done 2026-11-21: a ground plant filled to its site already tried every module, both orientations and the tilts; n
+- `PVX-10` (line 1198) Part library from the equipment records (owner request, 2026-11-20). Done 2026-11-21: epc_drawing.part_library draws any record with a geometry (50 parts of 85 records today) as DXF blocks and a FreeC
+- `PVX-12` (line 1200) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
+- `PVX-14` (line 1202) PV engine, what is done and what waits (2026-11-26, owner: "all that does not depend on me"). Done, each with tests and no golden touched: shading of the direct beam (far horizon site.horizon, row to 
 
 ## MISSING (111)
 
@@ -164,19 +164,19 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 ### Epic: En espera / más adelante
 
 **Feature PV**
-- `PV-14` (line 1182) PV project documents and calculation memorandums (owner request, 2026-11-25). Draft templates and the research are stored in the project files (/mnt/project-files/pv/plantillas/ and /mnt/project-files
-- `PV-10` (line 1187) PV-10 Proyecto PV completo (análisis de brechas 2026-11-19, /mnt/project-files/pv/INFORME_brechas_PV.md): hecho el paso PVGIS (epc_pv.weather), weather_file en la etapa 3 y el proyecto PV de la landin
-- `PV-FAULTS` (line 1219) PV-FAULTS-F26 and golden decisions (owner, 2026-11-27). From the 10 hunt simulations (log F1-F31) all faults are fixed except: F26 (a reused --run-id overwrites the earlier run: confirm the wanted beh
+- `PV-14` (line 1183) PV project documents and calculation memorandums (owner request, 2026-11-25). Draft templates and the research are stored in the project files (/mnt/project-files/pv/plantillas/ and /mnt/project-files
+- `PV-10` (line 1188) PV-10 Proyecto PV completo (análisis de brechas 2026-11-19, /mnt/project-files/pv/INFORME_brechas_PV.md): hecho el paso PVGIS (epc_pv.weather), weather_file en la etapa 3 y el proyecto PV de la landin
+- `PV-FAULTS` (line 1220) PV-FAULTS-F26 and golden decisions (owner, 2026-11-27). From the 10 hunt simulations (log F1-F31) all faults are fixed except: F26 (a reused --run-id overwrites the earlier run: confirm the wanted beh
 
 **Feature PVX**
-- `PVX-03` (line 1190) Mixed plants (roof and ground in one project). The pv section takes layout, roof or flat_roof, one of them; the form's mode is one or the other. Needs several plant areas, each with its own arrays, an
-- `PVX-05` (line 1192) Inverters in the gap between rows (layout_pad_tight). Every plant with 0.5 m clearance and 2.3 m tables warns that the pad does not fit the gap, and the 3D draws the inverters there anyway. Decide whe
-- `PVX-11` (line 1198) Minimal web viewer of the part library (owner request, 2026-11-21). A single local page (in harness/tools/landing/) where the author picks a part, sees it rendered in 3D (orbit, zoom, colours by data 
-- `PVX-15` (line 1200) PV shading abacus and sheets (2026-11-26, owner). Disk of irradiation done (epc_pv.disk, epc_draw.pv.disk) and shading abacus with the standard cells A1 to D14 done (epc_pv.abacus, epc_draw.pv.abacus;
-- `PVX-13` (line 1202) Leftovers of the PV work, recorded when the thread closed (2026-11-21). (a) DC string cables and DC protections (string fuses, DC isolator sizing) need norm values from a source the owner provides, re
-- `PVX-20` (line 1215) Parts library from STEP, bill of materials (owner, 2026-11-27). Owner's idea: read a STEP of a real piece (first an MV cell, then UPN profiles), analyse it in full detail, and generate code, so that l
-- `PVX-19` (line 1216) 3D through SolidCraft (owner, 2026-11-27). FreeCAD is disabled, not removed (pv_drawings.FREECAD_ENABLED = False, the skill marked disabled; default model3d_format is dxf). Rules (owner): the 3D is as
-- `PVX-16` (line 1217) Leftovers of the PV drawing round (owner, 2026-11-26). (a) 0-Viewport on the PV 3D model and on the plan and architecture DXF (files.framed). (b) Split the 2D sheets of plants over 200 MWp (PVX-02), a
+- `PVX-03` (line 1191) Mixed plants (roof and ground in one project). The pv section takes layout, roof or flat_roof, one of them; the form's mode is one or the other. Needs several plant areas, each with its own arrays, an
+- `PVX-05` (line 1193) Inverters in the gap between rows (layout_pad_tight). Every plant with 0.5 m clearance and 2.3 m tables warns that the pad does not fit the gap, and the 3D draws the inverters there anyway. Decide whe
+- `PVX-11` (line 1199) Minimal web viewer of the part library (owner request, 2026-11-21). A single local page (in harness/tools/landing/) where the author picks a part, sees it rendered in 3D (orbit, zoom, colours by data 
+- `PVX-15` (line 1201) PV shading abacus and sheets (2026-11-26, owner). Disk of irradiation done (epc_pv.disk, epc_draw.pv.disk) and shading abacus with the standard cells A1 to D14 done (epc_pv.abacus, epc_draw.pv.abacus;
+- `PVX-13` (line 1203) Leftovers of the PV work, recorded when the thread closed (2026-11-21). (a) DC string cables and DC protections (string fuses, DC isolator sizing) need norm values from a source the owner provides, re
+- `PVX-20` (line 1216) Parts library from STEP, bill of materials (owner, 2026-11-27). Owner's idea: read a STEP of a real piece (first an MV cell, then UPN profiles), analyse it in full detail, and generate code, so that l
+- `PVX-19` (line 1217) 3D through SolidCraft (owner, 2026-11-27). FreeCAD is disabled, not removed (pv_drawings.FREECAD_ENABLED = False, the skill marked disabled; default model3d_format is dxf). Rules (owner): the 3D is as
+- `PVX-16` (line 1218) Leftovers of the PV drawing round (owner, 2026-11-26). (a) 0-Viewport on the PV 3D model and on the plan and architecture DXF (files.framed). (b) Split the 2D sheets of plants over 200 MWp (PVX-02), a
 
 ## DEPRECATED (2)
 
@@ -354,9 +354,9 @@ Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task
 - `DSC-11` [MISSING] (platform, line 955) DSC-11 (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum 
 - `DRS-01` [DONE] (platform, line 980) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable pr
 - `DRS-15` [MISSING] (platform, line 1016) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, 
-- `AUD-03` [MISSING] (electrical_lv, line 1206) AUD-03 (H7, H8) epc_pv aún no lee row_spacing_kf.json, typical_losses_reference.json, solar_resource_reference.json, tracker_ratio_by_provin
-- `AUD-04` [MISSING] (electrical_lv, line 1207) AUD-04 (H9, H10) catalog_dir de datasheets no se fija por defecto y no hay hojas de datos de PV; epc_lighting/data/luminaires.json y harness
-- `NAM-01` [PARTIAL] (platform, line 1209) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json
-- `ENG-01` [MISSING] (platform, line 1210) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its ch
-- `DRW-02` [PARTIAL] (electrical_lv, line 1211) One drawing engine, called and parallel (owner, 2026-11-24, ADR-0042 accepted 2026-11-25): epc_draw with one function per kind of drawing ov
-- `REP-01` [PARTIAL] (platform, line 1214) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines o
+- `AUD-03` [MISSING] (electrical_lv, line 1207) AUD-03 (H7, H8) epc_pv aún no lee row_spacing_kf.json, typical_losses_reference.json, solar_resource_reference.json, tracker_ratio_by_provin
+- `AUD-04` [MISSING] (electrical_lv, line 1208) AUD-04 (H9, H10) catalog_dir de datasheets no se fija por defecto y no hay hojas de datos de PV; epc_lighting/data/luminaires.json y harness
+- `NAM-01` [PARTIAL] (platform, line 1210) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json
+- `ENG-01` [MISSING] (platform, line 1211) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its ch
+- `DRW-02` [PARTIAL] (electrical_lv, line 1212) One drawing engine, called and parallel (owner, 2026-11-24, ADR-0042 accepted 2026-11-25): epc_draw with one function per kind of drawing ov
+- `REP-01` [PARTIAL] (platform, line 1215) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines o
