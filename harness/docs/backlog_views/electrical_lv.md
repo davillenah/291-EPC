@@ -139,9 +139,9 @@ Status: DONE 92, PARTIAL 24, MISSING 121, BLOCKED 2, DEPRECATED 0
 ### Epic: En espera / más adelante
 
 **Feature ARQ**
-- `ARQ-19` (line 1122) ARQ-19 Empaquetado: agregar epc_style.json al package-data de pyproject.toml (hoy funciona con PYTHONPATH=src). Hecho 2026-11-15: epc_style.json agregado al package-data.
-- `ARQ-27` (line 1133) ARQ-27 El DXF ignora CIRCLE ("not read: 12 circle"): las burbujas de los ejes se pierden y la lámina sale sin ejes dibujados, solo con las letras. Leerlos como arcos de 360° y mandarlos a anotaciones.
-- `ARQ-28` (line 1134) ARQ-28 Los códigos de rótulo con dígito en la sigla (N1-01, P1-02) no se reconocen: quedan pegados al nombre ("HABITACIÓN 101 N1-01") y no se lee la superficie escrita (written_m2 vacío). TAG_CODE y T
+- `ARQ-19` (line 1123) ARQ-19 Empaquetado: agregar epc_style.json al package-data de pyproject.toml (hoy funciona con PYTHONPATH=src). Hecho 2026-11-15: epc_style.json agregado al package-data.
+- `ARQ-27` (line 1134) ARQ-27 El DXF ignora CIRCLE ("not read: 12 circle"): las burbujas de los ejes se pierden y la lámina sale sin ejes dibujados, solo con las letras. Leerlos como arcos de 360° y mandarlos a anotaciones.
+- `ARQ-28` (line 1135) ARQ-28 Los códigos de rótulo con dígito en la sigla (N1-01, P1-02) no se reconocen: quedan pegados al nombre ("HABITACIÓN 101 N1-01") y no se lee la superficie escrita (written_m2 vacío). TAG_CODE y T
 
 ## PARTIAL (24)
 
@@ -189,13 +189,13 @@ Status: DONE 92, PARTIAL 24, MISSING 121, BLOCKED 2, DEPRECATED 0
 ### Epic: En espera / más adelante
 
 **Feature TRZ**
-- `TRZ-08` (line 1146) TRZ-08 Modos por disciplina: la botonera y la paleta se adaptan (eléctrica, cloacas, etc.). — La paleta sale del perfil; la herramienta Ruta solo aparece en eléctrica.
-- `TRZ-09` (line 1147) TRZ-09 Pendiente automática en cloacas con aviso si queda fuera de norma. — El motor ya calcula las cotas y avisa; ahora se ven sobre los nodos. Los valores de la norma siguen pendientes de confirmar.
-- `TRZ-12` (line 1148) TRZ-12 Pellizco para zoom, dos dedos para panear, asas grandes de arrastre. — Hecho en el código; falta probarlo en una pantalla táctil real.
-- `TRZ-26` (line 1159) TRZ-26 Fase 2, imágenes y PDF escaneado: paredes horizontales y verticales y huecos; sin arcos de puerta.
+- `TRZ-08` (line 1147) TRZ-08 Modos por disciplina: la botonera y la paleta se adaptan (eléctrica, cloacas, etc.). — La paleta sale del perfil; la herramienta Ruta solo aparece en eléctrica.
+- `TRZ-09` (line 1148) TRZ-09 Pendiente automática en cloacas con aviso si queda fuera de norma. — El motor ya calcula las cotas y avisa; ahora se ven sobre los nodos. Los valores de la norma siguen pendientes de confirmar.
+- `TRZ-12` (line 1149) TRZ-12 Pellizco para zoom, dos dedos para panear, asas grandes de arrastre. — Hecho en el código; falta probarlo en una pantalla táctil real.
+- `TRZ-26` (line 1160) TRZ-26 Fase 2, imágenes y PDF escaneado: paredes horizontales y verticales y huecos; sin arcos de puerta.
 
 **Feature DRW**
-- `DRW-02` (line 1211) One drawing engine, called and parallel (owner, 2026-11-24, ADR-0042 accepted 2026-11-25): epc_draw with one function per kind of drawing over one kernel; every call receives all its data and returns 
+- `DRW-02` (line 1212) One drawing engine, called and parallel (owner, 2026-11-24, ADR-0042 accepted 2026-11-25): epc_draw with one function per kind of drawing over one kernel; every call receives all its data and returns 
 
 ## MISSING (121)
 
@@ -283,82 +283,82 @@ Status: DONE 92, PARTIAL 24, MISSING 121, BLOCKED 2, DEPRECATED 0
 ### Epic: En espera / más adelante
 
 **Feature E2**
-- `E2-10` (line 1097) E2-10 (en espera: gestión, no eléctrico) Flujo de gestión: las pruebas de management/workflow no corren en el gate (necesitan 90_MANAGEMENT/DELIVERABLES.md); un proyecto que termina en conceptual o en
+- `E2-10` (line 1098) E2-10 (en espera: gestión, no eléctrico) Flujo de gestión: las pruebas de management/workflow no corren en el gate (necesitan 90_MANAGEMENT/DELIVERABLES.md); un proyecto que termina en conceptual o en
 
 **Feature ARQ**
-- `ARQ-01` (line 1103) ARQ-01 Puertas finas del baño en PNG (p1 y p6): 4 de 6. Se ven completas en la imagen; una (0,6 m) no pasa los criterios de swings.doors_at_wall_ends. Falta instrumentar arco, espacio libre y hoja par
-- `ARQ-02` (line 1104) ARQ-02 IoU de muros en PNG de p1, p3 y p6: 0,50 a 0,70 (meta 0,90). Muros de 12 cm pierden en la lectura de imagen.
-- `ARQ-03` (line 1105) ARQ-03 Escala de los PNG sin unidades: sale de las puertas (0,8 m típicas), con error de 2 a 4 % (p4: 10 %). Con una referencia en la imagen (escala gráfica, cota, o que el usuario la diga) se resuelv
-- `ARQ-04` (line 1106) ARQ-04 Área de ambientes: 3 a 5 % de error contra una meta de 3 %. Pide cuadrícula más fina o calcular el polígono exacto.
-- `ARQ-05` (line 1107) ARQ-05 p2: cocina y estar son un solo espacio abierto para el motor (el tabique no cierra); la verdad los separa.
-- `ARQ-06` (line 1108) ARQ-06 Filtro de etiquetas antes de buscar puertas (R3.4): círculos, hexágonos, rombos y directrices a 45°.
-- `ARQ-07` (line 1109) ARQ-07 Huecos anchos (R3.7): portón de 3 m y corrediza de 1,2 m están en la verdad y se detectan en los planos de prueba; falta descartar huecos falsos por etiquetas en láminas reales.
-- `ARQ-08` (line 1110) ARQ-08 Espesores por familia (R3.3): vectorial ya da error de 0 cm; en imágenes depende de la escala.
-- `ARQ-09` (line 1111) ARQ-09 Verdad con coordenadas para láminas reales (A-201): hoy solo hay conteos; hace falta etiquetar a mano para medir F1 y wall_iou ahí.
-- `ARQ-10` (line 1112) ARQ-10 Planta alta de A-201: espesor 40 cm contra 30 cm de la baja y 45 muros; sospechoso.
-- `ARQ-11` (line 1114) ARQ-11 Escala automática que llene mejor la lámina (hoy 1:100 por defecto; una casa de 14 m queda chica en A1). Cambia el comportamiento por defecto del PRD: decidir antes.
-- `ARQ-12` (line 1115) ARQ-12 Nombre del ambiente que no cabe en una sala angosta: escribirlo más pequeño en vez de omitirlo.
-- `ARQ-13` (line 1116) ARQ-13 Etiqueta redonda P-02 del estudio de A-201 no se mueve.
-- `ARQ-14` (line 1117) 16,00 m²) pueden caer sobre un borde: son anotaciones del original.
-- `ARQ-15` (line 1118) ARQ-15 Muro marcado en gris oscuro y trazos extra en ventanas de la parte central de A-201.
-- `ARQ-16` (line 1119) ARQ-16 DXF sin logos del rótulo (el DXF no guarda imágenes aquí).
-- `ARQ-17` (line 1120) ARQ-17 PDF con Helvetica estándar (no lleva fuente embebida) y PNG con Arial del sistema: no se redistribuye arial.ttf.
-- `ARQ-18` (line 1121) ARQ-18 Renderizador de SVG (PNG vs SVG no se compara: la app no tiene ninguno).
-- `ARQ-20` (line 1124) ARQ-20 Rendimiento: un PNG de 2340×1740 tarda 15 s (meta 10 s por plano en A3): 26 lecturas de muros, huecos y ambientes, búsqueda de puertas (3,6 s) y relleno de ambientes (2 s). Posible mejora: evit
-- `ARQ-21` (line 1125) ARQ-21 Caché de máscaras repetidas (R4.8): no hecha porque el cuello de botella resultó ser el cálculo.
-- `ARQ-22` (line 1126) ARQ-22 CI propio de epc_arch (R4.9): hoy lo cubre el gate completo.
-- `ARQ-23` (line 1127) ARQ-23 Regresión visual PNG contra SVG (falta renderizador) y contra imágenes guardadas.
-- `ARQ-24` (line 1129) ARQ-24 El backend debe componer la lámina IRAM (epc_titleblock.service.render con los datos del proyecto) y dársela al motor (sheets.iram_template o --sheet-svg): hoy el comando v2 la genera él mismo 
-- `ARQ-25` (line 1130) ARQ-25 Cambios del PRD que modifican código existente y esperan aprobación: unificar los dibujantes antiguos (svgout.py, planta_prueba) con el modelo común drawing.py (fase de unificación, "primero su
-- `ARQ-26` (line 1131) ARQ-26 Editor del Layout: verificar visualmente el cambio de capas ocultables tras las anotaciones y la separación de láminas.
-- `ARQ-29` (line 1135) ARQ-29 Puertas de 1,40 m (de camilla): 4 de 4 en el nivel de quirófanos y la de acceso de la planta baja no se reconocen; salen como hueco o como ventana "de un trazo". Revisar los rangos de ancho de 
-- `ARQ-30` (line 1136) ARQ-30 Una puerta que abre hacia un pasillo lo parte: aparecen dos ambientes sin nombre de 4 a 10 m² por nivel y el pasillo principal pierde el 25 % de su área medida. Descontar las hojas y arcos de g
-- `ARQ-31` (line 1137) ARQ-31 Ventanas en PNG (tres trazos de 1 px en muros de 12 a 30 cm a 60 px/m): 16 de 35. Es la misma debilidad de las ventanas finas de los PNG ya anotada arriba.
-- `ARQ-32` (line 1138) ARQ-32 Área medida de los locales: 5 a 9 % de error medio (máximo 26 % en pasillos) contra la verdad calculada con shapely; la meta es 3 %.
-- `ARQ-33` (line 1139) ARQ-33 Una ventana falsa de "2 paneles dentro del muro" en la planta de internación, junto a una puerta de 0,90 m.
-- `ARQ-34` (line 1140) ARQ-34 PNG de 2940 × 2220: 16 a 21 s por plano (ya anotado en rendimiento).
-- `ARQ-35` (line 1142) ARQ-35 Falta verificar con un proyecto real que la lámina propia (márgenes, rótulo) sale bien en los unifilares y multifilares: la configuración ya viaja en titleblock.sheet_config.
-- `ARQ-36` (line 1143) ARQ-36 La franja de coordenadas se escribe en mm (es demasiado angosta para arrastrarla); los márgenes sí se arrastran en la vista de toda la lámina.
-- `ARQ-37` (line 1144) ARQ-37 epc_plan (DXF de las disciplinas) y los generadores de unifilares dibujan con sus propias plumas: no leen todavía las de la organización.
-- `ARQ-39` (line 1168) ARQ-39 epc_arch.author: ambientes que no son rectángulos (en L), muros de distinto espesor (exterior e interior), puertas dobles y corredizas, y escaleras.
-- `ARQ-40` (line 1169) ARQ-40 epc_arch.review (qué ambientes une cada puerta; ambientes sin puerta, sin nombre, con código repetido o con área escrita distinta de la medida): mostrarlo en el editor y pasarlo al pipeline com
-- `ARQ-41` (line 1170) ARQ-41 Ubicar el tablero contra un muro del ambiente (hoy {"room": ...} lo pone en el centro).
-- `ARQ-42` (line 1171) ARQ-42 Alzados y secciones (epc_arch.sections, hecho 2026-11-15: alzado N/S/E/O, sección por plano x o y, apilado de plantas, lámina y DXF): falta pedir las alturas en el formulario o el editor, muros
-- `ARQ-43` (line 1172) ARQ-43 Canalizaciones y cañerías en 3D (epc_plan.solid, hecho 2026-11-15: sólidos, mallas, escena para visor, isométrica y DXF 3D): falta el visor 3D del navegador (ADR-0032, fase F2), los accesorios 
-- `ARQ-44` (line 1173) ARQ-44 3D de todo el proyecto y cortes de detalle (hecho 2026-11-15: epc_arch.model3d da el edificio con muros abiertos en puertas y ventanas, losas y vidrios; epc_plan.scene3d une edificio y servicio
-- `ARQ-45` (line 1174) ARQ-45 Disciplinas de edificio y de planta en 2D y 3D (hecho 2026-11-15: perfiles nuevos de pluviales, agua fría y caliente y gas; incendio, HVAC, cloacas y mecánica ampliados con montantes, bombas, t
-- `ARQ-46` (line 1175) ARQ-46 Modelo de fabricación hacia LOD 400 (epc_plan.detail, hecho 2026-11-15: tramos rectos con largo de corte, codos a inglete con su ángulo, tes, reducciones, soportes colgados de la losa (trapecio
-- `ARQ-38` (line 1176) ARQ-38 Fotos con OpenCV (Apache-2.0, opencv-python-headless): corregir la perspectiva marcando 4 puntos, detectar líneas en cualquier ángulo (hoy una imagen solo lee muros horizontales, verticales y a
+- `ARQ-01` (line 1104) ARQ-01 Puertas finas del baño en PNG (p1 y p6): 4 de 6. Se ven completas en la imagen; una (0,6 m) no pasa los criterios de swings.doors_at_wall_ends. Falta instrumentar arco, espacio libre y hoja par
+- `ARQ-02` (line 1105) ARQ-02 IoU de muros en PNG de p1, p3 y p6: 0,50 a 0,70 (meta 0,90). Muros de 12 cm pierden en la lectura de imagen.
+- `ARQ-03` (line 1106) ARQ-03 Escala de los PNG sin unidades: sale de las puertas (0,8 m típicas), con error de 2 a 4 % (p4: 10 %). Con una referencia en la imagen (escala gráfica, cota, o que el usuario la diga) se resuelv
+- `ARQ-04` (line 1107) ARQ-04 Área de ambientes: 3 a 5 % de error contra una meta de 3 %. Pide cuadrícula más fina o calcular el polígono exacto.
+- `ARQ-05` (line 1108) ARQ-05 p2: cocina y estar son un solo espacio abierto para el motor (el tabique no cierra); la verdad los separa.
+- `ARQ-06` (line 1109) ARQ-06 Filtro de etiquetas antes de buscar puertas (R3.4): círculos, hexágonos, rombos y directrices a 45°.
+- `ARQ-07` (line 1110) ARQ-07 Huecos anchos (R3.7): portón de 3 m y corrediza de 1,2 m están en la verdad y se detectan en los planos de prueba; falta descartar huecos falsos por etiquetas en láminas reales.
+- `ARQ-08` (line 1111) ARQ-08 Espesores por familia (R3.3): vectorial ya da error de 0 cm; en imágenes depende de la escala.
+- `ARQ-09` (line 1112) ARQ-09 Verdad con coordenadas para láminas reales (A-201): hoy solo hay conteos; hace falta etiquetar a mano para medir F1 y wall_iou ahí.
+- `ARQ-10` (line 1113) ARQ-10 Planta alta de A-201: espesor 40 cm contra 30 cm de la baja y 45 muros; sospechoso.
+- `ARQ-11` (line 1115) ARQ-11 Escala automática que llene mejor la lámina (hoy 1:100 por defecto; una casa de 14 m queda chica en A1). Cambia el comportamiento por defecto del PRD: decidir antes.
+- `ARQ-12` (line 1116) ARQ-12 Nombre del ambiente que no cabe en una sala angosta: escribirlo más pequeño en vez de omitirlo.
+- `ARQ-13` (line 1117) ARQ-13 Etiqueta redonda P-02 del estudio de A-201 no se mueve.
+- `ARQ-14` (line 1118) 16,00 m²) pueden caer sobre un borde: son anotaciones del original.
+- `ARQ-15` (line 1119) ARQ-15 Muro marcado en gris oscuro y trazos extra en ventanas de la parte central de A-201.
+- `ARQ-16` (line 1120) ARQ-16 DXF sin logos del rótulo (el DXF no guarda imágenes aquí).
+- `ARQ-17` (line 1121) ARQ-17 PDF con Helvetica estándar (no lleva fuente embebida) y PNG con Arial del sistema: no se redistribuye arial.ttf.
+- `ARQ-18` (line 1122) ARQ-18 Renderizador de SVG (PNG vs SVG no se compara: la app no tiene ninguno).
+- `ARQ-20` (line 1125) ARQ-20 Rendimiento: un PNG de 2340×1740 tarda 15 s (meta 10 s por plano en A3): 26 lecturas de muros, huecos y ambientes, búsqueda de puertas (3,6 s) y relleno de ambientes (2 s). Posible mejora: evit
+- `ARQ-21` (line 1126) ARQ-21 Caché de máscaras repetidas (R4.8): no hecha porque el cuello de botella resultó ser el cálculo.
+- `ARQ-22` (line 1127) ARQ-22 CI propio de epc_arch (R4.9): hoy lo cubre el gate completo.
+- `ARQ-23` (line 1128) ARQ-23 Regresión visual PNG contra SVG (falta renderizador) y contra imágenes guardadas.
+- `ARQ-24` (line 1130) ARQ-24 El backend debe componer la lámina IRAM (epc_titleblock.service.render con los datos del proyecto) y dársela al motor (sheets.iram_template o --sheet-svg): hoy el comando v2 la genera él mismo 
+- `ARQ-25` (line 1131) ARQ-25 Cambios del PRD que modifican código existente y esperan aprobación: unificar los dibujantes antiguos (svgout.py, planta_prueba) con el modelo común drawing.py (fase de unificación, "primero su
+- `ARQ-26` (line 1132) ARQ-26 Editor del Layout: verificar visualmente el cambio de capas ocultables tras las anotaciones y la separación de láminas.
+- `ARQ-29` (line 1136) ARQ-29 Puertas de 1,40 m (de camilla): 4 de 4 en el nivel de quirófanos y la de acceso de la planta baja no se reconocen; salen como hueco o como ventana "de un trazo". Revisar los rangos de ancho de 
+- `ARQ-30` (line 1137) ARQ-30 Una puerta que abre hacia un pasillo lo parte: aparecen dos ambientes sin nombre de 4 a 10 m² por nivel y el pasillo principal pierde el 25 % de su área medida. Descontar las hojas y arcos de g
+- `ARQ-31` (line 1138) ARQ-31 Ventanas en PNG (tres trazos de 1 px en muros de 12 a 30 cm a 60 px/m): 16 de 35. Es la misma debilidad de las ventanas finas de los PNG ya anotada arriba.
+- `ARQ-32` (line 1139) ARQ-32 Área medida de los locales: 5 a 9 % de error medio (máximo 26 % en pasillos) contra la verdad calculada con shapely; la meta es 3 %.
+- `ARQ-33` (line 1140) ARQ-33 Una ventana falsa de "2 paneles dentro del muro" en la planta de internación, junto a una puerta de 0,90 m.
+- `ARQ-34` (line 1141) ARQ-34 PNG de 2940 × 2220: 16 a 21 s por plano (ya anotado en rendimiento).
+- `ARQ-35` (line 1143) ARQ-35 Falta verificar con un proyecto real que la lámina propia (márgenes, rótulo) sale bien en los unifilares y multifilares: la configuración ya viaja en titleblock.sheet_config.
+- `ARQ-36` (line 1144) ARQ-36 La franja de coordenadas se escribe en mm (es demasiado angosta para arrastrarla); los márgenes sí se arrastran en la vista de toda la lámina.
+- `ARQ-37` (line 1145) ARQ-37 epc_plan (DXF de las disciplinas) y los generadores de unifilares dibujan con sus propias plumas: no leen todavía las de la organización.
+- `ARQ-39` (line 1169) ARQ-39 epc_arch.author: ambientes que no son rectángulos (en L), muros de distinto espesor (exterior e interior), puertas dobles y corredizas, y escaleras.
+- `ARQ-40` (line 1170) ARQ-40 epc_arch.review (qué ambientes une cada puerta; ambientes sin puerta, sin nombre, con código repetido o con área escrita distinta de la medida): mostrarlo en el editor y pasarlo al pipeline com
+- `ARQ-41` (line 1171) ARQ-41 Ubicar el tablero contra un muro del ambiente (hoy {"room": ...} lo pone en el centro).
+- `ARQ-42` (line 1172) ARQ-42 Alzados y secciones (epc_arch.sections, hecho 2026-11-15: alzado N/S/E/O, sección por plano x o y, apilado de plantas, lámina y DXF): falta pedir las alturas en el formulario o el editor, muros
+- `ARQ-43` (line 1173) ARQ-43 Canalizaciones y cañerías en 3D (epc_plan.solid, hecho 2026-11-15: sólidos, mallas, escena para visor, isométrica y DXF 3D): falta el visor 3D del navegador (ADR-0032, fase F2), los accesorios 
+- `ARQ-44` (line 1174) ARQ-44 3D de todo el proyecto y cortes de detalle (hecho 2026-11-15: epc_arch.model3d da el edificio con muros abiertos en puertas y ventanas, losas y vidrios; epc_plan.scene3d une edificio y servicio
+- `ARQ-45` (line 1175) ARQ-45 Disciplinas de edificio y de planta en 2D y 3D (hecho 2026-11-15: perfiles nuevos de pluviales, agua fría y caliente y gas; incendio, HVAC, cloacas y mecánica ampliados con montantes, bombas, t
+- `ARQ-46` (line 1176) ARQ-46 Modelo de fabricación hacia LOD 400 (epc_plan.detail, hecho 2026-11-15: tramos rectos con largo de corte, codos a inglete con su ángulo, tes, reducciones, soportes colgados de la losa (trapecio
+- `ARQ-38` (line 1177) ARQ-38 Fotos con OpenCV (Apache-2.0, opencv-python-headless): corregir la perspectiva marcando 4 puntos, detectar líneas en cualquier ángulo (hoy una imagen solo lee muros horizontales, verticales y a
 
 **Feature TRZ**
-- `TRZ-14` (line 1149) TRZ-14 Valores típicos, no de norma: tamaños de cada tipo, separaciones mínimas entre disciplinas y límites de ocupación son valores típicos; confirmarlos para cada proyecto contra su norma.
-- `TRZ-15` (line 1150) TRZ-15 Alineación entre disciplinas: dos disciplinas de un mismo nivel deben compartir el punto 0,0; avisar o alinear automáticamente.
-- `TRZ-17` (line 1151) TRZ-17 Táctil: pellizco y arrastre con dos dedos probados en pantalla táctil real; imán a vértices del fondo probado con un DXF real.
-- `TRZ-18` (line 1152) TRZ-18 Teléfono: el encabezado del trazado ocupa casi toda la primera pantalla; plegarlo para que el editor quede a la vista.
-- `TRZ-19` (line 1153) TRZ-19 Elegir símbolo con vista previa (biblioteca) y modos por disciplina (botonera propia de cada una).
-- `TRZ-21` (line 1154) TRZ-21 Reglas de separación de la empresa: hay API y panel dentro del proyecto, falta la pantalla en Datos de la consola.
-- `TRZ-22` (line 1155) TRZ-22 Más disciplinas con perfil propio (comunicaciones, climatización, civil, incendio): hoy solo hay eléctrica y cloacas, así que reglas como "fuerza y datos" no tienen con qué probarse.
-- `TRZ-23` (line 1156) TRZ-23 Pasos y aberturas coordinadas: hoy son un pedido con medidas; falta que aparezcan como marca en el plano de las dos disciplinas.
-- `TRZ-24` (line 1157) TRZ-24 Pendientes de antes: curvas en cables, elegir nodo intermedio de una ruta, desempate entre rutas iguales, valores de pendiente de cloacas de la norma, verificar el DXF en AutoCAD, GitHub Action
-- `TRZ-25` (line 1158) TRZ-25 Subir dev a GitHub (solo cuando el responsable lo pida).
-- `TRZ-27` (line 1160) TRZ-27 Probarlo con planos reales de arquitectura y ajustar los umbrales (params.json): hasta ahora solo hay pruebas con planos sintéticos.
-- `TRZ-28` (line 1161) TRZ-28 Aceptar, corregir o borrar cada elemento reconocido (hoy se reconoce todo o nada); mostrar la confianza en el editor.
-- `TRZ-29` (line 1162) TRZ-29 Imágenes: paredes en diagonal, arcos de puerta (visión clásica) y planos fotografiados o torcidos.
-- `TRZ-30` (line 1163) TRZ-30 PDF de varias páginas y formularios anidados; rotación de página.
-- `TRZ-31` (line 1164) TRZ-31 Planos con mucho detalle: el fondo que dibuja el motor es simplificado (sin textos ni sombreados); ofrecer mantener el fondo fiel y superponer lo reconocido.
-- `TRZ-32` (line 1165) TRZ-32 Reglas de arquitectura para el trazado: avisar si una bandeja atraviesa una pared fuera de una puerta o ventana.
+- `TRZ-14` (line 1150) TRZ-14 Valores típicos, no de norma: tamaños de cada tipo, separaciones mínimas entre disciplinas y límites de ocupación son valores típicos; confirmarlos para cada proyecto contra su norma.
+- `TRZ-15` (line 1151) TRZ-15 Alineación entre disciplinas: dos disciplinas de un mismo nivel deben compartir el punto 0,0; avisar o alinear automáticamente.
+- `TRZ-17` (line 1152) TRZ-17 Táctil: pellizco y arrastre con dos dedos probados en pantalla táctil real; imán a vértices del fondo probado con un DXF real.
+- `TRZ-18` (line 1153) TRZ-18 Teléfono: el encabezado del trazado ocupa casi toda la primera pantalla; plegarlo para que el editor quede a la vista.
+- `TRZ-19` (line 1154) TRZ-19 Elegir símbolo con vista previa (biblioteca) y modos por disciplina (botonera propia de cada una).
+- `TRZ-21` (line 1155) TRZ-21 Reglas de separación de la empresa: hay API y panel dentro del proyecto, falta la pantalla en Datos de la consola.
+- `TRZ-22` (line 1156) TRZ-22 Más disciplinas con perfil propio (comunicaciones, climatización, civil, incendio): hoy solo hay eléctrica y cloacas, así que reglas como "fuerza y datos" no tienen con qué probarse.
+- `TRZ-23` (line 1157) TRZ-23 Pasos y aberturas coordinadas: hoy son un pedido con medidas; falta que aparezcan como marca en el plano de las dos disciplinas.
+- `TRZ-24` (line 1158) TRZ-24 Pendientes de antes: curvas en cables, elegir nodo intermedio de una ruta, desempate entre rutas iguales, valores de pendiente de cloacas de la norma, verificar el DXF en AutoCAD, GitHub Action
+- `TRZ-25` (line 1159) TRZ-25 Subir dev a GitHub (solo cuando el responsable lo pida).
+- `TRZ-27` (line 1161) TRZ-27 Probarlo con planos reales de arquitectura y ajustar los umbrales (params.json): hasta ahora solo hay pruebas con planos sintéticos.
+- `TRZ-28` (line 1162) TRZ-28 Aceptar, corregir o borrar cada elemento reconocido (hoy se reconoce todo o nada); mostrar la confianza en el editor.
+- `TRZ-29` (line 1163) TRZ-29 Imágenes: paredes en diagonal, arcos de puerta (visión clásica) y planos fotografiados o torcidos.
+- `TRZ-30` (line 1164) TRZ-30 PDF de varias páginas y formularios anidados; rotación de página.
+- `TRZ-31` (line 1165) TRZ-31 Planos con mucho detalle: el fondo que dibuja el motor es simplificado (sin textos ni sombreados); ofrecer mantener el fondo fiel y superponer lo reconocido.
+- `TRZ-32` (line 1166) TRZ-32 Reglas de arquitectura para el trazado: avisar si una bandeja atraviesa una pared fuera de una puerta o ventana.
 
 **Feature ESP**
-- `ESP-01` (line 1177) ESP-01 Exportar a DXF los mapas de lux y el plano de tomacorrientes, y todo lo de optimizar el DXF (decidido el 2026-11-01; ver ILU-20).
-- `ESP-02` (line 1178) ESP-02 Modelo único 2D/3D con exportación IFC (ADR-0032), fases 1 a 5. DWG no se necesita.
-- `ESP-03` (line 1179) ESP-03 Subir dev a GitHub (solo cuando el dueño lo pida).
+- `ESP-01` (line 1178) ESP-01 Exportar a DXF los mapas de lux y el plano de tomacorrientes, y todo lo de optimizar el DXF (decidido el 2026-11-01; ver ILU-20).
+- `ESP-02` (line 1179) ESP-02 Modelo único 2D/3D con exportación IFC (ADR-0032), fases 1 a 5. DWG no se necesita.
+- `ESP-03` (line 1180) ESP-03 Subir dev a GitHub (solo cuando el dueño lo pida).
 
 **Feature AUD**
-- `AUD-01` (line 1204) AUD-01 (auditoría 2026-11-20, /mnt/project-files/auditoria/INFORME_auditoria_motores_pipelines.md, H4 y H5) Las 177 reglas AEA (config/normative/AR/electrical/aea90364/rules/) solo las consulta norm_r
-- `AUD-02` (line 1205) AUD-02 (H6) Llamar epc_documents.document_verifier desde la etapa 12 (cierre del paquete).
-- `AUD-03` (line 1206) AUD-03 (H7, H8) epc_pv aún no lee row_spacing_kf.json, typical_losses_reference.json, solar_resource_reference.json, tracker_ratio_by_province_ar.json, climate_monthly_temp_air_ar.json, la curva de ef
-- `AUD-04` (line 1207) AUD-04 (H9, H10) catalog_dir de datasheets no se fija por defecto y no hay hojas de datos de PV; epc_lighting/data/luminaires.json y harness/catalogs/manufacturers son dos fuentes de la misma clase de
-- `AUD-05` (line 1208) AUD-05 (H13, H14) El MCP epc solo expone el pipeline; los bloques model3d, boq, datasheets, rfq, hvac, receptacles de engine_inputs no los pide ningún formulario.
+- `AUD-01` (line 1205) AUD-01 (auditoría 2026-11-20, /mnt/project-files/auditoria/INFORME_auditoria_motores_pipelines.md, H4 y H5) Las 177 reglas AEA (config/normative/AR/electrical/aea90364/rules/) solo las consulta norm_r
+- `AUD-02` (line 1206) AUD-02 (H6) Llamar epc_documents.document_verifier desde la etapa 12 (cierre del paquete).
+- `AUD-03` (line 1207) AUD-03 (H7, H8) epc_pv aún no lee row_spacing_kf.json, typical_losses_reference.json, solar_resource_reference.json, tracker_ratio_by_province_ar.json, climate_monthly_temp_air_ar.json, la curva de ef
+- `AUD-04` (line 1208) AUD-04 (H9, H10) catalog_dir de datasheets no se fija por defecto y no hay hojas de datos de PV; epc_lighting/data/luminaires.json y harness/catalogs/manufacturers son dos fuentes de la misma clase de
+- `AUD-05` (line 1209) AUD-05 (H13, H14) El MCP epc solo expone el pipeline; los bloques model3d, boq, datasheets, rfq, hvac, receptacles de engine_inputs no los pide ningún formulario.
 
 ## BLOCKED (2)
 
