@@ -3,7 +3,7 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 7, PARTIAL 22, MISSING 83, BLOCKED 0, DEPRECATED 1
+Status: DONE 7, PARTIAL 22, MISSING 82, BLOCKED 0, DEPRECATED 2
 
 ## DONE (7)
 
@@ -58,7 +58,7 @@ Status: DONE 7, PARTIAL 22, MISSING 83, BLOCKED 0, DEPRECATED 1
 - `PVX-12` (line 1212) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
 - `PVX-13` (line 1213) Leftovers of the PV work, recorded when the thread closed (2026-11-21). (a) (split 2026-11-30: PV-15 cables, PV-16 protections, PV-18 generation as a load line) DC string cables and DC protections (st
 
-## MISSING (83)
+## MISSING (82)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -124,7 +124,6 @@ Status: DONE 7, PARTIAL 22, MISSING 83, BLOCKED 0, DEPRECATED 1
 - `PVW-62` (line 1094) PVW-62 (Critical Path) [platform] Off-grid PV on a narrow existing structure: the PV engine proposes layouts for a flat roof or a ground plant and models a grid-connected plant; the reference project 
 - `PVW-63` (line 1095) PVW-63 (Critical Path) [rule] Authority of sources: an explicit owner brief outranks interpretations inferred from other documents (a question born from an ambiguity, for example two PV systems, close
 - `PVW-65` (line 1097) PVW-65 (Critical Path) [platform] PV engine capability map and gaps (docs/PV_ENGINE_CAPABILITIES.md): the capabilities asked for (capacity, layout, weather, yield, strings, cabling) are not separate p
-- `PVW-66` (line 1098) PVW-66 (Professional Grade) [platform] Weather data step as an engineering action of the workflow: coordinates from the location fact, one recorded request per project, the retrieved file stored by re
 - `PVW-67` (line 1099) PVW-67 (Critical Path) [platform] Equipment catalogue gap found by designing an off-grid PV system: no battery inverter-charger, no MPPT charge controller and no storage records usable by the string d
 - `PVW-68` (line 1100) PVW-68 (Critical Path) [platform] DC cable sizing limits found in real design: the reference table stops at 10 mm2, no parallel cables, 1 % drop default; a single central inverter on a 134 m strip fai
 - `PVW-69` (line 1101) PVW-69 (Critical Path) [platform] Net pressure coefficients of open monopitch tables are not held by the structures engine (inputs); wind loads of PV tables cannot be computed without them; extract th
@@ -153,12 +152,13 @@ Status: DONE 7, PARTIAL 22, MISSING 83, BLOCKED 0, DEPRECATED 1
 - `PV-33` (line 1232) What is left of the O&M plan (from PV-23, 2026-11-30). String and combiner checks, spare parts, safety procedures (lockout and tagout, live-when-lit DC), alarm response times, KPI targets and any Arge
 - `PV-28` (line 1234) Upload of the roof DXF from the landing (child of PV-10). Checked 2026-11-30, WAITING_FOR_OWNER (interface decision): the landing already saves attached files under inputs/docs/ (server.save_docs) and
 
-## DEPRECATED (1)
+## DEPRECATED (2)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature PVW**
 - `PVW-20` (line 1048) PVW-20 (Critical Path) [gate] Gates catalogue as data (schema and data): id, question in both languages, who decides, what it unlocks, preconditions and outcomes (approved, approved with observations,
+- `PVW-66` (line 1098) PVW-66 (Professional Grade) [platform] Weather data step as an engineering action of the workflow: coordinates from the location fact, one recorded request per project, the retrieved file stored by re
 
 ## Roadmap classes of the open tasks
 
@@ -247,7 +247,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVW-57` [MISSING] [platform] Project brief intake: a plain-language owner brief (a short numbered text) is a valid project sourc
 - `PVW-59` [MISSING] [deliverable] Site visit pack generated from the open engineer-obtainable facts: a checklist of photographs, n
 - `PVW-60` [MISSING] [process] Readiness roadmaps classify every blocker as owner required, engineer obtainable, engineer derived, 
-- `PVW-66` [MISSING] [platform] Weather data step as an engineering action of the workflow: coordinates from the location
+- `PVW-66` [DEPRECATED] [platform] Weather data step as an engineering action of the workflow: coordinates from the location
 - `PVW-70` [MISSING] [platform] The module catalogue has no mass; the dead load of the array needs it (the value came fro
 - `PVW-72` [MISSING] [platform] The AC sizing engine is board-oriented and its API is in Spanish; sizing one feeder meant
 - `PVW-73` [MISSING] [platform] Module selection maximises installed power only: the chosen large-format module is heavie

@@ -17,6 +17,8 @@ At the start of each analysis list the folder with dates, compare with the docum
 ## Evidence
 Folder listing with modification dates against the register of documents.
 
+Second occurrence (2026-12-01): the owner added the role, a single-system statement and the exact coordinates to the brief while a package was being built; the package used approximate coordinates until the owner pointed it out. Re-read the brief before each calculation run, not only at the start of a session.
+
 ## Sources
 None (own analysis).
 
