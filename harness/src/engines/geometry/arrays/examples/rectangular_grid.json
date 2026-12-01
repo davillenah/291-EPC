@@ -1,0 +1,13 @@
+{
+ "kind": "rectangular",
+ "base": [
+  0,
+  0
+ ],
+ "rows": 2,
+ "cols": 3,
+ "row_spacing": 5,
+ "col_spacing": 4,
+ "angle_deg": 0,
+ "max_items": 100
+}

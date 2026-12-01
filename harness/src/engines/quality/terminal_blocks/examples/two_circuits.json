@@ -1,0 +1,7 @@
+{
+ "board_name": "TG-1",
+ "circuits": [
+  {"tag": "L-01", "phases": 1, "s_mm2": 2.5, "pe_mm2": 2.5, "neutral_mm2": 2.5},
+  {"tag": "M-01", "phases": 3, "s_mm2": 6, "pe_mm2": 6, "neutral_mm2": 6}
+ ]
+}

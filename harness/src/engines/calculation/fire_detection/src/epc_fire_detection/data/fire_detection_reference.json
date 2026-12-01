@@ -1,0 +1,56 @@
+{
+ "schema_version": "1.0",
+ "engine": "fire_detection",
+ "topic": "fire_detection_reference",
+ "status": "pending review",
+ "label": "Research-Derived, Pending Verification",
+ "_note": {
+  "en": "Constants for the layout, power, audibility and zoning calculations of a fire detection and alarm system, from two research passes on 2026-11-30 (docs/governance/RESEARCH_FIRE_DETECTION.md). No primary standard was read (NFPA 72, BS 5839-1, EN 54-14 and the EN 54 parts were not accessible): each `basis` says what the value rests on (a secondary page, a vendor guide or the author's memory). Nothing is authoritative; a person verifies every entry. What the research could not obtain is in `not_obtained`: it is an input of the calculation.",
+  "es": "Constantes para los calculos de implantacion, energia, audibilidad y zonificacion de un sistema de deteccion y alarma de incendios, de dos pasadas de investigacion el 2026-11-30 (docs/governance/RESEARCH_FIRE_DETECTION.md). No se leyo ninguna norma primaria (NFPA 72, BS 5839-1, EN 54-14 y las partes de EN 54 no estuvieron accesibles): cada `basis` dice en que se apoya el valor (una pagina secundaria, una guia de fabricante o la memoria del autor). Nada es autoritativo; una persona verifica cada entrada. Lo que la investigacion no obtuvo esta en `not_obtained`: es un dato del calculo."
+ },
+ "coverage": {
+  "nfpa72": {
+   "smoke": {
+    "spacing_m": 9.1,
+    "max_distance_factor": 0.7,
+    "basis": "nominal spacing 30 ft (9.1 m) and a maximum distance from any point to a detector of 0.7 times the spacing on a smooth flat ceiling (about 900 sq ft per detector): ECMag articles (secondary); the clause numbers quoted by the snippets disagree, the table was not found"
+   }
+  },
+  "bs5839_1": {
+   "smoke": {
+    "radius_m": 7.5,
+    "basis": "horizontal radius 7.5 m on a flat ceiling (about 112 sq m as a square): an installer guide and a manufacturer pocket guide of older editions (secondary); the 2025 edition is in force since 30 April 2025 per a secondary source and was not read"
+   },
+   "heat": {
+    "radius_m": 5.3,
+    "max_ceiling_height_m": {"A1": 9.0, "other": 7.5},
+    "basis": "horizontal radius 5.3 m (about 56 sq m as a square); maximum ceiling height 9.0 m for class A1 and 7.5 m for other fixed-temperature classes: the same secondary guides; classes A2 and B areas were not found"
+   }
+  }
+ },
+ "manual_call_points": {
+  "bs5839_1": {"max_travel_m": 45.0, "max_travel_high_hazard_m": 25.0, "mounting_height_m": 1.4, "mounting_tolerance_m": 0.2, "basis": "an older BS 5839-1 guide (secondary): 45 m travel, 25 m in high-hazard areas and where a wheelchair user may operate it; frangible element at 1.4 m +/- 200 mm"},
+  "nfpa72_note": "NFPA 72 travel distance and mounting height were not found"
+ },
+ "power": {
+  "nfpa72": {"standby_h": 24.0, "alarm_min": 5.0, "alarm_min_voice": 15.0, "older_standby_h": 60.0, "basis": "24 h standby followed by 5 min of alarm (15 min for voice systems); older editions 60 h: trade articles and a state specification (secondary)"},
+  "nac_voltage": {"panel_output_depleted_v": 20.4, "appliance_min_v": 16.0, "allowable_drop_v": 4.4, "spare_margin_pct": 10.0, "stricter_local_end_of_line_drop_v": 3.0, "basis": "a hospital authority example of the notification circuit drop (secondary): 20.4 V from a fully depleted battery to a 16.0 V minimum appliance voltage, 10 % spare; another state rule asks under 3 V at the end of the line"},
+  "ageing_factor": null,
+  "ageing_basis": "no value was found: the factor is an input of the calculation"
+ },
+ "audibility": {
+  "nfpa72_sleeping": {"above_average_ambient_db": 15.0, "above_maximum_ambient_db": 5.0, "minimum_dba": 75.0, "measured_at": "pillow height", "low_frequency_hz": 520, "basis": "a fire department bulletin and an accessibility board overview of an older edition (secondary): at least 15 dB above the average ambient, 5 dB above the maximum ambient or 75 dBA, whichever is greater, at the pillow, with the 520 Hz low-frequency signal"},
+  "bs5839_1": {"rule_of_thumb_dba": 65.0, "small_space_dba": 60.0, "basis": "a fire authority guide (secondary): 65 dB(A) minimum, 60 dB(A) in small spaces and stairwells; the 75 dB(A) at the bed head and the 5 dB above ambient were not confirmed"},
+  "maximum_dba_note": "a 90 dBA maximum for sleeping areas was not confirmed; an older accessibility overview gives 110 dBA general: none is recorded"
+ },
+ "not_obtained": {
+  "en54_14_coverage": {"en": "The coverage areas and radii of EN 54-14 / CEN/TS 54-14:2018 by ceiling height and slope, heat classes A2 and B, and smoke detectors above 10 m: not obtained (a claimed 80 sq m for smoke was not confirmed and conflicts with the 112 sq m of the BS guides).", "es": "Las areas y radios de cobertura de EN 54-14 / CEN/TS 54-14:2018 por altura y pendiente de cielorraso, las clases A2 y B de detectores de calor y los detectores de humo sobre 10 m: no se obtuvieron (un valor de 80 m2 para humo no se confirmo y contradice los 112 m2 de las guias BS)."},
+  "nfpa72_heat_and_special_ceilings": {"en": "NFPA 72 heat detector listed spacing and its reduction with ceiling height, beam, joist, sloped, peaked and high ceilings, corridors and ASD spacing: not obtained.", "es": "El espaciamiento listado de detectores de calor de NFPA 72 y su reduccion con la altura, vigas, viguetas, cielorrasos inclinados, a dos aguas y altos, pasillos y el espaciamiento de aspirados: no se obtuvieron."},
+  "loop_limits": {"en": "Addressable loop length, capacitance, resistance and devices per loop: vendor-specific and not found; inputs from the manufacturer's data sheet.", "es": "Largo, capacitancia, resistencia y dispositivos por lazo direccionable: dependen del fabricante y no se encontraron; datos de la hoja del fabricante."},
+  "battery_factors_and_en54_4": {"en": "The ageing and temperature factor of the battery, and the EN 54-4 / BS 5839-1 standby and alarm durations: not obtained.", "es": "El factor de envejecimiento y temperatura de la bateria y las duraciones de reposo y alarma de EN 54-4 / BS 5839-1: no se obtuvieron."},
+  "visual_notification": {"en": "Strobe candela tables (NFPA 72) and the EN 54-23 categories W, C, O: not obtained.", "es": "Las tablas de candelas de estroboscopicos (NFPA 72) y las categorias W, C, O de EN 54-23: no se obtuvieron."},
+  "zoning_limits": {"en": "The maximum area and search distance of a detection zone: not confirmed by any source read.", "es": "El area maxima y la distancia de busqueda de una zona de deteccion: no se confirmaron en ninguna fuente leida."},
+  "test_and_maintenance_intervals": {"en": "The inspection, testing and servicing intervals of NFPA 72 chapter 14 and BS 5839-1: not obtained as numbers.", "es": "Los intervalos de inspeccion, ensayo y servicio de NFPA 72 capitulo 14 y BS 5839-1: no se obtuvieron como numeros."},
+  "argentina": {"en": "Argentine detection-specific rules: Decreto 351/79 Annex VII (fire protection, articles 160 to 187) was located but its detection content was not read; tenders commonly cite NFPA 72 and EN 54; IRAM standards named in secondary sources (3501, 3619, 3597) were not verified.", "es": "Reglas argentinas especificas de deteccion: el Anexo VII del Decreto 351/79 (proteccion contra incendios, articulos 160 a 187) se ubico pero no se leyo su contenido de deteccion; los pliegos suelen citar NFPA 72 y EN 54; las normas IRAM nombradas en fuentes secundarias (3501, 3619, 3597) no se verificaron."}
+ }
+}
