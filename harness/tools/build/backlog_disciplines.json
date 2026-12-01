@@ -48,7 +48,8 @@
     "TRC": "platform",
     "PRJ": "platform",
     "INT": "platform",
-    "MGR": "platform"
+    "MGR": "platform",
+    "PVW": "renewables"
   },
   "disciplines": [
     "electrical_lv",

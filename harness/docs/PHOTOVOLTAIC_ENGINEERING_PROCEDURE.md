@@ -1,5 +1,7 @@
 # Photovoltaic Engineering Procedure
 
+> **See also (2026-11-30):** `PV_ENGINEERING_WORKFLOW.md` states the same process as 36 stage cards with facts, gates and the interaction with Discovery, and is the source of the future PV discipline manifest. This document stays the reference for the project types and the technical annex.
+
 **Status:** DRAFT for the owner's review and approval (2026-11-30). Nothing in this document has been approved. After the review the owner decides whether the Harness needs adjustments before photovoltaic development continues.
 
 **What this is:** a description of how an engineering company really develops and delivers a photovoltaic (PV) project, from the first conversation with the client to the handover of the plant. It is written from the engineering side. The Harness appears only in section 10 (gap analysis), where it is compared with this procedure; the Harness has to adapt to the procedure, not the procedure to the Harness.

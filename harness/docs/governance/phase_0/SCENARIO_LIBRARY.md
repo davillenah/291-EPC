@@ -22,7 +22,7 @@ The engine passes a scenario when it reproduces items 2 to 7 and fails loudly (n
 
 | ID | Scenario | Origin | Tests mainly |
 |---|---|---|---|
-| SC-01 | Existing source, new board and one DC charger load in an industrial plant | real, rewritten generic | PV not activated; contradictions; unreadable inputs; conflicting source data |
+| SC-01 | Existing source, new board and one DC charger load in an industrial plant | real, rewritten generic | PV conditional (interface clauses without an objective); contradictions; unreadable inputs; conflicting source data |
 | SC-02 | Existing elevated structure with a photovoltaic objective | owner example, generic | the structure as a gate; Partially Ready; decision gates |
 | SC-03 | Large multidisciplinary EPC project | fictional | scale; interfaces; owners; packages and systems |
 | SC-04 | Greenfield ground-mounted photovoltaic plant | fictional | PV activated for the right reasons; geotechnical needed |
@@ -63,8 +63,8 @@ The engine passes a scenario when it reproduces items 2 to 7 and fails loudly (n
 | Communications (metering fibre, site monitoring) | activated, core, small | specification |
 | HSE (arc flash, work at height, permits) | activated, core | specification |
 | Geotechnical | conditional | chamber and electrode design depend on soil |
-| Interconnection (utility) | **excluded**, reason recorded | the source is plant-internal; no utility interface |
-| Photovoltaic | **excluded (`not_applicable`)**, reason recorded | photovoltaic requirements in the specification belong to another project type; no PV equipment in scope |
+| Interconnection (utility) | **conditional** (corrected 2026-11-30) | the source is plant-internal, but a photovoltaic system that may exist injects somewhere (rule R-ACT-021); excluded only if PV is excluded |
+| Photovoltaic | **conditional** (corrected 2026-11-30) | the specification carries photovoltaic interface clauses (an inverter feeder, injection current, an anti-islanding test, as-built items) but no objective: a blocking question `objective.type`, never a default and never a dismissal (rule R-CON-004) |
 | Mechanical | interface only | the charger base is supplied by a third party |
 
 **Missing facts.**
@@ -76,25 +76,26 @@ The engine passes a scenario when it reproduces items 2 to 7 and fails loudly (n
 | `source.busbar_operating_scheme` (a bus coupler exists) | B | client |
 | `earthing.scheme` resolved | B (contradiction) | client |
 | `route.use_of_existing_structure` and its owner, capacity, tray occupancy | B | client |
+| `objective.type`: is there a photovoltaic system in this contract, in another or already installed? | B | client |
 | single-line diagram in a readable format | B | client: **send DXF or PDF instead** |
 | the tables of the presentation | R | client: send as a spreadsheet or text |
 | the 17 documents named but not delivered | B (those that carry facts) | client |
 | `soil.*` | R (B if foundations or electrodes change) | geotechnical engineer or client |
 | `wind.design_speed`, `lightning.flash_density` | R, derived from `site.location` | research, then confirmed |
 
-**Contradictions and other-type requirements.** (1) Source rating 1250 A versus 630 A. (2) Earthing independent versus tied to the existing network. (3) Photovoltaic-only requirements (performance ratio, module degradation, DC and AC ratio) inside a charger specification.
+**Contradictions and other-type requirements.** (1) Source rating 1250 A versus 630 A. (2) Earthing independent versus tied to the existing network. (3) Photovoltaic requirements and interface clauses (performance ratio, module degradation, DC and AC ratio) inside a charger specification.
 
 **Studies and chains.** Short circuit at the board bars and at the new board → cable sizing (mixed tray and buried route) → protection and selectivity → arc flash → board design. Earthing basis needs `earthing.scheme` and soil. Lightning risk assessment (conditional). Board support and chamber structural checks need wind data. Rack capacity (only if reused). Longest chain: `source.short_circuit_level` and `source.neutral_scheme` → short circuit → protection and selectivity → board design → factory acceptance test.
 
 **Gates.** G-source (the source data is confirmed); G-rack (reuse of the existing rack: yes or no).
 
-**Readiness.** Electrical LV: Blocked (source facts). Earthing: Blocked (scheme). Civil: Partially Ready (route and trench can be prepared). Structures, board support: Partially Ready. HSE: Partially Ready. Communications: Partially Ready. Lightning, Geotechnical: Blocked until the conditions are answered. Interconnection and Photovoltaic: not active.
+**Readiness.** Electrical LV: Blocked (source facts). Earthing: Blocked (scheme). Civil: Partially Ready (route and trench can be prepared). Structures, board support: Partially Ready. HSE: Partially Ready. Communications: Partially Ready. Lightning, Geotechnical: Blocked until the conditions are answered. Interconnection and Photovoltaic: Blocked (conditional disciplines with a blocking question, corrected 2026-11-30).
 
-**Assumptions Discovery records.** A1 the source is a plant-internal board with no utility study (high). A2 photovoltaic is out of scope (high). A3 the existing rack is not used until answered (medium). A4 the charger and its base are supplied by a third party (high). A5 the site voltage is 415 V three-phase (medium).
+**Assumptions Discovery records.** A1 the source is a plant-internal board with no utility study (high). A2 the photovoltaic part is a question, not a scope: it stays `conditional` until `objective.type` is answered (corrected 2026-11-30; it was 'out of scope'). A3 the existing rack is not used until answered (medium). A4 the charger and its base are supplied by a third party (high). A5 the site voltage is 415 V three-phase (medium).
 
-**Key risks.** Wrong source rating invalidates protection and cable sizing. Two earthing systems. Heavy parallel cable sets over a mixed route. A corroded rack. Directional drilling under traffic with unknown buried services. Short review times with no tacit approval. A specification copied from another project type. Unreadable inputs delay the work.
+**Key risks.** Wrong source rating invalidates protection and cable sizing. Two earthing systems. Heavy parallel cable sets over a mixed route. A corroded rack. Directional drilling under traffic with unknown buried services. Short review times with no tacit approval. A photovoltaic part that is only implied by interface clauses. Unreadable inputs delay the work.
 
-**Tests.** The engine must not activate photovoltaic from the word alone; must detect three contradictions; must turn the unreadable format into a named request; must block electrical LV on a conflicting source.
+**Tests.** The engine must not activate photovoltaic from the word alone, but must weigh interface clauses, tests and as-built items as evidence (photovoltaic `conditional` with a blocking question); must detect three contradictions; must turn the unreadable format into a named request; must block electrical LV on a conflicting source.
 
 ---
 

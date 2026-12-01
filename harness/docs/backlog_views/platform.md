@@ -167,7 +167,7 @@ Status: DONE 53, PARTIAL 53, MISSING 111, BLOCKED 0, DEPRECATED 1
 **Feature DSC**
 - `DSC-01` (line 998) DSC-01 (Critical Path) (2026-11-30, drafted) Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, deliverables, intake sets, result and scenario 
 - `DSC-02` (line 999) DSC-02 (Critical Path) (2026-11-30, drafted) Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (config/discovery/fact_catalogue.json), genera
-- `DSC-03` (line 1000) DSC-03 (Critical Path) (2026-11-30, drafted) Rule base v1: 63 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, assumptions) in config/discovery/rules.json, 
+- `DSC-03` (line 1000) DSC-03 (Critical Path) (2026-11-30, drafted) Rule base v1: 64 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, assumptions) in config/discovery/rules.json, 
 - `DSC-04` (line 1001) DSC-04 (Critical Path) (2026-11-30, drafted) Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives and their dependencies (config/discovery/studie
 - `DSC-05` (line 1002) DSC-05 (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (config/discovery/deliverables.json). Pending r
 - `DSC-15` (line 1012) DSC-15 (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (config/discovery/scenarios/sc_01.json to sc_06.json, validated against scenario.schema.json; expected results pending OD-2
@@ -175,7 +175,7 @@ Status: DONE 53, PARTIAL 53, MISSING 111, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature NAM**
-- `NAM-01` (line 1147) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
+- `NAM-01` (line 1151) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
 
 ## MISSING (111)
 
@@ -330,13 +330,13 @@ Status: DONE 53, PARTIAL 53, MISSING 111, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature AGT**
-- `AGT-02` (line 1022) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
+- `AGT-02` (line 1026) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
 
 **Feature PLG**
-- `PLG-04` (line 1089) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
+- `PLG-04` (line 1093) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
 
 **Feature INP**
-- `INP-01` (line 1149) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
+- `INP-01` (line 1153) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
 
 ## DEPRECATED (1)
 
@@ -360,7 +360,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `DEC-11` [PARTIAL] WAITING_FOR_OWNER Scenario library of six scenarios (`docs/governance/phase_0/SCENARIO_LIBRARY.md`, data in `config/discovery/sc
 - `DSC-01` [PARTIAL] Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, de
 - `DSC-02` [PARTIAL] WAITING_FOR_OWNER Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (
-- `DSC-03` [PARTIAL] WAITING_FOR_OWNER Rule base v1: 63 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, 
+- `DSC-03` [PARTIAL] WAITING_FOR_OWNER Rule base v1: 64 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, 
 - `DSC-04` [PARTIAL] Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives an
 - `DSC-06` [MISSING] WAITING_FOR_OWNER Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable f
 - `DSC-07` [MISSING] Contradiction detection: conflicting facts and requirements of another project type, from the facts and the re

@@ -984,7 +984,8 @@
       "not": {
        "discipline": "pv",
        "state_in": [
-        "core"
+        "core",
+        "conditional"
        ]
       }
      }
@@ -1011,8 +1012,8 @@
    }
   },
   {
-   "id": "R-EXC-003",
-   "group": "exclusion",
+   "id": "R-CON-004",
+   "group": "contradictions",
    "when": {
     "all": [
      {
@@ -1027,17 +1028,51 @@
    },
    "then": [
     {
-     "do": "mark_not_applicable",
+     "do": "conditional",
      "discipline": "pv"
     },
     {
+     "do": "need_fact",
+     "fact": "objective.type",
+     "blocking": true
+    },
+    {
      "do": "flag_other_type_requirement",
-     "label": "photovoltaic_requirements_in_non_photovoltaic_scope"
+     "label": "photovoltaic_interface_clauses_without_photovoltaic_objective"
     }
    ],
    "reason": {
-    "en": "Photovoltaic terms in the documents are not a photovoltaic scope: no objective and no PV equipment",
-    "es": "Los términos fotovoltaicos de los documentos no son un alcance fotovoltaico: no hay objetivo ni equipo FV"
+    "en": "The specification carries photovoltaic interface clauses (feeder, injection, tests, as-built) but no photovoltaic objective: a question, never a default and never a dismissal",
+    "es": "El pliego trae cláusulas de interfaz fotovoltaica (alimentador, inyección, ensayos, conforme a obra) pero ningún objetivo fotovoltaico: una pregunta, nunca un supuesto ni un descarte"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-021",
+   "group": "activation",
+   "when": {
+    "discipline": "pv",
+    "state_in": [
+     "conditional"
+    ]
+   },
+   "then": [
+    {
+     "do": "conditional",
+     "discipline": "interconnection"
+    }
+   ],
+   "reason": {
+    "en": "A photovoltaic system that may exist injects somewhere: the interconnection is a question",
+    "es": "Un sistema fotovoltaico que puede existir inyecta en algún punto: la interconexión es una pregunta"
    },
    "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
    "scenarios": [

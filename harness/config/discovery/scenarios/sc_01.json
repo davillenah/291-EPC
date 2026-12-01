@@ -118,8 +118,8 @@
    "fire_detection": "limited",
    "communications_scada": "core",
    "hse": "core",
-   "interconnection": "excluded",
-   "pv": "not_applicable"
+   "interconnection": "conditional",
+   "pv": "conditional"
   },
   "blocking_facts": [
    "source.breaker_rating",
@@ -127,7 +127,8 @@
    "source.neutral_scheme",
    "source.busbar_operating_scheme",
    "earthing.scheme",
-   "route.use_of_existing_structure"
+   "route.use_of_existing_structure",
+   "objective.type"
   ],
   "refinable_facts": [
    "soil.resistivity",
@@ -162,8 +163,8 @@
    "communications_scada": "partially_ready",
    "lightning": "blocked",
    "geotechnical": "blocked",
-   "interconnection": "not_active",
-   "pv": "not_active"
+   "interconnection": "blocked",
+   "pv": "blocked"
   }
  },
  "review": {
