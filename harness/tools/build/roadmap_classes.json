@@ -1826,6 +1826,16 @@
    "class": "PG",
    "chain": "DISC",
    "note": "[process] Azimuth and shading cannot be derived offline from photographs: add the desk-study tasks ("
+  },
+  "PVW-77": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Shading from a location: the shading engine takes obstacles as rectangles in the plane of"
+  },
+  "PVW-78": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[fact] Source weight of an image measurement: a Google Earth measure by the owner (length, heading) "
   }
  },
  "waiting_states": {
