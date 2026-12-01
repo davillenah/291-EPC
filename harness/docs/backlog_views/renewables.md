@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
+Status: DONE 16, PARTIAL 11, MISSING 110, BLOCKED 0, DEPRECATED 2
 
-## DONE (15)
+## DONE (16)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -17,6 +17,7 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 - `PVW-88` (line 1075) PVW-88 (Critical Path) [platform] Structural model of an existing structure: a 3D model from survey data (columns, bracing, top truss, bases, existing cables) with the modules and equipment placed on 
 - `PVW-90` (line 1077) PVW-90 (Critical Path) [platform] Calculation sheet generator: for every important number the equation, the inputs with source, the intermediate results, the standard clause and the norm record state;
 - `PVW-98` (line 1085) PVW-98 (Critical Path) [deliverable] Shading abacus and irradiation disk: the abacus method has its data (shading_loss_tables_ar.json: 24 jurisdictions, 30 tables, 14 hour bands by 4 sun-path strips, 
+- `PVW-112` (line 1099) PVW-112 (2026-12-01, branch feat/deliverables-index) DONE for the cover of the transmittal: index first, files and hashes as annex, bilingual catalogue config/deliverable_index.json. Left: the same in
 
 ### Epic: En espera / más adelante
 
@@ -55,7 +56,7 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 - `PVX-12` (line 1223) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
 - `PVX-14` (line 1225) PV engine, what is done and what waits (2026-11-26, owner: "all that does not depend on me"). Done, each with tests and no golden touched: shading of the direct beam (far horizon site.horizon, row to 
 
-## MISSING (111)
+## MISSING (110)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -159,7 +160,6 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 - `PVW-108` (line 1095) PVW-108 (Professional Grade) [platform] The guided form has no field for the objective of the project: the PV descriptive report says the client did not describe the need; add the objective, the opera
 - `PVW-109` (line 1096) PVW-109 (Critical Path) [deliverable] FreeCAD to a legacy role (owner, 2026-12-01; platform decision 2026-11-27: FreeCAD paused, SolidCraft strategic, MCP preferred). Where it is written: epc_draw.pv.
 - `PVW-111` (line 1098) PVW-111 (Professional Grade) [deliverable] Own nomenclature of PV sheets: the files carry the board name (<board>_pv_layout_sheet.dxf) although the project is a PV plant, and no document code; apply t
-- `PVW-112` (line 1099) PVW-112 (Critical Path) [deliverable] Deliverables index in the transmittal and the package: for each file its plain-language title, what it shows, which calculation or run produced it, its stage and 
 
 ### Epic: En espera / más adelante
 
@@ -190,7 +190,7 @@ Status: DONE 15, PARTIAL 11, MISSING 111, BLOCKED 0, DEPRECATED 2
 
 Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`); status stays in BACKLOG.md. WAITING_FOR_OWNER, WAITING_FOR_STANDARD and WAITING_FOR_DATA mark a task that cannot advance without the owner, a standard or data.
 
-### Critical Path (Electrical MVP, or PV MVP) (63)
+### Critical Path (Electrical MVP, or PV MVP) (62)
 
 - `PVW-02` [MISSING] WAITING_FOR_OWNER Load the PV workflow into the Discovery assets: 41 proposed fact keys, new studies, calculations and deliverables, rules per stage, PV intake sets.
 - `PVW-04` [MISSING] WAITING_FOR_OWNER Readiness with four levels (prepare, preliminary, detailed, IFC) in the intake-set schema; an owner decision before DSC-10.
@@ -249,7 +249,6 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVW-107` [MISSING] WAITING_FOR_OWNER [process] Synchronise the working branch with the remote before any audit or implementation: the loc
 - `PVW-109` [MISSING] [deliverable] FreeCAD to a legacy role (owner, 2026-12-01; platform decision 2026-11-27: FreeCAD pau
 - `PVW-110` [PARTIAL] [platform] Transmittal naming: name each file by its full file name (stem and format) or group the f
-- `PVW-112` [MISSING] [deliverable] Deliverables index in the transmittal and the package: for each file its plain-languag
 - `PV-12` [PARTIAL] WAITING_FOR_DATA Equipment data connected; ambiguous inverters (Symo, SG110CX, SH10RT, SolarEdge, Enphase, Victron) wait for a person; structure choice by site.
 - `PV-10` [MISSING] Umbrella of PV-14 to PV-28 (split 2026-11-30); its state follows the children.
 - `PVX-06` [PARTIAL] Board grows with the plant (done); left: DC cables and protections, generation as a load-list line.

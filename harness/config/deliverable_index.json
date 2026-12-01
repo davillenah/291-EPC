@@ -1,0 +1,869 @@
+{
+ "schema_version": "1.0",
+ "note": {
+  "en": "Plain-language descriptions of the deliverables for the deliverables index of a transmittal (PVW-112). Data, not code; a file with no entry is listed as not described, never skipped.",
+  "es": "Descripciones en lenguaje claro de los entregables para el índice de entregables de un transmittal (PVW-112). Datos, no código; un archivo sin entrada se lista como no descripto, nunca se omite."
+ },
+ "entries": [
+  {
+   "match": "pv_yield_study",
+   "where": "suffix",
+   "title": {
+    "en": "PV yield study",
+    "es": "Estudio de rendimiento FV"
+   },
+   "shows": {
+    "en": "The energy the plant produces in a typical year: monthly and annual energy, performance ratio, losses and the arrays with their modules, strings and inverters.",
+    "es": "La energía que produce la planta en un año típico: energía mensual y anual, relación de rendimiento, pérdidas y los arreglos con sus módulos, strings e inversores."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "pv_calc_memo",
+   "where": "suffix",
+   "title": {
+    "en": "PV calculation memorandum",
+    "es": "Memoria de cálculo FV"
+   },
+   "shows": {
+    "en": "Each PV calculation with its data, formula, substitution, result, criterion and verdict (strings, power ratio, energy, shading, DC cable, string fuse, frame bonding).",
+    "es": "Cada cálculo FV con sus datos, fórmula, sustitución, resultado, criterio y veredicto (strings, relación de potencia, energía, sombras, cable de CC, fusible de string, equipotencialidad de marcos)."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "pv_summary",
+   "where": "suffix",
+   "title": {
+    "en": "PV project summary",
+    "es": "Síntesis del proyecto FV"
+   },
+   "shows": {
+    "en": "One page: what is required against the technical data of the plant, with at most three observations.",
+    "es": "Una página: lo requerido frente a los datos técnicos de la planta, con a lo sumo tres observaciones."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "pv_descriptive_report",
+   "where": "suffix",
+   "title": {
+    "en": "PV descriptive report",
+    "es": "Informe descriptivo FV"
+   },
+   "shows": {
+    "en": "The problem, the proposed solution, the expected result, the limits of this version and the operation and maintenance plan, in plain language.",
+    "es": "El problema, la solución propuesta, el resultado esperado, los límites de esta versión y el plan de operación y mantenimiento, en lenguaje claro."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "pv_savings_memo",
+   "where": "suffix",
+   "title": {
+    "en": "PV savings calculation",
+    "es": "Cálculo del ahorro FV"
+   },
+   "shows": {
+    "en": "The yearly saving of the plant: energy times the client's price, with the inputs and the assumptions.",
+    "es": "El ahorro anual de la planta: energía por el precio del cliente, con los datos y los supuestos."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "pv_savings_descriptive",
+   "where": "suffix",
+   "title": {
+    "en": "PV savings report",
+    "es": "Informe del ahorro FV"
+   },
+   "shows": {
+    "en": "The saving of the plant explained for the client, with what it assumes.",
+    "es": "El ahorro de la planta explicado al cliente, con lo que supone."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "pv_economic_memo",
+   "where": "suffix",
+   "title": {
+    "en": "PV economic calculation",
+    "es": "Cálculo económico FV"
+   },
+   "shows": {
+    "en": "The cost side of the plant (payback) from the investment the client gave and the yearly saving.",
+    "es": "El lado económico de la planta (repago) a partir de la inversión que dio el cliente y el ahorro anual."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "pv_economic_descriptive",
+   "where": "suffix",
+   "title": {
+    "en": "PV economic report",
+    "es": "Informe económico FV"
+   },
+   "shows": {
+    "en": "The economic result explained for the client, with what it assumes.",
+    "es": "El resultado económico explicado al cliente, con lo que supone."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "wind_memorandum",
+   "where": "suffix",
+   "title": {
+    "en": "Wind calculation memorandum",
+    "es": "Memoria de cálculo de viento"
+   },
+   "shows": {
+    "en": "Wind pressure on the tables, forces, stability, foundations, dead load and the sensitivity to the net pressure coefficient. Research-derived, pending verification.",
+    "es": "Presión de viento sobre las mesas, fuerzas, estabilidad, fundaciones, carga permanente y sensibilidad al coeficiente neto de presión. Derivado de investigación, pendiente de verificación."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_structures)",
+    "es": "Etapa 3 (epc_structures)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "lightning_memorandum",
+   "where": "suffix",
+   "title": {
+    "en": "Lightning and earthing memorandum",
+    "es": "Memoria de rayos y puesta a tierra"
+   },
+   "shows": {
+    "en": "Exposure to lightning, risk, protection level and touch-voltage screening of the earthing. Research-derived, pending verification.",
+    "es": "Exposición a rayos, riesgo, nivel de protección y control de tensión de contacto de la puesta a tierra. Derivado de investigación, pendiente de verificación."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_lightning)",
+    "es": "Etapa 3 (epc_lightning)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "calculation_memo",
+   "where": "suffix",
+   "title": {
+    "en": "Calculation memorandum of the board",
+    "es": "Memoria de cálculo del tablero"
+   },
+   "shows": {
+    "en": "The sizing of the feeders and circuits of the board: loads, currents, cable sections, voltage drop and protections, with the criteria used.",
+    "es": "El dimensionamiento de los alimentadores y circuitos del tablero: cargas, corrientes, secciones de cable, caída de tensión y protecciones, con los criterios usados."
+   },
+   "calculated": {
+    "en": "Stages 5 to 8 (epc_aea90364)",
+    "es": "Etapas 5 a 8 (epc_aea90364)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "project_summary",
+   "where": "suffix",
+   "title": {
+    "en": "Project summary",
+    "es": "Síntesis del proyecto"
+   },
+   "shows": {
+    "en": "One page: the requirements against the technical data of the board, with at most three observations.",
+    "es": "Una página: los requisitos frente a los datos técnicos del tablero, con a lo sumo tres observaciones."
+   },
+   "calculated": {
+    "en": "Stages 5 to 8 (epc_aea90364)",
+    "es": "Etapas 5 a 8 (epc_aea90364)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "design_basis",
+   "where": "suffix",
+   "title": {
+    "en": "Design basis",
+    "es": "Bases de diseño"
+   },
+   "shows": {
+    "en": "What the design starts from: the data of the project, the criteria, the standards and the assumptions made.",
+    "es": "De qué parte el diseño: los datos del proyecto, los criterios, las normas y los supuestos hechos."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "descriptive_report",
+   "where": "suffix",
+   "title": {
+    "en": "Descriptive report",
+    "es": "Memoria descriptiva"
+   },
+   "shows": {
+    "en": "The installation described in words: what it is, how it is supplied and protected, and its main equipment.",
+    "es": "La instalación descrita con palabras: qué es, cómo se alimenta y se protege y sus equipos principales."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "terminal_block_list",
+   "where": "suffix",
+   "title": {
+    "en": "Terminal block list",
+    "es": "Lista de borneras"
+   },
+   "shows": {
+    "en": "The terminals of each circuit of the board: where each conductor is connected.",
+    "es": "Los bornes de cada circuito del tablero: dónde se conecta cada conductor."
+   },
+   "calculated": {
+    "en": "Stages 5 to 8 (epc_aea90364)",
+    "es": "Etapas 5 a 8 (epc_aea90364)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "tables",
+   "where": "suffix",
+   "title": {
+    "en": "Workbook of tables",
+    "es": "Libro de tablas"
+   },
+   "shows": {
+    "en": "The calculation tables of the run in a spreadsheet: circuits, cables and results, to filter and check.",
+    "es": "Las tablas de cálculo de la corrida en una planilla: circuitos, cables y resultados, para filtrar y verificar."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "raceway_memo",
+   "where": "suffix",
+   "title": {
+    "en": "Raceway sizing memorandum",
+    "es": "Memoria de cálculo de canalizaciones"
+   },
+   "shows": {
+    "en": "The size of the trays and conduits and how full they are.",
+    "es": "El tamaño de bandejas y cañerías y cuánto llenado tienen."
+   },
+   "calculated": {
+    "en": "Stages 5 to 8 (epc_aea90364)",
+    "es": "Etapas 5 a 8 (epc_aea90364)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "short_circuit_study",
+   "where": "suffix",
+   "title": {
+    "en": "Short-circuit study",
+    "es": "Estudio de cortocircuito"
+   },
+   "shows": {
+    "en": "The fault currents at each point of the board and whether the protections can interrupt them.",
+    "es": "Las corrientes de falla en cada punto del tablero y si las protecciones pueden interrumpirlas."
+   },
+   "calculated": {
+    "en": "Stages 5 to 8 (epc_aea90364)",
+    "es": "Etapas 5 a 8 (epc_aea90364)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "selectivity_study",
+   "where": "suffix",
+   "title": {
+    "en": "Selectivity study",
+    "es": "Estudio de selectividad"
+   },
+   "shows": {
+    "en": "Whether the protections open in the right order when there is a fault.",
+    "es": "Si las protecciones actúan en el orden correcto ante una falla."
+   },
+   "calculated": {
+    "en": "Stages 5 to 8 (epc_aea90364)",
+    "es": "Etapas 5 a 8 (epc_aea90364)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "lighting_study",
+   "where": "suffix",
+   "title": {
+    "en": "Lighting study",
+    "es": "Estudio de iluminación"
+   },
+   "shows": {
+    "en": "The luminaires of each room and the light level they give against the required one.",
+    "es": "Las luminarias de cada local y el nivel de iluminación que dan frente al requerido."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "load_schedule",
+   "where": "suffix",
+   "title": {
+    "en": "Load schedule",
+    "es": "Cuadro de cargas"
+   },
+   "shows": {
+    "en": "Every load with its power, phases and board.",
+    "es": "Cada carga con su potencia, fases y tablero."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "boq",
+   "where": "suffix",
+   "title": {
+    "en": "Bill of quantities",
+    "es": "Cómputo de materiales"
+   },
+   "shows": {
+    "en": "What to buy: the equipment and materials with their quantities.",
+    "es": "Qué comprar: los equipos y materiales con sus cantidades."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "cable_list",
+   "where": "suffix",
+   "title": {
+    "en": "Cable list",
+    "es": "Lista de cables"
+   },
+   "shows": {
+    "en": "Each cable with its section, length and the circuit it feeds.",
+    "es": "Cada cable con su sección, longitud y el circuito que alimenta."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "specification",
+   "where": "suffix",
+   "title": {
+    "en": "Technical specification",
+    "es": "Especificación técnica"
+   },
+   "shows": {
+    "en": "The technical requirements of the equipment and the works, for purchasing and for the contractor.",
+    "es": "Los requisitos técnicos de los equipos y la obra, para compras y para el contratista."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "rfq",
+   "where": "suffix",
+   "title": {
+    "en": "Request for quotation",
+    "es": "Solicitud de cotización"
+   },
+   "shows": {
+    "en": "The list of items to ask suppliers for a price, with the terms.",
+    "es": "La lista de ítems a cotizar a los proveedores, con las condiciones."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "datasheets",
+   "where": "suffix",
+   "title": {
+    "en": "Datasheets index",
+    "es": "Índice de hojas de datos"
+   },
+   "shows": {
+    "en": "The data sheets to request for each piece of equipment, and the candidates in the catalogue.",
+    "es": "Las hojas de datos a solicitar de cada equipo y los candidatos del catálogo."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 11 (epc_report)",
+    "es": "Etapa 11 (epc_report)"
+   }
+  },
+  {
+   "match": "SLD_",
+   "where": "prefix",
+   "title": {
+    "en": "Single-line diagram of the board",
+    "es": "Diagrama unifilar del tablero"
+   },
+   "shows": {
+    "en": "The board as one line: incomer, protections, feeders and loads, with their ratings.",
+    "es": "El tablero en una línea: acometida, protecciones, alimentadores y cargas, con sus valores nominales."
+   },
+   "calculated": {
+    "en": "Stages 5 to 8 (epc_aea90364)",
+    "es": "Etapas 5 a 8 (epc_aea90364)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "MLD_",
+   "where": "prefix",
+   "title": {
+    "en": "Board layout drawing",
+    "es": "Plano de disposición del tablero"
+   },
+   "shows": {
+    "en": "Where each device sits inside the board.",
+    "es": "Dónde va cada aparato dentro del tablero."
+   },
+   "calculated": {
+    "en": "Stages 5 to 8 (epc_aea90364)",
+    "es": "Etapas 5 a 8 (epc_aea90364)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_layout_sheet",
+   "where": "suffix",
+   "title": {
+    "en": "PV plant layout",
+    "es": "Implantación de la planta FV"
+   },
+   "shows": {
+    "en": "Where the tables, the inverters, the station and the roads go on the site, with dimensions.",
+    "es": "Dónde van las mesas, los inversores, la estación y los caminos en el terreno, con medidas."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_stringing_sheet",
+   "where": "suffix",
+   "title": {
+    "en": "PV string wiring plan",
+    "es": "Plano de conexionado de strings FV"
+   },
+   "shows": {
+    "en": "How the modules are joined in series strings and to which inverter input each string goes.",
+    "es": "Cómo se unen los módulos en strings en serie y a qué entrada del inversor va cada string."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_cabling_sheet",
+   "where": "suffix",
+   "title": {
+    "en": "PV cabling plan",
+    "es": "Plano de cableado FV"
+   },
+   "shows": {
+    "en": "The routes of the DC and AC cables between tables, inverters and the station.",
+    "es": "Los recorridos de los cables de CC y CA entre mesas, inversores y la estación."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_sld_sheet",
+   "where": "suffix",
+   "title": {
+    "en": "PV single-line diagram",
+    "es": "Diagrama unifilar FV"
+   },
+   "shows": {
+    "en": "The plant as one line: arrays, inverters and their connection to the board.",
+    "es": "La planta en una línea: arreglos, inversores y su conexión al tablero."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_equipment_detail_sheet",
+   "where": "suffix",
+   "title": {
+    "en": "PV equipment detail",
+    "es": "Detalle de equipos FV"
+   },
+   "shows": {
+    "en": "The module, the inverter and the mounting parts with their main dimensions.",
+    "es": "El módulo, el inversor y las partes de montaje con sus medidas principales."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_irradiation_disk_sheet",
+   "where": "suffix",
+   "title": {
+    "en": "Irradiation disk",
+    "es": "Disco de irradiación"
+   },
+   "shows": {
+    "en": "The solar energy received for every tilt and orientation of the site, with the orientation of this plant marked.",
+    "es": "La energía solar recibida para cada inclinación y orientación del sitio, con la orientación de esta planta marcada."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_shading_abacus_sheet",
+   "where": "suffix",
+   "title": {
+    "en": "Shading abacus",
+    "es": "Ábaco de sombras"
+   },
+   "shows": {
+    "en": "The energy lost to shading by the horizon and obstacles, by sun position.",
+    "es": "La energía perdida por sombras del horizonte y de obstáculos, según la posición del sol."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_roof_layout_sheet",
+   "where": "suffix",
+   "title": {
+    "en": "PV roof layout",
+    "es": "Implantación FV en cubierta"
+   },
+   "shows": {
+    "en": "Where the modules go on the roof planes, with setbacks and dimensions.",
+    "es": "Dónde van los módulos en los planos de la cubierta, con retiros y medidas."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_model_3d_dxf",
+   "where": "suffix",
+   "title": {
+    "en": "PV 3D model, DXF",
+    "es": "Modelo 3D FV, DXF"
+   },
+   "shows": {
+    "en": "The plant in 3D (structure, modules, inverters) to open in a CAD program.",
+    "es": "La planta en 3D (estructura, módulos, inversores) para abrir en un programa CAD."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_model_3d_step",
+   "where": "suffix",
+   "title": {
+    "en": "PV 3D model, STEP",
+    "es": "Modelo 3D FV, STEP"
+   },
+   "shows": {
+    "en": "The plant in 3D in the exchange format STEP, for any solid-modelling program.",
+    "es": "La planta en 3D en el formato de intercambio STEP, para cualquier programa de modelado de sólidos."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_model_3d_sc",
+   "where": "suffix",
+   "title": {
+    "en": "PV 3D model, SolidCraft",
+    "es": "Modelo 3D FV, SolidCraft"
+   },
+   "shows": {
+    "en": "The plant as an editable SolidCraft model.",
+    "es": "La planta como modelo editable de SolidCraft."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "pv_model_3d_solidcraft",
+   "where": "suffix",
+   "title": {
+    "en": "SolidCraft build script (support file)",
+    "es": "Guion de construcción SolidCraft (archivo de apoyo)"
+   },
+   "shows": {
+    "en": "The instructions that rebuild the SolidCraft model; not a drawing of the issue.",
+    "es": "Las instrucciones que reconstruyen el modelo SolidCraft; no es un plano de la emisión."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_pv)",
+    "es": "Etapa 3 (epc_pv)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "_plan_",
+   "where": "contains",
+   "title": {
+    "en": "Electrical plan",
+    "es": "Plano eléctrico"
+   },
+   "shows": {
+    "en": "The circuits drawn on the floor plan.",
+    "es": "Los circuitos dibujados sobre la planta."
+   },
+   "calculated": {
+    "en": "Stages 1 to 9 (all calculations)",
+    "es": "Etapas 1 a 9 (todos los cálculos)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "_lighting_",
+   "where": "contains",
+   "title": {
+    "en": "Lighting plan",
+    "es": "Plano de iluminación"
+   },
+   "shows": {
+    "en": "The luminaires drawn on the floor plan, with their circuits.",
+    "es": "Las luminarias dibujadas sobre la planta, con sus circuitos."
+   },
+   "calculated": {
+    "en": "Stage 3 (epc_lighting)",
+    "es": "Etapa 3 (epc_lighting)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  },
+  {
+   "match": "_TABLA",
+   "where": "contains",
+   "title": {
+    "en": "Single-line diagram, device table",
+    "es": "Diagrama unifilar, tabla de aparatos"
+   },
+   "shows": {
+    "en": "The table that goes with the single-line diagram: each device with its rating and the circuit it protects.",
+    "es": "La tabla que acompaña al diagrama unifilar: cada aparato con su valor nominal y el circuito que protege."
+   },
+   "calculated": {
+    "en": "Stages 5 to 8 (epc_aea90364)",
+    "es": "Etapas 5 a 8 (epc_aea90364)"
+   },
+   "rendered": {
+    "en": "Stage 10 (epc_draw)",
+    "es": "Etapa 10 (epc_draw)"
+   }
+  }
+ ]
+}

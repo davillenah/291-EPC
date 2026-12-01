@@ -55,33 +55,51 @@ def layout(data: dict) -> List[list]:
         y += max(len(vl), 1) * LINE + 3
     y += 10
 
-    cols = data.get("columns", [])
     tw = W - 2 * M
-    xs = [M]
-    for _, share in cols:
-        xs.append(xs[-1] + share * tw)
 
-    def header_row():
+    def table(cols, body):
+        """A table with a grey header row repeated on every page; the columns are [label, share of the width]."""
         nonlocal y
-        ops().append(("rect", M, y, tw, 20, "#d9d9d9"))
-        for (label, _), x in zip(cols, xs):
-            ops().append(("text", x + 4, y + 13.5, label, FS_SMALL, "bold", "#000000", "left"))
-        y += 20
+        xs = [M]
+        for _, share in cols:
+            xs.append(xs[-1] + share * tw)
 
-    header_row()
-    for row in data.get("rows", []):
-        cells = [_wrap(c, (xs[i + 1] - xs[i]) - 8, FS) for i, c in enumerate(row)]
-        h = max(len(c) for c in cells) * LINE + 8
-        if y + h > H - 70:
+        def header_row():
+            nonlocal y
+            ops().append(("rect", M, y, tw, 20, "#d9d9d9"))
+            for (label, _), x in zip(cols, xs):
+                ops().append(("text", x + 4, y + 13.5, label, FS_SMALL, "bold", "#000000", "left"))
+            y += 20
+
+        header_row()
+        for row in body:
+            cells = [_wrap(c, (xs[i + 1] - xs[i]) - 8, FS) for i, c in enumerate(row)]
+            h = max(len(c) for c in cells) * LINE + 8
+            if y + h > H - 70:
+                new_page()
+                header_row()
+            for i, lines in enumerate(cells):
+                for j, line in enumerate(lines):
+                    ops().append(("text", xs[i] + 4, y + 13 + j * LINE, line, FS, "normal", "#000000", "left"))
+            y += h
+            ops().append(("line", M, y, W - M, y, 0.5, "#808080"))
+        y += 18
+
+    def titled(title, cols, body):
+        """A table with a bold title above it (a new page when the title and its first row do not fit)."""
+        nonlocal y
+        if y + 70 > H - 70:
             new_page()
-            header_row()
-        for i, lines in enumerate(cells):
-            for j, line in enumerate(lines):
-                ops().append(("text", xs[i] + 4, y + 13 + j * LINE, line, FS, "normal", "#000000", "left"))
-        y += h
-        ops().append(("line", M, y, W - M, y, 0.5, "#808080"))
-    y += 18
+        ops().append(("text", M, y + 12, title, 12, "bold", "#000000", "left"))
+        y += 22
+        table(cols, body)
 
+    index = data.get("index")
+    if index:                                   # the deliverables index (PVW-112) comes first for the reader; the list of files with their hashes follows as the annex
+        titled(index.get("title", ""), index["columns"], index["rows"])
+        titled(index.get("files_title", ""), data.get("columns", []), data.get("rows", []))
+    else:
+        table(data.get("columns", []), data.get("rows", []))
     for title, body in data.get("sections", []):
         lines = _wrap(body, tw, FS)
         need = (len(lines) + 1) * LINE + 10
