@@ -54,6 +54,16 @@ class StructureFields(unittest.TestCase):
         self.assertEqual(section["structure"]["site"], {"basic_wind_speed_ms": 45.0, "terrain": "II"})
         self.assertEqual(section["structure"]["foundation"]["pile"]["length_m"], 2.5)
 
+    def test_the_dead_load_and_the_sensitivity_answers_travel_with_the_structure(self):
+        extra = {"pv.module_mass_kg": "38.3", "pv.struct_racking_kg": "500", "pv.wind_cp_sensitivity": "0.5, 1; 1.5, 2"}
+        self.assertIsNone(pv.check(answers(CORE, extra)))
+        out = pv.section(answers(CORE, extra))["structure"]
+        self.assertEqual((out["module_mass_kg"], out["racking_kg"], out["cp_sensitivity"]), (38.3, 500.0, [0.5, 1.0, 1.5, 2.0]))
+        self.assertNotIn("module_mass_kg", pv.section(answers(CORE))["structure"])
+        self.assertEqual(pv.check(answers(CORE, {"pv.wind_cp_sensitivity": "0.5, x"}))["code"], "pv_number")
+        self.assertEqual(pv.check(answers(CORE, {"pv.wind_cp_sensitivity": "0, 1"}))["code"], "pv_number")
+        self.assertEqual(pv.check(answers({"pv.module_mass_kg": "38.3"}))["code"], "pv_missing")        # no wind and structure answers to hang it on
+
     def test_what_is_missing_is_asked_not_filled(self):
         for name in ("pv.wind_speed_ms", "pv.struct_friction", "pv.front_clearance_m", "pv.wind_exposure"):
             part = {k: v for k, v in CORE.items() if k != name}

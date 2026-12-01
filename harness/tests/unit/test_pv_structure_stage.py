@@ -70,7 +70,8 @@ class Memoranda(unittest.TestCase):
         major = [f for f in res.findings if f["field"] == "structure/wind_check"]
         self.assertEqual([f["severity"] for f in major], ["major"])
         self.assertIn("pile_pullout", major[0]["value"]["en"])
-        # the plant is not yet judged not feasible by this finding: STR-01 (the SIM-28 `judged` step is not on origin/dev)
+        self.assertFalse(res.outputs["pv"]["technical_feasibility"]["feasible"])
+        self.assertIn("structure/wind_check", res.outputs["pv"]["technical_feasibility"]["open_major_findings"])
 
     def test_without_the_sections_nothing_changes(self):
         res = stage(structure=False, lightning=False)
@@ -90,6 +91,47 @@ class Memoranda(unittest.TestCase):
         sec = section(lightning=False)
         del sec["layout"]["front_clearance_m"]
         self.assertNotEqual(STAGES[2].run(T.ctx_with(sec)).status, "ok")          # no table and nothing to take it from
+
+
+class LoadsAndSensitivity(unittest.TestCase):
+    def stage_with(self, **extra):
+        sec = section()
+        sec["structure"].update(extra)
+        return STAGES[2].run(T.ctx_with(sec))
+
+    def test_the_dead_load_is_the_modules_times_the_mass_per_metre_of_table(self):
+        res = self.stage_with(module_mass_kg=38.3, racking_kg=500.0)
+        doc = res.outputs["pv"]["wind_memorandum"]
+        dead = doc["dead_load"]
+        count = sum(int(t["modules"]) for t in res.outputs["pv"]["layout"]["tables"])
+        self.assertEqual(dead["modules"], count)
+        self.assertEqual(dead["total_module_mass_kg"], round(38.3 * count, 1))
+        self.assertEqual(dead["per_metre_kg"], round(dead["total_module_mass_kg"] / doc["results"]["geometry"]["length_m"], 2))
+        self.assertEqual((dead["racking_kg"], dead["mass_source"]), (500.0, "client"))
+        self.assertIn("epc_structures.dead_load", {c["function"] for c in res.engine_calls})
+        note = {f["field"]: f for f in res.findings}["structure/dead_load"]
+        self.assertTrue(note["value"]["en"] and note["value"]["es"])
+
+    def test_without_the_mass_the_dead_load_is_not_computed_and_a_note_says_so(self):
+        res = self.stage_with()
+        self.assertIsNone(res.outputs["pv"]["wind_memorandum"]["dead_load"])
+        self.assertIn("not computed", {f["field"]: f for f in res.findings}["structure/dead_load"]["value"]["en"])
+
+    def test_the_sensitivity_has_one_row_per_coefficient(self):
+        res = self.stage_with(cp_sensitivity=[0.5, 1.0, 2.0])
+        rows = res.outputs["pv"]["wind_memorandum"]["sensitivity"]["rows"]
+        self.assertEqual([r["cp_net"] for r in rows], [0.5, 1.0, 2.0])
+        self.assertAlmostEqual(rows[2]["normal_n"], 4 * rows[0]["normal_n"], delta=0.1)
+        self.assertNotIn("sensitivity", self.stage_with().outputs["pv"]["wind_memorandum"])
+
+    def test_the_report_prints_both_sections_only_when_there_is_something_to_print(self):
+        from types import SimpleNamespace as NS
+        from disciplines.electrical_lv.stages import output_stages
+        docs = output_stages.DocumentsStage.structure_documents(NS(results={3: NS(status="ok", outputs={"pv": self.stage_with(module_mass_kg=38.3, cp_sensitivity=[1.0]).outputs["pv"]})}))
+        heads = [b["text"] for b in rendering._wind_report(docs["wind_memorandum"], "P")["blocks"] if b["type"] == "h"]
+        self.assertTrue({"7. Dead load", "8. Sensitivity to the net pressure coefficient"} <= set(heads), heads)
+        plain = output_stages.DocumentsStage.structure_documents(NS(results={3: NS(status="ok", outputs={"pv": self.stage_with(module_mass_kg=38.3).outputs["pv"]})}))
+        self.assertNotIn("8. Sensitivity to the net pressure coefficient", [b["text"] for b in rendering._wind_report(plain["wind_memorandum"], "P")["blocks"] if b["type"] == "h"])
 
 
 class Documents(unittest.TestCase):

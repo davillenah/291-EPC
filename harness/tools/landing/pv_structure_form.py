@@ -10,12 +10,13 @@ RESISTED_BY = ("weight", "foundations")
 STANDARD_GRAVITY = 9.80665
 SELECTS = {"wind_method": METHODS, "wind_terrain": TERRAINS, "wind_exposure": EXPOSURES, "struct_resisted_by": RESISTED_BY}
 NUMBERS = ("wind_speed_ms", "wind_cp_pressure", "wind_cp_suction", "struct_weight_kg", "struct_base_width_m", "struct_weight_lever_m", "struct_friction", "struct_gamma_g", "struct_gamma_w",
-           "struct_supports_per_line", "front_clearance_m", "pile_diameter_m", "pile_length_m", "pile_skin_friction_pa", "pile_safety_factor")
-FIELDS = tuple(SELECTS) + NUMBERS
+           "struct_supports_per_line", "front_clearance_m", "module_mass_kg", "struct_racking_kg", "pile_diameter_m", "pile_length_m", "pile_skin_friction_pa", "pile_safety_factor")
+TEXTS = ("wind_cp_sensitivity",)
+FIELDS = tuple(SELECTS) + NUMBERS + TEXTS
 CORE = ("wind_method", "wind_speed_ms", "wind_cp_pressure", "wind_cp_suction", "struct_weight_kg", "struct_base_width_m", "struct_weight_lever_m", "struct_friction", "struct_gamma_g", "struct_gamma_w",
         "front_clearance_m")
 PILE = ("pile_diameter_m", "pile_length_m", "pile_skin_friction_pa", "pile_safety_factor")
-RANGES = {"wind_speed_ms": (0.001, 200), "wind_cp_pressure": (-10, 10), "wind_cp_suction": (-10, 10), "struct_weight_kg": (0.001, 1e9), "struct_base_width_m": (0.001, 1e3),
+RANGES = {"module_mass_kg": (0.001, 1e4), "struct_racking_kg": (0, 1e9), "wind_speed_ms": (0.001, 200), "wind_cp_pressure": (-10, 10), "wind_cp_suction": (-10, 10), "struct_weight_kg": (0.001, 1e9), "struct_base_width_m": (0.001, 1e3),
           "struct_weight_lever_m": (0, 1e3), "struct_friction": (0, 5), "struct_gamma_g": (0.001, 10), "struct_gamma_w": (0.001, 10), "struct_supports_per_line": (1, 1e5),
           "front_clearance_m": (0, 100), "pile_diameter_m": (0.001, 10), "pile_length_m": (0.001, 100), "pile_skin_friction_pa": (0.001, 1e7), "pile_safety_factor": (1, 100)}
 LEVEL_KEY = {"en1991-1-4": "wind_terrain", "asce7": "wind_exposure"}
@@ -23,6 +24,16 @@ LEVEL_KEY = {"en1991-1-4": "wind_terrain", "asce7": "wind_exposure"}
 
 def _given(v, names):
     return [k for k in names if k in v]
+
+
+def _cp_list(v):
+    """The net coefficients of the sensitivity as numbers above 0 from the comma-separated text, or None when the field is empty; raises ValueError when one is not."""
+    if "wind_cp_sensitivity" not in v:
+        return None
+    values = [float(x) for x in v["wind_cp_sensitivity"].replace(";", ",").split(",") if x.strip()]
+    if not values or any(c <= 0 or c > 10 for c in values):
+        raise ValueError("cp")
+    return values
 
 
 def _group_problem(v, names):
@@ -57,9 +68,17 @@ def _mode_problem(v, mode):
     return None
 
 
+def _list_problem(v):
+    try:
+        _cp_list(v)
+    except ValueError:
+        return {"code": "pv_number", "detail": "wind_cp_sensitivity"}
+    return None
+
+
 def problem(v, mode):
     """The first problem of the wind and structure answers as {code, detail}, or None."""
-    return _value_problem(v) or _mode_problem(v, mode) or _core_problem(v) or _group_problem(v, PILE)
+    return _value_problem(v) or _list_problem(v) or _mode_problem(v, mode) or _core_problem(v) or _group_problem(v, PILE)
 
 
 def _pile(v):
@@ -79,6 +98,11 @@ def structure(v):
     if "struct_resisted_by" in v:
         body["resisted_by"] = v["struct_resisted_by"]
     out = {"method": method, "site": site, "coefficients": {"cp_net_pressure": v["wind_cp_pressure"], "cp_net_suction": v["wind_cp_suction"]}, "structure": body}
+    for key, name in (("module_mass_kg", "module_mass_kg"), ("struct_racking_kg", "racking_kg")):
+        if key in v:
+            out[name] = v[key]
+    if "wind_cp_sensitivity" in v:
+        out["cp_sensitivity"] = _cp_list(v)
     if "pile_diameter_m" in v:
         out["foundation"] = _pile(v)
     return {"structure": out}

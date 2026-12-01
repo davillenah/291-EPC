@@ -513,6 +513,13 @@ def chosen_keys(chosen):
     return {k: chosen[k] for k in ORIENTATION_KEYS}
 
 
+def judged(summary, findings):
+    """The technical feasibility after the findings of the run (SIM-28): it is not feasible while a `major` finding is open (a failed foundation or stability check, a layout that does not fit), and the
+    open ones are listed. Only what the run itself produced is used: no threshold is invented."""
+    majors = sorted({f["field"] for f in findings if f["severity"] == "major"})
+    return dict(summary, open_major_findings=majors, feasible=bool(summary["feasible"] and not majors))
+
+
 def epc_pv_error():
     import epc_pv
     return epc_pv.PvError
@@ -706,6 +713,7 @@ class PvStage(Stage):
         totals, counts = result["totals"], result["counts"]
         from epc_pv import feasibility
         result = dict(result, technical_feasibility=feasibility.technical_summary(result, section.get("economics")))
+        result = dict(result, technical_feasibility=judged(result["technical_feasibility"], findings))
         result = dict(result, inputs_used={k: copy.deepcopy(section["document"][k]) for k in ("site", "arrays") if k in section["document"]})   # what the engine ran with (module and inverter chosen), without the weather: the reports read it
         charts, chart_calls = charts_of(section, result)
         result, calls = dict(result, charts=charts) if charts else result, calls + chart_calls

@@ -94,6 +94,17 @@ def _lightning_findings(doc, n, run_id, slug):
                      "values verified by the engineer of record", [f"engine {FUNCTION_LIGHTNING}"])]
 
 
+def _wind(section, result, run_id, slug, first_number, EC):
+    """(wind memorandum with the dead load and the sensitivity, findings, calls) of the `structure` section."""
+    import epc_structures
+    from disciplines.electrical_lv.stages import pv_structure_loads as PL
+    spec, extras = PL.split(wind_spec(section, result, slug))
+    doc = epc_structures.wind_memorandum(spec)
+    findings = _wind_findings(doc, first_number, run_id, slug)
+    doc, extra, called = PL.attach(doc, extras, result, run_id, slug, first_number + len(findings))
+    return doc, findings + extra, [EC.record_for(ENGINE_WIND, FUNCTION_WIND)] + [EC.record_for(ENGINE_WIND, f) for f in called]
+
+
 def compute(section, result, run_id, slug, first_number):
     """(documents, findings, calls): `{"wind_memorandum": doc, "lightning_memorandum": doc}` for the sections given ({} otherwise); a bad section raises ValueError with the reason."""
     docs, findings, calls = {}, [], []
@@ -101,10 +112,7 @@ def compute(section, result, run_id, slug, first_number):
         return docs, findings, calls
     from disciplines.electrical_lv.stages import engine_calls as EC
     if section.get("structure") is not None:
-        import epc_structures
-        docs["wind_memorandum"] = epc_structures.wind_memorandum(wind_spec(section, result, slug))
-        findings += _wind_findings(docs["wind_memorandum"], first_number + len(findings), run_id, slug)
-        calls.append(EC.record_for(ENGINE_WIND, FUNCTION_WIND))
+        docs["wind_memorandum"], findings, calls = _wind(section, result, run_id, slug, first_number, EC)
     if section.get("lightning") is not None:
         import epc_lightning
         docs["lightning_memorandum"] = epc_lightning.lightning_memorandum(lightning_spec(section, docs.get("wind_memorandum"), result))
