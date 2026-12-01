@@ -1756,6 +1756,11 @@
    "class": "CP",
    "chain": "DISC",
    "note": "[platform] Off-grid PV on a narrow existing structure: the PV engine proposes layouts for a flat roof or a gro"
+  },
+  "PVW-63": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Authority ranking of sources; an owner brief closes contradictions between lower sources."
   }
  },
  "waiting_states": {
