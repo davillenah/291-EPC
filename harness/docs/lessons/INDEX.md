@@ -23,3 +23,4 @@
 | [LL-0019](LL-0019-weather-data-is-engineer-obtainable.md) | PV | standard | Weather data is engineer obtainable: PVGIS is an approved source and a recorded workflow step |
 | [LL-0020](LL-0020-tests-and-as-built-outweigh-isolated-references.md) | process | standard | Test and as-built evidence outweigh an isolated reference; Discovery supports engineering |
 | [LL-0021](LL-0021-string-cable-length-sets-inverter-placement.md) | PV | proposed | String cable length sets inverter placement on a long narrow structure |
+| [LL-0022](LL-0022-use-the-designed-path-before-writing-a-script.md) | process | proposed | Use the platform's designed path before writing a project script |

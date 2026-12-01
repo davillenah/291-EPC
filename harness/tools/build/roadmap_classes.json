@@ -1836,6 +1836,101 @@
    "class": "PG",
    "chain": "DISC",
    "note": "[fact] Source weight of an image measurement: a Google Earth measure by the owner (length, heading) "
+  },
+  "PVW-79": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Solar resource report: monthly GHI, DNI, DHI, air temperature and wind from the weathe"
+  },
+  "PVW-80": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Charts in engineering reports: monthly irradiation, monthly energy, loss waterfall, pe"
+  },
+  "PVW-81": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Shading chain end to end: horizon profile, site obstacle list for ground and structure pl"
+  },
+  "PVW-82": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Layout drawings of a long narrow structure: several views or a break scale, side view "
+  },
+  "PVW-83": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Equipment placement as input: place inverters, boards and combiners on supports at a g"
+  },
+  "PVW-84": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] PV single line diagram with devices: DC combiners and isolators, string protection, SP"
+  },
+  "PVW-85": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] String wiring diagrams with cable data per string and per MPPT input. (capability audi"
+  },
+  "PVW-86": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] DC and AC routing drawings with route lengths, supports and trays for PV; AC routing o"
+  },
+  "PVW-87": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] PV cable schedule and protection schedule: DC string cables, DC fuses, AC feeders, wit"
+  },
+  "PVW-88": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Structural model of an existing structure: a 3D model from survey data (columns, bracing,"
+  },
+  "PVW-89": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Structural analysis deliverables: member checks and utilisation factors, reactions per su"
+  },
+  "PVW-90": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Calculation sheet generator: for every important number the equation, the inputs with sou"
+  },
+  "PVW-91": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Result card: each important conclusion shown as answer, calculation, evidence, drawing, a"
+  },
+  "PVW-92": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Evidence pack: photographs, image measurements (mapping screenshots), drawings and dat"
+  },
+  "PVW-93": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Construction-level drawings: mounting details, base reinforcement details, board assem"
+  },
+  "PVW-94": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Guided form coverage for PV: ask for the structure and wind data, DC cables, DC protectio"
+  },
+  "PVW-95": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] PV modes of the guided form: add an elevated or existing structure mode with a heading, e"
+  },
+  "PVW-96": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Report consistency: one module count per report (the yield study showed 56 fitting and 52 "
+  },
+  "PVW-97": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[process] Final-user path rule: a simulation or a project package must use the designed interfaces ("
   }
  },
  "waiting_states": {
