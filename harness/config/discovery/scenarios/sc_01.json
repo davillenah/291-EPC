@@ -58,6 +58,11 @@
    "status": "observed",
    "value": "an outdoor steel rack, corroded at the bases",
    "review": "unreviewed"
+  },
+  {
+   "key": "utility.metering_requirements",
+   "status": "given",
+   "value": "metering signal to the plant meter by optical fibre"
   }
  ],
  "inputs": [

@@ -232,6 +232,13 @@
      "type": "string"
     }
    }
+  },
+  "threshold_fixtures": {
+   "type": "object",
+   "description": "Test fixture only: values given to owner-pending thresholds so that the scenario can be evaluated. They are not the owner's values and never feed an engine.",
+   "additionalProperties": {
+    "type": "number"
+   }
   }
  }
 }

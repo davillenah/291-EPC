@@ -226,12 +226,6 @@
       "state_in": [
        "core"
       ]
-     },
-     {
-      "discipline": "architecture",
-      "state_in": [
-       "core"
-      ]
      }
     ]
    },
@@ -242,8 +236,8 @@
     }
    ],
    "reason": {
-    "en": "Photovoltaic, medium voltage, structures, civil and architecture are all core",
-    "es": "Fotovoltaica, media tensión, estructuras, civil y arquitectura son todas centrales"
+    "en": "Generation, medium voltage, structures and civil works together form a multidisciplinary project (architecture alone does not decide it)",
+    "es": "Generación, media tensión, estructuras y obra civil juntas forman un proyecto multidisciplinario (la arquitectura sola no lo decide)"
    },
    "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
    "scenarios": [
@@ -2121,7 +2115,13 @@
     "all": [
      {
       "fact": "structure.exists",
-      "equals": "yes"
+      "present": true
+     },
+     {
+      "not": {
+       "fact": "structure.exists",
+       "equals": "no"
+      }
      },
      {
       "fact": "route.type",
@@ -2406,6 +2406,104 @@
     "status": "pending_review",
     "basis": "Research-Derived, Pending Verification",
     "source": "PV validation loop 2026-11-30 (findings L-008, L-009); docs/governance/PV_VALIDATION_LOOP.md"
+   }
+  },
+  {
+   "id": "R-ACT-024",
+   "group": "activation",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "present": true
+     },
+     {
+      "not": {
+       "fact": "structure.exists",
+       "equals": "no"
+      }
+     },
+     {
+      "fact": "route.type",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "structures"
+    }
+   ],
+   "reason": {
+    "en": "An existing structure that may carry a new route or equipment must be assessed",
+    "es": "Una estructura existente que puede llevar una nueva traza o equipos debe evaluarse"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-010, L-011, L-014, L-012); focus on PVW-22 2026-12-01"
+   }
+  },
+  {
+   "id": "R-ACT-025",
+   "group": "activation",
+   "when": {
+    "fact": "route.type",
+    "present": true
+   },
+   "then": [
+    {
+     "do": "conditional",
+     "discipline": "geotechnical"
+    }
+   ],
+   "reason": {
+    "en": "A route may be buried, crossed under a road or need trenches: soil data may be needed",
+    "es": "Una traza puede ser enterrada, cruzar bajo un camino o requerir zanjas: pueden hacer falta datos del suelo"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-010, L-011, L-014, L-012); focus on PVW-22 2026-12-01"
+   }
+  },
+  {
+   "id": "R-MIS-007",
+   "group": "missing_facts",
+   "when": {
+    "discipline": "earthing",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "need_fact",
+     "fact": "earthing.scheme",
+     "blocking": true
+    }
+   ],
+   "reason": {
+    "en": "The earthing scheme decides the earthing design and the protection",
+    "es": "El esquema de puesta a tierra decide el diseño de la puesta a tierra y la protección"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-010, L-011, L-014, L-012); focus on PVW-22 2026-12-01"
    }
   }
  ]
