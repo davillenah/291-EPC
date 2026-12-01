@@ -56,7 +56,8 @@ def _cover(store, token, manifest):
     from disciplines.electrical_lv.stages import rendering
     project = manifest["title"].split()[0]
     data = rendering.transmittal_data(manifest["transmittal"], project, manifest["revision"], manifest["pipeline_run_id"], manifest["files"], manifest["normative_profile"]["norm_records"],
-                                      manifest.get("mode", "production"), manifest["review_status"], manifest["signed"], manifest["findings"])
+                                      manifest.get("mode", "production"), manifest["review_status"], manifest["signed"], manifest["findings"],
+                                      index=rendering.deliverables_index(manifest["files"], (store.read_profile() or {}).get("language") or "en"))
     with tempfile.TemporaryDirectory() as tmp:
         source, _call = rendering.render_transmittal(data, tmp, manifest["transmittal"])
         store.copy_deliverable(token, Path(tmp) / source, rel)

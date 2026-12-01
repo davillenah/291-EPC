@@ -399,7 +399,7 @@ class PackageIssueStage(Stage):
         if "pdf" not in rendering.formats_of(context) or not context.work_dir:
             return []
         data = rendering.transmittal_data(transmittal, (context.profile or {}).get("project_code"), context.revision, context.pipeline_run_id, rows, records, getattr(context, "mode", "production"),
-                                         findings=findings)
+                                         findings=findings, index=rendering.deliverables_index(rows, (context.profile or {}).get("language") or "en"))
         source, call = rendering.render_transmittal(data, context.work_dir, transmittal)
         copies.append({"source": source, "to": f"deliverables/{transmittal}/{transmittal}_transmittal.pdf"})
         return [call]

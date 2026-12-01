@@ -8,6 +8,7 @@ Language: with a project in Spanish the descriptive report is the Spanish text o
   formats   `engine_inputs["documents"]["formats"]` (a subset of pdf, docx, xlsx); a building run (stage 3 routed the floors) renders pdf and docx and the workbook of the documents with tables.
 """
 import hashlib
+import json
 from pathlib import Path
 
 from disciplines.electrical_lv import lux_map
@@ -420,13 +421,25 @@ def _cover_header(project, revision, run_id, status, signed, mode):
     return header + ([["Mode", EDIT_MARK]] if mode == "edit" else [])
 
 
-def transmittal_data(transmittal, project, revision, run_id, rows, records, mode="production", status="draft", signed=None, findings=None):
+def transmittal_data(transmittal, project, revision, run_id, rows, records, mode="production", status="draft", signed=None, findings=None, index=None):
     """The data the transmittal renderer of the drawing engine takes: header, a row per issued file (code, name, file, short hash), the review status (and who signed) with the count of unverified norm records, and the open major findings."""
     table = [[str(n), r.get("code") or "", r["name"], r.get("path") or "(structured document)", r["sha256"][:12]] for n, r in enumerate(rows, start=1)]
     sections = [x for x in (["Review", _review_text(records, mode, status, signed)], ["Open findings", findings_text(findings)], ["Accepted findings", accepted_text(findings)]) if x[1]]
     return {"title": "TRANSMITTAL", "subtitle": transmittal, "header": _cover_header(project, revision, run_id, status, signed, mode),
             "columns": [["No", 0.06], ["Code", 0.2], ["Name", 0.28], ["File", 0.34], ["SHA-256", 0.12]], "rows": table,
-            "sections": sections, "footer": f"{project or ''} {transmittal}" + (f" - {EDIT_MARK}" if mode == "edit" else ""), "page_label": PAGE_LABEL}
+            "sections": sections, "footer": f"{project or ''} {transmittal}" + (f" - {EDIT_MARK}" if mode == "edit" else ""), "page_label": PAGE_LABEL, **({"index": index} if index else {})}
+
+
+DELIVERABLE_INDEX = Path(__file__).resolve().parents[4] / "config" / "deliverable_index.json"
+
+
+def deliverables_index(files, language="en"):
+    """The deliverables index of a transmittal for its cover (PVW-112): a table with a plain-language title, what each file shows, where it was calculated and rendered, and the file;
+    the catalogue is data (`config/deliverable_index.json`), the table is made by `epc_report.core.deliverables_index`. A file the catalogue does not describe says so in the table."""
+    from epc_report.core import deliverables_index as D
+    catalogue = json.loads(DELIVERABLE_INDEX.read_text(encoding="utf-8"))["entries"]
+    table = D.table(files, catalogue, language)
+    return {k: table[k] for k in ("title", "files_title", "columns", "rows")}
 
 
 def render_transmittal(data, work_dir, transmittal):
