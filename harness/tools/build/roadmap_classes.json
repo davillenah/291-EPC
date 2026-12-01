@@ -1988,6 +1988,26 @@
    "class": "PG",
    "chain": "DISC",
    "note": "[platform] The guided form has no field for the objective of the project: the PV descriptive report "
+  },
+  "PVW-109": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] FreeCAD to a legacy role (owner, 2026-12-01; platform decision 2026-11-27: FreeCAD pau"
+  },
+  "PVW-110": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Transmittal naming: name each file by its full file name (stem and format) or group the f"
+  },
+  "PVW-111": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Own nomenclature of PV sheets: the files carry the board name (`<board>_pv_layout_shee"
+  },
+  "PVW-112": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Deliverables index in the transmittal and the package: for each file its plain-languag"
   }
  },
  "waiting_states": {
