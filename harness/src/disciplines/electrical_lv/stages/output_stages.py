@@ -402,6 +402,17 @@ class DocumentsStage(Stage):
         return {"lighting_study": {"document": "lighting_study", "status": "draft", "engine": copy.deepcopy(result["engine"]), "result": copy.deepcopy(result)}}
 
     @staticmethod
+    def structure_documents(context):
+        """{"wind_memorandum": document} of the PV structure when stage 3 produced it (research-derived, pending verification); empty otherwise."""
+        res = context.results.get(3)
+        pv = res.outputs.get("pv") if res is not None and res.status == "ok" else None
+        out = {}
+        if (pv or {}).get("wind_memorandum"):
+            record = EC.record_for("calculation/structures", "epc_structures.wind_memorandum")
+            out["wind_memorandum"] = {"document": "wind_memorandum", "status": "draft", "engine": {"name": record["engine"], "version": record["version"]}, "result": copy.deepcopy(pv["wind_memorandum"])}
+        return out
+
+    @staticmethod
     def pv_study(context):
         """{"pv_yield_study" and the seven PV text documents: document} from stage 3 (the engine result as it is, draft; the memorandum and the summary also carry the input of the engine and the problem the person gave in the `pv` section); empty when stage 3 did not run the photovoltaic slice."""
         res = context.results.get(3)
@@ -445,6 +456,7 @@ class DocumentsStage(Stage):
         calls = [EC.record_for(ENGINE_CHAIN, fn) for fn in self.calls] + [EC.record_for(TERMINAL_ENGINE, TERMINAL_LIST)]
         docs.update(self.lighting_study(context))
         docs.update(self.pv_study(context))
+        docs.update(self.structure_documents(context))
         pending = [{"name": n, "status": "planned"} for n in PENDING_DOCUMENTS]
         pending = self.optional_documents(context, ch, terminals, docs, calls, pending)
         pending = self.cable_list(context, ch, docs, pending)
