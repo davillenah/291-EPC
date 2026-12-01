@@ -115,6 +115,22 @@ MESSAGES: Dict[str, Dict[str, str]] = {
     "err_pvgis_payload": {"en": "the PVGIS answer is not the expected one: {detail}", "es": "la respuesta de PVGIS no es la esperada: {detail}"},
     "err_pvgis_shape": {"en": "the PVGIS typical year has {n} hours and {expected} consecutive hours are needed", "es": "el año típico de PVGIS tiene {n} horas y se necesitan {expected} horas consecutivas"},
     "err_choice": {"en": "{name} must be one of {choices} (got {value!r})", "es": "{name} debe ser uno de {choices} (se recibió {value!r})"},
+    "err_dc_cable_installation": {
+        "en": "DC cable: the installation `{installation}` is not one of {options}.",
+        "es": "Cable de CC: la instalación `{installation}` no es una de {options}.",
+    },
+    "err_dc_cable_ambient": {
+        "en": "DC cable: the ambient temperature {ambient_c} C is above the {limit_c} C of the cable table; there is no factor for it.",
+        "es": "Cable de CC: la temperatura ambiente {ambient_c} C supera los {limit_c} C de la tabla del cable; no hay factor para ella.",
+    },
+    "err_dc_cable_number": {
+        "en": "DC cable: `{field}` must be a number above 0.",
+        "es": "Cable de CC: `{field}` debe ser un número mayor que 0.",
+    },
+    "dc_cable_not_sized": {
+        "en": "DC cable: no section of the table ({sections} mm2) carries {design_a} A and keeps the drop under {limit_pct} % at {length_m} m: {reason}. Parallel or larger cables are not calculated; add the data of the cable bought.",
+        "es": "Cable de CC: ninguna sección de la tabla ({sections} mm2) lleva {design_a} A y mantiene la caída bajo {limit_pct} % a {length_m} m: {reason}. No se calculan cables en paralelo ni mayores; agregue los datos del cable comprado.",
+    },
 }
 
 LABELS: Dict[str, Dict[str, str]] = {

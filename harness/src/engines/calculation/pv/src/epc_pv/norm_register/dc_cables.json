@@ -1,0 +1,241 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "dc_cables",
+ "records": [
+  {
+   "id": "pv.dc_cable.ampacity.free_in_air",
+   "kind": "typical",
+   "title": {
+    "es": "Ampacidad del cable de CC, al aire, ambiente 60 C (4, 6, 10 mm2)",
+    "en": "Ampacity of the DC cable, free in air, 60 C ambient (4, 6, 10 mm2)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "A",
+   "applies_to": "DC string cable sizing",
+   "provenance": "typical",
+   "verification": "text",
+   "confidence": "medium",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_cable_reference.json",
+    "pointer": "/ampacity_a_at_60c_ambient/free_in_air"
+   },
+   "review_point": "table:pv-dc-cable-reference|ampacity:free_in_air",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause; a manufacturer value, not a standard value",
+    "only 4, 6 and 10 mm2 were found in a primary document"
+   ],
+   "note": "Research-Derived, Pending Verification: found by research on 2026-11-30, not from a standard supplied by the owner. Manufacturer datasheet (NKT, H1Z2Z2-K, p. 2) read directly; the makes differ, use the maker's table of the cable bought."
+  },
+  {
+   "id": "pv.dc_cable.ampacity.single_on_surface",
+   "kind": "typical",
+   "title": {
+    "es": "Ampacidad del cable de CC, un cable sobre una superficie, ambiente 60 C (4, 6, 10 mm2)",
+    "en": "Ampacity of the DC cable, single cable on a surface, 60 C ambient (4, 6, 10 mm2)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "A",
+   "applies_to": "DC string cable sizing",
+   "provenance": "typical",
+   "verification": "text",
+   "confidence": "medium",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_cable_reference.json",
+    "pointer": "/ampacity_a_at_60c_ambient/single_cable_on_surface"
+   },
+   "review_point": "table:pv-dc-cable-reference|ampacity:single_on_surface",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause; a manufacturer value, not a standard value"
+   ],
+   "note": "Research-Derived, Pending Verification: found by research on 2026-11-30, not from a standard supplied by the owner. Same datasheet."
+  },
+  {
+   "id": "pv.dc_cable.ampacity.touching_on_surface",
+   "kind": "typical",
+   "title": {
+    "es": "Ampacidad del cable de CC, dos cables cargados en contacto sobre una superficie, ambiente 60 C (4, 6, 10 mm2)",
+    "en": "Ampacity of the DC cable, two loaded cables touching on a surface, 60 C ambient (4, 6, 10 mm2)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "A",
+   "applies_to": "DC string cable sizing",
+   "provenance": "typical",
+   "verification": "text",
+   "confidence": "medium",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_cable_reference.json",
+    "pointer": "/ampacity_a_at_60c_ambient/two_loaded_cables_touching_on_surface"
+   },
+   "review_point": "table:pv-dc-cable-reference|ampacity:touching_on_surface",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause; a manufacturer value, not a standard value"
+   ],
+   "note": "Research-Derived, Pending Verification: found by research on 2026-11-30, not from a standard supplied by the owner. Same datasheet. The only conservative reading for cables laid together on a roof; no grouping factor was found."
+  },
+  {
+   "id": "pv.dc_cable.ambient_factor",
+   "kind": "typical",
+   "title": {
+    "es": "Factor de temperatura ambiente del cable de CC (70, 80, 90 C)",
+    "en": "Ambient temperature factor of the DC cable (70, 80, 90 C)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "DC string cable sizing",
+   "provenance": "typical",
+   "verification": "text",
+   "confidence": "medium",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_cable_reference.json",
+    "pointer": "/ambient_factor"
+   },
+   "review_point": "table:pv-dc-cable-reference|ambient_factor",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause; a manufacturer value",
+    "differs from the table of a second maker by 0.01 to 0.04"
+   ],
+   "note": "Research-Derived, Pending Verification: found by research on 2026-11-30, not from a standard supplied by the owner. NKT datasheet: up to 60 C = 1; 70 C 0.92; 80 C 0.84; 90 C 0.75. Another maker prints 0.91, 0.82, 0.71."
+  },
+  {
+   "id": "pv.dc_cable.max_conductor_temp",
+   "kind": "typical",
+   "title": {
+    "es": "Temperatura maxima del conductor del cable de CC en servicio",
+    "en": "Maximum conductor temperature of the DC cable in operation"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "C",
+   "applies_to": "DC string cable sizing",
+   "provenance": "typical",
+   "verification": "text",
+   "confidence": "medium",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_cable_reference.json",
+    "pointer": "/cable/max_conductor_temp_c"
+   },
+   "review_point": "table:pv-dc-cable-reference|cable:max_conductor_temp",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause; a manufacturer value"
+   ],
+   "note": "Research-Derived, Pending Verification: found by research on 2026-11-30, not from a standard supplied by the owner. 120 C in several datasheets (NKT, Helukabel and Eupen sheets agree)."
+  },
+  {
+   "id": "pv.dc_cable.design.max_drop_pct",
+   "kind": "typical",
+   "title": {
+    "es": "Caida de tension maxima de un cable de string",
+    "en": "Maximum voltage drop of a string cable"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "%",
+   "applies_to": "DC string cable sizing",
+   "provenance": "design-default",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_cable_reference.json",
+    "pointer": "/design/max_drop_pct"
+   },
+   "review_point": "table:pv-dc-cable-reference|design:max_drop_pct",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause; a design default of the harness",
+    "sources differ: 1 %, 1.5 %, 2 %, 3 %"
+   ],
+   "note": "Research-Derived, Pending Verification: found by research on 2026-11-30, not from a standard supplied by the owner. Secondary articles give 1 % desirable and 2 % as a ceiling; the harness proposes 1 %."
+  },
+  {
+   "id": "pv.dc_cable.design.conductor_temp_for_drop",
+   "kind": "typical",
+   "title": {
+    "es": "Temperatura del conductor usada para la resistencia en la caida de tension",
+    "en": "Conductor temperature used for the resistance in the voltage drop"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "C",
+   "applies_to": "DC string cable sizing",
+   "provenance": "design-default",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_cable_reference.json",
+    "pointer": "/design/conductor_temp_c_for_drop"
+   },
+   "review_point": "table:pv-dc-cable-reference|design:conductor_temp_for_drop",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause; a design default of the harness"
+   ],
+   "note": "Research-Derived, Pending Verification: found by research on 2026-11-30, not from a standard supplied by the owner. No source states a temperature; 70 C is a proposal (hot, conservative against 20 C)."
+  }
+ ]
+}

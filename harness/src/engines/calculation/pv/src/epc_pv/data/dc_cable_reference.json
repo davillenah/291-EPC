@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "dc_string_cable",
+ "status": "pending review",
+ "label": "Research-Derived, Pending Verification",
+ "_note": "Values for the DC string cable of a PV plant, found by research on 2026-11-30 (two low-effort research agents, then compared). None comes from a standard text the owner supplied. Only values read in a primary document are listed; nothing is interpolated or invented. The owner replaces or confirms them.",
+ "cable": {
+  "type": "H1Z2Z2-K, EN 50618, single core, tinned copper, cross-linked insulation, 1.5 kV DC",
+  "max_conductor_temp_c": 120,
+  "max_short_circuit_temp_c": 250,
+  "source": "S1"
+ },
+ "ampacity_a_at_60c_ambient": {
+  "free_in_air": {
+   "4": 55,
+   "6": 70,
+   "10": 98
+  },
+  "single_cable_on_surface": {
+   "4": 52,
+   "6": 67,
+   "10": 93
+  },
+  "two_loaded_cables_touching_on_surface": {
+   "4": 44,
+   "6": 57,
+   "10": 79
+  },
+  "sections_without_a_value": [
+   "2.5",
+   "16",
+   "25",
+   "35",
+   "50"
+  ],
+  "source": "S1"
+ },
+ "ambient_factor": {
+  "up_to_60": 1.0,
+  "70": 0.92,
+  "80": 0.84,
+  "90": 0.75,
+  "rule": "An ambient between two columns takes the factor of the higher one (conservative, no interpolation); above 90 C there is no factor.",
+  "source": "S1"
+ },
+ "design": {
+  "max_drop_pct": 1.0,
+  "conductor_temp_c_for_drop": 70,
+  "provenance": "design-default",
+  "reason": "Secondary sources give 1 % as desirable for DC strings and 2 % as a ceiling for the DC side (S2, S3); the harness takes 1 % for a string cable and 70 C for its resistance. Both are proposals.",
+  "current_factor": "the harness already holds the factor of Isc as `strings.isc_factor` (1.25) in params.json; it is reused, not copied (ADR-0012)"
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "title": "NKT, H1Z2Z2-K Electric cables for photovoltaic systems, datasheet, p. 2",
+   "kind": "manufacturer datasheet read directly",
+   "url": "https://nkt.widen.net/content/fxbzidqfhb/pdf/datasheet-H1Z2Z2-K-ENG.pdf"
+  },
+  {
+   "id": "S2",
+   "title": "Surge PV, Solar DC cable length calculator",
+   "kind": "secondary article",
+   "url": "https://www.surgepv.com/blog/solar-dc-cable-length-calculator"
+  },
+  {
+   "id": "S3",
+   "title": "pv-tech, Connect to long-term success with the right DC cables for PV plants",
+   "kind": "secondary article",
+   "url": "https://www.pv-tech.org/industry-updates/connect-to-long-term-success-with-the-right-dc-cables-for-pv-plants"
+  }
+ ],
+ "doubts": [
+  "The 1.25 factor of Isc is stated for NEC 690.8; the clause of IEC 62548 or IEC 60364-7-712 was not confirmed. Some sources stack a second 1.25 (1.56 x Isc): open conflict DGM-05.",
+  "Another maker (Eland) prints ambient factors 0.91, 0.82, 0.71 for 70, 80, 90 C against 0.92, 0.84, 0.75 of NKT; the cable of the project must use its own maker's table.",
+  "No datasheet value was found for 2.5 mm2 (41 A only in a secondary snippet), 16, 25, 35 and 50 mm2; a string that needs more than 10 mm2 is reported as not sized, never extrapolated.",
+  "No grouping factor for several cables on a roof was found; the column of two touching cables is the only conservative reading available.",
+  "The limit of the voltage drop differs between sources (1 %, 1.5 %, 2 %, 3 %); none is a normative text found."
+ ]
+}

@@ -1,4 +1,5 @@
 """epc_pv: hourly energy yield of a grid-connected photovoltaic plant and its string layout. See README.md."""
+from epc_pv.dc_cables import ambient_factor as dc_cable_ambient_factor, conductor_temp_c as dc_cable_conductor_temp_c, reference as dc_cable_reference, sections as dc_cable_sections, size_string_cable, string_cable_total_m as dc_cable_total_m
 from epc_pv.model import Options, PvError, Result
 from epc_pv.layout import check as check_layout, plan as plan_layout
 from epc_pv.roof import plan as plan_roof
@@ -7,4 +8,4 @@ from epc_pv.feasibility import add_inverters_for_current, economic_summary, tech
 
 __version__ = "0.1.0"                                    # equals config.VERSION and pyproject.toml (the architecture test checks the last)
 
-__all__ = ["add_inverters_for_current", "economic_summary", "technical_summary", "run", "plan_layout", "check_layout", "plan_roof", "Options", "Result", "PvError", "__version__"]
+__all__ = ["add_inverters_for_current", "economic_summary", "technical_summary", "run", "plan_layout", "check_layout", "plan_roof", "Options", "Result", "PvError", "__version__", "size_string_cable", "dc_cable_total_m", "dc_cable_sections", "dc_cable_reference", "dc_cable_ambient_factor", "dc_cable_conductor_temp_c"]
