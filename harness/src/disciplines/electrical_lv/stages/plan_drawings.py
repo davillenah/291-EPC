@@ -74,7 +74,7 @@ def place_on_sheets(plans, request, fmt, scale):
 
 
 # SIM-13 (P4): a plan that fills less than this share of the free area of its sheet gets an informational note. 40 % is a presentation heuristic of the harness (a design default, not a norm
-# value): the measured 14 x 10 m house uses 61 % and the plans of about 17 to 26 m on A1 use 24 to 43 % (docs/governance/SIM-13_MEASUREMENT_REPORT.md). The note changes no drawing, scale or file.
+# value): the measured 14 x 10 m house uses 61 % and the plans of about 17 to 26 m on A1 use 24 to 43 % (docs/governance/SIM_13_MEASUREMENT_REPORT.md). The note changes no drawing, scale or file.
 LOW_SHEET_USE_PCT = 40.0
 LOW_USE_ACTION = ("Informational only. The plan fills little of its sheet: set `engine_inputs.drawings.sheet_format` to a smaller format or `paper_scale` to a larger drawing if the sheet should be fuller; nothing was changed.",
                   "Solo informativo. El plano ocupa poco de su lamina: indique `engine_inputs.drawings.sheet_format` con un formato menor o `paper_scale` con un dibujo mas grande si la lamina debe quedar mas llena; no se cambio nada.")

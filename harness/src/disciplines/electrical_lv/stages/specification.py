@@ -1,4 +1,4 @@
-"""The technical specification (pliego), draft, with a PROVISIONAL structure: PLG-01 Proposal A (`docs/governance/PLG-01_PROPOSAL_A.md`), accepted by the owner on 2026-11-29 as the working baseline until a formal revision.
+"""The technical specification (pliego), draft, with a PROVISIONAL structure: PLG-01 Proposal A (`docs/governance/PLG_01_PROPOSAL_A.md`), accepted by the owner on 2026-11-29 as the working baseline until a formal revision.
 
 The discipline writes no number and invents no norm value: every figure is read from the results of the run (the load list, the lighting and routing of stage 3, the voltage-drop limits of stage 6, the
 cable list of stage 11) and every datum the project does not have is a `gap` block (`[DEFINIR]`, with who must give it). The structure follows the correspondence of PLG-01 between the nine chapters of the
