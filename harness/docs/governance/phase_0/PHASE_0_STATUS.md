@@ -40,7 +40,7 @@ Authorization (owner, 2026-11-30): ADR drafts 0045 to 0051, scenario library, ba
 | 9 | Review capacity of the owner paces the phases | unchanged | medium | owner decisions grouped (B, C of the decisions document) |
 | 10 | Paused work (PV, fire, wind) accumulates | unchanged | low to medium | OD-13 |
 | 11 | The layout reversal (PRD §10.3) touches paths, permissions and tests | unchanged | high | opt-in flag, Phase 5, version 1 default until Phase 7 |
-| 12 | A rule base written from research is mistaken for authority | unchanged | medium | Research-Derived, Pending Verification marking, never authoritative by itself (ADR-0043) |
+| 12 | A rule base written from research is mistaken for authority | unchanged | medium | Research-Derived, Pending Verification marking, never authoritative by itself (ADR-0053) |
 
 ## 4. Preservation check (what Phase 0 changed in the repository)
 Added (all untracked documents): seven ADR drafts; the `phase_0/` folder with eight documents; the two governance documents of the previous step (the roadmap and the implementation program). Modified: the decisions index `docs/architecture/decisions/README.md` (seven rows appended). **No production code, no data file, no schema, no config, no test, no golden, no norm value and no BACKLOG entry was changed.** The experiments of the spike and the baseline run live in `tmp/` (git-ignored). The reference projects and the gate were run read-only to record the baseline.

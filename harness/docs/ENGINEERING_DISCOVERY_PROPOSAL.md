@@ -209,7 +209,7 @@ How each area uses it:
 - A **fact store** becomes the single source of truth of the inputs; the immutable, hashed inputs of the current flow are produced from the confirmed facts at the "design basis" gate.
 - A new **project state** (`discovery`) precedes intake in the workflow; the discipline pipelines start only for disciplines in scope.
 - The **engine** is a called function (ADR-0038): no files, no clock, no environment.
-- The **rule base and catalogues are data** with source and review status (ADR-0012, ADR-0043: research-derived content marked and never authoritative by itself).
+- The **rule base and catalogues are data** with source and review status (ADR-0012, ADR-0053: research-derived content marked and never authoritative by itself).
 - It interacts with the platform's multi-discipline question (FDA-20): Discovery presumes the platform serves several disciplines. The two decisions should be taken together.
 
 ## 11. Staging (proposal, nothing started)

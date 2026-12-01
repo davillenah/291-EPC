@@ -1,6 +1,6 @@
 # Transformation roadmap: from the current Harness to the Discovery-centric, fact-centric, multi-discipline EPC platform
 
-**Status:** PROPOSAL for the owner (2026-11-30). An implementation program, not a validation exercise. Nothing is in `docs/BACKLOG.md`, no ADR is written, no code is changed. Items carry roadmap labels `R-NN`; once the owner accepts a phase they become BACKLOG items with stable IDs (ADR-0012, ADR-0043: no parallel tracker).
+**Status:** PROPOSAL for the owner (2026-11-30). An implementation program, not a validation exercise. Nothing is in `docs/BACKLOG.md`, no ADR is written, no code is changed. Items carry roadmap labels `R-NN`; once the owner accepts a phase they become BACKLOG items with stable IDs (ADR-0012, ADR-0053: no parallel tracker).
 **Baseline:** the owner's decisions of 2026-11-30 (Discovery, Facts, Registers, 12 folders, Studies versus Calculations, transmittals as references, interface governance, reproducibility) and the validation exercises that produced them. PV implementation, DSC items and the fire and PV completion work stay paused until the owner starts a phase.
 **Estimates** (effort S, M, L, XL: up to one week, one to three, three to eight, more than eight weeks of focused work) are judgement without data; they exist to order the work.
 
