@@ -1776,6 +1776,56 @@
    "class": "PG",
    "chain": "DISC",
    "note": "[platform] Weather data step as an engineering action of the workflow: coordinates from the location"
+  },
+  "PVW-67": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Equipment catalogue gap found by designing an off-grid PV system: no battery inverter-cha"
+  },
+  "PVW-68": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] DC cable sizing limits found in real design: the reference table stops at 10 mm2, no para"
+  },
+  "PVW-69": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Net pressure coefficients of open monopitch tables are not held by the structures engine "
+  },
+  "PVW-70": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] The module catalogue has no mass; the dead load of the array needs it (the value came fro"
+  },
+  "PVW-71": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] No engine checks an existing lattice structure (members, connections, bases) or designs t"
+  },
+  "PVW-72": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] The AC sizing engine is board-oriented and its API is in Spanish; sizing one feeder meant"
+  },
+  "PVW-73": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Module selection maximises installed power only: the chosen large-format module is heavie"
+  },
+  "PVW-74": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] A plan drawing of the strip layout (modules, supports, inverters, cable runs) cannot b"
+  },
+  "PVW-75": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Preliminary package generator: the twelve reports (design basis, system, layout, elect"
+  },
+  "PVW-76": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Azimuth and shading cannot be derived offline from photographs: add the desk-study tasks ("
   }
  },
  "waiting_states": {
