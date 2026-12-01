@@ -23,7 +23,7 @@ Status: **A** produces it; **B** produces it partially; **C** does not produce i
 | Typical meteorological year | **A** | 8760 hourly values in that file |
 | Monthly irradiance | **C** | only monthly AC energy is reported; no monthly GHI, DNI, DHI, temperature table |
 | Plane-of-array irradiance | **B** | annual value per array in the yield study; hourly values are computed and not output |
-| Irradiance diagrams | **C** | no chart in any PV document; the report engine can draw figures but the PV documents use none |
+| Irradiance diagrams | **C** | no chart in any PV document; the report engine can draw figures but the PV documents use none. No irradiation disk exists in any branch (searched `dev`, `feat/*`, the marketplace build and the dev worktree) |
 | Solar resource report | **C** | no document; the yield study holds a few annual figures |
 
 ## 3. Shading
@@ -31,7 +31,7 @@ Status: **A** produces it; **B** produces it partially; **C** does not produce i
 |---|---|---|
 | Horizon profile | **C** | not in the engine |
 | Obstacle model | **B** | `epc_pv.shading`: prisms with height on the plane of a roof, from a DXF; no site obstacle list for ground or structure plants, no geographic positions (backlog PVW-77) |
-| Shade diagrams | **C** | none |
+| Shade diagrams | **C** | none. The abacus method exists **only as reference data**: `epc_pv/data/feasibility/shading_loss_tables_ar.json` (24 jurisdictions, 30 tables of 14 hour bands by 4 sun-path strips, loaded through `equipment.reference`); no function uses it, no DXF or report figure is produced from it |
 | Hourly losses | **B** | computed internally (21st of each month, every 30 minutes, direct beam only, lower bound); not output; the landing form has no obstacles, so no shading enters the yield |
 | Annual shading report | **C** | no document |
 | 3D shading model | **C** | none |
@@ -86,3 +86,6 @@ Status **C**: no deliverable links a conclusion to its calculation, its evidence
 - The wind, DC cable, DC protection, earthing, lightning and O&M sections exist in the pipeline but the form does not ask for them: they were not produced.
 
 Backlog: PVW-79 to PVW-97 (this audit), PVW-62 to PVW-78 (earlier gaps).
+
+## 10. Verification note (2026-12-01)
+The owner stated that an irradiation disk and a shading abacus are implemented, versioned and integrated with DXF output and report figures. Searched in every local branch, the dev worktree, the marketplace build and the whole tree except `.local`, `local` and `tmp`: the only trace is the abacus data file above. If they live elsewhere (another repository, `local/`, a branch not fetched), the path is needed; until then they are recorded as data (abacus) and missing (disk): PVW-98.

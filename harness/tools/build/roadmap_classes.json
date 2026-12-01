@@ -1931,6 +1931,42 @@
    "class": "CP",
    "chain": "DISC",
    "note": "[process] Final-user path rule: a simulation or a project package must use the designed interfaces ("
+  },
+  "PVW-98": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Shading abacus and irradiation disk: the abacus method has its data (`shading_loss_tab",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-99": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Client-oriented documents: every document opens, before any equation or engine output,"
+  },
+  "PVW-100": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Calculation memory per result: selected value, inputs with source, length or other geomet"
+  },
+  "PVW-101": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Evidence chain navigable in both directions: conclusion, calculation, evidence, drawing, "
+  },
+  "PVW-102": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Decision package: what the customer must decide, the options, the consequence of each "
+  },
+  "PVW-103": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Installer execution package: scope, sequence, details and acceptance tests the contrac"
+  },
+  "PVW-104": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Readability acceptance: a checklist and review for every client document (audience, plain "
   }
  },
  "waiting_states": {
