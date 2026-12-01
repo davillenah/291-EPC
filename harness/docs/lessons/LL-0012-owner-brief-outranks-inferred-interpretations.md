@@ -1,7 +1,7 @@
 # LL-0012 · An explicit owner brief outranks interpretations inferred from other documents
 
 - **Discipline:** process
-- **Status:** proposed
+- **Status:** standard (owner statement 2026-12-01 in session: platform knowledge)
 - **Date and origin:** 2026-12-01, validation of the photovoltaic workflow against a real project (no client data)
 - **Resumen (es):** Un brief explícito del dueño prevalece sobre interpretaciones inferidas de otros documentos.
 

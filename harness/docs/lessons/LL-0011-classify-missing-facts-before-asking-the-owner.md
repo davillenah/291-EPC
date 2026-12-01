@@ -1,7 +1,7 @@
 # LL-0011 · A missing fact is not an owner question: classify it first
 
 - **Discipline:** process
-- **Status:** proposed
+- **Status:** standard (owner statement 2026-12-01 in session: platform knowledge)
 - **Date and origin:** 2026-12-01, validation of the photovoltaic workflow against a real project (no client data)
 - **Resumen (es):** Un hecho faltante no es una pregunta al dueño: clasificar antes de preguntar.
 

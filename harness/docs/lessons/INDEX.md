@@ -12,11 +12,13 @@
 | [LL-0008](LL-0008-conflicting-source-data-blocks-until-confirmed.md) | electrical LV | proposed | Conflicting data about an existing source blocks the studies until confirmed |
 | [LL-0009](LL-0009-existing-structure-reuse-is-a-question.md) | structures | proposed | Reusing an existing structure is a question, and photos give only qualitative facts |
 | [LL-0010](LL-0010-unreadable-input-becomes-a-named-request.md) | process | proposed | An unreadable input becomes a named request, never a silent gap |
-| [LL-0011](LL-0011-classify-missing-facts-before-asking-the-owner.md) | process | proposed | A missing fact is not an owner question: classify it first |
-| [LL-0012](LL-0012-owner-brief-outranks-inferred-interpretations.md) | process | proposed | An explicit owner brief outranks interpretations inferred from other documents |
+| [LL-0011](LL-0011-classify-missing-facts-before-asking-the-owner.md) | process | standard | A missing fact is not an owner question: classify it first |
+| [LL-0012](LL-0012-owner-brief-outranks-inferred-interpretations.md) | process | standard | An explicit owner brief outranks interpretations inferred from other documents |
 | [LL-0013](LL-0013-reread-the-input-folder-before-each-analysis.md) | process | proposed | Re-read the delivered folder at the start of every analysis: earlier findings can be obsolete |
 | [LL-0014](LL-0014-engagement-role-changes-the-workflow.md) | process | proposed | The engineering role (owner engineer or bidder) changes which clauses are requirements and which are deliverables |
 | [LL-0015](LL-0015-operating-mode-removes-requirement-groups.md) | PV | proposed | The operating mode of a photovoltaic system removes whole groups of requirements |
 | [LL-0016](LL-0016-oracle-and-rules-must-be-tested-together.md) | process | proposed | A scenario oracle and the rule base must be run against each other |
 | [LL-0017](LL-0017-a-failing-check-is-not-known-until-listed.md) | process | proposed | Never call a failure known without listing the failing tests |
 | [LL-0018](LL-0018-two-lists-of-one-thing-drift.md) | process | proposed | Two lists of the same thing drift apart: generate one from the other |
+| [LL-0019](LL-0019-weather-data-is-engineer-obtainable.md) | PV | standard | Weather data is engineer obtainable: PVGIS is an approved source and a recorded workflow step |
+| [LL-0020](LL-0020-tests-and-as-built-outweigh-isolated-references.md) | process | standard | Test and as-built evidence outweigh an isolated reference; Discovery supports engineering |
