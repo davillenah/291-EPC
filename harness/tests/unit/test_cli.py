@@ -131,7 +131,7 @@ class RenderTests(Base):
         stages = self.run_epc("stages")[1]
         self.assertIn("feeder_sizing", stages)
         self.assertTrue(stages.rstrip().endswith("12 stages"))
-        self.assertIn("38 engines", self.run_epc("engines", "list")[1])
+        self.assertIn("41 engines", self.run_epc("engines", "list")[1])
         status = self.run_epc("status", CODE) if self.init() else None
         self.assertIn("workflow", status[1])
         self.assertIn("create:inputs", status[1])
@@ -237,6 +237,34 @@ class ChainTests(Base):
         code, env = self.envelope("approve", CODE, *ENG)
         direct = api.approve(self.root / CODE, {"role": "engineer_of_record", "id": "e1"}, clock=CLOCK)
         self.assertEqual(env, json.loads(json.dumps(direct)))
+
+
+class EveryCommandHasATextForm(unittest.TestCase):
+    """SIM-22: `epc engines inputs`, `epc engines schema` and `epc inputs` crashed in text mode with a KeyError (no renderer); every command has a text form now."""
+
+    def test_every_command_key_has_a_renderer(self):
+        from epc_platform.cli import commands, render
+        self.assertEqual(sorted(set(commands.COMMANDS) - set(render.RENDERERS)), [])
+
+    def test_engines_inputs_in_text_mode_lists_the_sections_one_section_and_a_check(self):
+        code, out, err = epc(["engines", "inputs"])
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("32 sections", out)
+        code, out, err = epc(["engines", "inputs", "--section", "boq"])
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("allowance_pct", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            good, bad = Path(tmp) / "good.json", Path(tmp) / "bad.json"
+            good.write_text('{"boq": {"allowance_pct": 5}}', encoding="utf-8")
+            bad.write_text('{"no_such_section": {}}', encoding="utf-8")
+            self.assertIn("no problems", epc(["engines", "inputs", "--check", str(good)])[1])
+            code, out, _ = epc(["engines", "inputs", "--check", str(bad)])
+            self.assertIn("problem(s)", out)
+
+    def test_engines_schema_in_text_mode(self):
+        code, out, err = epc(["engines", "schema", "pv"])
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("epc_pv", out)
 
 
 if __name__ == "__main__":

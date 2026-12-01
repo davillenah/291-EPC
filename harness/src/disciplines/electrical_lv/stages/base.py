@@ -42,6 +42,7 @@ class PipelineContext:
     criteria: dict = None
     assumptions: list = None
     design_basis: dict = None
+    given_engine_inputs: dict = None   # the `engine_inputs` as the caller gave them, before the building section was turned into lighting, routing and loads (recorded with the run, SIM-05)
     engine_inputs: dict = None      # extra data for the calculation chain that the load list cannot carry (see stages/engine_calls.py)
     work_dir: str = None            # folder where the drawing stage may write; None = the stage is blocked (with a store: runs/<run id>/)
     mode: str = "production"        # `production` (strict, the default) or `edit` (norm records not verified do not stop the workflow; ADR-0035)

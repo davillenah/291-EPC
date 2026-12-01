@@ -2,4 +2,4 @@
 
 Status: **planned**
 
-Part of the PRD structure; filled by the relocation and migration tasks.
+Optional engine (ADR-0043): reuse the PM² risk log template before writing code.

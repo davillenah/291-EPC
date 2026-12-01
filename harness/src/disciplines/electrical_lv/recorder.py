@@ -55,6 +55,7 @@ class RunRecorder:
         if context.work_dir is None:
             context.work_dir = self.store.make_run_dir(self.token, self.run_id)
         self._write_signatures(context)
+        self._write_given_inputs(context)
         self._record_mode(context)
         self._save("running")
 
@@ -63,6 +64,14 @@ class RunRecorder:
         mode = getattr(context, "mode", "production")
         if mode != self.store.read_mode():
             self.store.write_mode(self.token, mode)
+
+    GIVEN_INPUTS = "engine_inputs.json"
+
+    def _write_given_inputs(self, context):
+        """The `engine_inputs` the caller gave to this run, in the folder of this run (SIM-05: the answers are kept, so a later run or a person can read them back and change one)."""
+        given = getattr(context, "given_engine_inputs", None)
+        if given is not None:
+            self.store.write_run_file(self.token, self.run_id, self.GIVEN_INPUTS, (json.dumps(given, indent=1, sort_keys=True, ensure_ascii=False) + chr(10)).encode("utf-8"))
 
     def _write_signatures(self, context):
         """The signatures of the inputs of this run, in the folder of this run (whatever the work folder of its drawings is): what a later `resume` compares with (see `resume.py`)."""

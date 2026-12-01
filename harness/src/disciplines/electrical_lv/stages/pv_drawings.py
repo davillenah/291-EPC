@@ -55,7 +55,7 @@ def roof_parts(roof):
     return {"module": record} if record else {}
 
 
-def write(context, target, name, stamp_date, language, calls):
+def write(context, target, name, stamp_date, language, calls, uses=None):
     """Writes the PV sheets under `<target>/out`; returns {"pv_sheets": {sheet name: {format, scale}}} or {}."""
     from disciplines.electrical_lv.stages import engine_calls as EC
     drafts = _drafts(context, target, name, stamp_date, language, calls)
@@ -68,6 +68,8 @@ def write(context, target, name, stamp_date, language, calls):
     for sheet_name, path in sorted(drafts.items()):
         done = plan_sheet.compose(path, request, Path(target) / "out" / f"{sheet_name}_sheet.dxf", fmt, scale, sheet_name)
         sheets[f"{sheet_name}_sheet"] = {"format": done["format"], "scale": done["scale"]}
+        if uses is not None:
+            uses[f"{sheet_name}_sheet"] = {"format": done["format"], "scale": done["scale"], "use_pct": done.get("use_pct")}
     calls.append(EC.record_for("cad/drawing", COMPOSE))
     return dict({"pv_sheets": sheets}, **_model3d(context, target, name, stamp_date, calls))
 

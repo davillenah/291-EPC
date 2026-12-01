@@ -52,6 +52,10 @@ def epc_engine_schema(ctx: Context, args: dict):
     return _api().engine_schema(args["name"], **_query_scope(ctx, args))
 
 
+def epc_engine_inputs_guide(ctx: Context, args: dict):
+    return _api().engine_inputs_guide(args.get("section"), args.get("engine_inputs"), **_query_scope(ctx, args))
+
+
 def epc_norm_records(ctx: Context, args: dict):
     return _api().norm_records(args.get("package"), **_query_scope(ctx, args))
 
@@ -79,6 +83,10 @@ def epc_project_review(ctx: Context, args: dict):
     return _api().review(_dir(ctx, args), ctx.who(), args["corrections"], clock=ctx.now)
 
 
+def epc_project_engine_inputs(ctx: Context, args: dict):
+    return _api().saved_engine_inputs(_dir(ctx, args), args.get("run_id"), clock=ctx.now, actor=ctx.who())
+
+
 def epc_project_submit(ctx: Context, args: dict):
     return _api().submit(_dir(ctx, args), ctx.who(), clock=ctx.now)
 
@@ -100,6 +108,8 @@ def register(reg: Registry) -> None:
                       dict(OPTIONAL_PROJECT, name=TEXT), ["name"], both))
     reg.register(Tool("epc_engine_schema", "The JSON schemas an engine publishes (its input contract: types, required keys, limits). Read only.", epc_engine_schema,
                       dict(OPTIONAL_PROJECT, name=TEXT), ["name"], both))
+    reg.register(Tool("epc_engine_inputs_guide", "The sections of engine_inputs that a run reads (purpose, stages, engine schema); one section with `section`; with `engine_inputs` it also checks the shape of that object. Read only.",
+                      epc_engine_inputs_guide, dict(OPTIONAL_PROJECT, section=TEXT, engine_inputs={"type": "object"}), [], both))
     reg.register(Tool("epc_norm_records", "Norm records and their review status for one engine package, or all of them. Read only.", epc_norm_records,
                       dict(OPTIONAL_PROJECT, package=TEXT), [], both))
     reg.register(Tool("epc_norms_pending", "Norm points still to be reviewed: units, units with pending points and the pending total (units with detail=true). Platform-wide, read only.",
@@ -113,6 +123,8 @@ def register(reg: Registry) -> None:
                                              detail={"type": "boolean"}), ["project"], full))
     reg.register(Tool("epc_project_review", "Record the reviewer's corrections (a workflow transition and a file under reviews/). Never edits ssot.",
                       epc_project_review, dict(PROJECT, corrections={"type": "array", "items": OBJECT}), ["project", "corrections"], full))
+    reg.register(Tool("epc_project_engine_inputs", "The engine_inputs a run of the project was given (the latest run, or `run_id`), as the caller gave them. Read only; change one section and run again with `resume`.",
+                      epc_project_engine_inputs, dict(PROJECT, run_id=TEXT), ["project"], both))
     reg.register(Tool("epc_project_submit", "Put a finished run in review (workflow transition `submit_for_review`: draft_ready -> in_review); it approves and signs nothing.",
                       epc_project_submit, PROJECT, ["project"], full))
     reg.register(Tool("epc_project_approve", "Approve the reviewed deliverables (workflow transition `approve`: engineer of record only; refused while a norm value is not verified, D21).",

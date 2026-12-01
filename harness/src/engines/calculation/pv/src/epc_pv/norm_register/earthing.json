@@ -1,0 +1,174 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "earthing",
+ "records": [
+  {
+   "id": "pv.earthing.bonding.copper_min",
+   "kind": "typical",
+   "title": {
+    "es": "Conductor de equipotencialidad minimo de cobre del arreglo",
+    "en": "Minimum copper bonding conductor of the array"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "mm2",
+   "applies_to": "PV array earthing",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/earthing_reference.json",
+    "pointer": "/bonding_conductor/min_mm2/copper"
+   },
+   "review_point": "table:pv-earthing-reference|bonding:copper",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed",
+    "one source gives 4 mm2"
+   ],
+   "note": "Research-Derived, Pending Verification (secondary sources, 2026-11-30). 6 mm2 (two secondary sources, one draft snippet)."
+  },
+  {
+   "id": "pv.earthing.bonding.aluminium_min",
+   "kind": "typical",
+   "title": {
+    "es": "Conductor de equipotencialidad minimo de aluminio del arreglo",
+    "en": "Minimum aluminium bonding conductor of the array"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "mm2",
+   "applies_to": "PV array earthing",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/earthing_reference.json",
+    "pointer": "/bonding_conductor/min_mm2/aluminium"
+   },
+   "review_point": "table:pv-earthing-reference|bonding:aluminium",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (secondary sources, 2026-11-30). 16 mm2 (secondary)."
+  },
+  {
+   "id": "pv.earthing.bonding.steel_min",
+   "kind": "typical",
+   "title": {
+    "es": "Conductor de equipotencialidad minimo de acero del arreglo",
+    "en": "Minimum steel bonding conductor of the array"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "mm2",
+   "applies_to": "PV array earthing",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/earthing_reference.json",
+    "pointer": "/bonding_conductor/min_mm2/steel"
+   },
+   "review_point": "table:pv-earthing-reference|bonding:steel",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed",
+    "single source"
+   ],
+   "note": "Research-Derived, Pending Verification (secondary sources, 2026-11-30). 50 mm2 (one secondary source)."
+  },
+  {
+   "id": "pv.earthing.bonding.copper_lightning",
+   "kind": "typical",
+   "title": {
+    "es": "Conductor de equipotencialidad minimo de cobre con proteccion contra rayos",
+    "en": "Minimum copper bonding conductor with lightning protection"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "mm2",
+   "applies_to": "PV array earthing",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/earthing_reference.json",
+    "pointer": "/bonding_conductor/min_mm2_with_lightning_protection/copper"
+   },
+   "review_point": "table:pv-earthing-reference|bonding:copper_lightning",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (secondary sources, 2026-11-30). 16 mm2 (secondary)."
+  },
+  {
+   "id": "pv.earthing.bonding.aluminium_lightning",
+   "kind": "typical",
+   "title": {
+    "es": "Conductor de equipotencialidad minimo de aluminio con proteccion contra rayos",
+    "en": "Minimum aluminium bonding conductor with lightning protection"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "mm2",
+   "applies_to": "PV array earthing",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/earthing_reference.json",
+    "pointer": "/bonding_conductor/min_mm2_with_lightning_protection/aluminium"
+   },
+   "review_point": "table:pv-earthing-reference|bonding:aluminium_lightning",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (secondary sources, 2026-11-30). 25 mm2 (secondary)."
+  }
+ ]
+}

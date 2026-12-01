@@ -11,12 +11,6 @@
  "harness/src/engines/cad/arch/src/epc_arch/sources/dxf.py": {
   "tempfile": 1
  },
- "harness/src/engines/cad/drawing/src/epc_drawing/board_design.py": {
-  "environment": 1
- },
- "harness/src/engines/cad/drawing/src/epc_drawing/diagram_knowledge.py": {
-  "environment": 1
- },
  "harness/src/engines/cad/drawing/src/epc_drawing/export/plan_sheet.py": {
   "tempfile": 1
  },

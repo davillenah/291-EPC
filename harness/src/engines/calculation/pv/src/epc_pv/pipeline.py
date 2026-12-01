@@ -8,7 +8,7 @@ import json
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Union
 
-from epc_pv import config, irradiance, power, solar, strings, thermal
+from epc_pv import config, inverter_curve, irradiance, power, solar, strings, thermal
 from epc_pv.messages import bi, item
 from epc_pv.model import Options, PvError, Result
 
@@ -117,6 +117,10 @@ def _array_spec(spec: Any, index: int) -> Dict[str, Any]:
         _number(s["module"], k, f"arrays[{index}].module", positive=True)
     for k in INVERTER_KEYS + tuple(k for k in OPTIONAL_INVERTER_KEYS if s["inverter"].get(k) is not None):
         _number(s["inverter"], k, f"arrays[{index}].inverter", positive=True)
+    if s["inverter"].get("efficiency_curve") is not None:
+        inverter_curve.validate(s["inverter"]["efficiency_curve"])
+    if s.get("shading_loss_pct") is not None:
+        _number(s, "shading_loss_pct", f"arrays[{index}]", 0, 100)
     return s
 
 
@@ -140,15 +144,20 @@ def _energy(spec: Dict[str, Any], lay: Dict[str, Any], series: Dict[str, List[fl
     mod, inv = spec["module"], spec["inverter"]
     p_stc = lay["modules"] * float(mod["pmax_w"])
     gamma = float(mod["gamma_pmax_pct_c"]) / 100.0
-    keep = 1.0 - config.losses_total_pct(p["losses_pct"]) / 100.0
+    losses = dict(p["losses_pct"])
+    if spec.get("shading_loss_pct") is not None:                  # PV-31: a computed shading never lowers the typical loss
+        losses["shading"] = max(float(losses.get("shading", 0.0)), float(spec["shading_loss_pct"]))
+    keep = 1.0 - config.losses_total_pct(losses) / 100.0
     n_inv, pac0 = lay["inverters"], float(inv["pac0_w"])
     eta_nom, eta_ref = p["inverter"]["eta_nom"], p["inverter"]["eta_ref"]
     hours = w["step_min"] / 60.0
+    table = inv.get("efficiency_curve")
+    ac_of = (lambda pdc_one: inverter_curve.ac_w(pdc_one, pac0, table)) if table else (lambda pdc_one: power.inverter_curve_w(pdc_one, pac0, eta_nom, eta_ref))
     dc = ac = clip = peak = 0.0
     monthly = [0.0] * 12
     for k in range(w["n"]):
         pdc = power.dc_power_w(p_stc, series["effective"][k], series["cell"][k], gamma) * keep
-        curve = power.inverter_curve_w(pdc / n_inv, pac0, eta_nom, eta_ref)
+        curve = ac_of(pdc / n_inv)
         pac = min(pac0, curve) * n_inv
         dc += pdc
         ac += pac

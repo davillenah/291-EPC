@@ -2,4 +2,4 @@
 
 Status: **planned**
 
-Part of the PRD structure; filled by the relocation and migration tasks.
+Future engine (ADR-0043). It is a pricing layer over `../procurement` and its `boq`, not a standalone estimator.

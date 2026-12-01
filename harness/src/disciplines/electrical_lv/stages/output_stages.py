@@ -17,7 +17,7 @@ from disciplines.electrical_lv.stages.base import Stage, StageInputError, reason
 from disciplines.electrical_lv.stages import rendering, specification, studies
 from disciplines.electrical_lv.stages.cable_list import board_diagram_assembly, cable_list_document
 from disciplines.electrical_lv.stages.circuit_view import circuit_view
-from disciplines.electrical_lv.stages.plan_drawings import FUNCTION as PLAN_FUNCTION, ENGINE as PLAN_ENGINE, place_on_sheets, sheet_options, write_floor_plans
+from disciplines.electrical_lv.stages.plan_drawings import FUNCTION as PLAN_FUNCTION, ENGINE as PLAN_ENGINE, low_use_findings, place_on_sheets, sheet_options, write_floor_plans
 from disciplines.electrical_lv.stages.mappings import ENGINE_CHAIN, PENDING_DOCUMENTS
 
 DESIGN = "epc_drawing.board_design.design"
@@ -88,13 +88,14 @@ class DrawingsStage(Stage):
         calls = [EC.record_for("cad/drawing", DESIGN)]
         if not summary["ok"]:
             return self.result("failed", message=f"drawing engine: {summary['error']}", reason="engine", engine_calls=calls)
-        extra = self._floor_plans(context, target, name, calls)
-        extra.update(self._pv_drawings(context, target, name, calls))
+        uses = {}
+        extra = self._floor_plans(context, target, name, calls, uses)
+        extra.update(self._pv_drawings(context, target, name, calls, uses))
         extra.update(self._model3d(context, target, name, calls))
         extra.update(self._assembly(context, ch))
         unify_dxf(target / "out", drawing_date(context))
         outputs = {"directory": f"drawings/{name}/out", "files": list_files(target / "out"), "summary": {k: copy.deepcopy(summary[k]) for k in SUMMARY_KEYS}}
-        return self.result("ok", outputs=dict(outputs, **extra), engine_calls=calls)
+        return self.result("ok", outputs=dict(outputs, **extra), engine_calls=calls, findings=low_use_findings(uses, context.pipeline_run_id, 1))
 
     def _assembly(self, context, ch):
         """The four-source diagram assembly of the board (see `diagram_assembler`)."""
@@ -107,11 +108,11 @@ class DrawingsStage(Stage):
         return res.outputs.get("routing") if res is not None and res.status == "ok" else None
 
     @staticmethod
-    def _pv_drawings(context, target, name, calls):
+    def _pv_drawings(context, target, name, calls, uses=None):
         """The PV plant sheets (layout, stringing, cabling, single-line) when stage 3 ran the photovoltaic slice with a `layout` (see `stages/pv_drawings.py`)."""
         from disciplines.electrical_lv.stages import pv_drawings
         try:
-            return pv_drawings.write(context, target, name, drawing_date(context), (context.profile or {}).get("language") or "en", calls)
+            return pv_drawings.write(context, target, name, drawing_date(context), (context.profile or {}).get("language") or "en", calls, uses)
         except (RuntimeError, ValueError, OSError) as exc:
             raise StageInputError([f"pv drawings: {exc}"]) from exc
 
@@ -124,7 +125,7 @@ class DrawingsStage(Stage):
         return outputs
 
     @staticmethod
-    def _floor_plans(context, target, name, calls):
+    def _floor_plans(context, target, name, calls, uses=None):
         """Writes the plans of the routed floors when the engine inputs have a `routing` section (and records the calls) and puts each one on the IRAM sheet of the project (`<plan>_sheet.dxf`, format
         and scale from `engine_inputs["drawings"]`); {"plan_warnings": [...]} when the engines had any."""
         routing = EC.inputs_of(context).get("routing")
@@ -144,6 +145,8 @@ class DrawingsStage(Stage):
         except (RuntimeError, ValueError, OSError) as exc:
             raise StageInputError([f"plan sheets: {exc}"]) from exc
         calls.append(EC.record_for("cad/drawing", "epc_drawing.export.plan_sheet.compose"))
+        if uses is not None:
+            uses.update({n: {"format": r["format"], "scale": r["scale"], "use_pct": r.get("use_pct")} for n, r in sheets.items()})
         return dict({"plan_sheets": {n: {"format": r["format"], "scale": r["scale"]} for n, r in sheets.items()}}, **({"plan_warnings": notes} if notes else {}))
 
 
@@ -193,7 +196,16 @@ def pv_equipment(context):
         out += [{"description": f"PV module, array {a['id']}", "unit": "un", "quantity": a["modules"], "source": [a["id"]]},
                 {"description": f"PV string of {st['n_series']} modules in series, array {a['id']}", "unit": "un", "quantity": st["strings"], "source": [a["id"]]},
                 {"description": f"PV inverter, array {a['id']}", "unit": "un", "quantity": a["inverters"], "source": [a["id"]]}]
+    out += pv_cable_equipment(pv)
     return out
+
+
+def pv_cable_equipment(pv):
+    """The DC string cable lines of the BOQ (PV-20, research-derived, pending verification): one line per array whose cable was sized by stage 3; the length is the engine's (`epc_pv.dc_cable_total_m`)."""
+    import epc_pv
+    strings = {a["id"]: a["strings"]["strings"] for a in pv.get("arrays") or []}
+    return [{"description": f"PV string cable {c['section_mm2']} mm2 copper, array {c['array']} (Research-Derived, Pending Verification)", "unit": "m",
+             "quantity": epc_pv.dc_cable_total_m(strings[c["array"]], c["length_m"]), "source": [c["array"]]} for c in pv.get("dc_cables") or [] if c.get("ok") and c["array"] in strings]
 
 
 def tray_equipment(context):
@@ -408,6 +420,24 @@ class DocumentsStage(Stage):
         record = EC.record_for("calculation/pv", "epc_pv.run")
         return {"pv_yield_study": {"document": "pv_yield_study", "status": "draft", "engine": {"name": record["engine"], "version": record["version"]}, "result": copy.deepcopy(result)}}
 
+    @classmethod
+    def pv_memorandum(cls, context):
+        """{"pv_memorandum": document}: the narrative calculation memorandum of the plant (PV-32), made of the same stage 3 result as the yield study; empty without the photovoltaic slice."""
+        study = cls.pv_study(context).get("pv_yield_study")
+        return {"pv_memorandum": dict(study, document="pv_memorandum")} if study else {}
+
+    @staticmethod
+    def structure_documents(context):
+        """{"wind_memorandum": document, "lightning_memorandum": document} of the PV structure when stage 3 produced them (research-derived, pending verification); empty otherwise."""
+        res = context.results.get(3)
+        pv = res.outputs.get("pv") if res is not None and res.status == "ok" else None
+        out = {}
+        for name, engine, function in (("wind_memorandum", "calculation/structures", "epc_structures.wind_memorandum"), ("lightning_memorandum", "calculation/lightning", "epc_lightning.lightning_memorandum")):
+            if (pv or {}).get(name):
+                record = EC.record_for(engine, function)
+                out[name] = {"document": name, "status": "draft", "engine": {"name": record["engine"], "version": record["version"]}, "result": copy.deepcopy(pv[name])}
+        return out
+
     @staticmethod
     def routing(context):
         """The routing section of stage 3 when it ran the slice, else None."""
@@ -437,6 +467,8 @@ class DocumentsStage(Stage):
         calls = [EC.record_for(ENGINE_CHAIN, fn) for fn in self.calls] + [EC.record_for(TERMINAL_ENGINE, TERMINAL_LIST)]
         docs.update(self.lighting_study(context))
         docs.update(self.pv_study(context))
+        docs.update(self.pv_memorandum(context))
+        docs.update(self.structure_documents(context))
         pending = [{"name": n, "status": "planned"} for n in PENDING_DOCUMENTS]
         pending = self.optional_documents(context, ch, terminals, docs, calls, pending)
         pending = self.cable_list(context, ch, docs, pending)

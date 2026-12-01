@@ -1,10 +1,9 @@
 """Reads `harness/knowledge/diagrams`: symbol of a device, decision rules (when to use MCB, MCCB, RCCB...), and an advisory cross-check of a calculated board.
 
 The data are criteria (status unverified / typical / not_found), never numbers of a calculation: nothing here changes a result. The cross-check only returns
-notes for a person (EN and ES) and a symbol lookup for the drawing code. The data folder is `EPC_DIAGRAM_KNOWLEDGE` or `harness/knowledge/diagrams`.
+notes for a person (EN and ES) and a symbol lookup for the drawing code. The data folder is `harness/knowledge/diagrams` (the engine reads no environment variable: DGM-16).
 """
 import json
-import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -16,8 +15,7 @@ _CLASS = re.compile(r"\b(ACB|MCCB|MCB|RCBO|RCCB|MPCB)\b")
 
 
 def root() -> Path:
-    env = os.environ.get("EPC_DIAGRAM_KNOWLEDGE")
-    return Path(env) if env else Path(__file__).resolve().parents[6] / "knowledge" / "diagrams"
+    return Path(__file__).resolve().parents[6] / "knowledge" / "diagrams"
 
 
 @lru_cache(maxsize=None)

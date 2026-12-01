@@ -17,7 +17,7 @@
         "short_circuit",
         "voltage_drop"
       ],
-      "hash": "13e2a53e8ce55e18"
+      "hash": "5b826e21970b6940"
     },
     "board-design": {
       "version": "0.2.1",
@@ -53,7 +53,7 @@
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "5ee9a3f4e5c41739"
+      "hash": "3f8774e25f2385fb"
     },
     "doc-quality": {
       "version": "0.1.0",
@@ -64,7 +64,7 @@
       "engine": [
         "documents"
       ],
-      "hash": "47fa6ff1c0072ae7"
+      "hash": "50e9be5aa507d74d"
     },
     "dxf-output": {
       "version": "0.1.0",
@@ -78,7 +78,7 @@
         "dxf",
         "symbols"
       ],
-      "hash": "6d8a2474ca09ed03"
+      "hash": "b4695799975e2cd3"
     },
     "equipment-catalog": {
       "version": "0.1.0",
@@ -87,7 +87,7 @@
       "requires": {},
       "skills": [],
       "engine": [],
-      "hash": "68a616caa86754e9"
+      "hash": "5bdc1c926c810f0e"
     },
     "iec-symbols": {
       "version": "0.4.19",
@@ -98,7 +98,7 @@
       "engine": [
         "symbols"
       ],
-      "hash": "b3fee5552b636412"
+      "hash": "d3da965570497e4c"
     },
     "intake-analysis": {
       "version": "0.1.0",
@@ -109,7 +109,7 @@
         "structure-customer-input"
       ],
       "engine": [],
-      "hash": "a80f48ee6252c9cd"
+      "hash": "40d509910df7f5f4"
     },
     "iram-titleblock": {
       "version": "0.5.4",
@@ -124,7 +124,7 @@
         "symbols",
         "titleblock"
       ],
-      "hash": "e7522d57f3896551"
+      "hash": "f3c22db11226ccf1"
     },
     "mld": {
       "version": "0.2.2",
@@ -153,7 +153,7 @@
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "5d0930261f4417b5"
+      "hash": "217199eedd716eaf"
     },
     "plan-drawing": {
       "version": "0.1.0",
@@ -171,7 +171,7 @@
         "symbols",
         "titleblock"
       ],
-      "hash": "44748ed44593ae08"
+      "hash": "e442e8cba4d2019a"
     },
     "pm2-docs": {
       "version": "0.1.0",
@@ -186,7 +186,7 @@
       "engine": [
         "documents"
       ],
-      "hash": "e8e0880db88133b3"
+      "hash": "8c475e77914bec2e"
     },
     "procurement": {
       "version": "0.1.0",
@@ -199,7 +199,7 @@
         "request-quotation"
       ],
       "engine": [],
-      "hash": "38069b288d69d9ae"
+      "hash": "9aff2afd8ff59f37"
     },
     "sld": {
       "version": "0.1.4",
@@ -226,7 +226,7 @@
         "titleblock",
         "voltage_drop"
       ],
-      "hash": "a4be14a5334b478d"
+      "hash": "e32d5d8a382072f8"
     },
     "spec-writer": {
       "version": "0.1.0",
@@ -241,7 +241,7 @@
       "engine": [
         "documents"
       ],
-      "hash": "3ef75578fee463fa"
+      "hash": "9104c16852dad6ec"
     },
     "standard-ingest": {
       "version": "0.1.0",
@@ -255,7 +255,7 @@
         "rules",
         "standards"
       ],
-      "hash": "8247be3819021627"
+      "hash": "26d91f22ebb24ad3"
     }
   },
   "skills": {

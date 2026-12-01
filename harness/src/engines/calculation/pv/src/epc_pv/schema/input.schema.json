@@ -51,6 +51,7 @@
           "name": {"type": "string"},
           "tilt_deg": {"type": "number", "minimum": 0, "maximum": 90},
           "azimuth_deg": {"type": "number", "minimum": 0, "maximum": 360, "description": "From north, clockwise (0 faces north, the sunny side in the southern hemisphere)."},
+          "shading_loss_pct": {"type": "number", "minimum": 0, "maximum": 100, "description": "Optional shading loss of this array (percent), e.g. from epc_pv.obstacle_shading; the larger of it and the typical shading loss applies."},
           "n_modules": {"type": "integer", "minimum": 1, "description": "Wanted modules; the layout rounds up to whole strings."},
           "n_series": {"type": "integer", "minimum": 1, "description": "Modules per string; chosen by the policy when missing."},
           "n_inverters": {"type": "integer", "minimum": 1},

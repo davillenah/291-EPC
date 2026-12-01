@@ -1,0 +1,59 @@
+# Baseline snapshot (Phase 0 deliverable)
+
+**Status:** DRAFT record (2026-11-30). It is the "before" of every later phase: the state of the working product that the preservation rule protects. It was taken read-only: the reference projects and the gate were run; nothing in the repository was changed by it. The run outputs are in `tmp/phase0_baseline/` (git-ignored). Phases compare against this record with `python harness/tools/ci/reference_run.py` and the gate; the rule is that existing outputs, goldens and workflows stay unchanged and every new capability is additive until migration.
+
+## 1. Repository state
+| Item | Value |
+|---|---|
+| Branch | `main` |
+| Last commit | `5ce7720` (merge of pull request #188) |
+| Default run mode | `production` (`harness/config/default_run_mode`) |
+| **Working tree** | **230 uncommitted entries** (modified and untracked), the work of previous sessions plus the Phase 0 documents. The baseline is therefore a **working-tree baseline, not a commit**. The owner decides whether to commit or tag a clean baseline before Phase 1 (risk 6 of `PHASE_0_STATUS.md`) |
+| Protected | `.local/` is ignored by `.gitignore`, `.claudeignore`, `.dockerignore` and allowed by `check_ignored_sources.py` (Option B) |
+
+## 2. Reference projects (the four fictional projects of `harness/tests/golden_projects/`)
+Each was run end to end through the real `epc` CLI in edit mode, with the drawing date fixed. All twelve stages finished `ok` in every project.
+| Project | Exit | Stages `ok` | Findings | Delivered files | Time | Fingerprint of stages, findings and files |
+|---|---|---|---|---|---|---|
+| `synthetic_lv_small` (office floor) | 0 | 12 of 12 | 6 | 2 (`01_SLD/SLD_TS-SYNTH.dxf` and `_TABLA.dxf` in `deliverables/TR-001/`) | 2.2 s | `5548f2b606465fdd` |
+| `reference_dwelling` | 0 | 12 of 12 | 6 | 2 | 0.9 s | `833626b2947e5115` |
+| `reference_shed` | 0 | 12 of 12 | 6 | 2 | 1.3 s | `af698ee90ebbd829` |
+| `reference_pv_plant` | 0 | 12 of 12 | 9 | 2 | 1.1 s | `020c549175f33944` |
+The fingerprint is a SHA-256 prefix over the stage statuses, the findings and the delivered file list of the run report; it excludes times. A later phase must reproduce these four values (this is the acceptance test PLT-05 of Phase 4a). Note that the delivered tree today is `deliverables/TR-001/<kind>/<file>` (the layout v1 that v2 will not change for v1 projects).
+
+## 3. Frozen data (fingerprints, LF-normalised)
+| Data | Files | Fingerprint |
+|---|---|---|
+| Golden projects (`harness/tests/golden_projects/`) | 22 | `0c22983183f1a188` |
+| Characterization golden (`harness/tests/characterization/golden/engines.json`) | 1 | `e9c10e32fba24d0d` |
+| AEA 90364 engine tests and reference cases (`harness/src/engines/calculation/aea90364/tests`) | 44 | `dbf351fc72e3e0dc` |
+Goldens are never edited. Any phase that changes one of these fingerprints is stopped.
+
+## 4. Gate
+The full gate (`python harness/tools/ci/run_gate.py`, 61 checks) was run from `E:\291-EPC` with the repository virtual environment.
+| Result | Detail |
+|---|---|
+| **60 of 61 checks pass** | the single failing check is `harness-tests` |
+| `harness-tests` | 8 failed, 1002 passed, 1 skipped, 4,634 subtests passed (6 min 31 s). The failures are the known characterization failure: `test_characterization_engines` (stage hashes of the SLD DXF of stages 10 and 12 and the Windows `\` versus `/` path keys), a golden comparison that stays red until the owner approves the golden regeneration (NORM-01) |
+| Note on a second result in the log | the log shows a second run with 59 of 61 (adding `claude-validate`: `sld` and `spec-writer` "Validation failed"). Two gate runs were started at the same time by mistake and wrote to the same log; the `claude-validate` failure occurred only in the run that overlapped the other (both assemble and validate the plugins in the same folders). It did not occur in the other run (`claude-validate` PASS). This is an inference from the logs; it was not re-run alone. The baseline value is 60 of 61 |
+
+## 5. Engines and architecture decisions
+| Item | Value |
+|---|---|
+| Engines under `harness/src/engines/calculation/` | 16 packages (including `pv`, `structures`, `lightning`, `fire_detection`) |
+| Engine families | `bim`, `cad`, `calculation`, `commissioning`, `contracts`, `cost`, `fabrication`, `field`, `geometry`, `hse`, `pmo`, `procurement`, `quality`, `risk`, `validation` |
+| Disciplines | `electrical_lv` (served by the platform), `fire_protection` (self-contained pipeline), the others empty and on hold |
+| ADRs | 0001 to 0044 plus the seven drafts 0045 to 0051 (Proposed) |
+| Workflow states | `init, intake_done, running, draft_ready, in_review, corrected, approved, issued` |
+| Project layout (v1) | `inputs/`, `deliverables/TR-NNN/`, hidden `.epc/` |
+
+## 6. How to compare in later phases
+1. `python harness/tools/ci/reference_run.py --out tmp/<phase>` runs the four reference projects; compare the four fingerprints of section 2.
+2. `python harness/tools/ci/run_gate.py` (run it **alone**, never two at a time); the only failure allowed is the known `harness-tests` characterization failure until the owner approves the goldens.
+3. Compare the fingerprints of section 3.
+4. Record the commit of the baseline of the phase.
+
+## 7. Caveats
+- Times are indications from one run on the development machine.
+- The fingerprint of section 2 does not hash the DXF bytes (the run folder is temporary); the byte-level identity is held by the characterization golden. Phase 0 did not add a byte-level fingerprint of delivered files to avoid changing code; DEC-12 of the program may add one in a later step.
+- The baseline contains uncommitted work (section 1).

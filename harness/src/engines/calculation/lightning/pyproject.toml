@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epc-lightning"
+version = "0.1.0"
+description = "EPC-291 calculation engine: lightning exposure, rolling sphere, touch and step limits and electrodes of exposed metallic structures (research-derived, pending verification)"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+epc_lightning = ["data/*.json", "norm_register/*.json"]

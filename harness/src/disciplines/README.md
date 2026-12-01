@@ -12,7 +12,7 @@ One folder per engineering discipline. Each discipline is a plugin of the platfo
 | `mechanical` | planned | `mechanical_lead` |
 | `hvac` | planned | `hvac_lead` |
 | `piping_plumbing` | planned | `piping_plumbing_lead` |
-| `fire_protection` | planned | `fire_protection_lead` |
+| `fire_protection` | in development (detection: spaces model and a 5-stage pipeline, not yet in the project flow) | `fire_protection_lead` |
 | `instrumentation_control` | planned | `instrumentation_control_lead` |
 | `telecommunications` | planned | `telecommunications_lead` |
 

@@ -7,6 +7,24 @@ from epc_pv import (
     plan_layout,
     plan_roof,
     run,
+    obstacle_shading,
+    om_plan,
+    om_reference,
+    lifetime_economics,
+    dc_cable_ambient_factor,
+    dc_cable_conductor_temp_c,
+    dc_cable_reference,
+    dc_cable_sections,
+    dc_protection_notes,
+    dc_protection_reference,
+    string_fuse,
+    inverter_weighted_efficiency,
+    inverter_efficiency_reference,
+    bonding_conductor,
+    earthing_notes,
+    earthing_reference,
+    size_string_cable,
+    dc_cable_total_m,
 )  # noqa: F401
 
-__all__ = ["Options", "PvError", "Result", "__version__", "plan_layout", "plan_roof", "run"]
+__all__ = ["Options", "PvError", "Result", "__version__", "plan_layout", "plan_roof", "run", "obstacle_shading", "om_plan", "om_reference", "lifetime_economics", "size_string_cable", "dc_cable_total_m", "dc_cable_sections", "dc_cable_conductor_temp_c", "dc_cable_ambient_factor", "dc_cable_reference", "string_fuse", "inverter_weighted_efficiency", "inverter_efficiency_reference", "bonding_conductor", "earthing_notes", "earthing_reference", "dc_protection_notes", "dc_protection_reference"]

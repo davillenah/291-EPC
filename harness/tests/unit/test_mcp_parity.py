@@ -27,7 +27,7 @@ from epc_platform.permissions import check
 
 CLOCK = lambda: "2026-01-01T00:00:00Z"  # noqa: E731
 ORC = {"role": "orchestrator", "id": "o1"}
-NEW_TOOLS = ["epc_engine_info", "epc_engine_list", "epc_engine_schema", "epc_norm_records", "epc_norms_pending", "epc_pipeline_run", "epc_project_approve", "epc_project_init", "epc_project_issue",
+NEW_TOOLS = ["epc_engine_info", "epc_engine_inputs_guide", "epc_engine_list", "epc_engine_schema", "epc_norm_records", "epc_norms_pending", "epc_pipeline_run", "epc_project_approve", "epc_project_engine_inputs", "epc_project_init", "epc_project_issue",
              "epc_project_review", "epc_project_status", "epc_project_submit", "epc_stage_table"]
 WRITE_TOOLS = ["epc_pipeline_run", "epc_project_approve", "epc_project_init", "epc_project_issue", "epc_project_review", "epc_project_submit"]
 ANSWERS = dict(S.ANSWERS, project_code="PARITY-1")
@@ -110,9 +110,9 @@ class EngineQueryTests(Base):
     def test_the_engine_list_has_the_24_engines(self):
         answer = self.call("epc_engine_list")
         engines = answer["data"]["engines"]
-        self.assertEqual((answer["ok"], answer["data"]["count"], len(engines)), (True, 38, 38))
+        self.assertEqual((answer["ok"], answer["data"]["count"], len(engines)), (True, 41, 41))
         self.assertEqual({e["package"] for e in engines}, {f"epc_{a}" for a in (
-            "aea90364", "calc_common", "load_balance", "voltage_drop", "feeder_sizing", "short_circuit", "grounding", "selectivity", "transformer_sizing", "hvac", "pv", "lighting", "receptacles", "arch", "drawing", "dxf", "mld", "plan", "sld", "symbols", "titleblock",
+            "aea90364", "calc_common", "load_balance", "voltage_drop", "feeder_sizing", "short_circuit", "grounding", "selectivity", "transformer_sizing", "hvac", "pv", "structures", "lightning", "fire_detection", "lighting", "receptacles", "arch", "drawing", "dxf", "mld", "plan", "sld", "symbols", "titleblock",
             "documents", "terminal_blocks", "design_basis", "descriptive_report", "boq", "datasheets", "rfq", "cutlist", "walls", "dims", "expr", "arrays", "changes", "select", "rules", "standards", "calc_check")})
         versions = {e["package"]: e["version"] for e in engines}
         self.assertEqual((versions["epc_aea90364"], versions["epc_hvac"], versions["epc_rules"]), ("1.6.0", "0.1.0", "0.1.0"))
@@ -183,6 +183,27 @@ class ParityTests(Base):
         self.assertTrue(self.init()["ok"])
         return self.call("epc_pipeline_run", project="PARITY-1", loads=W.loads_doc(), engine_inputs=W.inputs_doc(), stop_after=stop_after,
                          run_id="r-parity", detail=True)
+
+    def test_a_section_no_stage_reads_is_a_warning_and_the_run_goes_on(self):
+        self.assertTrue(self.init()["ok"])
+        answer = self.call("epc_pipeline_run", project="PARITY-1", loads=W.loads_doc(), engine_inputs=dict(W.inputs_doc(), hvaq={"a": 1}), stop_after=3,
+                           run_id="r-warn", detail=False)
+        self.assertTrue(answer["ok"], answer)
+        self.assertEqual(len(answer["warnings"]), 1)
+        self.assertIn("engine_inputs.hvaq", answer["warnings"][0])
+        clean = self.call("epc_pipeline_run", project="PARITY-1", loads=W.loads_doc(), engine_inputs=W.inputs_doc(), stop_after=3, run_id="r-clean", detail=False)
+        self.assertEqual(clean["warnings"], [])
+
+    def test_the_engine_inputs_of_a_run_are_kept_and_read_back_as_they_were_given(self):
+        self.assertTrue(self.init()["ok"])
+        given = dict(W.inputs_doc(), hvaq={"a": 1})
+        self.assertTrue(self.call("epc_pipeline_run", project="PARITY-1", loads=W.loads_doc(), engine_inputs=given, stop_after=3, run_id="r-keep", detail=False)["ok"])
+        got = self.call("epc_project_engine_inputs", project="PARITY-1")
+        self.assertEqual((got["ok"], got["data"]["run_id"], got["data"]["engine_inputs"]), (True, "r-keep", given))
+        self.assertEqual(self.call("epc_project_engine_inputs", project="PARITY-1", run_id="r-keep")["data"]["engine_inputs"], given)
+        self.assertEqual(self.call("epc_project_engine_inputs", project="PARITY-1", run_id="nope")["error"]["code"], "not_found")
+        readonly = server(self.root, profile="readonly")
+        self.assertTrue(readonly("epc_project_engine_inputs", project="PARITY-1")["ok"])
 
     def test_the_tool_result_equals_the_direct_pipeline_run(self):
         answer = self.run_tool(11)

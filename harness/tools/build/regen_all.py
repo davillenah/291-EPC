@@ -21,6 +21,7 @@ STEPS = [
     ("registry", ["epc_build.py", "registry"], ["epc_build.py", "registry", "--check"]),
     ("engine-contracts", ["engine_contracts.py"], ["engine_contracts.py", "--check"]),
     ("error-catalogue", ["error_catalogue.py"], ["error_catalogue.py", "--check"]),
+    ("backlog-views", ["backlog_views.py"], ["backlog_views.py", "--check"]),
     ("norm-register", ["norm_register.py", "--report"], ["norm_register.py", "--report", "--check"]),
 ]
 

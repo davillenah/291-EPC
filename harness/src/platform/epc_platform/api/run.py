@@ -3,8 +3,10 @@
 The role must be allowed to `start_run` (RACI: the orchestrator). The workflow is walked to `running` first and to `draft_ready` after a
 complete, healthy run. Every number in the result is a stage result produced by an engine call inside the pipeline.
 """
+import copy
 import json
 
+from disciplines.electrical_lv.intake import engine_inputs_guide
 from disciplines.electrical_lv import pipeline
 from disciplines.electrical_lv import resume as RS
 from disciplines.electrical_lv.run_mode import default_mode
@@ -147,6 +149,11 @@ def _start_stage(store, inputs, from_stage, resume, mode="production"):
     return _resume_stage(store, *inputs, mode)
 
 
+def _shape_warnings(engine_inputs):
+    """AUD-05: the messages about the shape of `engine_inputs` (a section no stage reads is told, not ignored). The run refuses `derived_twice` by itself, so it is left out."""
+    return [problem["message"] for problem in engine_inputs_guide.check(engine_inputs) if problem["code"] != "derived_twice"]
+
+
 @api_call
 def run_pipeline(project_dir, *, loads=None, engine_inputs=None, stop_after=None, run_id=None, clock, actor, revision="R0", detail=True, rng=None, from_stage=None, resume=False, mode=None):
     """Run the pipeline in the project. `loads` and `engine_inputs` are the load list and the extra calculation inputs (see the stage docs).
@@ -163,15 +170,17 @@ def run_pipeline(project_dir, *, loads=None, engine_inputs=None, stop_after=None
     trail = _trail(log, clock, run_id, rng)
     _authorise(trail, who, root)
     store, answers = _prepare(root, who, loads, engine_inputs)
+    shape = _shape_warnings(engine_inputs)
+    given = copy.deepcopy(engine_inputs)
     loads, engine_inputs = _with_building(loads, engine_inputs, store.inputs_dir)
     mode = _check_mode(mode)
     from_stage = _start_stage(store, (answers, loads, engine_inputs), from_stage, resume, mode)
     workflow = Workflow(root, log, store)
     flow.enter_running(workflow, who, trail.run_id)
     trail.record(who, "run:start", root.name, "allowed", _start_detail(stop_after, revision, from_stage))
-    context = PipelineContext(answers=answers, loads=loads, engine_inputs=engine_inputs, store=store, revision=revision, mode=mode)
+    context = PipelineContext(answers=answers, loads=loads, engine_inputs=engine_inputs, given_engine_inputs=given, store=store, revision=revision, mode=mode)
     result = _execute(trail, who, context, stop_after, clock, from_stage)
     if result.summary["ok"] and result.summary["stages_run"] == len(STAGES):
         flow.apply(workflow, "finish_run", who, trail.run_id)
     run = result.to_dict()
-    return ok({"pipeline_run_id": trail.run_id, "workflow_state": workflow.state, "run": run if detail else _brief(run), "audit": trail.summary(), **_mode_answer(mode)})
+    return ok({"pipeline_run_id": trail.run_id, "workflow_state": workflow.state, "run": run if detail else _brief(run), "audit": trail.summary(), **_mode_answer(mode)}, shape)

@@ -17,6 +17,8 @@
         "mcp__epc__epc_engine_info",
         "mcp__epc__epc_norm_records",
         "mcp__epc__epc_project_status",
+        "mcp__epc__epc_engine_inputs_guide",
+        "mcp__epc__epc_project_engine_inputs",
         "mcp__epc__epc_project_init",
         "mcp__epc__epc_pipeline_run",
         "mcp__epc__epc_project_issue"
@@ -46,7 +48,9 @@
         "mcp__epc__epc_engine_list",
         "mcp__epc__epc_engine_info",
         "mcp__epc__epc_norm_records",
-        "mcp__epc__epc_project_status"
+        "mcp__epc__epc_project_status",
+        "mcp__epc__epc_engine_inputs_guide",
+        "mcp__epc__epc_project_engine_inputs"
       ],
       "skills": [
         "structure-customer-input",

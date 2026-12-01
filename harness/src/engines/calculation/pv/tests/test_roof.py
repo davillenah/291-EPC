@@ -86,5 +86,55 @@ class TestOrientation(unittest.TestCase):
         self.assertGreaterEqual(got["specific_yield_kwh_kwp"], flat)
 
 
+class TestOutlineEdges(unittest.TestCase):
+    def test_a_polygon_vertex_inside_the_rectangle_keeps_the_module_out(self):
+        from epc_pv import roof as roof_module
+        slit = [(0, 0), (10, 0), (10, 10), (5.2, 10), (5, 5), (4.8, 10), (0, 10)]
+        self.assertFalse(roof_module._rect_in_polygon(4, 4, 6, 6, slit))
+        self.assertTrue(roof_module._rect_in_polygon(0, 0, 3, 3, slit))
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestOutline(unittest.TestCase):
+    """PV-27: a plane may give an `outline` (points in plane coordinates); modules are placed only where they and their setback lie inside it."""
+
+    L_SHAPE = [[0, 0], [12, 0], [12, 4], [6, 4], [6, 8], [0, 8]]
+
+    def plane(self, outline):
+        r = roof()
+        r["planes"][0].update(width_m=12.0, slope_m=8.0, setback_m=0.0, outline=outline)
+        return plan_roof(r)["planes"][0]
+
+    def test_an_outline_equal_to_the_rectangle_changes_nothing(self):
+        rect = [[0, 0], [12, 0], [12, 8], [0, 8]]
+        r = roof()
+        r["planes"][0].update(width_m=12.0, slope_m=8.0)
+        plain = plan_roof(r)["planes"][0]
+        r["planes"][0]["outline"] = rect
+        self.assertEqual(plan_roof(r)["planes"][0]["cells"], plain["cells"])
+
+    def test_an_l_shaped_roof_holds_fewer_modules_than_its_bounding_rectangle_and_none_in_the_notch(self):
+        full = self.plane([[0, 0], [12, 0], [12, 8], [0, 8]])
+        got = self.plane(self.L_SHAPE)
+        self.assertLess(got["capacity"], full["capacity"])
+        self.assertGreater(got["capacity"], 0)
+        w, d = got["module"]["width_m"], got["module"]["depth_m"]
+        for c in got["cells"]:
+            self.assertFalse(c["x"] + w > 6 + 1e-9 and c["y"] + d > 4 + 1e-9, c)       # the notch is x > 6, y > 4
+
+    def test_a_slanted_edge_keeps_modules_off_the_cut_corner(self):
+        triangle = self.plane([[0, 0], [12, 0], [0, 8]])
+        full = self.plane([[0, 0], [12, 0], [12, 8], [0, 8]])
+        self.assertLess(triangle["capacity"], full["capacity"])
+        w, d = triangle["module"]["width_m"], triangle["module"]["depth_m"]
+        for c in triangle["cells"]:
+            self.assertLessEqual((c["x"] + w) / 12.0 + (c["y"] + d) / 8.0, 1.0 + 1e-9)    # the upper right corner is under the hypotenuse
+
+    def test_a_bad_outline_is_refused_in_both_languages(self):
+        for bad in ([[0, 0], [1, 1]], "x", [[0, 0], [1, 1], [1]], [[0, 0], [1, 1], [True, 2]]):
+            with self.subTest(outline=bad), self.assertRaises(PvError) as ctx:
+                self.plane(bad)
+            self.assertTrue(ctx.exception.en and ctx.exception.es)

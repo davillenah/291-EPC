@@ -38,6 +38,8 @@ def _check_plane(plane: Dict[str, Any], where: str) -> None:
     for key, hi in (("tilt_deg", 90), ("azimuth_deg", 360)):
         if isinstance(plane[key], bool) or not isinstance(plane[key], (int, float)) or not 0 <= plane[key] <= hi:
             raise PvError("err_range", name=f"{where}.{key}", rule=f"0 to {hi}", value=plane[key])
+    if plane.get("outline") is not None:
+        _check_outline(plane["outline"], f"{where}.outline")
     for j, ob in enumerate(plane.get("obstacles", [])):
         _need(ob, OBSTACLE_KEYS, f"{where}.obstacles[{j}]")
         for key in OBSTACLE_KEYS:
@@ -57,6 +59,46 @@ def check(roof: Any) -> None:
         raise PvError("err_range", name="roof.target_modules", rule=">=1 (integer)", value=target)
 
 
+def _check_outline(outline: Any, where: str) -> None:
+    """An outline is a list of at least three [x, y] points (metres, plane coordinates); the plane is not a rectangle (PV-27)."""
+    ok = isinstance(outline, list) and len(outline) >= 3 and all(isinstance(p, (list, tuple)) and len(p) == 2 and all(isinstance(c, (int, float)) and not isinstance(c, bool) for c in p) for p in outline)
+    if not ok:
+        raise PvError("err_type", name=where, kind=bi("a list of at least three [x, y] points in metres", "una lista de al menos tres puntos [x, y] en metros"))
+
+
+def _on_polygon_side(p: Tuple[float, float], a: Tuple[float, float], b: Tuple[float, float]) -> float:
+    return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+
+
+def _point_in(p: Tuple[float, float], poly: List[Tuple[float, float]]) -> bool:
+    """Ray casting; a point on the border counts as inside."""
+    x, y, inside = p[0], p[1], False
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        if abs(_on_polygon_side(p, a, b)) < 1e-9 and min(a[0], b[0]) - 1e-9 <= x <= max(a[0], b[0]) + 1e-9 and min(a[1], b[1]) - 1e-9 <= y <= max(a[1], b[1]) + 1e-9:
+            return True
+        if (a[1] > y) != (b[1] > y) and x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]:
+            inside = not inside
+    return inside
+
+
+def _cross(a, b, c, d) -> bool:
+    """The segments ab and cd cross properly (they share no end point and each separates the other's ends)."""
+    d1, d2, d3, d4 = _on_polygon_side(c, a, b), _on_polygon_side(d, a, b), _on_polygon_side(a, c, d), _on_polygon_side(b, c, d)
+    return d1 * d2 < -1e-12 and d3 * d4 < -1e-12
+
+
+def _rect_in_polygon(x0: float, y0: float, x1: float, y1: float, poly: List[Tuple[float, float]]) -> bool:
+    """The rectangle lies inside the polygon (the border counts as inside): its corners and centre are inside, no polygon edge crosses a rectangle edge and no vertex lies strictly inside the rectangle."""
+    corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    if not all(_point_in(c, poly) for c in corners + [((x0 + x1) / 2.0, (y0 + y1) / 2.0)]):
+        return False
+    if any(x0 + 1e-9 < v[0] < x1 - 1e-9 and y0 + 1e-9 < v[1] < y1 - 1e-9 for v in poly):
+        return False
+    edges = [(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))]
+    return not any(_cross(corners[k], corners[(k + 1) % 4], a, b) for k in range(4) for a, b in edges)
+
+
 def _hits(cell: Tuple[float, float, float, float], obstacles: List[Dict[str, Any]]) -> bool:
     x, y, w, d = cell
     return any(x < o["x"] + o["width_m"] and o["x"] < x + w and y < o["y"] + o["depth_m"] and o["y"] < y + d for o in obstacles)
@@ -68,11 +110,12 @@ def _grid(plane: Dict[str, Any], along: float, across: float, gap: float) -> Lis
     usable_w, usable_l = float(plane["width_m"]) - 2 * s, float(plane["slope_m"]) - 2 * s
     cols, rows = int((usable_w + gap) // (along + gap)), int((usable_l + gap) // (across + gap))
     obstacles = plane.get("obstacles", [])
+    outline = [(float(p[0]), float(p[1])) for p in plane["outline"]] if plane.get("outline") else None
     cells = []
     for r in range(max(rows, 0)):
         for c in range(max(cols, 0)):
             cell = (s + c * (along + gap), s + r * (across + gap), along, across)
-            if not _hits(cell, obstacles):
+            if not _hits(cell, obstacles) and (outline is None or _rect_in_polygon(cell[0] - s, cell[1] - s, cell[0] + cell[2] + s, cell[1] + cell[3] + s, outline)):
                 cells.append({"x": round(cell[0], 3), "y": round(cell[1], 3), "row": r + 1})
     return cells
 
@@ -91,7 +134,7 @@ def _plane(plane: Dict[str, Any], roof: Dict[str, Any], wanted: Optional[int]) -
     capacity = len(cells)
     placed = cells if wanted is None else cells[:max(wanted, 0)]
     return {"id": plane["id"], "width_m": float(plane["width_m"]), "slope_m": float(plane["slope_m"]), "tilt_deg": float(plane["tilt_deg"]), "azimuth_deg": float(plane["azimuth_deg"]),
-            "setback_m": float(plane["setback_m"]), "obstacles": [dict(o) for o in plane.get("obstacles", [])], "orientation": orientation, "module": size,
+            "setback_m": float(plane["setback_m"]), "obstacles": [dict(o) for o in plane.get("obstacles", [])], **({"outline": [list(p) for p in plane["outline"]]} if plane.get("outline") else {}), "orientation": orientation, "module": size,
             "capacity": capacity, "modules": len(placed), "cells": [dict(c) for c in placed]}
 
 

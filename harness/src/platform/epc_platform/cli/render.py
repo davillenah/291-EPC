@@ -42,6 +42,42 @@ def _engines_info(data):
                   ("public modules", ", ".join(data["public_modules"]))])
 
 
+def _inputs_check(data):
+    problems = data["problems"]
+    if not problems:
+        return f"no problems: the engine inputs fit the guide ({data['count']} sections known)"
+    return "\n".join(f"- {p}" for p in problems) + f"\n{len(problems)} problem(s) in the engine inputs"
+
+
+def _inputs_section(data):
+    section = data["section"]
+    asked = {q["field"]: q["question"]["en"] for q in data.get("questions", [])}
+    rows = [(f["name"], f["type"], "yes" if f["required"] else "no", asked.get(f["name"], f["question"]["en"] if "question" in f else "")) for f in section["fields"]]
+    head = pairs([("section", section["id"]), ("stages", ", ".join(str(n) for n in section["stages"])), ("type", section["type"]), ("engine", section.get("related_engine"))])
+    return head + "\n" + table(("field", "type", "required", "question"), rows)
+
+
+def _engines_inputs(data):
+    """`epc engines inputs`: the result of `--check`, one section with its questions, or the list of sections (SIM-22: the text form was missing, only `--json` worked)."""
+    if "problems" in data:
+        return _inputs_check(data)
+    if "section" in data:
+        return _inputs_section(data)
+    rows = [(x["id"], ", ".join(str(n) for n in x["stages"]), x["type"], x["purpose"]["en"]) for x in data["sections"]]
+    return table(("section", "stages", "type", "purpose"), rows) + f"\n{data['count']} sections"
+
+
+def _engines_schema(data):
+    rows = [(name, ", ".join(sorted(schema)) if isinstance(schema, dict) else "") for name, schema in sorted(data["schemas"].items())]
+    return (table(("schema", "top-level keys"), rows) if rows else "no schemas") + f"\n{data['count']} schema(s) of {data['package']}"
+
+
+def _inputs(data):
+    sections = data["engine_inputs"]
+    rows = [(name, len(value) if hasattr(value, "__len__") else 1) for name, value in sorted(sections.items())]
+    return pairs([("project", data["project"]), ("run", data["run_id"])]) + "\n" + table(("section", "entries"), rows)
+
+
 def _norms(data):
     counts = ", ".join(f"{n} {s}" for s, n in data["by_status"].items()) or "none"
     rows = [(r["id"], r["review_status"]) for r in data["records"]]
@@ -84,7 +120,8 @@ def _transition(data):
 
 
 RENDERERS = {"init": _init, "run": _run, "status": _status, "review": _review, "submit": _transition, "approve": _transition, "issue": _transition,
-             "engines list": _engines_list, "engines info": _engines_info, "norms": _norms, "norms-pending": _norms_pending, "stages": _stages}
+             "engines list": _engines_list, "engines info": _engines_info, "norms": _norms, "norms-pending": _norms_pending, "stages": _stages,
+             "engines inputs": _engines_inputs, "engines schema": _engines_schema, "inputs": _inputs}
 
 
 def render(key, data):

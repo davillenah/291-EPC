@@ -26,7 +26,7 @@ def _document():
 def _stable(data):
     """The DXF carries a new GUID and the writing time (also as Julian dates) in every file; everything else must be identical."""
     data = re.sub(rb"\d{4}-\d\d-\d\dT[\d:.]+\+00:00", b"{TIME}", data)
-    data = re.sub(rb"(?m)^\d{7}\.\d+$", b"{JULIAN}", data)             # the Julian dates of the header move with the second the file is written
+    data = re.sub(rb"(?m)^\d{7}\.\d+(?=\r?$)", b"{JULIAN}", data)             # the Julian dates of the header move with the second the file is written (the lines end in CRLF, so a bare `$` never matched them and the test failed when the two calls straddled a second)
     return re.sub(rb"\{[0-9A-F-]{36}\}", b"{GUID}", data)
 
 

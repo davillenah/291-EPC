@@ -37,3 +37,7 @@ Nothing (standard library). `pvlib` is used only by the developer tool `tests/va
 - The coefficient of the maximum-power voltage is taken equal to that of the open-circuit voltage (the data sheet value should replace it).
 - DC cables, protections and the connection to the low-voltage board are not calculated here (next step, with `epc_aea90364`).
 - The formulas are in `docs/formulas.md`.
+
+## Example (OPT-16)
+
+`examples/small_plant.json` is the small versioned example: two days of synthetic weather and one array of 60 modules. It is the test (`tests/test_example.py`), the documentation and the call example: `python -m epc_pv examples/small_plant.json --out out.json`.

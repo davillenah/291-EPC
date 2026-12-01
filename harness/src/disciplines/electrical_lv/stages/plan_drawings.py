@@ -71,3 +71,23 @@ def place_on_sheets(plans, request, fmt, scale):
     from epc_drawing.export import plan_sheet
     asked = lambda name: scale.get(name) if isinstance(scale, dict) else scale                                        # noqa: E731 - one scale for all, or one for each plan
     return {name: plan_sheet.compose(path, request, path.with_name(path.stem + "_sheet.dxf"), fmt, asked(name), name) for name, path in sorted(plans.items())}
+
+
+# SIM-13 (P4): a plan that fills less than this share of the free area of its sheet gets an informational note. 40 % is a presentation heuristic of the harness (a design default, not a norm
+# value): the measured 14 x 10 m house uses 61 % and the plans of about 17 to 26 m on A1 use 24 to 43 % (docs/governance/SIM-13_MEASUREMENT_REPORT.md). The note changes no drawing, scale or file.
+LOW_SHEET_USE_PCT = 40.0
+LOW_USE_ACTION = ("Informational only. The plan fills little of its sheet: set `engine_inputs.drawings.sheet_format` to a smaller format or `paper_scale` to a larger drawing if the sheet should be fuller; nothing was changed.",
+                  "Solo informativo. El plano ocupa poco de su lamina: indique `engine_inputs.drawings.sheet_format` con un formato menor o `paper_scale` con un dibujo mas grande si la lamina debe quedar mas llena; no se cambio nada.")
+
+
+def low_use_findings(sheets, run_id, first_number):
+    """Informational `note` findings, one per sheet whose `use_pct` is below `LOW_SHEET_USE_PCT` ({sheet name: {"format", "scale", "use_pct"}}); never changes a sheet."""
+    out = []
+    for name, sheet in sorted(sheets.items()):
+        use = sheet.get("use_pct")
+        if use is None or use >= LOW_SHEET_USE_PCT:
+            continue
+        out.append({"id": f"F-{first_number + len(out):04d}", "run_id": run_id, "verifier": "format-check", "severity": "note", "document": name, "field": "sheet use",
+                    "value": f"{use} % of the free area on {sheet['format']} at 1:{sheet['scale']}", "expected": f"at least {LOW_SHEET_USE_PCT:g} % (presentation heuristic, not a norm)",
+                    "clause": "SIM-13 (informational)", "action": f"{LOW_USE_ACTION[0]} / ES: {LOW_USE_ACTION[1]}", "evidence": [f"{name}: {use} %"], "status": "open"})
+    return out

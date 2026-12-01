@@ -610,7 +610,14 @@ class ExtraSlicesTests(unittest.TestCase):
         self.assertEqual(s3.outputs["receptacles"]["receptacles"], epc_receptacles.run(copy.deepcopy(doc)).as_dict())
         major = [f for f in s3.findings if f["severity"] == "major" and f["field"].startswith("R2/")]
         self.assertTrue(major)
-        self.assertTrue(all(f["i18n"]["es"]["message"] and f["i18n"]["es"]["action"] for f in major))
+        self.assertTrue(all(" / ES: " in f["action"] and f["action"].split(" / ES: ")[1].strip() for f in major))       # English first, then the Spanish text (REC-15)
+        self.assertFalse(any("i18n" in f or "message" in f for f in major))                                         # the fields the project state schema allows
+        import json
+        from pathlib import Path
+        import jsonschema
+        item = json.loads((Path(__file__).resolve().parents[2] / "schemas" / "master_project_state.schema.json").read_text(encoding="utf-8"))["properties"]["open_findings"]["items"]
+        for f in major:
+            jsonschema.validate(f, item)
         _, s3, _ = self.stage6(receptacles={"schema_version": "1.0", "receptacles": [], "rooms": [{"id": "X", "name": "X", "use": "no-such-use", "length_m": 3, "width_m": 3}]})
         self.assertEqual(s3.status, "blocked")
 

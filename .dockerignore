@@ -1,6 +1,7 @@
 .git
 .github
 local
+.local
 planning
 docs
 **/node_modules

@@ -56,6 +56,23 @@ class TestPlanSheet(unittest.TestCase):
             sheet_layers = {e.dxf.layer for e in ezdxf.readfile(str(out)).modelspace() if e.dxf.layer != "PLAN-ILU"}
             self.assertTrue(sheet_layers)                                                 # the frame and the title block are there too
 
+    def test_the_use_of_the_sheet_is_reported_and_changes_nothing_in_the_sheet(self):
+        """SIM-13 (P4): `use_pct` is the share of the free zone the plan fills; the same call places the plan in the same place."""
+        from epc_titleblock import sheet_generator
+        area, _ = plan_sheet.free_area(sheet_generator.build("A1", True, {})["svg"])
+        with tempfile.TemporaryDirectory() as d:
+            plan = Path(d) / "plan.dxf"
+            _plan(plan, 20.0, 14.3)
+            first, second = Path(d) / "a.dxf", Path(d) / "b.dxf"
+            res = plan_sheet.compose(plan, REQUEST, first, "A1", None, "P")
+            again = plan_sheet.compose(plan, REQUEST, second, "A1", None, "P")
+            expected = (20000.0 / 50) * (14300.0 / 50) / ((area[2] - area[0]) * (area[3] - area[1])) * 100
+            self.assertEqual(res["scale"], 50)                                           # the largest standard scale that fits, as before
+            self.assertAlmostEqual(res["use_pct"], expected, delta=0.1)
+            self.assertLess(res["use_pct"], 40.0)
+            self.assertEqual(res["use_pct"], again["use_pct"])
+            self.assertEqual(_plan_box(first), _plan_box(second))                         # the placed plan is the same (the files differ only in their random GUIDs, as always)
+
     def test_a_plan_too_big_for_the_scale_asked_takes_a_smaller_one_and_a_bad_format_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
             plan, out = Path(d) / "plan.dxf", Path(d) / "out.dxf"

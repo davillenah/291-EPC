@@ -159,6 +159,46 @@ def _pv_equipment_blocks(result):
     return head + _pv_inverter_blocks(result) + _pv_weight_blocks(result)
 
 
+PV_DC_LABEL = "Research-Derived, Pending Verification / Derivado de investigación, pendiente de verificación"
+
+
+def _pv_cable_blocks(cables):
+    rows = [[c["array"], c["length_m"], c["ambient_c"], c["section_mm2"] if c["ok"] else "not sized", c["design_current_a"], c["ampacity_a"], c.get("drop_pct", "")] for c in cables]
+    return [{"type": "h", "text": "DC string cables"}, {"type": "p", "text": PV_DC_LABEL + "."}, _table(["array", "length_m", "ambient_c", "section_mm2", "design_a", "ampacity_a", "drop_pct"], rows)]
+
+
+def _fuse_cell(f):
+    if f["conflict"]:
+        return "conflict"
+    if f["selected_a"] is not None:
+        return f["selected_a"]
+    return "no rating given" if f["fuse_needed"] else "not needed"
+
+
+def _pv_fuse_blocks(fuses):
+    rows = [[f["array"], f["lower_a"], f["upper_a"], _fuse_cell(f)] for f in fuses]
+    return [{"type": "h", "text": "DC string fuses"}, {"type": "p", "text": PV_DC_LABEL + ". The isolator, surge protection, residual current device and rapid shutdown are not sized."},
+            _table(["array", "lower_a", "upper_a", "fuse_a"], rows)]
+
+
+def _pv_bonding_blocks(earthing):
+    value = f"{earthing['min_mm2']} mm2" if earthing["min_mm2"] is not None else "not sized"
+    with_lp = " with lightning protection" if earthing["lightning_protection"] else ""
+    return [{"type": "h", "text": "Frame bonding"}, {"type": "p", "text": f"{PV_DC_LABEL}. Minimum {earthing['material']} bonding conductor{with_lp}: {value}."}]
+
+
+def _pv_dc_blocks(result):
+    """The DC side of the plant (PV-20): string cables, string fuse and frame bonding when stage 3 computed them, each labelled Research-Derived, Pending Verification."""
+    parts = ((result.get("dc_cables"), _pv_cable_blocks), (result.get("dc_protection"), _pv_fuse_blocks), (result.get("earthing"), _pv_bonding_blocks))
+    return [block for given, build in parts if given for block in build(given)]
+
+
+def _per_year(result):
+    """'per year' when the weather covered a year, else the hours simulated (SIM-23): an energy figure never claims to be annual when it is not."""
+    period = result.get("period") or {}
+    return "per year" if period.get("annual", True) else f"in the {period.get('hours', 0):g} hours simulated (not a year)"
+
+
 def _pv_report(d, project):
     result = d["result"]
     layout_rows = [[a["id"], a["modules"], a["inverters"], a["dc_kwp"], a["ac_kw"], a["dc_ac_ratio"], a["strings"]["n_series"], a["strings"]["strings"]] for a in result["arrays"]]
@@ -171,8 +211,8 @@ def _pv_report(d, project):
               _table(["array", "modules", "inverters", "dc_kwp", "ac_kw", "dc_ac_ratio", "modules_in_series", "strings"], layout_rows),
               _table(["array", "poa_kwh_m2", "ac_kwh", "kwh_per_kwp", "pr", "cf"], yield_rows),
               {"type": "h", "text": "Monthly AC energy (kWh)"}, _table(["month", "ac_kwh"], months),
-              {"type": "p", "text": f"Total: DC {totals['dc_kwp']} kWp, AC {totals['ac_kw']} kW, {totals['ac_kwh']} kWh per year, specific yield {totals['specific_yield_kwh_kwp']} kWh/kWp, clipping {totals['clipping_kwh']} kWh."}]
-    blocks += _pv_equipment_blocks(result) + _pv_fill_blocks(result)
+              {"type": "p", "text": f"Total: DC {totals['dc_kwp']} kWp, AC {totals['ac_kw']} kW, {totals['ac_kwh']} kWh {_per_year(result)}, specific yield {totals['specific_yield_kwh_kwp']} kWh/kWp, clipping {totals['clipping_kwh']} kWh."}]
+    blocks += _pv_equipment_blocks(result) + _pv_fill_blocks(result) + _pv_dc_blocks(result)
     plan = result.get("layout")
     if plan:
         blocks += [{"type": "h", "text": "Plant layout"},
@@ -188,6 +228,125 @@ def _pv_report(d, project):
                                          f"Not calculated: {st['not_calculated']['en']}. / No calculado: {st['not_calculated']['es']}."},
                    _table(["tilt_deg", "modules", "kwh_per_kwp"], [[o["tilt_deg"], o["modules"], o["specific_yield_kwh_kwp"]] for o in flat["options"]])]
     return {"title": "PV yield study", "subtitle": project, "footer": f"PV yield study - {project}", "page_label": PAGE_LABEL, "blocks": blocks + _notes({"issues": warnings})}
+
+
+def _pv_lifetime_blocks(result):
+    """The lifetime economics of the client's own figures (PV-22) as a memorandum section; nothing when the client gave none."""
+    life = (((result.get("technical_feasibility") or {}).get("economic") or {}).get("lifetime"))
+    if not life:
+        return []
+    irr = "none" if life["irr_pct"] is None else f"{life['irr_pct']} %"
+    paybacks = f"simple {life['simple_payback_years']}, discounted {life['discounted_payback_years']} years (None = not within the horizon)"
+    text = f"{PV_DC_LABEL}. Net present value {life['npv']}; internal rate of return {irr}; levelised cost {life['lcoe']} per kWh; total life-cycle cost {life['tlcc']}; payback {paybacks}. {life['assumptions'][0]['en']}"
+    return [{"type": "h", "text": "Economics over the lifetime"}, {"type": "p", "text": text}]
+
+
+def _pv_om_blocks(result):
+    """The operation and maintenance plan (PV-23) as a memorandum section, with what the research did not find; nothing when the client did not ask for it."""
+    plan = result.get("om_plan")
+    if not plan:
+        return []
+    rows = [[t["id"], t["every_months"] if t["every_months"] is not None else "not given", t["per_year"] if t["per_year"] is not None else "", t["source"]] for t in plan["tasks"]]
+    return [{"type": "h", "text": "Operation and maintenance"}, {"type": "p", "text": f"{PV_DC_LABEL}. {plan['warnings'][0]['en']}"},
+            _table(["task", "every_months", "per_year", "source"], rows),
+            {"type": "h", "text": "Not found by the research"}, {"type": "bullets", "items": [n["en"] for n in plan["not_found"]]}]
+
+
+def _pv_memo_report(d, project):
+    """The PV calculation memorandum (PV-32): purpose, plant, yield, DC side, shading and open points, in the order of a memorandum; the numbers are those of the engine result."""
+    result = d["result"]
+    totals, counts = result["totals"], result["counts"]
+    rows = [[a["id"], a["modules"], a["inverters"], a["dc_kwp"], a["ac_kw"], a["dc_ac_ratio"], a["strings"]["n_series"], a["strings"]["strings"]] for a in result["arrays"]]
+    blocks = [{"type": "h", "text": "1. Purpose"},
+              {"type": "p", "text": "This memorandum states how the photovoltaic plant was sized and what energy it is expected to deliver. Every value comes from the engine named below; nothing was written by hand."},
+              {"type": "h", "text": "2. Plant"},
+              {"type": "p", "text": f"{counts['arrays']} array(s), {counts['inverters']} inverter(s), {counts['modules']} module(s). Engine {d['engine']['name']} {d['engine']['version']}."},
+              _table(["array", "modules", "inverters", "dc_kwp", "ac_kw", "dc_ac_ratio", "modules_in_series", "strings"], rows),
+              {"type": "h", "text": "3. Energy"},
+              {"type": "p", "text": f"DC {totals['dc_kwp']} kWp, AC {totals['ac_kw']} kW; {totals['ac_kwh']} kWh {_per_year(result)}; specific yield {totals['specific_yield_kwh_kwp']} kWh/kWp; clipping {totals['clipping_kwh']} kWh."}]
+    dc = _pv_dc_blocks(result)
+    blocks += [{"type": "h", "text": "4. DC side"}] + dc if dc else []
+    shading = (result.get("roof") or {}).get("shading")
+    if shading:
+        blocks += [{"type": "h", "text": "5. Shading by obstacles"}, {"type": "p", "text": f"{PV_DC_LABEL}. Direct beam only."},
+                   _table(["plane", "beam_loss_pct", "obstacles_evaluated"], [[k, v["beam_loss_pct"], v["evaluated"]] for k, v in sorted(shading.items())])]
+    blocks += _pv_lifetime_blocks(result)
+    blocks += _pv_om_blocks(result)
+    warnings = [f"{w['en']} / {w['es']}" for w in result["warnings"]]
+    blocks += [{"type": "h", "text": "6. Open points"}, {"type": "bullets", "items": warnings or ["none"]}]
+    return {"title": "PV calculation memorandum", "subtitle": project, "footer": f"PV calculation memorandum - {project}", "page_label": PAGE_LABEL, "blocks": blocks}
+
+
+def _kv(rows):
+    return _table(["item", "value"], [[k, v] for k, v in rows])
+
+
+def _wind_foundation_blocks(foundation):
+    blocks = []
+    for name, title in (("pile_pullout", "Pile pull-out"), ("lateral", "Lateral load on a short pile"), ("footing", "Footing pressure")):
+        item = foundation.get(name)
+        if item:
+            blocks += [{"type": "h", "text": f"5. {title}"}, _kv([(k, v) for k, v in item.items() if k not in ("label", "status") and not isinstance(v, (dict, list))])]
+    return blocks
+
+
+def _wind_thermal_blocks(thermal):
+    if not thermal:
+        return []
+    rows = [(k, v) for k, v in thermal["expansion"].items() if k not in ("label", "status")]
+    rows += [(f"joints.{k}", v) for k, v in (thermal.get("joints") or {}).items() if k not in ("label", "status")]
+    return [{"type": "h", "text": "6. Thermal movement"}, _kv(rows)]
+
+
+def _memo_tail(doc):
+    """The warnings, what the research did not obtain and the sources: the closing blocks of the research-derived memoranda."""
+    return [{"type": "h", "text": "Warnings"}, {"type": "bullets", "items": doc["warnings"]}, {"type": "h", "text": "Not obtained by the research (inputs of the client)"},
+            {"type": "bullets", "items": [n["en"] for n in doc["not_obtained"]]}, {"type": "h", "text": "Sources"}, {"type": "bullets", "items": doc["sources"]}]
+
+
+def _wind_main_blocks(doc):
+    r, s = doc["results"], doc["summary"]
+    g, w, f, st = r["geometry"], r["wind"], r["forces"], r["stability"]
+    pressure = w.get("qp_pa", w.get("q_pa"))
+    return [{"type": "p", "text": f"{PV_DC_LABEL}. {doc['assumptions'][0]['en']}"},
+            {"type": "h", "text": "1. Geometry"}, _kv([("lowest edge height (m)", g["lowest_edge_height_m"]), ("highest edge height (m)", g["highest_edge_height_m"]), ("depth along the slope (m)", g["depth_m"]),
+                                                   ("length (m)", g["length_m"]), ("tilt (deg)", g["tilt_deg"]), ("area (m2)", g["area_m2"])]),
+            {"type": "h", "text": "2. Wind"}, _kv([("method", w["method"]), ("velocity pressure (Pa)", pressure), ("reference height (m)", w["height_m"])]),
+            {"type": "h", "text": "3. Forces on the table"}, _table(["case", "net coefficient", "normal (N)", "vertical (N)", "horizontal (N)"],
+                                                                    [[k, v["cp_net"], v["normal_n"], v["vertical_n"], v["horizontal_n"]] for k, v in f["cases"].items()]),
+            {"type": "h", "text": "4. Stability"}, _table(["check", "utilisation", "ok"], [[k, c["utilisation"], "yes" if c["ok"] else "no"] for k, c in st["checks"].items()]),
+            {"type": "p", "text": f"Resisted by {s['resisted_by']}. Extra weight asked if resisted by weight: {s['required_ballast_kg']} kg (governing: {s['governing']}). "
+                                  f"Per support: tension {s['per_support_tension_n']} N, shear {s['per_support_shear_n']} N."}]
+
+
+def _wind_report(d, project):
+    """The wind calculation memorandum of the PV structure (research-derived, pending verification) as a report: inputs, wind, forces, stability, foundations, thermal, warnings, sources and what was not obtained."""
+    doc = d["result"]
+    blocks = _wind_main_blocks(doc) + _wind_foundation_blocks(doc["results"]["foundation"]) + _wind_thermal_blocks(doc["results"]["thermal"]) + _memo_tail(doc)
+    return {"title": "Wind calculation memorandum", "subtitle": project, "footer": f"Wind calculation memorandum - {project}", "page_label": PAGE_LABEL, "blocks": blocks}
+
+
+def _lightning_report(d, project):
+    """The lightning and earthing memorandum of the PV structure (research-derived, pending verification) as a report."""
+    doc = d["result"]
+    r, s = doc["results"], doc["summary"]
+    e = r["exposure"]
+    blocks = [{"type": "p", "text": f"{PV_DC_LABEL}. {doc['assumptions'][0]['en']}"},
+              {"type": "h", "text": "1. Exposure"}, _kv([("ground flash density (per km2 and year)", e["ng_per_km2_year"]), ("collection area (m2)", e["collection_area"]["collection_area_m2"]), ("location factor", e["events"]["cd"]),
+                                                       ("dangerous events per year", f"{e['events']['nd_per_year']:.4g}")])]
+    if e.get("risk"):
+        blocks += [{"type": "h", "text": "2. Risk"}, _kv([("total risk", f"{e['risk']['total_risk']:.4g}"), ("tolerable risk", e["risk"]["tolerable_risk"]), ("protection needed", "yes" if e["risk"]["protection_needed"] else "no")])]
+    if r["protection"]:
+        pr = r["protection"]
+        blocks += [{"type": "h", "text": "3. Protection"}, _kv([("level", pr["level"]["level"]), ("rolling sphere (m)", pr["level"]["rolling_sphere_m"])] + ([("radius protected by the rod (m)", pr["rod"]["protected_radius_m"])] if pr.get("rod") else []))]
+    if r["earthing"]:
+        a = r["earthing"]
+        rows = [("tolerable touch voltage (V)", a["limits"]["touch_v"]), ("tolerable step voltage (V)", a["limits"]["step_v"]), ("ground potential rise (V)", a["gpr"]["gpr_v"]), ("screening ok", "yes" if a["gpr"]["screening_ok"] else "no")]
+        if a.get("electrodes"):
+            rows += [("electrodes in parallel", a["electrodes"]["electrodes"]), ("resulting resistance (ohm)", a["electrodes"]["resistance_ohm"])]
+        blocks += [{"type": "h", "text": "4. Earthing"}, _kv(rows)]
+    blocks += _memo_tail(doc)
+    return {"title": "Lightning and earthing memorandum", "subtitle": project, "footer": f"Lightning and earthing memorandum - {project}", "page_label": PAGE_LABEL, "blocks": blocks}
 
 
 def _boq_report(d, project):
@@ -214,7 +373,7 @@ def _rfq_report(d, project):
                        {"type": "h", "text": "Lines"}, _table(["line", "item", "description", "unit", "quantity"], rows)] + _notes(d)}
 
 
-OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
+OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "pv_memorandum": _pv_memo_report, "wind_memorandum": _wind_report, "lightning_memorandum": _lightning_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
 
 
 def _has_sections(document):

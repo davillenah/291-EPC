@@ -114,6 +114,37 @@ def engine_schema(name, *, actor=None, project_dir=None, clock=None):
     return ok({"package": engine["package"], "count": len(schemas), "schemas": schemas}, warnings)
 
 
+def _schema_fields(area):
+    """Structure only (name, type, required) of the top level of the input schema of an engine whose input is a section of `engine_inputs`: no text is made up for it."""
+    engine = _find(area)
+    path = _folder(engine) / "schema" / "input.schema.json"
+    schema = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    required = set(schema.get("required", []))
+    return [{"name": k, "type": v.get("type"), "required": k in required} for k, v in (schema.get("properties") or {}).items()]
+
+
+@api_call
+def engine_inputs_guide(section=None, engine_inputs=None, *, actor=None, project_dir=None, clock=None):
+    """The sections of `engine_inputs` that the electrical pipeline reads (what each is for, its stages, the engine whose schema describes it), one section with
+    `section`, and the problems of an `engine_inputs` object given with `engine_inputs` (an unknown section, a wrong type, two ways to give the same thing).
+    Read only: it checks the shape, never a value (SIM-05, AUD-05)."""
+    _read_gate(actor, project_dir, clock, "schemas", "engine_inputs_guide")
+    from disciplines.electrical_lv.intake import engine_inputs_guide as guide
+    if section is not None:
+        found = guide.describe(section)
+        if found is None:
+            raise ApiError("unknown_section", f"no stage reads engine_inputs.{section}", {"sections": [s["id"] for s in guide.sections()]})
+        data = {"section": found, "questions": guide.questions(section)}
+        if found.get("section_is_engine_input"):
+            data["engine_schema_fields"] = _schema_fields(found["related_engine"])
+        return ok(data)
+    data = {"count": len(guide.sections()), "sections": guide.sections()}
+    problems = guide.check(engine_inputs)
+    if engine_inputs is not None:
+        data["problems"] = problems
+    return ok(data, [p["message"] for p in problems])
+
+
 @api_call
 def norm_records(package=None, *, actor=None, project_dir=None, clock=None):
     """Norm records (id, review status) of one engine package, or of every engine when no package is given. Read only; never a review change."""

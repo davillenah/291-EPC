@@ -1,0 +1,517 @@
+{
+ "schema_version": "1.0",
+ "engine": "structures",
+ "topic": "structures",
+ "records": [
+  {
+   "id": "structures.wind.en.terrain_categories",
+   "kind": "typical",
+   "title": {
+    "es": "Terrain categories: roughness length z0 and minimum height zmin (EN 1991-1-4 style)",
+    "en": "Terrain categories: roughness length z0 and minimum height zmin (EN 1991-1-4 style)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "m",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/wind_en1991_1_4/terrain_categories"
+   },
+   "review_point": "table:structures-reference|wind.en.terrain_categories",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /wind_en1991_1_4/terrain_basis of the data file"
+  },
+  {
+   "id": "structures.wind.en.kr_factor",
+   "kind": "typical",
+   "title": {
+    "es": "Terrain factor k_r = 0.19 (z0 / z0,II)^0.07",
+    "en": "Terrain factor k_r = 0.19 (z0 / z0,II)^0.07"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/wind_en1991_1_4/kr_factor"
+   },
+   "review_point": "table:structures-reference|wind.en.kr_factor",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /wind_en1991_1_4/kr_basis of the data file"
+  },
+  {
+   "id": "structures.wind.en.z0_ii",
+   "kind": "typical",
+   "title": {
+    "es": "Reference roughness length z0,II",
+    "en": "Reference roughness length z0,II"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "m",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/wind_en1991_1_4/z0_ii_m"
+   },
+   "review_point": "table:structures-reference|wind.en.z0_ii",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /wind_en1991_1_4/z0_ii_basis of the data file"
+  },
+  {
+   "id": "structures.wind.en.air_density",
+   "kind": "typical",
+   "title": {
+    "es": "Air density for the peak velocity pressure",
+    "en": "Air density for the peak velocity pressure"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "kg/m3",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/wind_en1991_1_4/air_density_kg_m3"
+   },
+   "review_point": "table:structures-reference|wind.en.air_density",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /wind_en1991_1_4/other_basis of the data file"
+  },
+  {
+   "id": "structures.wind.en.peak_factor",
+   "kind": "typical",
+   "title": {
+    "es": "Peak factor 7 of q_p = (1 + 7 Iv) 0.5 rho vm^2",
+    "en": "Peak factor 7 of q_p = (1 + 7 Iv) 0.5 rho vm^2"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/wind_en1991_1_4/peak_factor_k"
+   },
+   "review_point": "table:structures-reference|wind.en.peak_factor",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /wind_en1991_1_4/other_basis of the data file"
+  },
+  {
+   "id": "structures.wind.en.orography_turbulence_factors",
+   "kind": "typical",
+   "title": {
+    "es": "Orography c0, turbulence kI, directional and season factors",
+    "en": "Orography c0, turbulence kI, directional and season factors"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/wind_en1991_1_4/orography_c0"
+   },
+   "review_point": "table:structures-reference|wind.en.orography_turbulence_factors",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /wind_en1991_1_4/other_basis of the data file"
+  },
+  {
+   "id": "structures.wind.asce.exposures",
+   "kind": "typical",
+   "title": {
+    "es": "Exposure constants alpha and zg (B, C, D)",
+    "en": "Exposure constants alpha and zg (B, C, D)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/wind_asce7/exposures"
+   },
+   "review_point": "table:structures-reference|wind.asce.exposures",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /wind_asce7/exposures_basis of the data file"
+  },
+  {
+   "id": "structures.wind.asce.velocity_pressure_coefficient",
+   "kind": "typical",
+   "title": {
+    "es": "Velocity pressure coefficient 0.613 (SI)",
+    "en": "Velocity pressure coefficient 0.613 (SI)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/wind_asce7/velocity_pressure_coefficient_si"
+   },
+   "review_point": "table:structures-reference|wind.asce.velocity_pressure_coefficient",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /wind_asce7/velocity_pressure_basis of the data file"
+  },
+  {
+   "id": "structures.wind.asce.kd",
+   "kind": "typical",
+   "title": {
+    "es": "Wind directionality factor Kd",
+    "en": "Wind directionality factor Kd"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/wind_asce7/kd_default"
+   },
+   "review_point": "table:structures-reference|wind.asce.kd",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /wind_asce7/kd_basis of the data file"
+  },
+  {
+   "id": "structures.thermal.aluminium",
+   "kind": "typical",
+   "title": {
+    "es": "Linear thermal expansion of aluminium",
+    "en": "Linear thermal expansion of aluminium"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1/K",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/thermal_expansion_per_k/aluminium/value"
+   },
+   "review_point": "table:structures-reference|thermal.aluminium",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /thermal_expansion_per_k/aluminium/basis of the data file"
+  },
+  {
+   "id": "structures.thermal.carbon_steel",
+   "kind": "typical",
+   "title": {
+    "es": "Linear thermal expansion of carbon steel",
+    "en": "Linear thermal expansion of carbon steel"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1/K",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/thermal_expansion_per_k/carbon_steel/value"
+   },
+   "review_point": "table:structures-reference|thermal.carbon_steel",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /thermal_expansion_per_k/carbon_steel/basis of the data file"
+  },
+  {
+   "id": "structures.thermal.stainless_304",
+   "kind": "typical",
+   "title": {
+    "es": "Linear thermal expansion of stainless steel 304",
+    "en": "Linear thermal expansion of stainless steel 304"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1/K",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/thermal_expansion_per_k/stainless_304/value"
+   },
+   "review_point": "table:structures-reference|thermal.stainless_304",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /thermal_expansion_per_k/stainless_304/basis of the data file"
+  },
+  {
+   "id": "structures.thermal.stainless_316",
+   "kind": "typical",
+   "title": {
+    "es": "Linear thermal expansion of stainless steel 316",
+    "en": "Linear thermal expansion of stainless steel 316"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1/K",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/thermal_expansion_per_k/stainless_316/value"
+   },
+   "review_point": "table:structures-reference|thermal.stainless_316",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /thermal_expansion_per_k/stainless_316/basis of the data file"
+  },
+  {
+   "id": "structures.stability.partial_factors",
+   "kind": "typical",
+   "title": {
+    "es": "Partial factors for stability (0.9 permanent favourable, 1.5 wind)",
+    "en": "Partial factors for stability (0.9 permanent favourable, 1.5 wind)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/stability/partial_factor_wind"
+   },
+   "review_point": "table:structures-reference|stability.partial_factors",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /stability/basis of the data file"
+  },
+  {
+   "id": "structures.stability.friction",
+   "kind": "typical",
+   "title": {
+    "es": "Friction coefficient where the surface is unknown",
+    "en": "Friction coefficient where the surface is unknown"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "structures engine (exposed structures)",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/structures/src/epc_structures/data/structures_reference.json",
+    "pointer": "/stability/friction_concrete_soil_unknown"
+   },
+   "review_point": "table:structures-reference|stability.friction",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no primary standard read",
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification: the basis is at /stability/friction_basis of the data file"
+  }
+ ]
+}

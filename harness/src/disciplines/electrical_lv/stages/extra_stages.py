@@ -21,7 +21,7 @@ lists them, so the runs of the golden projects keep their results.
   earthing         epc_grounding.aea_earthing: the resistance of the earth electrodes given in `engine_inputs["earthing"]` (soil resistivity and the geometry of each rod, conductor, plate or mesh), their
                    parallel, and, in a TT scheme with a residual current device, whether it complies with the maximum Ra; the engine formulas are called as they are (D15, D26)
   receptacles      epc_receptacles.run for the `engine_inputs["receptacles"]` document (socket outlets and rectangular rooms): outlets needed per use, layout, mounting height and load; a `major` finding for every
-                   check that fails (mounting height, wet room, drawn outlets fewer than needed), with its Spanish text in `i18n.es`
+                   check that fails (mounting height, wet room, drawn outlets fewer than needed), with its Spanish text after ` / ES: ` in `action`
   phase_balance    epc_load_balance.phase_balance: the phase of each single-phase circuit (`phase_assigned` of `engine_inputs["circuits"]` is kept) and the unbalance between R, S and T
 
 The values the engines use from their norm records are pending review (D21): every slice says so with a note finding.
@@ -262,7 +262,8 @@ class ReceptaclesStage(ExtraStage):
             for check in (c for c in room["checks"] if not c["ok"]):
                 en, es = CHECK_TEXT.get(check["id"], (check["message"], check["message"]))
                 item = engine_finding(len(findings) + 1, context.pipeline_run_id, self.spec.slug, room["id"], check["id"], False, True)
-                item.update(action=ACTION[0], message=f"{en}: {check['message']}", i18n={"es": {"message": f"{es}: {check['message']}", "action": ACTION[1]}})
+                # the project state schema allows no `message` or `i18n` in a finding (a run with a store stopped on them): both languages go inside `action`
+                item.update(action=f"{en}: {check['message']}. {ACTION[0]} / ES: {es}: {check['message']}. {ACTION[1]}")
                 findings.append(item)
         return {"receptacles": result}, findings
 

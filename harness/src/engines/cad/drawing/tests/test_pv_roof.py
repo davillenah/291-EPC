@@ -57,6 +57,27 @@ class TestPvRoof(unittest.TestCase):
         self.assertTrue(colours and 256 not in colours)
 
 
+class TestPvRoofOutline(unittest.TestCase):
+    """PV-34: a plane with an `outline` is drawn with it; a rectangular plane is drawn exactly as before."""
+
+    def draw(self, planes):
+        roof = dict(ROOF["roof"], planes=planes)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pv_roof.write_all(roof, ROOF["result"], Path(tmp), "PVR", language="en", stamp_date="2026-11-19")["PVR_roof_layout"]
+            return list(ezdxf.readfile(str(path)).modelspace())
+
+    def test_an_l_shaped_plane_is_one_closed_polyline_with_six_points_and_no_setback_rectangle(self):
+        base = dict(ROOF["roof"]["planes"][0])
+        l_plane = dict(base, outline=[[0, 0], [12, 0], [12, 4], [6, 4], [6, 8], [0, 8]], width_m=12.0, slope_m=8.0, obstacles=[], cells=[], modules=0)
+        ents = self.draw([l_plane])
+        roofs = [e for e in ents if e.dxf.layer == "291-W-ROOF-N" and e.dxftype() == "LWPOLYLINE"]
+        self.assertEqual([len(list(e.get_points())) for e in roofs], [6])
+
+    def test_a_rectangular_plane_keeps_its_outline_and_its_setback_line(self):
+        ents = self.draw([dict(ROOF["roof"]["planes"][0])])
+        self.assertGreaterEqual(len([e for e in ents if e.dxf.layer == "291-W-ROOF-N"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
 

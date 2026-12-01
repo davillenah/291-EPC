@@ -87,6 +87,10 @@ def _review(session, args):
     return api.review(_project(session, args), session.actor, corrections, clock=session.clock)
 
 
+def _inputs(session, args):
+    return api.saved_engine_inputs(_project(session, args), args.run, clock=session.clock, actor=session.actor)
+
+
 def _submit(session, args):
     return api.submit(_project(session, args), session.actor, clock=session.clock)
 
@@ -109,6 +113,11 @@ def _engines_info(session, args):
 
 def _engines_schema(session, args):
     return api.engine_schema(args.name, **_scope(session, args))
+
+
+def _engines_inputs(session, args):
+    given = load_json(args.check, "engine_inputs") if args.check else None
+    return api.engine_inputs_guide(args.section, given, **_scope(session, args))
 
 
 def _norms(session, args):
@@ -142,6 +151,8 @@ COMMANDS = {c.key: c for c in (
     Command("status", "workflow state, project state, reviews and the last audit events", "status", _status, (PROJECT,)),
     Command("review", "record the reviewer's corrections", "review", _review,
             (PROJECT, (("--corrections",), {"required": True, "metavar": "FILE.json", "help": "a JSON list of corrections"}))),
+    Command("inputs", "the engine_inputs a run of the project was given (the latest, or --run ID)", "saved_engine_inputs", _inputs,
+            (PROJECT, (("--run",), {"metavar": "ID", "help": "run id; the latest run when omitted"}))),
     Command("submit", "put a finished run in review (draft_ready -> in_review); then the engineer of record approves", "submit", _submit, (PROJECT,)),
     Command("approve", "approve the reviewed deliverables (engineer of record; D21 guard)", "approve", _approve, (PROJECT, (("--accept-major",), {"metavar": "REASON", "help": "written reason of the engineer of record to go on with major findings still open (they are marked accepted in the manifest); without it the step is refused while one is open"}))),
     Command("issue", "issue the approved deliverables (D21 guard)", "issue", _issue, (PROJECT, (("--accept-major",), {"metavar": "REASON", "help": "written reason of the engineer of record to go on with major findings still open (they are marked accepted in the manifest); without it the step is refused while one is open"}))),
@@ -150,6 +161,8 @@ COMMANDS = {c.key: c for c in (
             ((("name",), {"help": "engine package (epc_sld) or area (sld)"}), PROJECT_OPT)),
     Command("engines schema", "the JSON schemas an engine publishes (its input contract)", "engine_schema", _engines_schema,
             ((("name",), {"help": "engine package (epc_boq) or area (boq)"}), PROJECT_OPT)),
+    Command("engines inputs", "the sections of engine_inputs a run reads, or check a file of them", "engine_inputs_guide", _engines_inputs,
+            ((("--section",), {"metavar": "NAME", "help": "describe one section"}), (("--check",), {"metavar": "FILE.json", "help": "check an engine_inputs file (shape only)"}), PROJECT_OPT)),
     Command("norms", "norm records and their review status", "norm_records", _norms,
             ((("package",), {"nargs": "?", "help": "engine package; all engines when omitted"}), PROJECT_OPT)),
     Command("norms-pending", "norm points still to be reviewed (units and totals)", "norms_pending", _norms_pending,

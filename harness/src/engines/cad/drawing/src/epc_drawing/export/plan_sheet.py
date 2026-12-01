@@ -70,7 +70,7 @@ def _sheet_dxf(request: dict, fmt: str, name: str, scale: int, tmp: Path) -> Tup
 
 
 def compose(plan_dxf: Path, request: dict, out_dxf: Path, fmt: str = "A1", scale: Optional[int] = None, name: str = "PLAN") -> Dict[str, object]:
-    """Draw the plan on the sheet and save it as `out_dxf`; returns {"format", "scale", "dxf"}."""
+    """Draw the plan on the sheet and save it as `out_dxf`; returns {"format", "scale", "dxf", "use_pct"}; `use_pct` is the share of the free area of the sheet that the plan fills (it changes nothing in the sheet)."""
     import ezdxf
     from ezdxf.addons.importer import Importer
     from ezdxf.math import Matrix44
@@ -105,7 +105,8 @@ def compose(plan_dxf: Path, request: dict, out_dxf: Path, fmt: str = "A1", scale
         sheet.units = 4
         Path(out_dxf).parent.mkdir(parents=True, exist_ok=True)
         sheet.saveas(str(out_dxf))
-    return {"format": fmt, "scale": used, "dxf": str(out_dxf)}
+    use = (real_mm[0] / used) * (real_mm[1] / used) / max((area[2] - area[0]) * (area[3] - area[1]), 1e-9) * 100.0      # share of the free area the plan fills; informative only (SIM-13)
+    return {"format": fmt, "scale": used, "dxf": str(out_dxf), "use_pct": round(use, 1)}
 
 
 def main(argv: Optional[List[str]] = None) -> int:

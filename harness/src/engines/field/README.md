@@ -2,4 +2,4 @@
 
 Status: **planned**
 
-Part of the PRD structure; filled by the relocation and migration tasks.
+Future engine (ADR-0043). Part of one shared "Execution Engine" with `../commissioning`: shared contracts, data model and workflows.

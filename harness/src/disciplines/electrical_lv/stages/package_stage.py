@@ -12,6 +12,8 @@ What counts as a deliverable today:
   - drawings: the `.dxf` files of stage 10 (`.svg` is not a deliverable; the `.json` and `.md` files of the engine's output folder are internal);
   - documents: the structured documents of stage 11, whose hash is the one stage 11 recorded (no rendered file exists yet: their `path` is null).
 
+A note finding (AUD-02) flags any figure with a currency in the text of a document (`epc_documents.document_verifier`, rule RG-21).
+
 Before the manifests are built the stage runs the cross-document checks of `epc_calc_check` (groups `documents`: memo against stages, hashes, drawing summary,
 file bytes) and the findings join the ones the manifest carries; after it is built it checks the manifest itself (schema, labels, hashes against the
 recorded ones and the file bytes). Those second findings are reported by the stage and counted in `outputs["calc_check"]`; they cannot be inside the
@@ -150,6 +152,39 @@ def _documents(context):
     docs = res.outputs.get("documents", []) if res is not None else []
     return [{"name": d["name"], "title": d["name"].replace("_", " ").capitalize(), "path": None, "code": None, "file": None, "recorded": d["sha256"], "source": None}
             for d in docs]
+
+
+def _strings(node):
+    """Every text of a structured document, in reading order (dict keys are not text)."""
+    if isinstance(node, str):
+        return [node]
+    if isinstance(node, dict):
+        return [t for v in node.values() for t in _strings(v)]
+    if isinstance(node, (list, tuple)):
+        return [t for v in node for t in _strings(v)]
+    return []
+
+
+ECON_ACTION = ("Check that the figure is not a client cost, price or amount (rule RG-21); remove it or record the owner's exception as a decision.",
+               "Verificar que la cifra no sea un costo, precio o monto del cliente (regla RG-21); quitarla o registrar la excepcion del dueno como decision.")
+
+
+def economic_findings(context, start):
+    """AUD-02: the closure check of `epc_documents.document_verifier` that applies to the structured documents of stage 11: figures with a currency or a cost word
+    followed by an amount (RG-21). Advisory only (`note`; the finding schema of the project state has no `i18n` field and a fixed list of verifiers, so the Spanish text follows the English one inside `action`): the engine's messages are the verifier's own; the other checks of that module work on a folder of
+    Markdown files with revision headers, which this pipeline does not write (see BACKLOG AUD-02)."""
+    from epc_documents import document_verifier
+    res = _ok(context, DOCUMENTS)
+    out = []
+    for d in (res.outputs.get("documents", []) if res is not None else []):
+        text = chr(10).join(_strings(d.get("document")))
+        for _sev, _cat, line, _msg, authorised in document_verifier.comprobar_confidencialidad(text):
+            if authorised:
+                continue
+            out.append({"id": f"F-{start + len(out):04d}", "run_id": context.pipeline_run_id, "verifier": "document-check", "severity": "note", "document": d["name"],
+                        "field": f"text line {line}", "value": text.splitlines()[line - 1][:120], "expected": "no client cost, price or amount in a technical document",
+                        "clause": "RG-21", "action": f"{ECON_ACTION[0]} / ES: {ECON_ACTION[1]}", "evidence": [d["name"]], "status": "open"})
+    return out
 
 
 def _rendered(context):
@@ -350,8 +385,9 @@ class PackageIssueStage(Stage):
         outputs["calc_check"] = {"findings_count": len(before) + len(after), "by_severity": by_severity(before + after)}
         longest = max((len(f"{store.root}/deliverables/{transmittal}/{r['path']}") for r in rows if r["path"]), default=0)
         outputs["naming"] = {"named": names is not None, "longest_path": longest}
-        notes = self._edit_note(context, len(before) + len(after) + start, records)
-        return self.result("ok", outputs=self._with_mode(outputs, context), findings=before + after + notes, engine_calls=calls,
+        economic = economic_findings(context, len(before) + len(after) + start)
+        notes = self._edit_note(context, len(before) + len(after) + len(economic) + start, records)
+        return self.result("ok", outputs=self._with_mode(outputs, context), findings=before + after + economic + notes, engine_calls=calls,
                            message=self._message(context, transmittal, rows, records, longest))
 
     @staticmethod

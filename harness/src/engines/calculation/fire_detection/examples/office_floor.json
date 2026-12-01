@@ -1,0 +1,14 @@
+{
+ "project": "Fictional office floor",
+ "standard": "bs5839_1",
+ "rooms": [
+  {"id": "R1", "name": "Open office", "zone": "Z1", "detector": "smoke", "length_m": 24.0, "width_m": 12.0, "ceiling_height_m": 3.0},
+  {"id": "R2", "name": "Meeting room", "zone": "Z1", "detector": "smoke", "length_m": 6.0, "width_m": 5.0, "ceiling_height_m": 3.0},
+  {"id": "R3", "name": "Kitchen", "zone": "Z2", "detector": "heat", "heat_class": "A1", "length_m": 5.0, "width_m": 4.0, "ceiling_height_m": 2.8},
+  {"id": "R4", "name": "Plant room", "zone": "Z2", "detector": "heat", "heat_class": "other", "length_m": 8.0, "width_m": 6.0, "ceiling_height_m": 8.5}
+ ],
+ "zones": {"max_area_m2": 2000.0},
+ "power": {"standby_a": 0.35, "standby_h": 24.0, "alarm_a": 1.8, "alarm_h": 0.5, "ageing_factor": 1.25},
+ "notification": {"panel_voltage_v": 24.0, "appliance_min_voltage_v": 18.0, "circuits": [{"id": "NAC1", "current_a": 0.6, "length_m": 120.0, "section_mm2": 1.5}, {"id": "NAC2", "current_a": 0.9, "length_m": 180.0, "section_mm2": 1.5}]},
+ "audibility": {"level_at_1m_db": 100.0, "farthest_listener_m": 18.0, "ambient_db": 50.0, "margin_above_ambient_db": 5.0, "minimum_db": 65.0, "extra_attenuation_db": 0.0}
+}

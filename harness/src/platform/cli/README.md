@@ -19,12 +19,14 @@ python -m epc_platform.cli <command> [options]
 | `epc init <project> --answers FILE.json` | `init_project` | `epc_project_init` |
 | `epc run <project> --loads FILE.json [--engine-inputs FILE.json] [--stop-after N] [--from-stage N | --resume] [--mode production|edit] [--run-id ID] [--revision R0] [--detail]` | `run_pipeline` | `epc_pipeline_run` |
 | `epc status <project>` | `status` | `epc_project_status` |
+| `epc inputs <project> [--run ID]` | `saved_engine_inputs` | `epc_project_engine_inputs` |
 | `epc review <project> --corrections FILE.json` | `review` | `epc_project_review` |
 | `epc approve <project>` | `approve` | `epc_project_approve` |
 | `epc issue <project>` | `issue` | `epc_project_issue` |
 | `epc engines list [--project CODE]` | `list_engines` | `epc_engine_list` |
 | `epc engines info <name> [--project CODE]` | `engine_info` | `epc_engine_info` |
 | `epc engines schema <name> [--project CODE]` | `engine_schema` | `epc_engine_schema` |
+| `epc engines inputs [--section NAME] [--check FILE.json] [--project CODE]` | `engine_inputs_guide` | `epc_engine_inputs_guide` |
 | `epc norms [package] [--project CODE]` | `norm_records` | `epc_norm_records` |
 | `epc norms-pending [--detail] [--project CODE]` | `norms_pending` | `epc_norms_pending` |
 | `epc stages [--project CODE]` | `stage_table` | `epc_stage_table` |

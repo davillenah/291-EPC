@@ -50,9 +50,12 @@ def _offsets(roof: Dict[str, Any], h: float) -> List[float]:
 
 
 def _outline(pen: Pen, p: Dict[str, Any], ox: float, language: str) -> None:
-    pen.rect("pv.ROOF", ox, 0, p["width_m"], p["slope_m"])
+    if p.get("outline"):             # PV-34: a plane that is not a rectangle is drawn with its own outline (no inner setback rectangle: it would not follow the outline)
+        pen.msp.add_lwpolyline([(ox + x, y) for x, y in p["outline"]], close=True, dxfattribs={"layer": "pv.ROOF"})
+    else:
+        pen.rect("pv.ROOF", ox, 0, p["width_m"], p["slope_m"])
     s = p["setback_m"]
-    if s > 0 and p["width_m"] > 2 * s and p["slope_m"] > 2 * s:
+    if not p.get("outline") and s > 0 and p["width_m"] > 2 * s and p["slope_m"] > 2 * s:
         pen.msp.add_lwpolyline([(ox + s, s), (ox + p["width_m"] - s, s), (ox + p["width_m"] - s, p["slope_m"] - s), (ox + s, p["slope_m"] - s)], close=True, dxfattribs={"layer": "pv.ROOF", "linetype": "DASHED"})
     for o in p.get("obstacles", []):
         pen.rect("pv.ROOF_OBSTACLE", ox + o["x"], o["y"], o["width_m"], o["depth_m"])

@@ -46,7 +46,7 @@ class PvSliceTests(unittest.TestCase):
         geometry = res.outputs["pv"]["layout"]
         self.assertTrue(geometry["fits"])
         self.assertIn("epc_pv.plan_layout", {c["function"] for c in res.engine_calls})
-        self.assertFalse([f for f in res.findings if f["severity"] == "major" and f["document"] == "pv"])
+        self.assertFalse([f for f in res.findings if f["severity"] == "major" and f["document"] == "pv" and f["field"].startswith("layout")])      # the 72-hour weather has its own major finding (SIM-23)
 
     def test_tables_that_do_not_fit_raise_a_major_finding(self):
         small = copy.deepcopy(LAYOUT)
@@ -72,7 +72,7 @@ class PvFillTests(unittest.TestCase):
         return {"document": document, "layout": dict(copy.deepcopy(LAYOUT), fill=True, front_clearance_m=0.5, **layout_extra)}
 
     def test_the_site_is_filled_and_the_inverter_is_picked_and_said(self):
-        res = STAGES[2].run(ctx_with(self._section()))
+        res = STAGES[2].run(ctx_with(self._annual()))
         self.assertEqual(res.status, "ok")
         pv = res.outputs["pv"]
         self.assertTrue(pv["layout"]["fits"])
@@ -101,15 +101,20 @@ class PvFillTests(unittest.TestCase):
         self.assertNotIn("auto", pv["layout"])
         self.assertGreaterEqual(pv["totals"]["dc_kwp"], 1)
 
+    def _annual(self, **kw):
+        section = self._section(**kw)
+        section["document"]["weather"] = PV.weather(days=365)                 # a full year (8760 hours): SIM-23 refuses annual figures from a shorter series
+        return section
+
     def test_the_saving_is_the_yearly_energy_times_the_client_price(self):
-        section = self._section()
+        section = self._annual()
         section["economics"] = {"energy_price": 0.1, "currency": "USD", "investment": 20000}
         eco = STAGES[2].run(ctx_with(section)).outputs["pv"]["technical_feasibility"]["economic"]
-        kwh = STAGES[2].run(ctx_with(self._section())).outputs["pv"]["totals"]["ac_kwh"]
+        kwh = STAGES[2].run(ctx_with(self._annual())).outputs["pv"]["totals"]["ac_kwh"]
         self.assertAlmostEqual(eco["saving_year"], kwh * 0.1, delta=0.01)
         self.assertAlmostEqual(eco["simple_payback_years"], 20000 / (kwh * 0.1), delta=0.01)
         self.assertEqual(len(eco["saving_month"]), 12)
-        free = STAGES[2].run(ctx_with(self._section())).outputs["pv"]["technical_feasibility"]["economic"]
+        free = STAGES[2].run(ctx_with(self._annual())).outputs["pv"]["technical_feasibility"]["economic"]
         self.assertTrue(free["en"] and free["es"])      # no price: it says what to give, nothing is assumed
 
     def test_a_cap_stops_the_fill_and_a_data_sheet_gap_is_assumed_never_silent(self):

@@ -1,0 +1,65 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "inverter_efficiency",
+ "status": "pending review",
+ "label": "Research-Derived, Pending Verification",
+ "_note": "Weighted efficiency definitions and the use of a tabulated efficiency curve, found by research on 2026-11-30 (two low-effort research agents). Weights are from the PVsyst help page (secondary); EN 50530 and the CEC text were not read.",
+ "weights": {
+  "eu": {
+   "0.05": 0.03,
+   "0.1": 0.06,
+   "0.2": 0.13,
+   "0.3": 0.1,
+   "0.5": 0.48,
+   "1.0": 0.2
+  },
+  "cec": {
+   "0.1": 0.04,
+   "0.2": 0.05,
+   "0.3": 0.12,
+   "0.5": 0.21,
+   "0.75": 0.53,
+   "1.0": 0.05
+  }
+ },
+ "curve_use": {
+  "interpolation": "linear between the points of the curve (SAM part load curve; search snippet, medium confidence)",
+  "outside": "below the first point and above the last the efficiency of the nearest point is held (no extrapolation); not confirmed in any source: the choice of the harness",
+  "load": "the curve is efficiency against Pac / Pac_rated; AC power is found by fixed-point iteration of Pac = Pdc x eta(Pac / Pac_rated), then limited to Pac_rated (clipping)",
+  "standby": "night and standby consumption is not modelled: no formula or value was confirmed (PVsyst reports it as IL_Night from the datasheet)"
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "title": "PVsyst help, European or CEC efficiency",
+   "kind": "software documentation, secondary",
+   "url": "https://www.pvsyst.com/help/component-database/grid-inverters/grid-inverters-main-interface/grid-inverters-efficiency-curve/european-or-cec-efficiency.html"
+  },
+  {
+   "id": "S2",
+   "title": "pvlib inverter.sandia and inverter.adr documentation",
+   "kind": "software documentation",
+   "url": "https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.inverter.adr.html"
+  },
+  {
+   "id": "S3",
+   "title": "SAM help, PV inverter (part load curve)",
+   "kind": "official software help, search snippet",
+   "url": "https://samrepo.nrelcloud.org/help/pv_inverter.html"
+  },
+  {
+   "id": "S4",
+   "title": "PVsyst help, inverter model efficiency",
+   "kind": "software documentation",
+   "url": "https://www.pvsyst.com/help/physical-models-used/grid-inverter/inverter-model-efficiency.html"
+  }
+ ],
+ "doubts": [
+  "EU and CEC weights come from one secondary page; neither standard text was read.",
+  "Linear interpolation comes from one search snippet of the SAM help; pvlib documents none and calls linear too simple for a datasheet.",
+  "Behaviour below the first and above the last point, and the clipping rule of each tool, were not confirmed.",
+  "A curve belongs to one DC voltage; the harness takes the one curve the engineer gives, it does not blend voltages.",
+  "Night and standby losses are not modelled."
+ ]
+}

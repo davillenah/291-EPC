@@ -77,10 +77,35 @@ class TestRoofDxf(unittest.TestCase):
             with self.assertRaises(PvError):
                 roofdxf.read(case, 0.5)
 
-    def test_a_polygon_that_is_not_a_rectangle_is_refused(self):
+    def test_a_polygon_that_is_not_a_rectangle_keeps_its_outline_and_an_open_or_degenerate_one_is_refused(self):
+        # PV-27: before, any outline that was not an axis-aligned rectangle was refused; now it is read and the modules stay inside it
         tri = "0\nLWPOLYLINE\n8\n291-W-ROOF-N\n90\n3\n70\n1\n10\n0\n20\n0\n10\n5\n20\n0\n10\n0\n20\n5\n"
+        got = roofdxf.read(dxf([tri, text("291-W-ROOF-NOTE", 1, 1, "tilt=0 az=180")]), 0.0)["planes"][0]
+        self.assertEqual((got["width_m"], got["slope_m"]), (5.0, 5.0))
+        self.assertEqual(got["outline"], [[0.0, 0.0], [5.0, 0.0], [0.0, 5.0]])
+        for bad in ("0\nLWPOLYLINE\n8\n291-W-ROOF-N\n90\n3\n70\n0\n10\n0\n20\n0\n10\n5\n20\n0\n10\n0\n20\n5\n",
+                    "0\nLWPOLYLINE\n8\n291-W-ROOF-N\n90\n2\n70\n1\n10\n0\n20\n0\n10\n5\n20\n0\n"):
+            with self.assertRaises(PvError):
+                roofdxf.read(dxf([bad]), 0.5)
+
+    def test_an_l_shaped_dxf_plane_gives_fewer_modules_than_its_bounding_rectangle(self):
+        l_shape = [(0, 0), (12, 0), (12, 4), (6, 4), (6, 8), (0, 8)]
+        poly = "0\nLWPOLYLINE\n8\n291-W-ROOF-N\n90\n6\n70\n1\n" + "".join(f"10\n{x}\n20\n{y}\n" for x, y in l_shape)
+        note = text("291-W-ROOF-NOTE", 1, 1, "tilt=0 az=180")
+        roof = lambda ents: dict(roofdxf.read(dxf(ents), 0.0), module_dimensions_mm=[2278, 1134], module_gap_m=0.02, array=ARRAY)   # noqa: E731
+        l_plan, box_plan = plan_roof(roof([poly, note])), plan_roof(roof([rect("291-W-ROOF-N", 0, 0, 12, 8), note]))
+        self.assertLess(l_plan["counts"]["capacity"], box_plan["counts"]["capacity"])
+        self.assertGreater(l_plan["counts"]["capacity"], 0)
+
+
+class TestPlaneShapes(unittest.TestCase):
+    def test_a_rotated_rectangle_is_a_plane_with_an_outline_and_a_non_rectangular_obstacle_is_refused(self):
+        rotated = "0\nLWPOLYLINE\n8\n291-W-ROOF-N\n90\n4\n70\n1\n10\n2\n20\n0\n10\n10\n20\n2\n10\n8\n20\n10\n10\n0\n20\n8\n"
+        plane = roofdxf.read(dxf([rotated, text("291-W-ROOF-NOTE", 4, 4, "tilt=0 az=180")]), 0.0)["planes"][0]
+        self.assertEqual(len(plane["outline"]), 4)
+        tri = "0\nLWPOLYLINE\n8\n291-W-OBST-ROOF-N\n90\n3\n70\n1\n10\n1\n20\n1\n10\n2\n20\n1\n10\n1\n20\n2\n"
         with self.assertRaises(PvError):
-            roofdxf.read(dxf([tri]), 0.5)
+            roofdxf.read(dxf([rect("291-W-ROOF-N", 0, 0, 10, 10), tri]), 0.0)
 
 
 if __name__ == "__main__":

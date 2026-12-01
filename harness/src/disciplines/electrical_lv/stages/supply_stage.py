@@ -23,6 +23,24 @@ def assumption_finding(n, run_id, slug, text):
             "evidence": [f"engine {FUNCTION}"], "status": "open"}
 
 
+def generation_finding(n, run_id, slug, rating_kva, ac_kw):
+    """A major finding (SIM-27): the plant of stage 3 generates more than the transformer can carry. The comparison is of two engine results; the transformer is sized from the demand given, not from the generation."""
+    en = (f"The photovoltaic plant has {ac_kw:g} kW of inverter AC power and the transformer is {rating_kva:g} kVA: the transformer cannot carry the generation even at unity power factor. "
+          "The transformer was sized from the demand given, not from the generation: size it for the larger of the two or limit the export.")
+    es = (f"La planta fotovoltaica tiene {ac_kw:g} kW de potencia CA de inversores y el transformador es de {rating_kva:g} kVA: el transformador no puede llevar la generación ni con factor de potencia unitario. "
+          "El transformador se dimensionó con la demanda indicada, no con la generación: dimensiónelo para la mayor de las dos o limite la inyección.")
+    return {"id": f"F-{n:04d}", "run_id": run_id, "verifier": "calc-check", "severity": "major", "document": slug, "field": "transformer/pv_generation", "value": {"en": en, "es": es},
+            "expected": "a transformer rating not below the AC power of the plant", "clause": "SIM-27: generation against the transformer", "action": "Size the transformer for the generation too / Dimensione el transformador también para la generación.",
+            "evidence": [f"engine {FUNCTION}", "engine epc_pv.run (totals.ac_kw)"], "status": "open"}
+
+
+def plant_ac_kw(context):
+    """The AC power of the photovoltaic plant of stage 3 (an engine result), or None without a plant."""
+    res = context.results.get(3)
+    pv = res.outputs.get("pv") if res is not None and res.status == "ok" else None
+    return (pv or {}).get("totals", {}).get("ac_kw")
+
+
 class SupplyTransformerStage(Stage):
     wired = True
     wiring_task = "MIG-39a"
@@ -54,6 +72,13 @@ class SupplyTransformerStage(Stage):
             raise StageInputError([f"transformer: unknown input(s) {', '.join(unknown)}"])
         return section
 
+    def _generation(self, context, result, first):
+        """The finding of SIM-27 when the plant of stage 3 generates more than the transformer carries; none otherwise."""
+        ac_kw = plant_ac_kw(context)
+        if ac_kw is None or result["rating_kva"] >= ac_kw:
+            return []
+        return [generation_finding(first + 1, context.pipeline_run_id, self.spec.slug, result["rating_kva"], ac_kw)]
+
     def execute(self, context):
         section = self._section(context)
         if section is None:
@@ -65,6 +90,7 @@ class SupplyTransformerStage(Stage):
         except ValueError as exc:
             raise StageInputError([reason(exc)]) from exc
         findings = [assumption_finding(n, context.pipeline_run_id, self.spec.slug, a) for n, a in enumerate(result["assumptions"] + extra, start=1)]
+        findings += self._generation(context, result, len(findings))
         outputs = {**result, "inputs": {k: section.get(k) for k in KEYS if k != "demand" or k in section}}
         return self.result("ok", outputs=outputs, findings=findings, engine_calls=[EC.record_for(ENGINE, FUNCTION)] + calls,
                            message=f"transformer {result['rating_kva']:g} kVA (draft)")

@@ -1,0 +1,75 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "inverter_efficiency",
+ "records": [
+  {
+   "id": "pv.inverter_efficiency.weights_eu",
+   "kind": "typical",
+   "title": {
+    "es": "Pesos de la eficiencia europea ponderada (5, 10, 20, 30, 50, 100 % de carga)",
+    "en": "European weighted efficiency weights (5, 10, 20, 30, 50, 100 % load)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "PV inverter weighted efficiency",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/inverter_efficiency_reference.json",
+    "pointer": "/weights/eu"
+   },
+   "review_point": "table:pv-inverter-efficiency|weights:eu",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed",
+    "one secondary source"
+   ],
+   "note": "Research-Derived, Pending Verification (PVsyst help page, 2026-11-30). 0.03, 0.06, 0.13, 0.10, 0.48, 0.20."
+  },
+  {
+   "id": "pv.inverter_efficiency.weights_cec",
+   "kind": "typical",
+   "title": {
+    "es": "Pesos de la eficiencia ponderada CEC (10, 20, 30, 50, 75, 100 % de carga)",
+    "en": "CEC weighted efficiency weights (10, 20, 30, 50, 75, 100 % load)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "PV inverter weighted efficiency",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/inverter_efficiency_reference.json",
+    "pointer": "/weights/cec"
+   },
+   "review_point": "table:pv-inverter-efficiency|weights:cec",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed",
+    "one secondary source"
+   ],
+   "note": "Research-Derived, Pending Verification (PVsyst help page, 2026-11-30). 0.04, 0.05, 0.12, 0.21, 0.53, 0.05."
+  }
+ ]
+}

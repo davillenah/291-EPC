@@ -127,6 +127,25 @@ class FeederSizingStage(ChainStage):
     def extra(self, ch, rows):
         return {"engine_warnings": list(ch["calc"]["avisos"])}
 
+    PARALLEL_ACTION = ("No single conductor up to {s} mm2 meets Iz and the voltage drop for this circuit (In {i} A). Conductors in parallel are not calculated by the harness yet (PRB-04): "
+                       "the {s} mm2 shown is NOT a valid size. Split the load into several circuits, or size the parallel feed outside the harness and review it with the engineer of record.",
+                       "Ningun conductor unico de hasta {s} mm2 cumple Iz y la caida de tension de este circuito (In {i} A). El harness todavia no calcula conductores en paralelo (PRB-04): "
+                       "los {s} mm2 que se muestran NO son una seccion valida. Divida la carga en varios circuitos, o dimensione la alimentacion en paralelo fuera del harness y revisela con el ingeniero de registro.")
+
+    def findings(self, context, rows):
+        """The generic findings, except that a circuit no section fits (the engine returns its largest section, no Iz and `compliant` False: it asks for conductors in parallel) gets one
+        finding that says parallel is not calculated and that the section shown is not valid (PRB-04), instead of the generic 'does not meet the criteria'. The Spanish text follows the English
+        one inside `action` (the project state schema has no `i18n` field)."""
+        parallel = {r["circuit"]: r for r in rows if r.get("compliant") is False and r.get("iz_a") is None}
+        pairs = [(c, f) for c, f in false_flags(rows, self.flags) if not (f == "compliant" and c in parallel)]
+        out = [engine_finding(n, context.pipeline_run_id, self.spec.slug, c, f, False, True) for n, (c, f) in enumerate(pairs, start=1)]
+        for circuit, row in parallel.items():
+            item = engine_finding(len(out) + 1, context.pipeline_run_id, self.spec.slug, circuit, "parallel_needed", "not calculated", "a section that meets Iz and the voltage drop")
+            en, es = (t.format(s=row["s_mm2"], i=row["in_a"]) for t in self.PARALLEL_ACTION)
+            item.update(clause="PRB-04: conductors in parallel are not calculated", action=f"{en} / ES: {es}", evidence=[f"engine returned the largest section {row['s_mm2']} mm2 with no Iz for {circuit}"])
+            out.append(item)
+        return out
+
 
 class VoltageDropStage(ChainStage):
     fields = {"length_m": ("detalle", ("largo_m",)), "limit_pct": ("detalle", ("limite_pct",)), "own_pct": ("detalle", ("du_propia_pct",)),

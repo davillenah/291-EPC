@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "dc_protection",
+ "status": "pending review",
+ "label": "Research-Derived, Pending Verification",
+ "_note": "Rules for the DC string protection of a PV plant, found by research on 2026-11-30 (two low-effort research agents, then compared). Every source is secondary: no standard text was read and none was supplied by the owner. Where sources disagree both readings are kept and the stricter one governs the result (open conflict DGM-05). The owner replaces or confirms them.",
+ "string_fuse": {
+  "needed_when": "(N - 1) x Isc > I_MOD_MAX_OCPR",
+  "needed_when_note": "N strings in parallel on one input, Isc of the module, I_MOD_MAX_OCPR the maximum series fuse rating of the module datasheet. With one string no fuse is needed. Sources S1, S2 (secondary).",
+  "lower_factor": {
+   "iec_60364_7_712": 1.5,
+   "nec_690_8_690_9": 1.5625,
+   "nec_reading": "1.25 x 1.25",
+   "governs": "the larger one (1.5625), which meets both readings"
+  },
+  "upper_factor": {
+   "iec_60364_7_712": 2.4,
+   "module_limit": "the maximum series fuse rating of the module, when given"
+  },
+  "alternative_reading": "One secondary article reads IEC 62548 as a rating above 1.5 x NG x Isc (NG the number of strings behind the device); not used, recorded as a doubt.",
+  "clause_claimed": "712.433.1.101.2 of IEC 60364-7-712 (2017), from a secondary wiki; not confirmed",
+  "source": [
+   "S1",
+   "S2",
+   "S3",
+   "S4"
+  ]
+ },
+ "ratings": {
+  "note": "The standard gPV 10x38 ratings were NOT confirmed from one maker list (Eaton shows 1, 5, 10, 15 A; Weidmuller 2, 10, 30 A; Mersen 1 to 32 A unconfirmed). The harness takes the ratings of the maker's catalogue from the engineer and never assumes a list. No 10x38 fuse at 1500 V DC was found (the 1500 V ones are 10x85).",
+  "source": [
+   "S5"
+  ]
+ },
+ "notes": {
+  "rcd": {
+   "en": "Residual current protection: IEC 60364-7-712 asks for a type B RCD (or a device with equivalent sensitivity to DC) for a transformerless inverter, unless the inverter maker states that the inverter excludes DC residual currents; then type A is allowed. Check the inverter manual and the local rule.",
+   "es": "Protección diferencial: IEC 60364-7-712 pide un diferencial tipo B (o un dispositivo con sensibilidad equivalente a la CC) para un inversor sin transformador, salvo que el fabricante del inversor declare que excluye corrientes residuales de CC; entonces se admite el tipo A. Verifique el manual del inversor y la norma local.",
+   "source": [
+    "S6"
+   ]
+  },
+  "rapid_shutdown": {
+   "en": "Rapid shutdown: NEC 690.12 (United States) asks for 30 V within 30 s outside the array boundary (80 V inside it from the 2019 edition). No equivalent voltage and time rule was found in IEC 60364-7-712 or HD 60364-7-712. Apply only if the project follows the NEC.",
+   "es": "Parada rápida: NEC 690.12 (Estados Unidos) pide 30 V en 30 s fuera del límite del arreglo (80 V dentro, desde la edición 2019). No se encontró una regla equivalente de tensión y tiempo en IEC 60364-7-712 ni en HD 60364-7-712. Aplicar solo si el proyecto sigue el NEC.",
+   "source": [
+    "S7"
+   ]
+  },
+  "dc_isolator": {
+   "en": "DC isolator: a load-break switch of utilization category DC-PV2 (IEC 60947-3), rated for the maximum string voltage at the lowest temperature and the string current. The correction factors and the 1.25 x Isc rule are NOT confirmed: the harness does not size it.",
+   "es": "Seccionador de CC: un interruptor-seccionador de categoría de utilización DC-PV2 (IEC 60947-3), con tensión para la tensión máxima del string a la temperatura mínima y la corriente del string. Los factores de corrección y la regla de 1,25 x Isc NO están confirmados: el harness no lo dimensiona.",
+   "source": [
+    "S8"
+   ]
+  },
+  "dc_spd": {
+   "en": "DC surge protection: an SPD on the DC side (IEC 61643-32), near the inverter and, for long runs, at the array as well. The 10 m and 30 m thresholds were not confirmed and Ucpv is not selected here.",
+   "es": "Protección contra sobretensiones de CC: un DPS en el lado de CC (IEC 61643-32), cerca del inversor y, en tramos largos, también en el arreglo. Los umbrales de 10 m y 30 m no se confirmaron y aquí no se elige Ucpv.",
+   "source": [
+    "S9"
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "title": "electrical-installation.org, PV System: how to ensure safety during normal operation",
+   "kind": "secondary wiki quoting the standards",
+   "url": "https://www.electrical-installation.org/enwiki/PV_System:_how_to_ensure_safety_during_normal_operation"
+  },
+  {
+   "id": "S2",
+   "title": "Open Exam Prep, String overcurrent rule (City and Guilds 2922)",
+   "kind": "secondary study guide",
+   "url": "https://open-exam-prep.com/study-guides/uk-city-guilds-2922-l3-solar-pv/dc-ratings-protection/string-overcurrent-rule"
+  },
+  {
+   "id": "S3",
+   "title": "Sterling and Wilson, Importance of fuse coordination for DC cable protection in PV plants",
+   "kind": "secondary article",
+   "url": "https://sterlingandwilsonre.com/images/knowledge-corner/pdfs/Importance%20of%20Fuse%20Coordination%20for%20DC%20Cable%20Protection%20in%20PV%20Plants.pdf"
+  },
+  {
+   "id": "S4",
+   "title": "ECMWEB, Calculating current ratings of photovoltaic modules (NEC 690.8, 690.9)",
+   "kind": "trade article",
+   "url": "https://www.ecmweb.com/renewables/article/20896977/calculating-current-ratings-of-photovoltaic-modules"
+  },
+  {
+   "id": "S5",
+   "title": "Eaton Bussmann PV fuse pages; Weidmuller 10x38 gPV datasheets; Hager LF310PV; ABB E90 PV (1500 V, 10x85)",
+   "kind": "maker product pages and datasheets (partial lists)",
+   "url": "https://www.eaton.com/il/en-gb/skuPage.PV-10A10-1P.html"
+  },
+  {
+   "id": "S6",
+   "title": "SMA, RCD technical information RCD-TI-en-45 and Sunny Boy technical information",
+   "kind": "maker guideline",
+   "url": "https://files.sma.de/downloads/RCD-TI-en-45.pdf"
+  },
+  {
+   "id": "S7",
+   "title": "IAEI Magazine, NEC rapid shutdown requirements and UL 3741; pv magazine USA 2023",
+   "kind": "secondary articles",
+   "url": "https://www.iaeimagazine.org/electrical-fundamentals/nec-rapid-shutdown-requirements-and-ul-3741/"
+  },
+  {
+   "id": "S8",
+   "title": "VIOX, How to read DC isolator switch ratings; EESS bulletin 20-018 on DC isolators",
+   "kind": "vendor blog and regulator bulletin",
+   "url": "https://viox.com/how-to-read-dc-isolator-switch-ratings-voltage-current-poles-and-utilization-categories/"
+  },
+  {
+   "id": "S9",
+   "title": "BSI catalogue entry for SPDs on the DC side of PV installations (IEC 61643-32); vendor guides",
+   "kind": "standard catalogue entry (text not read) and vendor guides",
+   "url": "https://knowledge.bsigroup.com/products/low-voltage-surge-protective-devices-surge-protective-devices-connected-to-the-d-c-side-of-photovoltaic-installations-selection-and-application-principles"
+  }
+ ],
+ "doubts": [
+  "No clause of IEC 62548 or IEC 60364-7-712 was read; the clause numbers and the 1.5 and 2.4 factors come from secondary sources.",
+  "Sources disagree on the lower bound (1.5 x Isc, 1.5 x NG x Isc, 1.5625 x Isc) and on the upper bound (2.4 x Isc, the module limit): the harness uses the largest lower bound and the smaller of the two upper bounds.",
+  "When the module limit is below 1.5625 x Isc the readings cannot all be met (the NEC 110.3(B) tension): the result is flagged, not decided.",
+  "The standard list of gPV ratings was not found in one maker document: the engineer gives the ratings of the maker bought.",
+  "The isolator, SPD and rapid shutdown values (Voc correction, 1.25 x Isc, 10 m and 30 m, 30 V in 30 s outside the NEC) were not confirmed from any standard text."
+ ]
+}

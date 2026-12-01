@@ -2,14 +2,15 @@
 
 The plan is drawn in plan view (seen from above, x east, y north) with these layers (names of the PV layer catalog, `config/dxf/layers.json`):
 
-  291-W-ROOF-N        one closed rectangle per roof plane (a horizontal projection; axis-aligned)
+  291-W-ROOF-N        one closed polyline per roof plane (a horizontal projection): a rectangle, or (PV-27) any simple closed outline such as an L, a trapezoid or a rotated rectangle
   291-W-OBST-ROOF-N   one closed rectangle per obstacle (chimney, tank, skylight) inside a plane
   291-W-ROOF-NOTE  an optional text inside a plane: `tilt=20 az=0` (degrees; azimuth from north, clockwise; a text may carry one or both)
 
 What is read: the planes with their width along the eave and slope length, and the obstacles in the plane's own coordinates (`epc_pv.roof`). The tilt and the azimuth are read only when the drawing carries them;
 otherwise they are left out and the harness chooses them (stage 3). Units come from `$INSUNITS` of the file (metres, millimetres, centimetres, inches or feet); a file without units is refused (nothing is guessed).
 A plane with a known azimuth must face a main direction (0, 90, 180 or 270): the eave is the edge on the facing side. With an unknown azimuth the eave is the south edge and the plane is only a placement
-area. The horizontal projection is turned into the slope length by `1 / cos(tilt)`. Not read: sloped planes that are not rectangles, hips and valleys, curved or rotated outlines (the reading says so and stops).
+area. The horizontal projection is turned into the slope length by `1 / cos(tilt)`. A plane that is not an axis-aligned rectangle keeps its outline (`outline`, in the plane's coordinates, the slope stretched like the rest) and modules are placed only inside it, setback included; the module
+grid still follows the eave, so a rotated outline is filled by an eave-aligned grid. Not read: hips and valleys (one plane per sloped face is needed) and curved outlines (arcs are not read).
 """
 import math
 import re
@@ -121,6 +122,20 @@ def _box(ent: Dict[str, Any], scale: float, what: str) -> Dict[str, float]:
     return {"x0": xs[0], "y0": ys[0], "x1": xs[1], "y1": ys[1]}
 
 
+def _plane_shape(ent: Dict[str, Any], scale: float) -> Dict[str, Any]:
+    """A roof plane polyline as its bounding box; when it is not an axis-aligned rectangle the box also carries `pts`, the outline points in metres (PV-27)."""
+    pts = _corners(ent, scale)
+    if ent["closed"] and len(pts) == 4:
+        try:
+            return _box(ent, scale, "a roof plane")
+        except PvError:
+            pass
+    if not (ent["closed"] and len(pts) >= 3):
+        raise PvError("err_dxf", detail=bi(f"a roof plane on layer {ent['layer']} is not a closed outline of at least three points", f"un faldón en la capa {ent['layer']} no es un contorno cerrado de al menos tres puntos"))
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return {"x0": min(xs), "y0": min(ys), "x1": max(xs), "y1": max(ys), "pts": pts}
+
+
 def _inside(box: Dict[str, float], x: float, y: float) -> bool:
     return box["x0"] - TOL <= x <= box["x1"] + TOL and box["y0"] - TOL <= y <= box["y1"] + TOL
 
@@ -159,10 +174,19 @@ def _plane(n: int, box: Dict[str, float], data: Dict[str, float], obstacles: Lis
     stretch = 1.0 / math.cos(math.radians(tilt)) if tilt else 1.0
     out = {"id": f"R{n}", "width_m": round(width, 4), "slope_m": round(depth * stretch, 4), "setback_m": setback_m, "obstacles": []}
     out.update({k: v for k, v in data.items()})
+    out.update(_local_shapes(box, obstacles, to_local, stretch))
+    return out
+
+
+def _local_shapes(box: Dict[str, Any], obstacles: List[Dict[str, float]], to_local, stretch: float) -> Dict[str, Any]:
+    """{obstacles, outline?} of a plane in its own coordinates (the slope direction stretched by `stretch`); the outline only when the plane is not an axis-aligned rectangle (PV-27)."""
+    shapes: Dict[str, Any] = {"obstacles": []}
+    if box.get("pts"):
+        shapes["outline"] = [[round(x, 4), round(y * stretch, 4)] for x, y in (to_local(px, py) for px, py in box["pts"])]
     for ob in obstacles:
         (xa, ya), (xb, yb) = to_local(ob["x0"], ob["y0"]), to_local(ob["x1"], ob["y1"])
-        out["obstacles"].append({"x": round(min(xa, xb), 4), "y": round(min(ya, yb) * stretch, 4), "width_m": round(abs(xb - xa), 4), "depth_m": round(abs(yb - ya) * stretch, 4)})
-    return out
+        shapes["obstacles"].append({"x": round(min(xa, xb), 4), "y": round(min(ya, yb) * stretch, 4), "width_m": round(abs(xb - xa), 4), "depth_m": round(abs(yb - ya) * stretch, 4)})
+    return shapes
 
 
 def _scale_of(content: str):
@@ -204,9 +228,9 @@ def read(content: str, setback_m: float) -> Dict[str, Any]:
         content = content.decode("utf-8", errors="replace")
     pairs, code, scale = _scale_of(content)
     ents = _entities(pairs)
-    boxes = [_box(e, scale, "a roof plane") for e in _on(ents, LAYER_PLANE)]
+    boxes = [_plane_shape(e, scale) for e in _on(ents, LAYER_PLANE)]
     if not boxes:
-        raise PvError("err_dxf", detail=bi(f"no closed rectangle on layer {LAYER_PLANE}", f"no hay un rectángulo cerrado en la capa {LAYER_PLANE}"))
+        raise PvError("err_dxf", detail=bi(f"no closed outline on layer {LAYER_PLANE}", f"no hay un contorno cerrado en la capa {LAYER_PLANE}"))
     boxes.sort(key=lambda b: (-b["y1"], b["x0"]))
     obstacles, texts = [_box(e, scale, "an obstacle") for e in _on(ents, LAYER_OBSTACLE)], _texts(ents, scale)
     planes, warnings = [], []

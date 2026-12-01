@@ -46,3 +46,12 @@ Format: `ADR-NNNN-title.md` with Status, Context, Decision, Consequences. A deci
 | [0040](ADR-0040-single-entry-points-for-drawing-engines.md) | One public entry point for the MLD, the plan, the architecture reader and the PV drawings, with a typed input and the same bytes | Accepted (owner, standing authorization 2026-11-23) |
 | [0041](ADR-0041-functional-and-control-schemes.md) | Functional and control schemes drawn from the relational model: a view of it, one drawing function, a ladder layout, symbols from the one symbol engine | Proposed |
 | [0042](ADR-0042-one-drawing-engine-called-and-parallel.md) | One drawing engine, called as a function (no self-sourced input, bytes returned) and safe to run in parallel | Proposed |
+| [0043](ADR-0043-engine-classification-and-single-source-preservation.md) | Classification of the empty engines, `pmo` as a duplicate, single source preservation | Accepted |
+| [0044](ADR-0044-cad-path-solidcraft-preferred-freecad-paused.md) | CAD path: SolidCraft MCP preferred, FreeCAD development paused | Accepted |
+| [0045](ADR-0045-engineering-discovery-first-class-component.md) | Engineering Discovery is a first-class component and the entry point of the platform | Proposed (draft, Phase 0) |
+| [0046](ADR-0046-fact-register-and-fact-ownership.md) | The fact register is the authoritative home of facts; every fact key has one owner | Proposed (draft, Phase 0) |
+| [0047](ADR-0047-register-model-and-single-source-governance.md) | Registers are the primary project state; documents are snapshots; judgement has an authored source | Proposed (draft, Phase 0) |
+| [0048](ADR-0048-project-layout-v2-and-transmittal-references.md) | Project layout v2 (12 fixed numbered folders), transmittals as references, revisions in file names | Proposed (draft, Phase 0) |
+| [0049](ADR-0049-interface-governance-and-change-propagation.md) | Interfaces between disciplines: ownership, approval and change propagation | Proposed (draft, Phase 0) |
+| [0050](ADR-0050-traceable-reproducibility.md) | Every issued file is traceable to its facts, inputs, engine and norm versions | Proposed (draft, Phase 0) |
+| [0051](ADR-0051-multi-discipline-platform.md) | The platform serves several disciplines through one discipline interface (resolves FDA-20) | Proposed (draft, Phase 0) |

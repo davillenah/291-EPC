@@ -5,3 +5,4 @@ projects/*
 harness/knowledge/normative/*
 !harness/knowledge/normative/README.md
 local/
+.local/

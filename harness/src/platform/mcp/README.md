@@ -25,6 +25,8 @@ Pipeline tools (MIG-33b). They call `epc_platform.api` only, the same functions 
 | `epc_engine_list` | full, readonly | The engine packages with group, area and version. |
 | `epc_engine_info` | full, readonly | Version and public modules of one engine. |
 | `epc_engine_schema` | full, readonly | The JSON schemas an engine publishes (its input contract). |
+| `epc_project_engine_inputs` | full, readonly | The `engine_inputs` a run of the project was given (the latest, or `run_id`), as the caller gave them (SIM-05). |
+| `epc_engine_inputs_guide` | full, readonly | The sections of `engine_inputs` a run reads; one section; a shape check of a given object (SIM-05, AUD-05). |
 | `epc_norm_records` | full, readonly | Norm records and review status of one engine (or all). Read only. |
 | `epc_norms_pending` | full, readonly | Norm points still to be reviewed: units, units with pending points, pending total (`detail: true` lists the units). Platform-wide, read only. |
 | `epc_project_status` | full, readonly | Workflow state, `master_project_state`, review files and last audit events. |

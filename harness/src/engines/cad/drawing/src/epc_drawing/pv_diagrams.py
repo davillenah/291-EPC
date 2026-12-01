@@ -154,8 +154,10 @@ def _sld(geometry: Dict[str, Any], result: Dict[str, Any], language: str):
     pen.text("pv.TEXT", _t("sld", language), 0, 20, 1.8)
     pen.text("pv.TEXT", _t("draft", language), 0, 10, 0.9)
     y = 0.0
+    placed = {i["array"] for i in geometry["inverters"]}
     for a in result["arrays"]:
-        y = _array_block(pen, a, [i for i in geometry["inverters"] if i["array"] == a["id"]], y, language)
+        if a["id"] in placed:               # PVX-03: the arrays of the roof planes of a mixed plant have no inverter on the ground layout; the roof single line draws them
+            y = _array_block(pen, a, [i for i in geometry["inverters"] if i["array"] == a["id"]], y, language)
     return doc
 
 

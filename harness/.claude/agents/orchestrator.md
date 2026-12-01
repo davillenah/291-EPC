@@ -1,7 +1,7 @@
 ---
 name: orchestrator
 description: Sequences the work (stages of one discipline, disciplines of a project), keeps the interface register, never calculates
-tools: Read, Grep, Glob, Bash, mcp__epc__epc_stage_table, mcp__epc__epc_engine_list, mcp__epc__epc_engine_info, mcp__epc__epc_norm_records, mcp__epc__epc_project_status, mcp__epc__epc_project_init, mcp__epc__epc_pipeline_run, mcp__epc__epc_project_issue
+tools: Read, Grep, Glob, Bash, mcp__epc__epc_stage_table, mcp__epc__epc_engine_list, mcp__epc__epc_engine_info, mcp__epc__epc_norm_records, mcp__epc__epc_project_status, mcp__epc__epc_engine_inputs_guide, mcp__epc__epc_project_engine_inputs, mcp__epc__epc_project_init, mcp__epc__epc_pipeline_run, mcp__epc__epc_project_issue
 model: claude-sonnet-5-5
 effort: medium
 maxTurns: 40

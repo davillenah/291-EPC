@@ -107,6 +107,22 @@ def status(project_dir, *, clock, actor):
                "state": _read_state(store), "reviews": store.list_reviews(), "audit": _events(log), **_mode_of(store)})
 
 
+@api_call
+def saved_engine_inputs(project_dir, run_id=None, *, clock, actor):
+    """The `engine_inputs` that a run of the project was given (the latest run when `run_id` is not given), as the caller gave them (SIM-05). Read only: change one section and
+    pass the object to `run_pipeline` again; `resume` then starts at the first stage that reads what changed."""
+    root, who = existing_project(project_dir), actor_of(actor)
+    log = open_log(root, clock)
+    gate(log, who, "read", "ssot", "engine_inputs")
+    runs = root / ".epc" / "runs"
+    found = sorted((p for p in runs.glob("*/engine_inputs.json")), key=lambda p: p.stat().st_mtime_ns) if runs.is_dir() else []
+    if run_id is not None:
+        found = [p for p in found if p.parent.name == run_id]
+    if not found:
+        raise ApiError("not_found", "no run of this project has recorded its engine_inputs" if run_id is None else f"run {run_id} has no recorded engine_inputs")
+    return ok({"project": root.name, "run_id": found[-1].parent.name, "engine_inputs": json.loads(found[-1].read_text(encoding="utf-8"))})
+
+
 def _valid_corrections(corrections):
     if not (isinstance(corrections, list) and corrections and all(isinstance(c, dict) and c for c in corrections)):
         raise ApiError("invalid_arguments", "corrections must be a non-empty list of objects")

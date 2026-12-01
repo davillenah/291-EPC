@@ -2,4 +2,4 @@
 
 Status: **planned**
 
-Part of the PRD structure; filled by the relocation and migration tasks.
+Out of scope for phases 1 to 3 (ADR-0043). Reserved name only.

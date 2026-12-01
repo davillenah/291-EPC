@@ -1,7 +1,7 @@
 ---
 name: electrical_lv
 description: Interprets inputs and criteria, calls engines through MCP/CLI
-tools: Read, Grep, Glob, Bash, mcp__epc__epc_stage_table, mcp__epc__epc_engine_list, mcp__epc__epc_engine_info, mcp__epc__epc_norm_records, mcp__epc__epc_project_status
+tools: Read, Grep, Glob, Bash, mcp__epc__epc_stage_table, mcp__epc__epc_engine_list, mcp__epc__epc_engine_info, mcp__epc__epc_norm_records, mcp__epc__epc_project_status, mcp__epc__epc_engine_inputs_guide, mcp__epc__epc_project_engine_inputs
 model: claude-sonnet-5-5
 effort: medium
 maxTurns: 30

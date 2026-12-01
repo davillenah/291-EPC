@@ -221,6 +221,7 @@ Schema: `harness/src/engines/calculation/pv/src/epc_pv/schema/input.schema.json`
 | `arrays[].name` | string |  |  |  |
 | `arrays[].tilt_deg` | number | yes | minimum 0, maximum 90 |  |
 | `arrays[].azimuth_deg` | number | yes | minimum 0, maximum 360 | From north, clockwise (0 faces north, the sunny side in the southern hemisphere). |
+| `arrays[].shading_loss_pct` | number |  | minimum 0, maximum 100 | Optional shading loss of this array (percent), e.g. from epc_pv.obstacle_shading; the larger of it and the typical shading loss applies. |
 | `arrays[].n_modules` | integer | yes | minimum 1 | Wanted modules; the layout rounds up to whole strings. |
 | `arrays[].n_series` | integer |  | minimum 1 | Modules per string; chosen by the policy when missing. |
 | `arrays[].n_inverters` | integer |  | minimum 1 |  |
@@ -593,10 +594,13 @@ These engines do not yet validate their input against a schema at the entry poin
 - `epc_aea90364`
 - `epc_calc_common`
 - `epc_feeder_sizing`
+- `epc_fire_detection`
 - `epc_grounding`
+- `epc_lightning`
 - `epc_load_balance`
 - `epc_selectivity`
 - `epc_short_circuit`
+- `epc_structures`
 - `epc_transformer_sizing`
 - `epc_voltage_drop`
 - `epc_documents`
