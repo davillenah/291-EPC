@@ -1514,6 +1514,193 @@
    "chain": "DISC",
    "note": "mypy not installed in the local venv: test_typed_modules fails locally; confirm in CI.",
    "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-20": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[gate] Gates catalogue as data (schema and data): id, question in both languages, who decides, what it unlocks"
+  },
+  "PVW-21": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[study] Study and calculation catalogue completion found by the consistency check: add `independent_verificati"
+  },
+  "PVW-22": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[rule] Rule base coverage found by running the rules against the scenario library and a real register: PV core"
+  },
+  "PVW-23": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[rule] Scenario library fixes: fixtures carry their own thresholds; inputs complete from the evidence (meterin"
+  },
+  "PVW-24": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Blocking set and threshold semantics in the model: blocking = missing + conflicted + below minimum "
+  },
+  "PVW-25": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[fact] Multi-instance facts: several structures, boards, routes and cubicles in one project; asset id qualifie"
+  },
+  "PVW-26": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[fact] Controlled vocabularies: every choice-kind key lists its allowed codes (`choices`); the register valida"
+  },
+  "PVW-27": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[fact] Proposed-key path and missing key families: `board.*`, `cable.*`, `charger.*` (equipment data), `projec"
+  },
+  "PVW-28": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Reconcile the engine-input guide (32 sections, 75 fields, composite objects) with the Discovery cat",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-29": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[stage] Tender-response stage and the award gate for a bidder: `project.contract_stage`, visit certificate, cl"
+  },
+  "PVW-30": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[stage] Basic-design review stage and deliverable for a bidder: the client's basic engineering has no construc"
+  },
+  "PVW-31": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[fact] Responsibility matrix per package (design, supply, install, test: client, contractor, third party) as f"
+  },
+  "PVW-32": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Contract and project-management deliverables in the catalogue (class contract) and the missing p"
+  },
+  "PVW-33": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[fact] Contract and site facts: operating-plant work rules (lockout, hours, shifts, deliveries, fencing, noise"
+  },
+  "PVW-34": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Document register and title block: change description and signing technical responsible on every do"
+  },
+  "PVW-35": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Output formats some clients require: editable DWG with PDF, digital file signature, schedule in Mic",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-36": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] PV behind a load board in the pipeline and the engine inputs (injection into an existing board with"
+  },
+  "PVW-37": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Norm review pack per project: the norm records the calculations of a project use (from the run mani",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-38": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[stage] Iteration clusters in the workflow: yield, shading, concept, equipment and layout iterate; declare fir"
+  },
+  "DEC-15": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[adr] Amend ADR-0045 (four readiness levels; contract and tender context; precedence) and ADR-0046 (multi-inst",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-16": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[adr] Amend ADR-0047 and ADR-0049 (gates catalogue, three-valued gate outcomes, G-IFC preconditions, iteration",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-17": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[adr] Amend ADR-0048 (document formats, signatures, register columns) and ADR-0050 (norm review state in the t",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-15": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script"
+  },
+  "PVW-39": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Workflow cards cite catalogue ids and a check compares the cards with the Discovery assets."
+  },
+  "PVW-40": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[decision] Review the client-named tooling already in the repository (a skill for one client's specifications,",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-41": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Structured Discovery lines in the stage cards: for every stage the keys created (with status), requ"
+  },
+  "PVW-42": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] External decision records: gate deciders such as the client, the utility, authorities, a structural"
+  },
+  "PVW-43": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[scenario] Scenarios for the PV variants not yet in the library: rooftop low-rise, rooftop high-rise, carport "
+  },
+  "PVW-44": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Counts in prose drift between documents; avoid them or generate them, and add a docs check for the k"
+  },
+  "PVW-45": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Calculation capability gaps found by comparing the workflow with the engines: arc flash study and l"
+  },
+  "PVW-46": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[study] Power quality study for a fast charger and PV inverters on one board: harmonics, flicker, power factor"
+  },
+  "PVW-47": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[fact] PV technical topics absent from the stage cards: loss-model facts (albedo, bifaciality, clipping, misma"
+  },
+  "PVW-48": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Requirements register with traceability: every requirement of the client's document linked to a sta"
+  },
+  "PVW-49": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Roadmaps and reports are views of the registers and cite register ids."
+  },
+  "PVW-50": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Load the PV gap analysis items that have no backlog item (storage, floating, hosting capacity, site instructions)."
+  },
+  "PVW-51": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Two build tests fail at HEAD (review list count, spike stages 12 against 16)."
   }
  },
  "waiting_states": {

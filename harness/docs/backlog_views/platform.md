@@ -3,7 +3,7 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 54, PARTIAL 53, MISSING 125, BLOCKED 0, DEPRECATED 1
+Status: DONE 54, PARTIAL 53, MISSING 129, BLOCKED 0, DEPRECATED 1
 
 ## DONE (54)
 
@@ -178,9 +178,9 @@ Status: DONE 54, PARTIAL 53, MISSING 125, BLOCKED 0, DEPRECATED 1
 ### Epic: En espera / más adelante
 
 **Feature NAM**
-- `NAM-01` (line 1181) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
+- `NAM-01` (line 1217) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
 
-## MISSING (125)
+## MISSING (129)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -316,6 +316,9 @@ Status: DONE 54, PARTIAL 53, MISSING 125, BLOCKED 0, DEPRECATED 1
 **Feature DEC**
 - `DEC-13` (line 997) DEC-13 (Professional Grade) Docs check: every R item of docs/governance/DISCOVERY_PLATFORM_ROADMAP.md has an accepted decision before its phase starts.
 - `DEC-14` (line 998) DEC-14 (Professional Grade) Environment: mypy is not installed in the local virtual environment, so harness/tests/architecture/test_typed_modules.py fails locally although CI installs it (requirements
+- `DEC-15` (line 1067) DEC-15 (Critical Path) [adr] Amend ADR-0045 (four readiness levels; contract and tender context; precedence) and ADR-0046 (multi-instance assets; controlled vocabularies for choice facts) before their
+- `DEC-16` (line 1068) DEC-16 (Critical Path) [adr] Amend ADR-0047 and ADR-0049 (gates catalogue, three-valued gate outcomes, G-IFC preconditions, iteration clusters). Horizon 2026-12-01 06:00.
+- `DEC-17` (line 1069) DEC-17 (Professional Grade) [adr] Amend ADR-0048 (document formats, signatures, register columns) and ADR-0050 (norm review state in the traceability chain).
 
 **Feature DSC**
 - `DSC-06` (line 1004) DSC-06 (Critical Path) Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable facts, contradictions, chains, gates, readiness; fails loudly on a m
@@ -345,17 +348,18 @@ Status: DONE 54, PARTIAL 53, MISSING 125, BLOCKED 0, DEPRECATED 1
 - `DRS-12` (line 1045) DRS-12 (Professional Grade) Discipline investigation: medium voltage.
 - `DRS-13` (line 1046) DRS-13 (Professional Grade) Discipline investigation: low voltage.
 - `DRS-14` (line 1047) DRS-14 (Professional Grade) Discipline investigation: HVAC.
+- `DRS-15` (line 1070) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, rule evaluator), contract extraction, responsibility matrix,
 
 ### Epic: En espera / más adelante
 
 **Feature AGT**
-- `AGT-02` (line 1056) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
+- `AGT-02` (line 1092) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
 
 **Feature PLG**
-- `PLG-04` (line 1123) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
+- `PLG-04` (line 1159) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
 
 **Feature INP**
-- `INP-01` (line 1183) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
+- `INP-01` (line 1219) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
 
 ## DEPRECATED (1)
 
@@ -368,7 +372,7 @@ Status: DONE 54, PARTIAL 53, MISSING 125, BLOCKED 0, DEPRECATED 1
 
 Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`); status stays in BACKLOG.md. WAITING_FOR_OWNER, WAITING_FOR_STANDARD and WAITING_FOR_DATA mark a task that cannot advance without the owner, a standard or data.
 
-### Critical Path (Electrical MVP, or PV MVP) (21)
+### Critical Path (Electrical MVP, or PV MVP) (23)
 
 - `DEC-01` [PARTIAL] WAITING_FOR_OWNER ADR-0045 Engineering Discovery as a first-class component, drafted 2026-11-30 (`docs/architecture/decisions/AD
 - `DEC-02` [PARTIAL] WAITING_FOR_OWNER ADR-0046 fact register and fact ownership, drafted 2026-11-30 (Proposed). Acceptance open.
@@ -391,8 +395,10 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `DSC-13` [MISSING] Discovery Report generator in English and Spanish, `.docx` and `.pdf`.
 - `DSC-14` [MISSING] Information Request List generator, with named unreadable-format items that say which format to send instead.
 - `DSC-15` [PARTIAL] WAITING_FOR_OWNER The six scenarios as oracle data (`config/discovery/scenarios/sc_01.json` to `sc_06.json`, validated against `
+- `DEC-15` [MISSING] WAITING_FOR_OWNER [adr] Amend ADR-0045 (four readiness levels; contract and tender context; precedence) and ADR-0046 (multi-inst
+- `DEC-16` [MISSING] WAITING_FOR_OWNER [adr] Amend ADR-0047 and ADR-0049 (gates catalogue, three-valued gate outcomes, G-IFC preconditions, iteration
 
-### Professional Grade (26)
+### Professional Grade (28)
 
 - `CAD-02` [MISSING] Build the SolidCraft path (primary CAD path, ADR-0044); FreeCAD is paused.
 - `WND-04` [PARTIAL] Architecture decision: where the structural calculations live
@@ -420,6 +426,8 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `DRS-12` [MISSING] WAITING_FOR_OWNER Discipline investigation: medium voltage.
 - `DRS-13` [MISSING] WAITING_FOR_OWNER Discipline investigation: low voltage.
 - `DRS-14` [MISSING] WAITING_FOR_OWNER Discipline investigation: HVAC.
+- `DEC-17` [MISSING] WAITING_FOR_OWNER [adr] Amend ADR-0048 (document formats, signatures, register columns) and ADR-0050 (norm review state in the t
+- `DRS-15` [MISSING] [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script
 
 ### Production Ready (9)
 
@@ -435,7 +443,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 
 ### Waiting (cannot advance without the owner, a standard or data)
 
-- WAITING_FOR_OWNER (28): `DEC-01`, `DEC-02`, `DEC-03`, `DEC-04`, `DEC-05`, `DEC-06`, `DEC-07`, `DEC-08`, `DEC-11`, `DEC-14`, `DSC-02`, `DSC-03`, `DSC-06`, `DSC-11`, `DSC-15`, `DRS-02`, `DRS-03`, `DRS-04`, `DRS-05`, `DRS-06`, `DRS-07`, `DRS-08`, `DRS-09`, `DRS-10`, `DRS-11`, `DRS-12`, `DRS-13`, `DRS-14`
+- WAITING_FOR_OWNER (31): `DEC-01`, `DEC-02`, `DEC-03`, `DEC-04`, `DEC-05`, `DEC-06`, `DEC-07`, `DEC-08`, `DEC-11`, `DEC-14`, `DSC-02`, `DSC-03`, `DSC-06`, `DSC-11`, `DSC-15`, `DRS-02`, `DRS-03`, `DRS-04`, `DRS-05`, `DRS-06`, `DRS-07`, `DRS-08`, `DRS-09`, `DRS-10`, `DRS-11`, `DRS-12`, `DRS-13`, `DRS-14`, `DEC-15`, `DEC-16`, `DEC-17`
 
 ### Not classified
 
