@@ -5,8 +5,8 @@
 **Reference project:** the private material of Project 01 (`.local/01`, never in this repository) was used as the validation case; its stage-by-stage record is private. The generic findings it exposed are in section 8.
 
 ## 1. How to read it
-Each of the 36 stages is a card with the eleven fields requested: objective, entry criteria, input facts, missing facts, required studies, required calculations, required decisions, required deliverables, required registers, decision gates and exit criteria; and five lines on the interaction with Discovery: the facts Discovery creates, the facts it requests, the facts that block engineering, those that allow preliminary engineering and those that allow final engineering.
-Conventions: `code` is a fact key of `config/discovery/fact_catalogue.json` or, when marked new, a proposed addition (section 6); study and calculation ids are those of `config/discovery/studies.json` or proposed (marked new); statuses are `unknown`, `given`, `observed`, `measured`, `derived`, `assumed`, `decided`, `not_applicable`. **Owner decisions [OD]** are marked where a person must supply a value, a threshold or a standard.
+Each of the 36 stages is a card with the eleven fields requested: objective, entry criteria, input facts, missing facts, required studies, required calculations, required decisions, required deliverables, required registers, decision gates and exit criteria; and five lines on the interaction with Discovery: the facts Discovery creates, the facts it requests, the blocking facts and what they block (the full list of missing facts is the row above), the facts that allow preliminary engineering and those that allow final engineering.
+Conventions: `code` is a fact key of `config/discovery/fact_catalogue.json` or, when marked new, a proposed addition (section 7); study and calculation ids are those of `config/discovery/studies.json` or proposed (marked new); statuses are `unknown`, `given`, `observed`, `measured`, `derived`, `assumed`, `decided`, `not_applicable`. **Owner decisions [OD]** are marked where a person must supply a value, a threshold or a standard.
 
 ## 2. The three tiers of engineering
 The tiers define what Discovery means by "can start":
@@ -82,7 +82,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Requirements have ids and acceptance criteria; the scope boundary and the engagement role are stated; open questions are registered with a supplier. |
 | *Facts Discovery creates* | Facts stated in the request (`given`, with the source file and place); `unknown` rows for every key the intake sets will need. |
 | *Facts Discovery requests* | Objective, use, power, budget, deadline, scope boundary, engagement role, standards basis, contractual review rules. |
-| *Facts that block engineering* | Nothing is calculated yet; every discipline is Blocked or Partially Ready (can prepare). |
+| *Blocking facts and what they block* | Nothing is calculated yet; every discipline is Blocked or Partially Ready (can prepare). |
 | *Facts that allow preliminary engineering* | Not applicable. |
 | *Facts that allow final engineering* | Not applicable. |
 
@@ -103,7 +103,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Readiness stated per discipline (Ready, Partially Ready, Blocked) with the reason; every blocking fact has a request and a supplier; contradictions and unreadable inputs are listed. |
 | *Facts Discovery creates* | All the facts above; contradictions; assumptions with the rule that raised them; the dependency chains and gates of the Study Plan. |
 | *Facts Discovery requests* | Every blocking and refinable fact, to its supplier (client, surveyor, structural engineer, geotechnical engineer, utility, authority). |
-| *Facts that block engineering* | Any discipline whose intake set is incomplete or conflicted. |
+| *Blocking facts and what they block* | Any discipline whose intake set is incomplete or conflicted. |
 | *Facts that allow preliminary engineering* | Not applicable. |
 | *Facts that allow final engineering* | Not applicable. |
 
@@ -124,7 +124,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Classification stated with its basis (the facts), the variant selected, sub-projects identified. |
 | *Facts Discovery creates* | `pv.mounting_type` and `pv.connection_type` as `derived` facts with the rule. |
 | *Facts Discovery requests* | Host type and connection type when missing. |
-| *Facts that block engineering* | Structure, geotechnical and civil decisions until the host type is known. |
+| *Blocking facts and what they block* | Structure, geotechnical and civil decisions until the host type is known. |
 | *Facts that allow preliminary engineering* | Host type and power class (given, approximate allowed). |
 | *Facts that allow final engineering* | Not applicable. |
 
@@ -145,7 +145,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Survey reviewed; the facts the yield, shading and layout intake sets need are present at least as accepted approximate values. |
 | *Facts Discovery creates* | `site.*` facts as `measured` or `observed` with source; derived geometry. |
 | *Facts Discovery requests* | Surveyor: coordinates, azimuth, levels, obstacles with heights, horizon, photographs with scale. Client: access, services, restrictions. |
-| *Facts that block engineering* | Yield, shading, layout, wind and structural assessment (need location and geometry). |
+| *Blocking facts and what they block* | Yield, shading, layout, wind and structural assessment (need location and geometry). |
 | *Facts that allow preliminary engineering* | Location and approximate geometry (`given`, `approximate`). |
 | *Facts that allow final engineering* | `measured` topography, obstacle heights and horizon. |
 
@@ -166,7 +166,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Connection conditions documented; fault level known or assumed with owner acceptance; export decision made or scheduled. |
 | *Facts Discovery creates* | `utility.*` unknown rows with a custodian; assumptions where the owner accepts one. |
 | *Facts Discovery requests* | Utility or network operator: connection point and voltage, fault level, rules, protection and anti-islanding requirements, metering, approval path and deadlines. |
-| *Facts that block engineering* | MV design, AC design, protection coordination, interconnection application. |
+| *Blocking facts and what they block* | MV design, AC design, protection coordination, interconnection application. |
 | *Facts that allow preliminary engineering* | Assumed fault level and voltage, recorded as assumptions. |
 | *Facts that allow final engineering* | Fault level, rules and approvals `given` by the utility. |
 
@@ -187,7 +187,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Verdict recorded with its basis; allowable load and area stated; or no-go and a new support structure. |
 | *Facts Discovery creates* | `structure.*` facts as `observed`, `measured` or `derived`; the verdict as a `decided` fact. |
 | *Facts Discovery requests* | Structural engineer: member data, corrosion and damage survey, foundations, design basis, verdict. Client: drawings, permission, current use. |
-| *Facts that block engineering* | PV layout on the host, structural design, lightning concept that uses the structure. |
+| *Blocking facts and what they block* | PV layout on the host, structural design, lightning concept that uses the structure. |
 | *Facts that allow preliminary engineering* | Layout with an assumed allowable load (an assumption with a name and a date). |
 | *Facts that allow final engineering* | The capacity verdict, with `measured` member data. |
 
@@ -208,7 +208,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Parameters recorded with method; foundation options feasible; resistivity handed to earthing. |
 | *Facts Discovery creates* | `soil.*` facts and the dataset. |
 | *Facts Discovery requests* | Geotechnical engineer: bearing capacity, water table, resistivity, corrosivity, profile. |
-| *Facts that block engineering* | Foundation design, earthing calculation, cable derating. |
+| *Blocking facts and what they block* | Foundation design, earthing calculation, cable derating. |
 | *Facts that allow preliminary engineering* | An assumed soil class recorded as an assumption. |
 | *Facts that allow final engineering* | `measured` soil parameters. |
 
@@ -229,7 +229,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Basis recorded with its source; values flagged Research-Derived, Pending Verification until a person approves. |
 | *Facts Discovery creates* | `derived` environmental facts from the location (research, never authoritative by itself). |
 | *Facts Discovery requests* | Engineer of record: confirmation of the basis. |
-| *Facts that block engineering* | Final structural design and lightning decision. |
+| *Blocking facts and what they block* | Final structural design and lightning decision. |
 | *Facts that allow preliminary engineering* | Research-Derived values. |
 | *Facts that allow final engineering* | Values approved by a person. |
 
@@ -250,7 +250,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Yield with its basis and uncertainty; ratio comparable with the contractual target. |
 | *Facts Discovery creates* | `pv.energy_yield` and the performance ratio as `derived`. |
 | *Facts Discovery requests* | Module and inverter choice; weather source; guarantee basis. |
-| *Facts that block engineering* | Economics and the guarantee until equipment and shading are known. |
+| *Blocking facts and what they block* | Economics and the guarantee until equipment and shading are known. |
 | *Facts that allow preliminary engineering* | Generic equipment, horizon-only shading. |
 | *Facts that allow final engineering* | Selected equipment, the shading result and an accepted weather basis. |
 
@@ -271,7 +271,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Shading loss per plane or module group; zones excluded; the layout updated. |
 | *Facts Discovery creates* | `pv.shading_loss` as `derived`. |
 | *Facts Discovery requests* | Surveyor: obstacle heights and horizon. |
-| *Facts that block engineering* | Final yield. |
+| *Blocking facts and what they block* | Final yield. |
 | *Facts that allow preliminary engineering* | Horizon profile only. |
 | *Facts that allow final engineering* | `measured` obstacle heights. |
 
@@ -292,7 +292,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Equipment basis frozen as part records, enough for string and layout design. |
 | *Facts Discovery creates* | `pv.module_data`, `pv.inverter_data` as `given` datasets with source. |
 | *Facts Discovery requests* | Vendor datasheets and certificates; availability and lead times. |
-| *Facts that block engineering* | Final string design and layout. |
+| *Blocking facts and what they block* | Final string design and layout. |
 | *Facts that allow preliminary engineering* | Generic parts. |
 | *Facts that allow final engineering* | The selected parts with datasheets. |
 
@@ -313,7 +313,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Module count, area, access, inverter positions and cable corridors consistent with the structure verdict and the shading result. |
 | *Facts Discovery creates* | Module count and installed power as `derived`. |
 | *Facts Discovery requests* | Authority and client: setback and access rules. |
-| *Facts that block engineering* | String design (final), BoQ. |
+| *Blocking facts and what they block* | String design (final), BoQ. |
 | *Facts that allow preliminary engineering* | Assumed setbacks, recorded. |
 | *Facts that allow final engineering* | Frozen basic layout with confirmed rules. |
 
@@ -334,7 +334,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Every string within voltage and current limits at the temperature extremes; the number of inverters follows the string current (lesson LL-0001). |
 | *Facts Discovery creates* | `pv.string_configuration` as `derived`. |
 | *Facts Discovery requests* | Datasheet limits. |
-| *Facts that block engineering* | DC design. |
+| *Blocking facts and what they block* | DC design. |
 | *Facts that allow preliminary engineering* | Generic parts. |
 | *Facts that allow final engineering* | Selected parts. |
 
@@ -355,7 +355,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | DC cables and protection verified for ampacity, drop and fault; lists complete. |
 | *Facts Discovery creates* | Cable sections as `derived`. |
 | *Facts Discovery requests* | Datasheet fuse limits. |
-| *Facts that block engineering* | BoQ. |
+| *Blocking facts and what they block* | BoQ. |
 | *Facts that allow preliminary engineering* | Lengths from the layout geometry. |
 | *Facts that allow final engineering* | Lengths from the routing. |
 
@@ -376,7 +376,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | AC design verified against the fault level and the utility conditions; the injection current is accepted by the receiving board. |
 | *Facts Discovery creates* | `pv.max_injection_current` as `derived`. |
 | *Facts Discovery requests* | Utility or network operator: fault level, rules, metering. Board owner: busbar and protection data. |
-| *Facts that block engineering* | Final protection coordination. |
+| *Blocking facts and what they block* | Final protection coordination. |
 | *Facts that allow preliminary engineering* | Assumed fault level. |
 | *Facts that allow final engineering* | Fault level `given`. |
 
@@ -397,7 +397,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Scheme accepted by the utility; calculations verified. Implementation of the MV capability is deferred by the owner (PV-25); the stage stays in the procedure. |
 | *Facts Discovery creates* | Conditional activation of the MV discipline from `utility.voltage`. |
 | *Facts Discovery requests* | Utility: MV conditions. |
-| *Facts that block engineering* | MV design until the voltage is known. |
+| *Blocking facts and what they block* | MV design until the voltage is known. |
 | *Facts that allow preliminary engineering* | Single-line concept. |
 | *Facts that allow final engineering* | Utility-accepted scheme. |
 
@@ -418,7 +418,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Philosophy signed; the list of studies to run is fixed. |
 | *Facts Discovery creates* | `decided` facts for the scheme. |
 | *Facts Discovery requests* | Utility and client: protection requirements and existing settings. |
-| *Facts that block engineering* | Protection coordination. |
+| *Blocking facts and what they block* | Protection coordination. |
 | *Facts that allow preliminary engineering* | Not applicable (a decision). |
 | *Facts that allow final engineering* | Signed philosophy. |
 
@@ -439,7 +439,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Selective or justified; settings and labels issued. |
 | *Facts Discovery creates* | Setting values as `derived`. |
 | *Facts Discovery requests* | Existing device data from the board owner. |
-| *Facts that block engineering* | A conflict in a fault-level fact blocks the study. |
+| *Blocking facts and what they block* | A conflict in a fault-level fact blocks the study. |
 | *Facts that allow preliminary engineering* | Assumed fault level (recorded). |
 | *Facts that allow final engineering* | `given` fault level and device data. |
 
@@ -460,7 +460,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Routes with a length and an installation method for every cable; interfaces registered. |
 | *Facts Discovery creates* | `route.length` as `derived`. |
 | *Facts Discovery requests* | Client: services drawings; owner of any structure to be used. |
-| *Facts that block engineering* | Final DC and AC sizing; trench design. |
+| *Blocking facts and what they block* | Final DC and AC sizing; trench design. |
 | *Facts that allow preliminary engineering* | Lengths from the layout geometry. |
 | *Facts that allow final engineering* | Lengths from the routing plan. |
 
@@ -481,7 +481,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | System verified against the target; bonding list complete. |
 | *Facts Discovery creates* | `earthing.target_resistance` decision. |
 | *Facts Discovery requests* | Client: the scheme and the existing network. |
-| *Facts that block engineering* | A contradiction on `earthing.scheme` blocks the discipline. |
+| *Blocking facts and what they block* | A contradiction on `earthing.scheme` blocks the discipline. |
 | *Facts that allow preliminary engineering* | Assumed soil class. |
 | *Facts that allow final engineering* | `measured` resistivity and a decided scheme. |
 
@@ -502,7 +502,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Decision recorded with the assessment; the interfaces acknowledged by their consumers. |
 | *Facts Discovery creates* | `lightning.risk_result` as `derived`; the down-conductor decision as `decided`. |
 | *Facts Discovery requests* | Client: existing protection. Owner: the threshold `thr.lightning_assessment_trigger`. |
-| *Facts that block engineering* | Structural bonding details. |
+| *Blocking facts and what they block* | Structural bonding details. |
 | *Facts that allow preliminary engineering* | Risk screening. |
 | *Facts that allow final engineering* | The assessment and the decision. |
 
@@ -523,7 +523,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Members, connections, anchors and reactions complete; the interface with civil frozen at a hold point. |
 | *Facts Discovery creates* | `foundation.base_reactions` as `derived`. |
 | *Facts Discovery requests* | Engineer of record: confirmation of the wind basis. |
-| *Facts that block engineering* | Civil design; IFC. |
+| *Blocking facts and what they block* | Civil design; IFC. |
 | *Facts that allow preliminary engineering* | Research-Derived wind basis. |
 | *Facts that allow final engineering* | Approved basis, `measured` host data. |
 
@@ -544,7 +544,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Foundations and civil works consistent with the reactions and routes. |
 | *Facts Discovery creates* | `foundation.embed_provision` as `derived`. |
 | *Facts Discovery requests* | Geotechnical engineer: the data that is still missing. |
-| *Facts that block engineering* | IFC of the civil package. |
+| *Blocking facts and what they block* | IFC of the civil package. |
 | *Facts that allow preliminary engineering* | Assumed soil class. |
 | *Facts that allow final engineering* | `measured` soil and frozen reactions. |
 
@@ -565,7 +565,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Layouts verified. |
 | *Facts Discovery creates* | `room.dimensions_and_clearances` as `derived` by the owner discipline. |
 | *Facts Discovery requests* | Client: fire strategy. |
-| *Facts that block engineering* | Building IFC. |
+| *Blocking facts and what they block* | Building IFC. |
 | *Facts that allow preliminary engineering* | Equipment footprints. |
 | *Facts that allow final engineering* | Vendor dimensions and heat loads. |
 
@@ -586,7 +586,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | One signal list, one owner. |
 | *Facts Discovery creates* | `signal.list` as `derived` from all producers. |
 | *Facts Discovery requests* | Client IT: protocols and constraints. |
-| *Facts that block engineering* | Specification of the controller. |
+| *Blocking facts and what they block* | Specification of the controller. |
 | *Facts that allow preliminary engineering* | Typical signals. |
 | *Facts that allow final engineering* | Agreed list. |
 
@@ -607,7 +607,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Significant hazards with controls; permit list. |
 | *Facts Discovery creates* | Risk rows from unknown, assumed or conflicting facts. |
 | *Facts Discovery requests* | Client: HSE standards and plant constraints. |
-| *Facts that block engineering* | Construction start. |
+| *Blocking facts and what they block* | Construction start. |
 | *Facts that allow preliminary engineering* | Hazard list. |
 | *Facts that allow final engineering* | Approved plan. |
 
@@ -628,7 +628,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Written approvals or documented conditions. |
 | *Facts Discovery creates* | Approval status facts with the utility as external source and an internal custodian. |
 | *Facts Discovery requests* | Utility and authorities: requirements, forms, timings. |
-| *Facts that block engineering* | Energisation. |
+| *Blocking facts and what they block* | Energisation. |
 | *Facts that allow preliminary engineering* | Pre-application. |
 | *Facts that allow final engineering* | Approvals in hand. |
 
@@ -649,7 +649,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Every quantity traces to a design object; revision A budget, revision B tender. |
 | *Facts Discovery creates* | Quantities as `derived`. |
 | *Facts Discovery requests* | Owner: wastage and contingency policy. |
-| *Facts that block engineering* | RFQ. |
+| *Blocking facts and what they block* | RFQ. |
 | *Facts that allow preliminary engineering* | Budget level. |
 | *Facts that allow final engineering* | Tender level. |
 
@@ -670,7 +670,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Specifications consistent with the calculations. |
 | *Facts Discovery creates* | Nothing new; consumes the design facts. |
 | *Facts Discovery requests* | Client: general conditions and QA requirements. |
-| *Facts that block engineering* | Tender. |
+| *Blocking facts and what they block* | Tender. |
 | *Facts that allow preliminary engineering* | Outline. |
 | *Facts that allow final engineering* | Issued. |
 
@@ -691,7 +691,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Package signed; no norm value `pending review` in a deliverable for construction. |
 | *Facts Discovery creates* | Readiness `Final` per discipline. |
 | *Facts Discovery requests* | The closure of every open assumption. |
-| *Facts that block engineering* | Issue, if any needed fact is below its minimum status for final engineering. |
+| *Blocking facts and what they block* | Issue, if any needed fact is below its minimum status for final engineering. |
 | *Facts that allow preliminary engineering* | Not applicable. |
 | *Facts that allow final engineering* | All intake sets complete at final tier. |
 
@@ -712,7 +712,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Orders placed; vendor documents approved or commented. |
 | *Facts Discovery creates* | Vendor data as new fact versions. |
 | *Facts Discovery requests* | Vendors: offers and documents. |
-| *Facts that block engineering* | Construction of the items ordered. |
+| *Blocking facts and what they block* | Construction of the items ordered. |
 | *Facts that allow preliminary engineering* | Budget offers. |
 | *Facts that allow final engineering* | Firm offers. |
 
@@ -733,7 +733,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Mechanical completion certificate; redlines complete. |
 | *Facts Discovery creates* | Facts found on site as new versions; impact propagation through the change register. |
 | *Facts Discovery requests* | Site: reports and measurements. |
-| *Facts that block engineering* | Commissioning if redlines are incomplete. |
+| *Blocking facts and what they block* | Commissioning if redlines are incomplete. |
 | *Facts that allow preliminary engineering* | Not applicable. |
 | *Facts that allow final engineering* | Not applicable. |
 
@@ -754,7 +754,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Tests passed; priority punch items closed; plant energised. |
 | *Facts Discovery creates* | Site records as `measured` facts. |
 | *Facts Discovery requests* | Instruments' calibration records. |
-| *Facts that block engineering* | Energisation until protections and approvals are in place. |
+| *Blocking facts and what they block* | Energisation until protections and approvals are in place. |
 | *Facts that allow preliminary engineering* | Not applicable. |
 | *Facts that allow final engineering* | Not applicable. |
 
@@ -775,7 +775,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Performance within the criteria or a corrective action plan. |
 | *Facts Discovery creates* | Performance facts as `measured`. |
 | *Facts Discovery requests* | Client: acceptance method if absent. |
-| *Facts that block engineering* | Final acceptance. |
+| *Blocking facts and what they block* | Final acceptance. |
 | *Facts that allow preliminary engineering* | Not applicable. |
 | *Facts that allow final engineering* | Not applicable. |
 
@@ -796,7 +796,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | Certificate signed; the operator accepts. |
 | *Facts Discovery creates* | Equipment serial numbers and warranties as `given` facts. |
 | *Facts Discovery requests* | Vendors: manuals and certificates. |
-| *Facts that block engineering* | Closure. |
+| *Blocking facts and what they block* | Closure. |
 | *Facts that allow preliminary engineering* | Not applicable. |
 | *Facts that allow final engineering* | Not applicable. |
 
@@ -817,7 +817,7 @@ Today the intake sets have two tiers (`prepare`, `calculate`); this workflow nee
 | **Exit criteria** | As-built issued; registers closed; the project archived with its traceability. |
 | *Facts Discovery creates* | As-built facts as new versions; closure of every change. |
 | *Facts Discovery requests* | Site: the last redlines. |
-| *Facts that block engineering* | Closure. |
+| *Blocking facts and what they block* | Closure. |
 | *Facts that allow preliminary engineering* | Not applicable. |
 | *Facts that allow final engineering* | Not applicable. |
 
