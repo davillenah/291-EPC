@@ -22,3 +22,4 @@
 | [LL-0018](LL-0018-two-lists-of-one-thing-drift.md) | process | proposed | Two lists of the same thing drift apart: generate one from the other |
 | [LL-0019](LL-0019-weather-data-is-engineer-obtainable.md) | PV | standard | Weather data is engineer obtainable: PVGIS is an approved source and a recorded workflow step |
 | [LL-0020](LL-0020-tests-and-as-built-outweigh-isolated-references.md) | process | standard | Test and as-built evidence outweigh an isolated reference; Discovery supports engineering |
+| [LL-0021](LL-0021-string-cable-length-sets-inverter-placement.md) | PV | proposed | String cable length sets inverter placement on a long narrow structure |
