@@ -34,7 +34,7 @@ Authorization (owner, 2026-11-30): ADR drafts 0045 to 0051, scenario library, ba
 | 3 | Rules, thresholds and the fact catalogue depend on the owner | confirmed: the catalogue has 104 keys but no thresholds; intake-set minimum statuses are missing | medium | the engine fails loudly; first scenarios show which thresholds come first (OD-22, OD-23) |
 | 4 | **The intake readers do not exist in the pipeline.** Only DXF plans are read; DWG, DOCX, XLSX, PPTX, photographs and text give a generic error that does not say what to send | new weight: the audit shows that Phase 3 is larger than it looked, and that the Discovery front end depends on it | medium to high | start with the named, bilingual requests in Phase 1 (small), readers in Phase 3 by priority (OD in the audit) |
 | 5 | A photograph is refused as "not a drawing" although it is a valid source of `observed` facts | new | medium | a separate path for photographs in Phase 3, with review |
-| 6 | **The baseline is taken on a working tree with uncommitted changes** | new | medium | the baseline records the commit and the number of uncommitted entries; the owner decides whether to commit or tag a clean baseline before Phase 1 (see `BASELINE_SNAPSHOT.md`) |
+| 6 | ~~The baseline was taken on a working tree with uncommitted changes~~ | **closed 2026-11-30** | resolved | owner authorized a baseline commit and a tag: commit `761df7a`, annotated tag `baseline-pre-discovery-2026-11-30`, branch `baseline/pre-discovery`, not pushed (`BASELINE_SNAPSHOT.md`, section 0) |
 | 7 | Folder-name rule conflict (`01-inputs` versus the snake_case rule) | new | low | OD-01 |
 | 8 | Real client material enters the repository through scenarios or examples | new | high if it happens | the library is generic; the privacy rule is stated in it; no real file is a fixture |
 | 9 | Review capacity of the owner paces the phases | unchanged | medium | owner decisions grouped (B, C of the decisions document) |
@@ -48,6 +48,6 @@ Added (all untracked documents): seven ADR drafts; the `phase_0/` folder with ei
 ## 5. What is needed to authorize Phase 1
 1. The owner's answers to OD-01 to OD-07 and OD-10 (so ADRs 0045 to 0048 and 0051 can be accepted).
 2. Confirmation or correction of the six expected results (OD-20) and the catalogue starting point (OD-21).
-3. The owner's decision on whether to commit or tag a clean baseline (risk 6).
+3. ~~The baseline reference~~ **done:** tag `baseline-pre-discovery-2026-11-30` on commit `761df7a`.
 4. The authorization to load the Phase 1 items (`DSC-*`) into the BACKLOG.
 OD-22 to OD-24 can be answered while Phase 1 starts.

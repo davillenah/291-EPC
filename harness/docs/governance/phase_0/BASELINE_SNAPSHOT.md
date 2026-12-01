@@ -2,13 +2,23 @@
 
 **Status:** DRAFT record (2026-11-30). It is the "before" of every later phase: the state of the working product that the preservation rule protects. It was taken read-only: the reference projects and the gate were run; nothing in the repository was changed by it. The run outputs are in `tmp/phase0_baseline/` (git-ignored). Phases compare against this record with `python harness/tools/ci/reference_run.py` and the gate; the rule is that existing outputs, goldens and workflows stay unchanged and every new capability is additive until migration.
 
-## 1. Repository state
+## 0. Official baseline reference (owner authorization, 2026-11-30)
+| Item | Value |
+|---|---|
+| **Commit** | `761df7a56ad65d915f23ed03e0a1a8b5af8beff4` (`761df7a`) |
+| **Tag (annotated)** | `baseline-pre-discovery-2026-11-30` |
+| Branch | `baseline/pre-discovery` (cut from `main` at `5ce7720`); not pushed, not merged |
+| Content | one commit of 309 files (19,962 insertions, 199 deletions): the accumulated work since the last release plus the Phase 0 documents, staged by explicit path |
+| Not included on purpose | `.local/`, `tmp/` and the stray `CLAUDE.md.mi-copia-local` (the owner's file, still untracked) |
+This is the unique point in history that all later validation and migration work references. The fingerprints below were taken on the working tree that this commit contains; the documents of this folder describe it.
+
+## 1. Repository state when the snapshot was taken
 | Item | Value |
 |---|---|
 | Branch | `main` |
-| Last commit | `5ce7720` (merge of pull request #188) |
+| Last commit before the baseline | `5ce7720` (merge of pull request #188) |
 | Default run mode | `production` (`harness/config/default_run_mode`) |
-| **Working tree** | **230 uncommitted entries** (modified and untracked), the work of previous sessions plus the Phase 0 documents. The baseline is therefore a **working-tree baseline, not a commit**. The owner decides whether to commit or tag a clean baseline before Phase 1 (risk 6 of `PHASE_0_STATUS.md`) |
+| Working tree | 230 uncommitted entries (modified and untracked), the work of previous sessions plus the Phase 0 documents. They are now fixed in the baseline commit of section 0 (229 of them: the 230th, the stray file, was left out) |
 | Protected | `.local/` is ignored by `.gitignore`, `.claudeignore`, `.dockerignore` and allowed by `check_ignored_sources.py` (Option B) |
 
 ## 2. Reference projects (the four fictional projects of `harness/tests/golden_projects/`)
@@ -56,4 +66,5 @@ The full gate (`python harness/tools/ci/run_gate.py`, 61 checks) was run from `E
 ## 7. Caveats
 - Times are indications from one run on the development machine.
 - The fingerprint of section 2 does not hash the DXF bytes (the run folder is temporary); the byte-level identity is held by the characterization golden. Phase 0 did not add a byte-level fingerprint of delivered files to avoid changing code; DEC-12 of the program may add one in a later step.
-- The baseline contains uncommitted work (section 1).
+- The baseline commit gathers work of several earlier threads (PV, structures, lightning, fire detection, wind, the `.local/` protection) in one commit; the history inside it is not split by topic.
+- Seven files had CRLF line endings on disk; Git normalised them to LF in the commit (`.gitattributes` `eol=lf`). The gate was not re-run after the commit; its result in section 4 was taken on the same content.
