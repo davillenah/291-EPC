@@ -1,0 +1,23 @@
+# Research record: fire detection and alarm engineering / Registro de investigación: ingeniería de detección y alarma de incendios
+
+**Label / Etiqueta:** Research-Derived, Pending Verification / Derivado de investigación, pendiente de verificación. Date: 2026-11-30. Method: two low-effort research agents (haiku), findings compared. Scope: detection and alarm only; suppression is a later workstream. Companion document: `docs/FIRE_DETECTION_ENGINEERING_PROCEDURE.md`.
+
+**Limit / Límite:** neither agent could read a primary standard (NFPA 72, BS 5839-1, EN 54-14 and the EN 54 parts are paywalled; some PDFs came back as binary). Everything comes from search snippets and secondary pages (trade magazines, installer and manufacturer guides, fire department bulletins, authority examples), several from older editions. Every number is a lead to verify against the edition in force.
+
+## Agreed findings / Hallazgos coincidentes
+- Phases (secondary, a common industry structure, not a quoted clause): fire strategy and risk assessment, design brief, concept, detailed design, procurement, installation, commissioning and acceptance, handover, periodic testing and maintenance.
+- NFPA 72 point smoke: nominal spacing 30 ft (9.1 m), maximum distance from any point 0.7 x spacing, about 900 sq ft per detector on a smooth flat ceiling (ECMag articles, secondary; the clause numbers of the snippets disagree).
+- BS 5839-1 (older editions, secondary guides): smoke radius 7.5 m (about 112 sq m as a square), heat radius 5.3 m (about 56 sq m); heat detector maximum ceiling height 9.0 m for class A1 and 7.5 m for other fixed-temperature classes. The 2025 edition is reported in force since 30 April 2025 (IET Wiring Matters, secondary).
+- NFPA 72 power: 24 h of standby followed by 5 min of alarm (15 min for voice systems); older editions 60 h (secondary). The battery formula is circuit arithmetic with a factor whose value no source gave.
+- Documentation (NFPA 72 chapter 7, secondary): battery and voltage drop calculations, record of completion, record of inspection and testing, as-built drawings, the designer named, NFPA 170 symbols.
+
+## Conflicts and gaps / Conflictos y vacíos
+- 80 sq m for smoke detectors under EN 54-14 (claimed in the request, not confirmed) against the 112 sq m of the BS guides.
+- Storage of the records (at the panel or in a documentation cabinet): two snippets conflict.
+- EN 54-14 is now CEN/TS 54-14:2018, guidance and not a certifiable product standard, and it does not set test frequencies (snippets).
+- Not obtained at all: heat class A2 and B areas, smoke above 10 m, NFPA 72 heat spacing and ceiling-height reduction, beam, joist, sloped, peaked and high-ceiling rules, ASD spacing, strobe candela tables, EN 54-23, zone limits, test and maintenance intervals as numbers, the EN 54-4 durations, the battery ageing factor, loop limits (vendor-specific), a 90 dBA sleeping-area maximum (an older accessibility overview gives 110 dBA general), the Argentine detection rules (Decreto 351/79 Annex VII, articles 160 to 187, was located but not read; IRAM 3501, 3619 and 3597 appear in secondary sources only), ISO 7240, IEC 60839, FM Global, and the project-type specifics other than data centres (vendor sources).
+- A hospital authority example gives the notification circuit voltage budget (20.4 V at the panel with a depleted battery, 16.0 V at the appliance, 4.4 V allowable, 10 % spare); another state rule asks for under 3 V at the end of the line; the "usual NFPA 72 allowable drop" was not stated.
+- Audibility (secondary, an older NFPA 72 edition, sleeping areas): 15 dB above the average ambient, or 5 dB above the maximum, or 75 dBA, whichever is greater, at the pillow, with the 520 Hz signal; BS 5839-1 rule of thumb 65 dB(A), 60 in small spaces and stairwells (a fire authority guide).
+
+## Implementation / Implementación
+Engine `epc_fire_detection` (coverage rule, room grid layout, zone check, battery capacity, circuit drop and length, loop check, audibility, memorandum), data `data/fire_detection_reference.json` with the basis of each entry and the `not_obtained` list, norm register `norm_register/fire_detection.json` (8 records, all `pending`). The standard, the coverage overrides, the durations, the ageing factor, the circuit data, the sound levels, the zone limit and the loop limits are inputs of the project, never defaulted. To close the gaps a person must supply the standards as text or extracted tables (the harness extracts data to JSON with a short citation and never stores the documents): NFPA 72 (adopted edition), BS 5839-1:2025, CEN/TS 54-14:2018, EN 54-4 and EN 54-23, Decreto 351/79 Annex VII, and the manufacturers' loop data.
