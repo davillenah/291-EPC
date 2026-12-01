@@ -77,6 +77,18 @@ def _earthing(lang, result):
     return earthing_blocks(lang, result)
 
 
+def _present(result):
+    """The calculations the memorandum prints, in order of the document."""
+    charts = result.get("charts") or {}
+    return (["C-05", "C-07", "C-08", "C-09", "C-10", "C-13"] + (["C-14", "C-15"] if charts.get("abacus") and charts.get("disk") else []) + (["C-16"] if result.get("dc_cables") else [])
+            + (["C-17"] if result.get("dc_protection") else []) + (["C-18"] if result.get("earthing") else []))
+
+
+def _trace(lang, d, result):
+    from epc_report.pv.evidence_section import blocks      # imported here: the section reads nothing of this module but the order of the calculations
+    return blocks(_present(result), d.get("trace"), lang)
+
+
 def verifications(lang, arrays):
     """The rows of the summary table: one per array and calculation, with the verdict the sections reached."""
     rows = []
@@ -116,6 +128,7 @@ def pv_calc_memo(d, inputs, project, lang="en"):
     blocks += [{"type": "h", "text": tr(lang, "h_pending")}, {"type": "p", "text": tr(lang, "pending_list")},
                {"type": "p", "text": tr(lang, "t_pending")}, {"type": "h", "text": tr(lang, "h_summary")},
                table([tr(lang, k) for k in ("col_calc", "col_mag", "col_val", "col_lim", "col_state")], verifications(lang, result["arrays"]))]
+    blocks += _trace(lang, d, result)
     totals = result["totals"]
     return localize({"title": tr(lang, "memo_title"), "subtitle": project, "footer": f"{tr(lang, 'memo_title')} - {project}", "blocks": blocks,
                      "facts": {"pv.dc_kwp": totals["dc_kwp"], "pv.ac_kw": totals["ac_kw"], "pv.ac_kwh": totals["ac_kwh"], "pv.modules": sum(a["modules"] for a in result["arrays"])}}, lang)

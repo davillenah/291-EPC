@@ -1,0 +1,47 @@
+"""The data the trace index of the PV calculation memorandum needs (PVW-101): the catalogue of what each calculation rests on, the norm records of the PV engine with their review state, the findings of
+stage 3 (the assumptions of the run) and the drawings stage 10 wrote, with their plain titles.
+
+The discipline only gathers: `epc_report.pv.evidence_section` makes the index. The catalogue is data (`config/evidence_catalogue.json`); the norm records are read from the register files of the engine package.
+"""
+import json
+from pathlib import Path
+
+EVIDENCE_CATALOGUE = Path(__file__).resolve().parents[4] / "config" / "evidence_catalogue.json"
+
+
+def catalogue():
+    return json.loads(EVIDENCE_CATALOGUE.read_text(encoding="utf-8"))["calculations"]
+
+
+def norm_records():
+    """[{id, title, status}] of every record of the norm register of the PV engine (`epc_pv/norm_register/*.json`)."""
+    import epc_pv
+    out = []
+    for f in sorted((Path(epc_pv.__file__).resolve().parent / "norm_register").glob("*.json")):
+        out += [{"id": r["id"], "title": r.get("title"), "status": r.get("status")} for r in json.loads(f.read_text(encoding="utf-8")).get("records", [])]
+    return out
+
+
+def findings_of(res):
+    """[{id, field, value}] of the findings of a stage result (the assumptions and notes of the run)."""
+    return [{"id": f["id"], "field": f.get("field", ""), "value": f.get("value")} for f in (res.findings if res is not None else [])]
+
+
+def drawings_of(context, deliverable_catalogue):
+    """[{name, title}] of the PV sheets of stage 10 with the plain title of the deliverables index."""
+    from epc_report.core import deliverables_index as D
+    res = context.results.get(10)
+    sheets = (res.outputs.get("pv_sheets") if res is not None and res.status == "ok" else None) or {}
+    out = []
+    for name in sorted(sheets):
+        entry = D.entry_for(name, deliverable_catalogue)
+        out.append({"name": name, "title": entry["title"] if entry else {"en": name, "es": name}})
+    return out
+
+
+def trace_for(context, deliverable_catalogue):
+    """The `trace` of the PV calculation memorandum, or None when stage 3 did not run."""
+    res = context.results.get(3)
+    if res is None or res.status != "ok":
+        return None
+    return {"catalogue": catalogue(), "norm_records": norm_records(), "findings": findings_of(res), "drawings": drawings_of(context, deliverable_catalogue)}
