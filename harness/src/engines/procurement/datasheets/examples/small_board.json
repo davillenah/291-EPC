@@ -1,0 +1,8 @@
+{
+ "board_name": "TG-1",
+ "requirements": [
+  {"item_id": "DS-DEV-001", "kind": "protective_device", "device_kind": "mccb", "in_a": 100, "poles": 3, "breaking_capacity_ka": 25, "voltage_v": 400, "circuits": ["C1"]},
+  {"item_id": "DS-CAB-001", "kind": "cable", "material": "cu", "insulation": "pvc", "phase_conductors": 3, "s_mm2": 10, "neutral_mm2": 10, "pe_mm2": 10, "cores": 5, "circuits": ["C1"]}
+ ],
+ "catalog": []
+}

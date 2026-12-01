@@ -1,0 +1,2083 @@
+{
+ "schema_version": 1,
+ "classes": {
+  "CP": "Critical Path (Electrical MVP, or PV MVP)",
+  "PG": "Professional Grade",
+  "PR": "Production Ready",
+  "NH": "Nice To Have"
+ },
+ "note": "Judgement of the 2026-11-29 roadmap analysis; the status of each task stays in BACKLOG.md. Chains are described in docs/governance/ELECTRICAL_ROADMAP_ANALYSIS.md and PV_ROADMAP_ANALYSIS.md. `waiting` (owner rule 2026-11-29): the task cannot advance without the owner, a standard or data; the platform goes on with the next executable task.",
+ "tasks": {
+  "ARQ-01": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-02": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-03": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-04": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-05": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-06": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-07": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-08": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-09": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-10": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-11": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-12": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-13": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-14": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-15": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-16": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-17": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-18": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-20": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-21": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-22": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-23": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-24": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Architecture authoring and review, board against a wall, IRAM sheet from backend."
+  },
+  "ARQ-25": {
+   "class": "PG",
+   "chain": "F",
+   "note": "PRD changes awaiting approval.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "ARQ-26": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-29": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-30": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-31": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-32": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-33": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Accuracy of reading raster plans (PNG): may be superseded by INP-01; owner to decide."
+  },
+  "ARQ-34": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-35": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Architecture authoring and review, board against a wall, IRAM sheet from backend."
+  },
+  "ARQ-36": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-37": {
+   "class": "PG",
+   "chain": "A",
+   "note": "One drawing engine over one kernel (ADR-0042)."
+  },
+  "ARQ-38": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Sheet cosmetics, speed, visual regression, photos."
+  },
+  "ARQ-39": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Architecture authoring and review, board against a wall, IRAM sheet from backend."
+  },
+  "ARQ-40": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Architecture authoring and review, board against a wall, IRAM sheet from backend."
+  },
+  "ARQ-41": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Architecture authoring and review, board against a wall, IRAM sheet from backend."
+  },
+  "ARQ-42": {
+   "class": "NH",
+   "chain": "F",
+   "note": "3D, sections and LOD 400: the text says done on 2026-11-15; confirm and close."
+  },
+  "ARQ-43": {
+   "class": "NH",
+   "chain": "F",
+   "note": "3D, sections and LOD 400: the text says done on 2026-11-15; confirm and close."
+  },
+  "ARQ-44": {
+   "class": "NH",
+   "chain": "F",
+   "note": "3D, sections and LOD 400: the text says done on 2026-11-15; confirm and close."
+  },
+  "ARQ-45": {
+   "class": "NH",
+   "chain": "F",
+   "note": "3D, sections and LOD 400: the text says done on 2026-11-15; confirm and close."
+  },
+  "ARQ-46": {
+   "class": "NH",
+   "chain": "F",
+   "note": "3D, sections and LOD 400: the text says done on 2026-11-15; confirm and close."
+  },
+  "AUD-01": {
+   "class": "PR",
+   "chain": "B",
+   "note": "The 177 AEA rules feed stage 2 and calc_check; owner decides.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "AUD-03": {
+   "class": "CP",
+   "chain": "P2",
+   "note": "The files exist and nothing says which result each feeds: decide per file, cross-check or driver.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "AUD-04": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Manufacturer catalogues and one luminaire source.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "DGM-02": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Relational diagram model drives SLD/MLD; analysis before netlist before calculation."
+  },
+  "DGM-03": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "Combiner and AC protections in the single line; PV symbols."
+  },
+  "DGM-04": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Standards and decisions only the owner can supply.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DGM-05": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Standards and decisions only the owner can supply.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "DGM-06": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Standards and decisions only the owner can supply.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "DGM-07": {
+   "class": "CP",
+   "chain": "P2",
+   "note": "Feed `epc_pv` and PV drawings from the DC protection, earthing and SPD decision rules."
+  },
+  "DGM-10": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Functional and control schemes; needs ADR-0041 accepted and symbol geometry by a person.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DGM-11": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Builders and topologies for PV strings and combiners, same model as the board."
+  },
+  "DGM-12": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Relational diagram model drives SLD/MLD; analysis before netlist before calculation."
+  },
+  "DGM-13": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Relational diagram model drives SLD/MLD; analysis before netlist before calculation."
+  },
+  "DGM-14": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Relational flow for PV plants (analysis, netlist, calculation, audit)."
+  },
+  "DGM-15": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Discipline leaders and interdisciplinary coordinators."
+  },
+  "DGM-16": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Mostly done (SLD, MLD, plan, PV, 3D, architecture are called functions). What is left is the purity baseline (24 uses in 14 files) and the dynamic test of DRW-02 (a); no byte may change."
+  },
+  "DRW-01": {
+   "class": "PG",
+   "chain": "A",
+   "note": "One drawing engine over one kernel (ADR-0042)."
+  },
+  "DRW-02": {
+   "class": "PG",
+   "chain": "A",
+   "note": "One drawing engine over one kernel (ADR-0042)."
+  },
+  "E2-04": {
+   "class": "PG",
+   "chain": "D",
+   "note": "HVAC power plan, manufacturer catalogue, DXF on issue."
+  },
+  "E2-05": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Norm review list; the owner reviews.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "E2-10": {
+   "class": "NH",
+   "chain": "H",
+   "note": "Owner decisions or release tasks (outside agent work).",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "E2-11": {
+   "class": "NH",
+   "chain": "H",
+   "note": "Owner decisions or release tasks (outside agent work).",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "E2-12": {
+   "class": "CP",
+   "chain": "C",
+   "note": "The plan editor (web) is not in this repository; the pipeline already routes the vertical run. Decide where the editor lives or provide it.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "E2-13": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Default insulation PVC vs XLPE; changes 28 tests and golden results; owner approves.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "E3-10": {
+   "class": "PG",
+   "chain": "D",
+   "note": "HVAC power plan, manufacturer catalogue, DXF on issue."
+  },
+  "E4-02": {
+   "class": "CP",
+   "chain": "D",
+   "note": "Structure is Proposal A and the text is bilingual (SPC-01). Left: the Document Writer agent drafts the text blocks (agent work, not code)."
+  },
+  "E4-05": {
+   "class": "PG",
+   "chain": "D",
+   "note": "HVAC power plan, manufacturer catalogue, DXF on issue."
+  },
+  "E4-08": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Manufacturer catalogues and one luminaire source.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "E4-13": {
+   "class": "PG",
+   "chain": "D",
+   "note": "Material list: what is left is manufacturer catalogue data and reference prices from the owner; quantities from plans are done. Not an MVP blocker.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "E5-01": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Verification of norm values by a person; then re-record the golden once. Gates production and the D21 rule.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "E5-02": {
+   "class": "PR",
+   "chain": "E",
+   "note": "Real luminaires and receptacles.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "E5-03": {
+   "class": "PR",
+   "chain": "G",
+   "note": "Real plans to tune the readers.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "E5-04": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Verification of norm values by a person; then re-record the golden once. Gates production and the D21 rule.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "E5-05": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Standards and decisions only the owner can supply.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "ESP-01": {
+   "class": "NH",
+   "chain": "E",
+   "note": "DXF export of lux and receptacle maps; browser check."
+  },
+  "ESP-02": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Single 2D/3D model with IFC export (ADR-0032)."
+  },
+  "ESP-03": {
+   "class": "NH",
+   "chain": "H",
+   "note": "Owner decisions or release tasks (outside agent work).",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "ILU-01": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Verification of norm values by a person; then re-record the golden once. Gates production and the D21 rule.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "ILU-02": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Verification of norm values by a person; then re-record the golden once. Gates production and the D21 rule.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "ILU-03": {
+   "class": "PR",
+   "chain": "E",
+   "note": "Real luminaires and receptacles.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "ILU-04": {
+   "class": "PR",
+   "chain": "E",
+   "note": "Real luminaires and receptacles.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "ILU-05": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Lighting completeness: industrial rows, uniformity rules, non-rectangular rooms, exterior, emergency drawing."
+  },
+  "ILU-06": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Lighting completeness: industrial rows, uniformity rules, non-rectangular rooms, exterior, emergency drawing."
+  },
+  "ILU-07": {
+   "class": "NH",
+   "chain": "E",
+   "note": "Lighting extras: other standards, inter-reflections, UGR, IES import, history, speed, drag preview."
+  },
+  "ILU-08": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Lighting completeness: industrial rows, uniformity rules, non-rectangular rooms, exterior, emergency drawing."
+  },
+  "ILU-09": {
+   "class": "NH",
+   "chain": "E",
+   "note": "Lighting extras: other standards, inter-reflections, UGR, IES import, history, speed, drag preview."
+  },
+  "ILU-10": {
+   "class": "NH",
+   "chain": "E",
+   "note": "Lighting extras: other standards, inter-reflections, UGR, IES import, history, speed, drag preview."
+  },
+  "ILU-11": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Lighting completeness: industrial rows, uniformity rules, non-rectangular rooms, exterior, emergency drawing."
+  },
+  "ILU-12": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Lighting completeness: industrial rows, uniformity rules, non-rectangular rooms, exterior, emergency drawing."
+  },
+  "ILU-13": {
+   "class": "NH",
+   "chain": "E",
+   "note": "Lighting extras: other standards, inter-reflections, UGR, IES import, history, speed, drag preview."
+  },
+  "ILU-15": {
+   "class": "NH",
+   "chain": "E",
+   "note": "Lighting extras: other standards, inter-reflections, UGR, IES import, history, speed, drag preview."
+  },
+  "ILU-16": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Lighting completeness: industrial rows, uniformity rules, non-rectangular rooms, exterior, emergency drawing."
+  },
+  "ILU-17": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Lighting completeness: industrial rows, uniformity rules, non-rectangular rooms, exterior, emergency drawing."
+  },
+  "ILU-18": {
+   "class": "NH",
+   "chain": "E",
+   "note": "Lighting extras: other standards, inter-reflections, UGR, IES import, history, speed, drag preview."
+  },
+  "ILU-19": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Lighting completeness: industrial rows, uniformity rules, non-rectangular rooms, exterior, emergency drawing."
+  },
+  "ILU-21": {
+   "class": "NH",
+   "chain": "E",
+   "note": "Lighting extras: other standards, inter-reflections, UGR, IES import, history, speed, drag preview."
+  },
+  "NORM-01": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Verification of norm values by a person; then re-record the golden once. Gates production and the D21 rule.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "PRB-04": {
+   "class": "PR",
+   "chain": "B",
+   "note": "MVP part done (explicit parallel_needed finding). The calculation needs parallel-conductor factors from the standard, verified by a person.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "PRB-07": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Voltages outside 380/400 V and MV."
+  },
+  "PV-12": {
+   "class": "CP",
+   "chain": "P2",
+   "note": "Equipment data connected; ambiguous inverters (Symo, SG110CX, SH10RT, SolarEdge, Enphase, Victron) wait for a person; structure choice by site.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "PV-13": {
+   "class": "PG",
+   "chain": "P3",
+   "note": "2D and 3D equipment detail: braces, brackets, bolts, frame section; roof detail; full detail level."
+  },
+  "PVX-02": {
+   "class": "PG",
+   "chain": "P3",
+   "note": "2D sheets of a 206 MWp plant are 19 MB, not split; probe beyond; open the master in AutoCAD, Revit, FreeCAD."
+  },
+  "PVX-03": {
+   "class": "PG",
+   "chain": "P3",
+   "note": "Mixed plants (roof and ground in one project): several plant areas, each with arrays."
+  },
+  "PVX-05": {
+   "class": "PG",
+   "chain": "P3",
+   "note": "Inverters in the row gap: needs a design decision (row end, outside the field or central station)."
+  },
+  "PVX-06": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "Board grows with the plant (done); left: DC cables and protections, generation as a load-list line."
+  },
+  "PVX-09": {
+   "class": "PG",
+   "chain": "P3",
+   "note": "Compare foundation and cost, choose the structure automatically, vary pitch and table shape."
+  },
+  "PVX-10": {
+   "class": "PG",
+   "chain": "P3",
+   "note": "Part library: features and positions missing in 35 records; accessory selection rule needs the owner."
+  },
+  "PVX-11": {
+   "class": "NH",
+   "chain": "P3",
+   "note": "Local web viewer of the part library."
+  },
+  "PVX-12": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "Single line: string combiner and AC protections; needs the protections the harness does not size yet."
+  },
+  "SYM-01": {
+   "class": "PG",
+   "chain": "A",
+   "note": "One symbol engine; each phase needs the golden review."
+  },
+  "SYM-02": {
+   "class": "PG",
+   "chain": "A",
+   "note": "One symbol engine; each phase needs the golden review."
+  },
+  "SYM-03": {
+   "class": "PG",
+   "chain": "A",
+   "note": "One symbol engine; each phase needs the golden review."
+  },
+  "SYM-04": {
+   "class": "PG",
+   "chain": "A",
+   "note": "One symbol engine; each phase needs the golden review."
+  },
+  "SYM-05": {
+   "class": "PG",
+   "chain": "A",
+   "note": "One symbol engine; each phase needs the golden review."
+  },
+  "SYM-06": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Symbols without real geometry; a person supplies IEC 60617 shapes.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "SYM-07": {
+   "class": "PG",
+   "chain": "A",
+   "note": "One symbol engine; each phase needs the golden review."
+  },
+  "SYM-OD": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Standards and decisions only the owner can supply.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "TOM-01": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Verification of norm values by a person; then re-record the golden once. Gates production and the D21 rule.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "TOM-02": {
+   "class": "PR",
+   "chain": "E",
+   "note": "Real luminaires and receptacles.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "TOM-03": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Receptacles: clause quantities, placement by doors and furniture, special rules, special circuits."
+  },
+  "TOM-04": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Receptacles: clause quantities, placement by doors and furniture, special rules, special circuits."
+  },
+  "TOM-05": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Receptacles: clause quantities, placement by doors and furniture, special rules, special circuits."
+  },
+  "TOM-06": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Receptacles: clause quantities, placement by doors and furniture, special rules, special circuits."
+  },
+  "TOM-08": {
+   "class": "NH",
+   "chain": "E",
+   "note": "DXF export of lux and receptacle maps; browser check."
+  },
+  "TOM-09": {
+   "class": "NH",
+   "chain": "E",
+   "note": "DXF export of lux and receptacle maps; browser check."
+  },
+  "TRZ-08": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-09": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-10": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-12": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-14": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Editor: typical sizes, alignment and coordination between disciplines, separation rules, openings, architecture rules."
+  },
+  "TRZ-15": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Editor: typical sizes, alignment and coordination between disciplines, separation rules, openings, architecture rules."
+  },
+  "TRZ-17": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-18": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-19": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-20": {
+   "class": "PR",
+   "chain": "F",
+   "note": "Manual browser test of the editor."
+  },
+  "TRZ-21": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Editor: typical sizes, alignment and coordination between disciplines, separation rules, openings, architecture rules."
+  },
+  "TRZ-22": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Editor: typical sizes, alignment and coordination between disciplines, separation rules, openings, architecture rules."
+  },
+  "TRZ-23": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Editor: typical sizes, alignment and coordination between disciplines, separation rules, openings, architecture rules."
+  },
+  "TRZ-24": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-25": {
+   "class": "NH",
+   "chain": "H",
+   "note": "Owner decisions or release tasks (outside agent work).",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "TRZ-26": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Scanned and photographed plans: may be superseded by INP-01 (the model reads any file)."
+  },
+  "TRZ-27": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-28": {
+   "class": "NH",
+   "chain": "F",
+   "note": "Editor ergonomics and modes."
+  },
+  "TRZ-29": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Scanned and photographed plans: may be superseded by INP-01 (the model reads any file)."
+  },
+  "TRZ-30": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Scanned and photographed plans: may be superseded by INP-01 (the model reads any file)."
+  },
+  "TRZ-31": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Scanned and photographed plans: may be superseded by INP-01 (the model reads any file)."
+  },
+  "TRZ-32": {
+   "class": "PG",
+   "chain": "F",
+   "note": "Editor: typical sizes, alignment and coordination between disciplines, separation rules, openings, architecture rules."
+  },
+  "AUD-06": {
+   "class": "NH",
+   "chain": "D",
+   "note": "Decide the fate of the Markdown-folder checks of document_verifier; optional `together` note.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "SIM-20": {
+   "class": "NH",
+   "chain": "H",
+   "note": "Deferred owner decisions from SIM-13: automatic sheet format (P1) and intermediate scales (P2).",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PV-14": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Shading by obstacles; needs a shading method (references pending review)."
+  },
+  "PV-16": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "String fuse done (research-derived). The isolator, SPD, RCD and rapid shutdown are PV-30."
+  },
+  "PV-17": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "PV earthing: AEA 90364-7-712 and IEC 62548 read only through secondary sources.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "PV-18": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "Generation as a line of the load list: a design decision on the load schedule and the board.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PV-19": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Self-consumption needs a load profile from the client.",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "PV-20": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "PV documents; the DC side follows PV-15 and PV-16."
+  },
+  "PV-21": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Inverter efficiency curves in the yield."
+  },
+  "PV-22": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Economic feasibility with references pending review; the client's own price stays an input."
+  },
+  "PV-23": {
+   "class": "PR",
+   "chain": "P1",
+   "note": "O&M plan."
+  },
+  "PV-24": {
+   "class": "PR",
+   "chain": "P1",
+   "note": "IEC 62446-1 commissioning.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "PV-25": {
+   "class": "PR",
+   "chain": "P1",
+   "note": "MV connection; depends on PRB-07."
+  },
+  "PV-26": {
+   "class": "PR",
+   "chain": "P1",
+   "note": "Wind suction and ballast: no wind value in the norm register.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "PV-27": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Non-rectangular or unaligned roof planes."
+  },
+  "PV-28": {
+   "class": "NH",
+   "chain": "P1",
+   "note": "Interface decision: how the person marks the roof DXF among the attached files and gives the setback and module data.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PV-10": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "Umbrella of PV-14 to PV-28 (split 2026-11-30); its state follows the children."
+  },
+  "PVX-13": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "Leftovers list; items (a) to (f) are split into PV-15, PV-16, PV-18 and the PVX tasks they name."
+  },
+  "PV-29": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "AC cables of the plant, the string cable length from the layout, other makers and sections above 10 mm2 (owner data)."
+  },
+  "PV-30": {
+   "class": "PR",
+   "chain": "P1",
+   "note": "Isolator, SPD, RCD, rapid shutdown and generator short-circuit contribution: values not confirmed in any source.",
+   "waiting": "WAITING_FOR_STANDARD"
+  },
+  "SIM-22": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Bug: `epc engines inputs` (and `--check`) crash in text mode with `KeyError: 'engines inputs'` (no renderer in `cli/render.py`); only `--json` works"
+  },
+  "SIM-23": {
+   "class": "CP",
+   "chain": "P1",
+   "note": "A weather series shorter than a year is reported as annual energy: with the 72-hour synthetic series the run says `393.565 kWh per year` and the econo"
+  },
+  "SIM-24": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "No wind finding for a ground-mounted structure: a ground `layout` raised 6 m (`front_clearance_m`) gives no warning that wind, ballast, foundations an"
+  },
+  "SIM-25": {
+   "class": "PR",
+   "chain": "P1",
+   "note": "Structural verification of an elevated PV structure (a 134 m x 1.5 m strip 6 m above the ground in SIM-PV-01): wind loads and suction, overturning, ba"
+  },
+  "SIM-26": {
+   "class": "PG",
+   "chain": "P3",
+   "note": "The harness has no model of a raised strip structure: the elevation exists only as `front_clearance_m` (the 3D shows the modules at 6 m); no columns o"
+  },
+  "SIM-27": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "The PV generation does not reach the electrical side: 7 inverters (25.76 kW AC) have no feeders in the board, the cable sizing, the short-circuit and "
+  },
+  "SIM-28": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "`technical_feasibility.feasible` is true while a major finding is open (DC string cable not sized) and the economics are absurd"
+  },
+  "SIM-29": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "A PV string cable that is not sized leaves the BOQ and the RFQ without any PV cable line and says nothing about it there (the major finding is only in"
+  },
+  "SIM-30": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Shading: the computed obstacle loss is applied only in roof mode and only when it exceeds the typical 3 % (PV-31 keeps the larger), so SIM-PV-01B (a m"
+  },
+  "SIM-31": {
+   "class": "PG",
+   "chain": "P2",
+   "note": "Document file names: the rendered documents are called `boq.pdf`, `calculation_memo.docx` and so on and the manifest carries `code: null` for every en"
+  },
+  "SIM-32": {
+   "class": "PG",
+   "chain": "P2",
+   "note": "A non-building run delivers no document files unless `engine_inputs.documents.formats` is given: the first SIM-PV-01 run produced only the DXF drawing"
+  },
+  "SIM-33": {
+   "class": "PR",
+   "chain": "P1",
+   "note": "Grounding and lightning of an elevated metallic structure: only the frame bonding section (6 mm2 copper) exists; no earth electrode or grid study for "
+  },
+  "SIM-34": {
+   "class": "PG",
+   "chain": "P2",
+   "note": "A missing or relative `datasheets.catalog_dir` blocks the whole documents stage (11) and with it every PV document: an optional catalogue should not b"
+  },
+  "SIM-35": {
+   "class": "NH",
+   "chain": "P2",
+   "note": "Observations of SIM-PV-01 without a defect: after `draft_ready` a change of inputs needs a review correction record before a rerun (the state machine "
+  },
+  "PV-31": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Shading wired into the yield; DXF heights are an owner decision."
+  },
+  "PV-32": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "PV documents: fuse and bonding quantities wait for data."
+  },
+  "PV-33": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "O&M gaps wait for the standards and the guides as text."
+  },
+  "PV-34": {
+   "class": "PG",
+   "chain": "P3",
+   "note": "Non-rectangular roof planes: 3D slab, rotated grid, hips and valleys."
+  },
+  "CAD-02": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Build the SolidCraft path (primary CAD path, ADR-0044); FreeCAD is paused."
+  },
+  "WND-01": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Standards to read as text: CIRSOC 102 (current edition and wind map), EN 1991-1-4 with the Argentine reading, ASCE 7-22 chapter 29, IEC TS 62738 secti"
+  },
+  "WND-02": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Wind inputs of a site: basic wind speed and return period, terrain category, height factor, snow and temperature range, as norm records `pending revie"
+  },
+  "WND-03": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Net pressure coefficients of an open monopitch PV table by tilt and zone, edge and pressure-equalization factors, row shielding"
+  },
+  "WND-04": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Architecture decision: where the structural calculations live"
+  },
+  "WND-05": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Wind and equilibrium formulas with every coefficient as an input: velocity pressure q = 1/2 rho V^2 from the given speed and density, force = q x net "
+  },
+  "WND-06": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Ballast: sliding, overturning and uplift checks with friction and safety factors"
+  },
+  "WND-07": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Foundations and anchors (driven piles, helical piles, micropiles, footings, ballast): pull-out and lateral checks; inputs soil profile, SPT or CPT, gr"
+  },
+  "WND-08": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Structural verification: load combinations (EN 1990 and ASCE 7), deflection and serviceability limits, member and connection design (EN 1993, EN 1999,"
+  },
+  "WND-09": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Dynamic response of long slender PV tables: torsional flutter and galloping at low tilt (about 0 to 30 degrees), vortex shedding at high tilt, natural"
+  },
+  "WND-10": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Module mechanical rating check: compare the pressure of WND-03 with the module's rated front and rear load (IEC 61215 asks at least 2400 Pa; IEC TS 62"
+  },
+  "WND-11": {
+   "class": "PR",
+   "chain": "P1",
+   "note": "Lightning exposure of an elevated metallic structure: IEC 62305 risk assessment (parts 1 to 4), whether the array needs air terminals and how frames a"
+  },
+  "WND-12": {
+   "class": "PR",
+   "chain": "P1",
+   "note": "Grounding of an elevated metallic structure: an electrode per column or a ring, equipotential bonding between columns, step and touch voltage, soil re"
+  },
+  "WND-13": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Warnings before a full implementation (executable now): separate notes for the lightning exposure and the grounding of an elevated metallic structure,"
+  },
+  "WND-14": {
+   "class": "PG",
+   "chain": "P1",
+   "note": "Access at height: fall protection for cleaning and maintenance (EN 795 and EN 353 were named, not read); an O&M task and a design note for structures "
+  },
+  "WND-15": {
+   "class": "PG",
+   "chain": "A",
+   "note": "What is left of the wind, structure and lightning engines after the implementation."
+  },
+  "SIM-36": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Infinite ratios returned by an engine are not JSON; fixed in structures."
+  },
+  "FDA-01": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Fire detection lifecycle and design basis (`docs/FIRE_DETECTION_ENGINEERING_PROCEDURE.md` F0 to F9): the fire strategy and risk basis as structured in"
+  },
+  "FDA-02": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Building and space data model: spaces with use, ceiling height and type, voids, partitions, environment (dust, steam, air flow, temperature), compartm"
+  },
+  "FDA-03": {
+   "class": "CP",
+   "chain": "A",
+   "note": "First end-to-end fire detection pipeline stage of the `fire_protection` discipline: spaces in, device counts and layouts, zones, battery and circuit c"
+  },
+  "FDA-04": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Detector selection logic by environment and hazard as rules with source and review status (point optical, multi-sensor, heat, beam, ASD, linear heat, "
+  },
+  "FDA-05": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Standards as extracted data: NFPA 72 (adopted edition), BS 5839-1:2025, CEN/TS 54-14:2018, EN 54-4 and EN 54-23, Decreto 351/79 Annex VII (articles 16"
+  },
+  "FDA-06": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Layout of special spaces: corridors, sloped, peaked, high, beam and joist ceilings, voids, stratification and air-flow effects on detector positions; "
+  },
+  "FDA-07": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Device layouts on the plans: positions, symbols (NFPA 170 or the project's), addresses and texts as DXF through the drawing engine, a layout per floor"
+  },
+  "FDA-08": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Manual call point placement along the escape routes from the travel distance and the mounting height; the BS 5839-1 values are in the reference (secon"
+  },
+  "FDA-09": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Notification design: sounder and beacon placement and coverage, strobe tables (not obtained), voice evacuation (speaker spacing, intelligibility), cir"
+  },
+  "FDA-10": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Loop and panel design: loop topology with isolators, devices per loop and per isolator group, panel and loop sizing with spare capacity, networking an"
+  },
+  "FDA-11": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Cause-and-effect matrix and interface list as structured documents (inputs, outputs, confirmation logic, signal types, owner of each interface, test r"
+  },
+  "FDA-12": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Zoning: zone plan and schedule from the layout and the rules (maximum area and search distance were not confirmed; `zone_check` takes the limit as inp"
+  },
+  "FDA-13": {
+   "class": "PG",
+   "chain": "E",
+   "note": "Detection equipment catalogues as data with certification and electrical values (detectors, panels, MCPs, sounders, strobes, isolators, modules, power"
+  },
+  "FDA-14": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Fire detection documents: the memorandum, the design report, specification, data sheets, BOQ and RFQ of the detection equipment as documents of stage "
+  },
+  "FDA-15": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Commissioning and acceptance: procedures and test forms (device tests, fault tests, C&E lines, interface tests, sound level measurements, soak period)"
+  },
+  "FDA-16": {
+   "class": "NH",
+   "chain": "A",
+   "note": "Handover and maintenance: as-built dossier, logbook, periodic test plan and records, servicing certificates, false-alarm management, change management"
+  },
+  "FDA-17": {
+   "class": "PR",
+   "chain": "B",
+   "note": "Verification campaign of every Research-Derived value of the fire detection engine against the standards by a person (coverage, durations, voltage bud"
+  },
+  "FDA-18": {
+   "class": "NH",
+   "chain": "A",
+   "note": "Other detection technologies and special areas: ASD pipe network design, beam detector range, flame detector field of view, linear heat cable, gas and"
+  },
+  "FDA-19": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Interface definition with the future suppression workstream (signals only: release, discharge status, flow and tamper switches, pre-alarm); decide it "
+  },
+  "FDA-00": {
+   "class": "PG",
+   "chain": "A",
+   "note": "Fire detection discipline: procedure, research and foundation engine."
+  },
+  "FDA-20": {
+   "class": "PG",
+   "chain": "A",
+   "note": "The platform serves one discipline: a plug-in interface for several is an architecture decision."
+  },
+  "FDA-21": {
+   "class": "PG",
+   "chain": "A",
+   "note": "A shared document renderer for the report blocks of every discipline."
+  },
+  "DEC-01": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0045 Engineering Discovery as a first-class component, drafted 2026-11-30 (`docs/architecture/decisions/AD",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-02": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0046 fact register and fact ownership, drafted 2026-11-30 (Proposed). Acceptance open.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-03": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0047 register model, single source and authored judgement, drafted 2026-11-30 (Proposed). Acceptance open;",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-04": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0048 project layout v2, transmittal references and revisions in file names, drafted 2026-11-30 (Proposed; ",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-05": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "ADR-0049 interface governance and change propagation, drafted 2026-11-30 (Proposed). Acceptance open; needs OD",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-06": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "ADR-0050 traceable reproducibility, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-11.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-07": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "ADR-0051 the multi-discipline platform (resolves FDA-20), drafted 2026-11-30 (Proposed). Acceptance open; need",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-08": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Owner decisions prepared (`docs/governance/phase_0/OWNER_DECISIONS.md`: OD-01 to OD-13 architecture, OD-20 to ",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-11": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Scenario library of six scenarios (`docs/governance/phase_0/SCENARIO_LIBRARY.md`, data in `config/discovery/sc",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-13": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Docs check: every R item of `docs/governance/DISCOVERY_PLATFORM_ROADMAP.md` has an accepted decision before it"
+  },
+  "DSC-01": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, de"
+  },
+  "DSC-02": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DSC-03": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Rule base v1: 64 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, ",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DSC-04": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives an"
+  },
+  "DSC-05": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (`confi"
+  },
+  "DSC-06": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable f",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DSC-07": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Contradiction detection: conflicting facts and requirements of another project type, from the facts and the re"
+  },
+  "DSC-08": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Dependency chains and decision gates generated from the study catalogue and the rules."
+  },
+  "DSC-09": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Engine package, `epc discover` command and registration in the gate (parallel-safe, ADR-0038 and ADR-0042); th"
+  },
+  "DSC-10": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Intake sets and readiness computation (Ready, Partially Ready, Blocked); the schema is in `config/discovery/sc"
+  },
+  "DSC-11": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the m",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DSC-12": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Document types of Discovery in the document catalogue: Discovery Report, Information Request List, Study Plan,"
+  },
+  "DSC-13": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Discovery Report generator in English and Spanish, `.docx` and `.pdf`."
+  },
+  "DSC-14": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Information Request List generator, with named unreadable-format items that say which format to send instead."
+  },
+  "DSC-15": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "The six scenarios as oracle data (`config/discovery/scenarios/sc_01.json` to `sc_06.json`, validated against `",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PRJ-01": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "`class` (study or calculation) in the document catalogue (`schemas/document_catalog.json`) and a check; the Di"
+  },
+  "PVW-01": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "PV engineering workflow from client request to as-built: 39 stage cards, 36 gates, Discovery interaction, 14 findings.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-02": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Load the PV workflow into the Discovery assets: 41 proposed fact keys, new studies, calculations and deliverables, rules per stage, PV intake sets.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-03": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Project 01 as the laboratory: re-run Discovery and the workflow as the undelivered documents arrive (PV memora",
+   "waiting": "WAITING_FOR_DATA"
+  },
+  "PVW-04": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Readiness with four levels (prepare, preliminary, detailed, IFC) in the intake-set schema; an owner decision before DSC-10.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-05": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Finding F1 of the PV workflow: the engagement role (owner's engineer, contractor's engineer, independent revie"
+  },
+  "PVW-06": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Finding F2: compound projects (two assets sharing a board or a route). The Discovery result gets sub-projects,"
+  },
+  "PVW-07": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Findings F3 and F12: evidence is weighed by clause kind (scope, interface, test, as-built, annex, named drawin"
+  },
+  "PVW-08": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Findings F4 and F5: scope-boundary facts (`pv.subsystem_in_scope`) and interface facts for items supplied by o"
+  },
+  "PVW-09": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F7: a performance guarantee without a verification method; `pv.performance_ratio_target` carries its m",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-10": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F8: contractual review and acceptance rules (response times, no tacit approval, executive-project lead"
+  },
+  "PVW-11": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Findings F9 and F14: documents named in a file tree but not delivered, and lists or annexes that a clause prom"
+  },
+  "PVW-12": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F10: never infer an equipment rating from a cable section or a drawing; the missing PV facts keep the "
+  },
+  "PVW-13": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F11: `utility.operator_kind` (external distributor, plant network operator, both); interconnection is "
+  },
+  "PVW-14": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Finding F13: the concept may be given by the client; S09A has two paths (develop, or verify and adopt a given "
+  },
+  "PVW-15": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Readiness roadmap as a Discovery output: blockers by type (fact, document, decision, study, gate), provider, s"
+  },
+  "PVW-16": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Bridge decisions: an assumption package accepted as a unit at a gate converts blockers into recorded assumptio",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-17": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Load the 36 gates of the PV workflow as `open_gate` rules and decision-log records, with who decides and what ",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-18": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Reader requirement: the document reader handles lists, tables and annexes and reports a promised list that is "
+  },
+  "PVW-19": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Request package and answer tracking as a register view: documents and questions by provider, each with the rea"
+  },
+  "DRS-02": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Use the skill on the next discipline; the order is the owner's decision (structures, civil, geotechnical, ligh",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-03": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: structures (stage cards, facts, studies, calculations, deliverables, gates, readines",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-04": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: civil and foundations.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-05": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: geotechnical.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-06": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: lightning protection.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-07": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: earthing.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-08": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: fire detection (detection only).",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-09": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: fire suppression.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-10": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: SCADA.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-11": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: communications.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-12": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: medium voltage.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-13": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: low voltage.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-14": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Discipline investigation: HVAC.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-14": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "mypy not installed in the local venv: test_typed_modules fails locally; confirm in CI.",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-20": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[gate] Gates catalogue as data (schema and data): id, question in both languages, who decides, what it unlocks"
+  },
+  "PVW-21": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[study] Study and calculation catalogue completion found by the consistency check: add `independent_verificati"
+  },
+  "PVW-22": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[rule] Rule base coverage found by running the rules against the scenario library and a real register: PV core"
+  },
+  "PVW-23": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[rule] Scenario library fixes: fixtures carry their own thresholds; inputs complete from the evidence (meterin"
+  },
+  "PVW-24": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Blocking set and threshold semantics in the model: blocking = missing + conflicted + below minimum "
+  },
+  "PVW-25": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[fact] Multi-instance facts: several structures, boards, routes and cubicles in one project; asset id qualifie"
+  },
+  "PVW-26": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[fact] Controlled vocabularies: every choice-kind key lists its allowed codes (`choices`); the register valida"
+  },
+  "PVW-27": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[fact] Proposed-key path and missing key families: `board.*`, `cable.*`, `charger.*` (equipment data), `projec"
+  },
+  "PVW-28": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Reconcile the engine-input guide (32 sections, 75 fields, composite objects) with the Discovery cat",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-29": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[stage] Tender-response stage and the award gate for a bidder: `project.contract_stage`, visit certificate, cl"
+  },
+  "PVW-30": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[stage] Basic-design review stage and deliverable for a bidder: the client's basic engineering has no construc"
+  },
+  "PVW-31": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[fact] Responsibility matrix per package (design, supply, install, test: client, contractor, third party) as f"
+  },
+  "PVW-32": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Contract and project-management deliverables in the catalogue (class contract) and the missing p"
+  },
+  "PVW-33": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[fact] Contract and site facts: operating-plant work rules (lockout, hours, shifts, deliveries, fencing, noise"
+  },
+  "PVW-34": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Document register and title block: change description and signing technical responsible on every do"
+  },
+  "PVW-35": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Output formats some clients require: editable DWG with PDF, digital file signature, schedule in Mic",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-36": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] PV behind a load board in the pipeline and the engine inputs (injection into an existing board with"
+  },
+  "PVW-37": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Norm review pack per project: the norm records the calculations of a project use (from the run mani",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-38": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[stage] Iteration clusters in the workflow: yield, shading, concept, equipment and layout iterate; declare fir"
+  },
+  "DEC-15": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[adr] Amend ADR-0045 (four readiness levels; contract and tender context; precedence) and ADR-0046 (multi-inst",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-16": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[adr] Amend ADR-0047 and ADR-0049 (gates catalogue, three-valued gate outcomes, G-IFC preconditions, iteration",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DEC-17": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[adr] Amend ADR-0048 (document formats, signatures, register columns) and ADR-0050 (norm review state in the t",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "DRS-15": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script"
+  },
+  "PVW-39": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Workflow cards cite catalogue ids and a check compares the cards with the Discovery assets."
+  },
+  "PVW-40": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[decision] Review the client-named tooling already in the repository (a skill for one client's specifications,",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-41": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Structured Discovery lines in the stage cards: for every stage the keys created (with status), requ"
+  },
+  "PVW-42": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] External decision records: gate deciders such as the client, the utility, authorities, a structural"
+  },
+  "PVW-43": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[scenario] Scenarios for the PV variants not yet in the library: rooftop low-rise, rooftop high-rise, carport "
+  },
+  "PVW-44": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Counts in prose drift between documents; avoid them or generate them, and add a docs check for the k"
+  },
+  "PVW-45": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Calculation capability gaps found by comparing the workflow with the engines: arc flash study and l"
+  },
+  "PVW-46": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[study] Power quality study for a fast charger and PV inverters on one board: harmonics, flicker, power factor"
+  },
+  "PVW-47": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[fact] PV technical topics absent from the stage cards: loss-model facts (albedo, bifaciality, clipping, misma"
+  },
+  "PVW-48": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Requirements register with traceability: every requirement of the client's document linked to a sta"
+  },
+  "PVW-49": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Roadmaps and reports are views of the registers and cite register ids."
+  },
+  "PVW-50": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Load the PV gap analysis items that have no backlog item (storage, floating, hosting capacity, site instructions)."
+  },
+  "PVW-51": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Two build tests fail at HEAD (review list count, spike stages 12 against 16)."
+  },
+  "PVW-52": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "One state vocabulary and one count for norm values (pending, approved) used by gate, review list and D21."
+  },
+  "PVW-53": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Scenario oracle as a tested helper; state resolution rule."
+  },
+  "PVW-54": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "Split structure.exists from structure.description."
+  },
+  "PVW-55": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[fact] Obtainability class of every fact: `obtained_by` = owner_required (objectives, scope, acceptance, prior"
+  },
+  "PVW-56": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[rule] Operating mode of the PV system: fact `pv.operating_mode` (off-grid, grid-connected, hybrid); off-grid "
+  },
+  "PVW-57": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Project brief intake: a plain-language owner brief (a short numbered text) is a valid project sourc"
+  },
+  "PVW-58": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Intake reader gaps found on the reference project: a vector PDF drawing is read as text only (no pa"
+  },
+  "PVW-59": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Site visit pack generated from the open engineer-obtainable facts: a checklist of photographs, n"
+  },
+  "PVW-60": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Readiness roadmaps classify every blocker as owner required, engineer obtainable, engineer derived, "
+  },
+  "PVW-61": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[stage] Engagement role changes the workflow: with `project.engagement_role = owner_engineer` the tender claus"
+  },
+  "PVW-62": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Off-grid PV on a narrow existing structure: the PV engine proposes layouts for a flat roof or a gro"
+  },
+  "PVW-63": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "Authority ranking of sources; an owner brief closes contradictions between lower sources."
+  },
+  "PVW-64": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[~] [stage] DONE in the workflow document 2026-12-01: stage S08A Meteorological Dataset Acquisition "
+  },
+  "PVW-65": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] PV engine capability map and gaps (`docs/PV_ENGINE_CAPABILITIES.md`): the capabilities as"
+  },
+  "PVW-66": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Weather data step as an engineering action of the workflow: coordinates from the location"
+  },
+  "PVW-67": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Equipment catalogue gap found by designing an off-grid PV system: no battery inverter-cha"
+  },
+  "PVW-68": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] DC cable sizing limits found in real design: the reference table stops at 10 mm2, no para"
+  },
+  "PVW-69": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Net pressure coefficients of open monopitch tables are not held by the structures engine "
+  },
+  "PVW-70": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] The module catalogue has no mass; the dead load of the array needs it (the value came fro"
+  },
+  "PVW-71": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] No engine checks an existing lattice structure (members, connections, bases) or designs t"
+  },
+  "PVW-72": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] The AC sizing engine is board-oriented and its API is in Spanish; sizing one feeder meant"
+  },
+  "PVW-73": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Module selection maximises installed power only: the chosen large-format module is heavie"
+  },
+  "PVW-74": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] A plan drawing of the strip layout (modules, supports, inverters, cable runs) cannot b"
+  },
+  "PVW-75": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Preliminary package generator: the twelve reports (design basis, system, layout, elect"
+  },
+  "PVW-76": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Azimuth and shading cannot be derived offline from photographs: add the desk-study tasks ("
+  },
+  "PVW-77": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Shading from a location: the shading engine takes obstacles as rectangles in the plane of"
+  },
+  "PVW-78": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[fact] Source weight of an image measurement: a Google Earth measure by the owner (length, heading) "
+  },
+  "PVW-79": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Solar resource report: monthly GHI, DNI, DHI, air temperature and wind from the weathe"
+  },
+  "PVW-80": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Charts in engineering reports: monthly irradiation, monthly energy, loss waterfall, pe"
+  },
+  "PVW-81": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Shading chain end to end: horizon profile, site obstacle list for ground and structure pl"
+  },
+  "PVW-82": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Layout drawings of a long narrow structure: several views or a break scale, side view "
+  },
+  "PVW-83": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Equipment placement as input: place inverters, boards and combiners on supports at a g"
+  },
+  "PVW-84": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] PV single line diagram with devices: DC combiners and isolators, string protection, SP"
+  },
+  "PVW-85": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] String wiring diagrams with cable data per string and per MPPT input. (capability audi"
+  },
+  "PVW-86": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] DC and AC routing drawings with route lengths, supports and trays for PV; AC routing o"
+  },
+  "PVW-87": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] PV cable schedule and protection schedule: DC string cables, DC fuses, AC feeders, wit"
+  },
+  "PVW-88": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Structural model of an existing structure: a 3D model from survey data (columns, bracing,"
+  },
+  "PVW-89": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Structural analysis deliverables: member checks and utilisation factors, reactions per su"
+  },
+  "PVW-90": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Calculation sheet generator: for every important number the equation, the inputs with sou"
+  },
+  "PVW-91": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Result card: each important conclusion shown as answer, calculation, evidence, drawing, a"
+  },
+  "PVW-92": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Evidence pack: photographs, image measurements (mapping screenshots), drawings and dat"
+  },
+  "PVW-93": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Construction-level drawings: mounting details, base reinforcement details, board assem"
+  },
+  "PVW-94": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] Guided form coverage for PV: ask for the structure and wind data, DC cables, DC protectio"
+  },
+  "PVW-95": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] PV modes of the guided form: add an elevated or existing structure mode with a heading, e"
+  },
+  "PVW-96": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Report consistency: one module count per report (the yield study showed 56 fitting and 52 "
+  },
+  "PVW-97": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[process] Final-user path rule: a simulation or a project package must use the designed interfaces ("
+  },
+  "PVW-98": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Shading abacus and irradiation disk: the abacus method has its data (`shading_loss_tab",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-99": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Client-oriented documents: every document opens, before any equation or engine output,"
+  },
+  "PVW-100": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Calculation memory per result: selected value, inputs with source, length or other geomet"
+  },
+  "PVW-101": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Evidence chain navigable in both directions: conclusion, calculation, evidence, drawing, "
+  },
+  "PVW-102": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Decision package: what the customer must decide, the options, the consequence of each "
+  },
+  "PVW-103": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Installer execution package: scope, sequence, details and acceptance tests the contrac"
+  },
+  "PVW-104": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[process] Readability acceptance: a checklist and review for every client document (audience, plain "
+  },
+  "PVW-105": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Stage 12 of the designed path stopped on the reference project with `two files of one tra"
+  },
+  "PVW-106": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[process] Re-verify every capability gap recorded between 2026-11-30 and 2026-12-01 (PVW-62 to PVW-9"
+  },
+  "PVW-107": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[process] Synchronise the working branch with the remote before any audit or implementation: the loc",
+   "waiting": "WAITING_FOR_OWNER"
+  },
+  "PVW-108": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[platform] The guided form has no field for the objective of the project: the PV descriptive report "
+  },
+  "PVW-109": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] FreeCAD to a legacy role (owner, 2026-12-01; platform decision 2026-11-27: FreeCAD pau"
+  },
+  "PVW-110": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[platform] Transmittal naming: name each file by its full file name (stem and format) or group the f"
+  },
+  "PVW-111": {
+   "class": "PG",
+   "chain": "DISC",
+   "note": "[deliverable] Own nomenclature of PV sheets: the files carry the board name (`<board>_pv_layout_shee"
+  },
+  "PVW-112": {
+   "class": "CP",
+   "chain": "DISC",
+   "note": "[deliverable] Deliverables index in the transmittal and the package: for each file its plain-languag"
+  },
+  "PRB-05": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "PRB-06": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "SIM-05": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "SIM-13": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "SIM-16": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "PVX-14": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "PVX-15": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "PVX-16": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "AUD-02": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "AUD-05": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "PVX-19": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "PVX-20": {
+   "class": "NH",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  },
+  "PV-FAULTS": {
+   "class": "PG",
+   "chain": "G",
+   "note": "Owner Review Pending: classified by the integration agent when the roadmap classes were ported onto origin/dev (2026-12-01), accepted provisionally by the owner; confirm under REC-09."
+  }
+ },
+ "waiting_states": {
+  "WAITING_FOR_STANDARD": "A norm or standard must be supplied, read or verified by a person",
+  "WAITING_FOR_OWNER": "A decision (architecture, governance, scope) that only the owner takes",
+  "WAITING_FOR_DATA": "Data only the owner can supply (catalogues, prices, real plans, symbol geometry)"
+ }
+}
