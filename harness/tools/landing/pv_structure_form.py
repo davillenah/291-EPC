@@ -1,0 +1,84 @@
+"""The wind and structure answers of the PV form (WND-05, STR-02): optional, advanced, never defaulted; they become `engine_inputs.pv.structure` and `layout.front_clearance_m`.
+
+Every value is the client's (wind speed, net pressure coefficients, weight, soil): the form proposes none. The structure section needs its core answers together; the pile is optional but
+needs its four data together. The weight is asked in kilograms and handed to the engine in newtons (standard gravity 9.80665 m/s2).
+"""
+METHODS = ("en1991-1-4", "asce7")
+TERRAINS = ("0", "I", "II", "III", "IV")
+EXPOSURES = ("B", "C", "D")
+RESISTED_BY = ("weight", "foundations")
+STANDARD_GRAVITY = 9.80665
+SELECTS = {"wind_method": METHODS, "wind_terrain": TERRAINS, "wind_exposure": EXPOSURES, "struct_resisted_by": RESISTED_BY}
+NUMBERS = ("wind_speed_ms", "wind_cp_pressure", "wind_cp_suction", "struct_weight_kg", "struct_base_width_m", "struct_weight_lever_m", "struct_friction", "struct_gamma_g", "struct_gamma_w",
+           "struct_supports_per_line", "front_clearance_m", "pile_diameter_m", "pile_length_m", "pile_skin_friction_pa", "pile_safety_factor")
+FIELDS = tuple(SELECTS) + NUMBERS
+CORE = ("wind_method", "wind_speed_ms", "wind_cp_pressure", "wind_cp_suction", "struct_weight_kg", "struct_base_width_m", "struct_weight_lever_m", "struct_friction", "struct_gamma_g", "struct_gamma_w",
+        "front_clearance_m")
+PILE = ("pile_diameter_m", "pile_length_m", "pile_skin_friction_pa", "pile_safety_factor")
+RANGES = {"wind_speed_ms": (0.001, 200), "wind_cp_pressure": (-10, 10), "wind_cp_suction": (-10, 10), "struct_weight_kg": (0.001, 1e9), "struct_base_width_m": (0.001, 1e3),
+          "struct_weight_lever_m": (0, 1e3), "struct_friction": (0, 5), "struct_gamma_g": (0.001, 10), "struct_gamma_w": (0.001, 10), "struct_supports_per_line": (1, 1e5),
+          "front_clearance_m": (0, 100), "pile_diameter_m": (0.001, 10), "pile_length_m": (0.001, 100), "pile_skin_friction_pa": (0.001, 1e7), "pile_safety_factor": (1, 100)}
+LEVEL_KEY = {"en1991-1-4": "wind_terrain", "asce7": "wind_exposure"}
+
+
+def _given(v, names):
+    return [k for k in names if k in v]
+
+
+def _group_problem(v, names):
+    """`pv_missing` when some of a group of answers are given and others are not."""
+    given = _given(v, names)
+    return {"code": "pv_missing", "detail": ", ".join(k for k in names if k not in v)} if given and len(given) < len(names) else None
+
+
+def _core_problem(v):
+    """The structure section needs its core answers together, plus the terrain (EN) or the exposure (ASCE) of the method chosen."""
+    started = _given(v, FIELDS)
+    if not started:
+        return None
+    method = v.get("wind_method")
+    need = CORE + ((LEVEL_KEY[method],) if method in LEVEL_KEY else ())
+    absent = [k for k in need if k not in v]
+    return {"code": "pv_missing", "detail": ", ".join(absent)} if absent else None
+
+
+def _value_problem(v):
+    """The first answer that is not one of its options or is out of its range."""
+    wrong = next((n for n, options in SELECTS.items() if n in v and v[n] not in options), None)
+    if wrong:
+        return {"code": "pv_range", "detail": wrong}
+    return next(({"code": "pv_range", "detail": f"{n} {lo}..{hi}"} for n, (lo, hi) in RANGES.items() if n in v and not lo <= v[n] <= hi), None)
+
+
+def _mode_problem(v, mode):
+    """The structure answers are for a ground plant: the table height comes from the ground layout."""
+    if mode != "ground" and any(k in v for k in CORE + PILE):
+        return {"code": "pv_range", "detail": "wind and structure answers are for a ground plant (the table height comes from the ground layout)"}
+    return None
+
+
+def problem(v, mode):
+    """The first problem of the wind and structure answers as {code, detail}, or None."""
+    return _value_problem(v) or _mode_problem(v, mode) or _core_problem(v) or _group_problem(v, PILE)
+
+
+def _pile(v):
+    return {"pile": {"diameter_m": v["pile_diameter_m"], "length_m": v["pile_length_m"], "skin_friction_pa": v["pile_skin_friction_pa"], "safety_factor": v["pile_safety_factor"]}}
+
+
+def structure(v):
+    """The `pv.structure` section the stage reads (`epc_structures.wind_memorandum` input without `table`, which the ground layout gives), or {} when nothing was answered."""
+    if "wind_method" not in v:
+        return {}
+    method = v["wind_method"]
+    site = {"basic_wind_speed_ms": v["wind_speed_ms"], ("terrain" if method == "en1991-1-4" else "exposure"): v[LEVEL_KEY[method]]}
+    body = {"weight_n": round(v["struct_weight_kg"] * STANDARD_GRAVITY, 1), "base_width_m": v["struct_base_width_m"], "weight_lever_m": v["struct_weight_lever_m"], "friction": v["struct_friction"],
+            "gamma_g": v["struct_gamma_g"], "gamma_w": v["struct_gamma_w"]}
+    if "struct_supports_per_line" in v:
+        body["supports_per_line"] = int(v["struct_supports_per_line"])
+    if "struct_resisted_by" in v:
+        body["resisted_by"] = v["struct_resisted_by"]
+    out = {"method": method, "site": site, "coefficients": {"cp_net_pressure": v["wind_cp_pressure"], "cp_net_suction": v["wind_cp_suction"]}, "structure": body}
+    if "pile_diameter_m" in v:
+        out["foundation"] = _pile(v)
+    return {"structure": out}

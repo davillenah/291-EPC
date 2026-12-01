@@ -8,6 +8,9 @@ Module, inverter (`auto`), DC/AC ratio, time zone and the rest are advanced fiel
 import json
 from pathlib import Path
 
+import pv_lightning_form as PLF
+import pv_structure_form as PSF
+
 DEFAULTS = json.loads(Path(__file__).with_name("pv_defaults.json").read_text(encoding="utf-8"))
 WEATHER_FILE = "weather/weather_pvgis.json"
 MODES = ("ground", "rooftop")
@@ -16,12 +19,16 @@ ROOF_TYPES = ("flat", "pitched")
 EXTRA_PLANES = (2, 3, 4)      # a pitched roof can have up to four planes: the first one is the `roof_*` fields, the others `roof2_*` to `roof4_*`
 PLANE_FIELDS = ("width_m", "slope_m", "tilt_deg", "azimuth_deg")
 NUMBERS = ("latitude_deg", "longitude_deg", "utc_offset_h", "target_kwp", "tilt_deg", "azimuth_deg", "dc_ac_ratio", "albedo", "design_t_min_c", "isc_max_input_a", "energy_price", "investment",
-           "aux_load_kw", "aux_phases", "aux_length_m", "feeder_phases", "feeder_length_m", "board_fp", "roof_width_m", "roof_slope_m", "roof_setback_m", "site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "module_gap_m", "table_gap_m", "road_width_m") + tuple(f"roof{n}_{k}" for n in EXTRA_PLANES for k in PLANE_FIELDS)
+           "aux_load_kw", "aux_phases", "aux_length_m", "feeder_phases", "feeder_length_m", "board_fp", "roof_width_m", "roof_slope_m", "roof_setback_m", "site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "module_gap_m", "table_gap_m", "road_width_m", "dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_max_drop_pct", "fuse_module_max_a") + PSF.NUMBERS + PLF.NUMBERS + tuple(f"roof{n}_{k}" for n in EXTRA_PLANES for k in PLANE_FIELDS)
+DC_INSTALLATIONS = ("free_in_air", "single_on_surface", "touching_on_surface")
+EARTHING_MATERIALS = ("copper", "aluminium", "steel")
+YES_NO = ("yes", "no")
+DC_FIELDS = ("dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_installation", "dc_cable_max_drop_pct", "fuse_module_max_a", "fuse_ratings_a", "earthing_material", "earthing_lightning", "om_plan")
 GROUND_ONLY = ("site_width_m", "site_length_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m")
 REQUIRED = ("mode", "latitude_deg", "longitude_deg")
 ADVANCED = ("model3d_format", "structure_id", "currency", "utc_offset_h", "module", "inverter", "isc_max_input_a", "aux_load_kw", "aux_phases", "aux_length_m", "feeder_phases", "feeder_length_m", "board_fp", "target_kwp", "tilt_deg", "azimuth_deg", "dc_ac_ratio", "albedo", "design_t_min_c",
-            "roof_setback_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m")
-RANGES = {"energy_price": (0, 1e9), "investment": (0, 1e15), "target_kwp": (0.001, 1e6), "tilt_deg": (0, 90), "azimuth_deg": (0, 360), "latitude_deg": (-90, 90), "longitude_deg": (-180, 180), "utc_offset_h": (-14, 14),
+            "roof_setback_m", "setback_m", "table_rows", "table_modules_per_row", "table_orientation", "module_gap_m", "table_gap_m", "road_width_m") + DC_FIELDS + PSF.FIELDS + PLF.FIELDS
+RANGES = {"dc_cable_length_m": (0.001, 1e5), "dc_cable_ambient_c": (-50, 90), "dc_cable_max_drop_pct": (0.001, 100), "fuse_module_max_a": (0.001, 1e4), "energy_price": (0, 1e9), "investment": (0, 1e15), "target_kwp": (0.001, 1e6), "tilt_deg": (0, 90), "azimuth_deg": (0, 360), "latitude_deg": (-90, 90), "longitude_deg": (-180, 180), "utc_offset_h": (-14, 14),
           **{f"roof{n}_{k}": r for n in EXTRA_PLANES for k, r in (("tilt_deg", (0, 90)), ("azimuth_deg", (0, 360)), ("width_m", (0.001, 1e4)), ("slope_m", (0.001, 1e4)))}}
 
 
@@ -50,6 +57,11 @@ def form():
         num("target_kwp", False), num("tilt_deg", False), num("azimuth_deg", False), num("dc_ac_ratio", False), num("albedo", False), num("design_t_min_c", False),
         num("roof_width_m", False), num("roof_slope_m", False), num("roof_setback_m", False),
         *[num(f"roof{n}_{k}", False) for n in EXTRA_PLANES for k in PLANE_FIELDS],
+        *[sel(n, list(options), False) for n, options in PSF.SELECTS.items()], *[num(n, False) for n in PSF.NUMBERS],
+        *[sel(n, list(options), False) for n, options in PLF.SELECTS.items()], *[num(n, False) for n in PLF.NUMBERS],
+        num("dc_cable_length_m", False), num("dc_cable_ambient_c", False), sel("dc_cable_installation", list(DC_INSTALLATIONS), False), num("dc_cable_max_drop_pct", False),
+        num("fuse_module_max_a", False), {"path": "pv.fuse_ratings_a", "kind": "text", "required": False}, sel("earthing_material", list(EARTHING_MATERIALS), False), sel("earthing_lightning", list(YES_NO), False),
+        sel("om_plan", list(YES_NO), False),
         num("site_width_m", False), num("site_length_m", False), num("setback_m", False), num("table_rows", False), num("table_modules_per_row", False),
         sel("table_orientation", list(ORIENTATIONS), False), num("module_gap_m", False), num("table_gap_m", False), num("road_width_m", False)]}
     for f in out["fields"]:
@@ -150,6 +162,11 @@ def _missing(v, building):
     return {"code": "pv_missing", "detail": ", ".join(gap)} if gap else None
 
 
+def _engineering_problem(v):
+    """The first problem of the answers of the engineering sections: the DC side, the wind and structure, the lightning."""
+    return _dc_problem(v) or PSF.problem(v, v["mode"]) or PLF.problem(v, v["mode"])
+
+
 def check(flat, building=False):
     """The first problem of the form as {code, detail}, or None. Catalog gaps are asked, never filled: a null `isc_max_input_a` must be typed by the person."""
     v, problem = values_of(flat)
@@ -161,7 +178,74 @@ def check(flat, building=False):
     out = next(({"code": "pv_range", "detail": f"{n} {lo}..{hi}"} for n, (lo, hi) in RANGES.items() if n in v and not lo <= v[n] <= hi), None)
     if v["mode"] not in MODES:
         out = {"code": "pv_range", "detail": "mode"}
-    return out or _site_problem(v) or _catalog_problem(v) or _missing(v, building)
+    return out or _site_problem(v) or _catalog_problem(v) or _engineering_problem(v) or _missing(v, building)
+
+
+def _ratings(v):
+    """The fuse ratings of the maker's catalogue as numbers from the comma-separated text, or None when the field is empty; raises ValueError when a rating is not a number above 0."""
+    if "fuse_ratings_a" not in v:
+        return None
+    ratings = [float(x) for x in v["fuse_ratings_a"].replace(";", ",").split(",") if x.strip()]
+    if not ratings or any(r <= 0 for r in ratings):
+        raise ValueError("ratings")
+    return ratings
+
+
+CABLE_KEYS = ("dc_cable_length_m", "dc_cable_ambient_c", "dc_cable_installation")
+CHOICES = (("dc_cable_installation", DC_INSTALLATIONS), ("earthing_material", EARTHING_MATERIALS), ("earthing_lightning", YES_NO), ("om_plan", YES_NO))
+
+
+def _cable_problem(v):
+    """The cable needs its three data together; the maximum drop alone means nothing."""
+    given = [k for k in CABLE_KEYS if k in v]
+    if given and len(given) < len(CABLE_KEYS):
+        return {"code": "pv_missing", "detail": ", ".join(k for k in CABLE_KEYS if k not in v)}
+    if "dc_cable_max_drop_pct" in v and not given:
+        return {"code": "pv_missing", "detail": ", ".join(CABLE_KEYS)}
+    return None
+
+
+def _choice_problem(v):
+    """The first answer that is not one of its options, or a fuse list that is not a list of numbers above 0."""
+    wrong = next((name for name, options in CHOICES if name in v and v[name] not in options), None)
+    if wrong:
+        return {"code": "pv_range", "detail": wrong}
+    try:
+        _ratings(v)
+    except ValueError:
+        return {"code": "pv_number", "detail": "fuse_ratings_a"}
+    return None
+
+
+def _dc_problem(v):
+    """The first problem of the DC side answers (PV-15 to PV-23): the cable needs its three data together, a choice must be one of its options, the fuse ratings a list of numbers. Nothing is defaulted."""
+    return _cable_problem(v) or _choice_problem(v)
+
+
+def _cable_section(v):
+    if "dc_cable_length_m" not in v:
+        return {}
+    cable = {"length_m": v["dc_cable_length_m"], "ambient_c": v["dc_cable_ambient_c"], "installation": v["dc_cable_installation"]}
+    return {"dc_cables": dict(cable, max_drop_pct=v["dc_cable_max_drop_pct"]) if "dc_cable_max_drop_pct" in v else cable}
+
+
+def _protection_section(v):
+    if "fuse_module_max_a" not in v and "fuse_ratings_a" not in v:
+        return {}
+    given = (("module_max_series_fuse_a", v.get("fuse_module_max_a")), ("fuse_ratings_a", _ratings(v)))
+    return {"dc_protection": {k: x for k, x in given if x is not None}}
+
+
+def _earthing_section(v):
+    if "earthing_material" not in v and "earthing_lightning" not in v:
+        return {}
+    given = (("material", v.get("earthing_material")), ("lightning_protection", v["earthing_lightning"] == "yes" if "earthing_lightning" in v else None))
+    return {"earthing": {k: x for k, x in given if x is not None}}
+
+
+def _dc_sections(v):
+    """The optional DC side sections of the `pv` section, each only when the person answered it: `dc_cables`, `dc_protection`, `earthing` and `om` (an empty `om` asks for the research plan)."""
+    return {**_cable_section(v), **_protection_section(v), **_earthing_section(v), **({"om": {}} if v.get("om_plan") == "yes" else {})}
 
 
 def _template(v, modules, inverters):
@@ -260,7 +344,10 @@ def section(flat):
     site = {"latitude_deg": v["latitude_deg"], "longitude_deg": v["longitude_deg"], "albedo": v.get("albedo", DEFAULTS["albedo"])}
     if "design_t_min_c" in v:
         site["design_t_min_c"] = v["design_t_min_c"]
-    return {**_plant(v, modules, inverters, site), **economics(v)}
+    out = {**_plant(v, modules, inverters, site), **economics(v), **_dc_sections(v), **PSF.structure(v), **PLF.lightning(v)}
+    if "front_clearance_m" in v and "layout" in out:
+        out["layout"] = dict(out["layout"], front_clearance_m=v["front_clearance_m"])      # the lowest edge of the tables: the wind memorandum takes its table from the layout
+    return out
 
 
 def _plant(v, modules, inverters, site):
