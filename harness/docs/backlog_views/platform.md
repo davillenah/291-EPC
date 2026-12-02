@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 60, PARTIAL 44, MISSING 150, BLOCKED 0, DEPRECATED 1
+Status: DONE 61, PARTIAL 44, MISSING 149, BLOCKED 0, DEPRECATED 1
 
-## DONE (60)
+## DONE (61)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -106,6 +106,7 @@ Status: DONE 60, PARTIAL 44, MISSING 150, BLOCKED 0, DEPRECATED 1
 
 **Feature DFN**
 - `DFN-01` (line 1118) DFN-01 (2026-12-02, S2 and S3, branches feat/dfn-06-01-definition-state, feat/dfn-s3-definition-data) (Critical Path) [platform] Done: state definition, transitions open_definition, complete_definitio
+- `DFN-02` (line 1119) DFN-02 (2026-12-02, S7, branch feat/dfn-02-completeness) (Critical Path) [platform] Done: pv.check_all and the page check answer for every discipline at once (before, a wrong plant hid the electrical 
 - `DFN-06` (line 1123) DFN-06 (2026-12-02, branch feat/dfn-06-01-definition-state) (Professional Grade) [platform] RACI role requester with the single permission complete_definition (OD-12).
 - `DFN-07` (line 1124) DFN-07 (2026-12-02, branch feat/dfn-07-single-state-list) (Professional Grade) [platform] One list of workflow states: workflow/machine.py and electrical_lv/store.py each hold a copy (OD-13).
 
@@ -189,7 +190,7 @@ Status: DONE 60, PARTIAL 44, MISSING 150, BLOCKED 0, DEPRECATED 1
 **Feature REP**
 - `REP-01` (line 1266) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
 
-## MISSING (150)
+## MISSING (149)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -382,7 +383,6 @@ Status: DONE 60, PARTIAL 44, MISSING 150, BLOCKED 0, DEPRECATED 1
 - `DRS-15` (line 1036) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, rule evaluator), contract extraction, responsibility matrix,
 
 **Feature DFN**
-- `DFN-02` (line 1119) DFN-02 (Critical Path) [platform] Completeness check of the whole form in one answer, grouped and bilingual: required fields of every discipline, incomplete groups, fields the backend requires but the
 - `DFN-08` (line 1125) DFN-08 (Critical Path) [process] Repeat the end-user simulation of Project 02 under docs/SIMULATION_RULES.md (number sim-019 or the next free one) against the nine acceptance points of docs/PROJECT_CR
 - `DFN-09` (line 1126) DFN-09 (Professional Grade) [platform] G-01: the words of a request ("techo", "deposito") activate architecture, civil and the lighting service; disciplines must come from facts (Discovery; deferred b
 - `DFN-10` (line 1127) DFN-10 (Professional Grade) [platform] G-08: inverters that do not fit between the rows are a note while the run reads feasible; give the finding a severity or adjust the layout.
@@ -605,7 +605,6 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `STR-11`
 - `GDE-01`
 - `FDT-01`
-- `DFN-02`
 - `DFN-03`
 - `DFN-04`
 - `DFN-05`

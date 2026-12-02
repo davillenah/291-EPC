@@ -327,7 +327,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - WAITING_FOR_DATA (2): `PVW-03`, `PV-12`
 - WAITING_FOR_OWNER (11): `PVW-01`, `PVW-02`, `PVW-04`, `PVW-09`, `PVW-16`, `PVW-17`, `PVW-28`, `PVW-35`, `PVW-37`, `PVW-40`, `PVW-107`
 
-## Mentioned by tasks of other disciplines (42)
+## Mentioned by tasks of other disciplines (43)
 
 Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task to see how it relates.
 
@@ -363,6 +363,7 @@ Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task
 - `DSC-11` [MISSING] (platform, line 975) DSC-11 (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum 
 - `DRS-01` [DONE] (platform, line 1000) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable pr
 - `DRS-15` [MISSING] (platform, line 1036) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, 
+- `DFN-02` [DONE] (platform, line 1119) DFN-02 (2026-12-02, S7, branch feat/dfn-02-completeness) (Critical Path) [platform] Done: pv.check_all and the page check answer for every d
 - `DFN-04` [PARTIAL] (platform, line 1121) DFN-04 (Critical Path) [platform] Done 2026-12-02 (S5, branch feat/dfn-04-connection-type): definition.connection_type is recorded and print
 - `DFN-05` [PARTIAL] (platform, line 1122) DFN-05 (Critical Path) [platform] Done 2026-12-02 (S6, branch feat/dfn-05-structural-intent): the structural intent in the profile drives th
 - `DFN-08` [MISSING] (platform, line 1125) DFN-08 (Critical Path) [process] Repeat the end-user simulation of Project 02 under docs/SIMULATION_RULES.md (number sim-019 or the next fre
