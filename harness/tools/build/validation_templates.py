@@ -12,6 +12,10 @@ Workbooks (the owner reads them, so headers and instructions are in Spanish; the
 * `spike_309kva_input_template.xlsx` - the input template of the 309 kVA golden project (PRD section 21): profile, loads, requirements, and the reference
   values and tolerances the owner calculates independently. Every value column is EMPTY.
 
+Two files, two roles (NORM-02): the workbook in `harness/docs/validation/` is the GENERATED AUDIT TEMPLATE (blank, regenerated from the register, compared cell by cell by `--check`);
+the reviewer's workbook is a COPY OUTSIDE the repository made with `--review-copy DEST`. The generator never overwrites a workbook where a person has typed something (`write_all` refuses),
+and `--carry-from COMPLETED` carries the verdicts of a completed copy, row by row by registry id, into a new template or review copy (ids that no longer exist are listed, never dropped silently).
+
 This tool only READS the norm register (`norm_register.py`); it never changes a norm value or a review state. `--check` compares the CELL CONTENT of the files
 (an .xlsx zip is not byte-deterministic). Frozen decisions D15 (raceway fill) and D26 (simplified rod formula) are only flagged in the worksheet.
 """
@@ -603,11 +607,91 @@ def check(reg, folder: Path) -> list:
     return problems
 
 
+def owner_input(expected: dict, found: dict) -> list:
+    """The cells a person filled: non-empty on disk where the generated template is empty ('Sheet!A1' list)."""
+    out = []
+    for sheet, data in found["sheets"].items():
+        template = (expected["sheets"].get(sheet) or {}).get("cells", {})
+        out += [f"{sheet}!{c}" for c, v in data["cells"].items() if v not in (None, "") and template.get(c) in (None, "")]
+    return sorted(out)
+
+
+def completed_files(reg, folder: Path) -> dict:
+    """{file name: cells a person filled} of the workbooks already in `folder` (empty when none carries owner input)."""
+    found = {}
+    for name, build in builders(reg).items():
+        path = folder / name
+        if path.is_file():
+            cells = owner_input(snapshot(roundtrip(build())), snapshot(load_workbook(path)))
+            if cells:
+                found[name] = cells
+    return found
+
+
 def write_all(reg, folder: Path):
     folder.mkdir(parents=True, exist_ok=True)
     for name, build in builders(reg).items():
         build().save(folder / name)
         print(f"wrote {folder / name}")
+
+
+def write_protected(reg, folder: Path):
+    """`write_all` that refuses (nothing is written) when a workbook of `folder` already holds what a person typed."""
+    taken = completed_files(reg, folder)
+    if taken:
+        raise CompletedWorkbook(dict(taken))
+    write_all(reg, folder)
+
+
+class CompletedWorkbook(Exception):
+    """A workbook to be overwritten carries the work of a person: {file name: cells}."""
+
+    def __init__(self, files: dict):
+        super().__init__("; ".join(f"{name}: {len(cells)} cells filled by a person (first {cells[0]})" for name, cells in files.items()))
+        self.files = files
+
+
+def _typed(sheet, row: int):
+    """The owner columns of a row of the verification sheet, or None when the row has nothing typed."""
+    values = [sheet.cell(row=row, column=c).value for c in range(len(PREFILLED) + 1, len(HEADERS) + 1)]
+    return values if any(v not in (None, "") for v in values) else None
+
+
+def _ids(sheet) -> dict:
+    return {sheet.cell(row=r, column=HEADERS.index("Id del registro") + 1).value: r for r in range(2, sheet.max_row + 1)}
+
+
+def carry_verdicts(wb: Workbook, completed: Path) -> tuple:
+    """Copies the owner columns of the rows of `completed` into `wb` by registry id. Returns (rows carried, ids of the completed copy that are not in `wb`)."""
+    done, ws = load_workbook(completed)[SHEET_VERIF], wb[SHEET_VERIF]
+    old, new, carried = _ids(done), _ids(ws), 0
+    for rid, row in new.items():
+        values = _typed(done, old[rid]) if rid in old else None
+        if values:
+            carried += 1
+            for c, v in enumerate(values, start=len(PREFILLED) + 1):
+                ws.cell(row=row, column=c).value = v
+    return carried, sorted(i for i, r in old.items() if i not in new and _typed(done, r))
+
+
+def review_copy(reg, dest: Path, carry_from: Path = None) -> int:
+    """The reviewer's workbook: a copy of the template OUTSIDE the repository, optionally carrying the verdicts of an earlier copy."""
+    if dest.resolve().is_relative_to(REPO.resolve()):
+        print(f"the review copy must be outside the repository ({REPO}): the file in the repository is the generated template")
+        return 2
+    if dest.is_file() and carry_from is None and owner_input(snapshot(roundtrip(build_worksheet(reg))), snapshot(load_workbook(dest))):
+        print(f"{dest} already holds a person's work: pass --carry-from {dest} to keep it, or choose another destination")
+        return 2
+    wb = build_worksheet(reg)
+    if carry_from is not None:
+        carried, orphans = carry_verdicts(wb, carry_from)
+        print(f"carried the verdicts of {carried} rows from {carry_from}")
+        if orphans:
+            print(f"WARNING {len(orphans)} registry ids with verdicts are no longer in the register (not carried): " + ", ".join(orphans[:10]))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(dest)
+    print(f"wrote {dest}")
+    return 0
 
 
 def summary(reg) -> str:
@@ -616,16 +700,9 @@ def summary(reg) -> str:
     return "worksheet rows: " + ", ".join(f"{g}: {c}" for g, c in zip(GROUPS, counts)) + f" (total {len(rows)})"
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--check", action="store_true", help="exit 1 when the files on disk are out of date")
-    ap.add_argument("--out", default=str(OUT_DIR), help="output folder (tests use a temp dir)")
-    args = ap.parse_args(argv)
-    reg = N.Register(N.REPO)
-    if reg.errors:
-        print("the norm register has errors; fix them first:\n  " + "\n  ".join(reg.errors[:5]))
-        return 1
-    print(summary(reg))
+def dispatch(args, reg) -> int:
+    if args.review_copy:
+        return review_copy(reg, Path(args.review_copy), Path(args.carry_from) if args.carry_from else None)
     if args.check:
         problems = check(reg, Path(args.out))
         for p in problems:
@@ -633,8 +710,28 @@ def main(argv=None) -> int:
         if problems:
             print("run `python harness/tools/build/validation_templates.py` to regenerate")
         return 1 if problems else 0
-    write_all(reg, Path(args.out))
+    try:
+        write_protected(reg, Path(args.out))
+    except CompletedWorkbook as exc:
+        print(f"REFUSED, nothing written: {exc}")
+        print("work on a copy outside the repository (--review-copy) and keep the template blank")
+        return 2
     return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split(chr(10))[0])
+    ap.add_argument("--check", action="store_true", help="exit 1 when the files on disk are out of date")
+    ap.add_argument("--out", default=str(OUT_DIR), help="output folder (tests use a temp dir)")
+    ap.add_argument("--review-copy", metavar="DEST", help="write the reviewer's workbook to DEST (outside the repository)")
+    ap.add_argument("--carry-from", metavar="COMPLETED", help="carry the verdicts of a completed copy by registry id into the review copy")
+    args = ap.parse_args(argv)
+    reg = N.Register(N.REPO)
+    if reg.errors:
+        print("the norm register has errors; fix them first:", *reg.errors[:5], sep=chr(10) + "  ")
+        return 1
+    print(summary(reg))
+    return dispatch(args, reg)
 
 
 if __name__ == "__main__":
