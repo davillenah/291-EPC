@@ -1,6 +1,6 @@
 # Project creation workflow
 
-Status: **approved line of reference** (owner decisions, 2026-12-02). Tranche 1 is authorised and **nothing is implemented yet**. The decisions are recorded in ADR-0054; this document holds the specification and the target. Backlog: `DFN-01` to `DFN-12`.
+Status: **approved line of reference** (owner decisions, 2026-12-02). Tranche 1 is **implemented** (slices S1 to S8, merged to `dev`, opt-in per project) and waits for its acceptance: the repeat of Project 02 as `sim-019` (section 6). The decisions are recorded in ADR-0054; this document holds the specification and the target. Backlog: `DFN-01` to `DFN-12`.
 
 Principle (owner, 2026-12-02): a project begins with understanding, not engineering. Source of truth: `facts -> Discovery Report -> Project Execution Proposal`. The proposal is a client-facing **view** of Discovery, never a second source (ADR-0012).
 
@@ -15,7 +15,17 @@ A simulation of project creation (Project 02, a fictional warehouse roof, 2026-1
 - Lifecycle: `init -> intake_done -> running -> draft_ready -> in_review -> corrected -> approved -> issued`.
 - Absent: a registry of projects, linking an existing folder, a state where the system waits for the user, any classification of missing facts, Discovery, a proposal, an approval before the run.
 
-## 3. Tranche 1 specification (authorised)
+## 3. Tranche 1 specification (implemented, opt-in)
+
+What was built, where it differs from the text below, and what is not there (2026-12-02):
+
+- The new flow is opt-in: a project is of the new flow when its answers carry `definition.flow = definition`. Any other project is untouched.
+- `epc definition open|complete|reopen` (and three MCP tools) change the state; there is no `epc definition check`: the whole-form check is the page check (`/api/check`), and `/api/ready` checks again, has the requester complete the definition and starts the run.
+- "I do not know" is the list `definition.unknown`; the page has no per-field switch yet. A D24 datum that is Unknown, or that an off-grid plant does not give, leaves the board calculation not run (stages 5 to 8, the board diagrams and the board documents are `not_available`); the plant, the PV and structure memoranda and the design basis are still made.
+- The structural status lines open every rendered document and the cover; the PV study status on the cover follows the review. The status words other than NOT REQUESTED, NOT EVALUATED and EXTERNAL ENGINEER REQUIRED are never set by the code.
+- Not built, as decided: Discovery, the proposal, the approval gate before engineering, the registry, the fact register, the technical table.
+
+Text of the specification:
 
 ### 3.1 Definition state
 

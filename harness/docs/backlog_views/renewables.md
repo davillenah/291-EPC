@@ -364,9 +364,9 @@ Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task
 - `DRS-01` [DONE] (platform, line 1000) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable pr
 - `DRS-15` [MISSING] (platform, line 1036) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, 
 - `DFN-02` [DONE] (platform, line 1119) DFN-02 (2026-12-02, S7, branch feat/dfn-02-completeness) (Critical Path) [platform] Done: pv.check_all and the page check answer for every d
-- `DFN-04` [PARTIAL] (platform, line 1121) DFN-04 (Critical Path) [platform] Done 2026-12-02 (S5, branch feat/dfn-04-connection-type): definition.connection_type is recorded and print
-- `DFN-05` [PARTIAL] (platform, line 1122) DFN-05 (Critical Path) [platform] Done 2026-12-02 (S6, branch feat/dfn-05-structural-intent): the structural intent in the profile drives th
-- `DFN-08` [MISSING] (platform, line 1125) DFN-08 (Critical Path) [process] Repeat the end-user simulation of Project 02 under docs/SIMULATION_RULES.md (number sim-019 or the next fre
+- `DFN-04` [DONE] (platform, line 1121) DFN-04 (2026-12-02, S5 and S7, merged to dev) (Critical Path) [platform] Done (S5, branch feat/dfn-04-connection-type): definition.connectio
+- `DFN-05` [DONE] (platform, line 1122) DFN-05 (2026-12-02, S6 and S7, merged to dev) (Critical Path) [platform] Done (S6, branch feat/dfn-05-structural-intent): the structural int
+- `DFN-08` [MISSING] (platform, line 1125) DFN-08 (Critical Path) [process] Next: the tranche 1 code is on dev (S1 to S8, opt-in); the persona and the expected results of sim-019 are 
 - `DFN-10` [MISSING] (platform, line 1127) DFN-10 (Professional Grade) [platform] G-08: inverters that do not fit between the rows are a note while the run reads feasible; give the fi
 - `AUD-03` [MISSING] (electrical_lv, line 1258) AUD-03 (H7, H8) epc_pv aún no lee row_spacing_kf.json, typical_losses_reference.json, solar_resource_reference.json, tracker_ratio_by_provin
 - `AUD-04` [MISSING] (electrical_lv, line 1259) AUD-04 (H9, H10) catalog_dir de datasheets no se fija por defecto y no hay hojas de datos de PV; epc_lighting/data/luminaires.json y harness

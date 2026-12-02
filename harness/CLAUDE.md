@@ -86,7 +86,7 @@ Engineering lessons and standard solutions (not code) live in `docs/lessons/` (`
 
 ## Project definition and simulations (owner decisions, 2026-12-02)
 
-The workflow and the tranche 1 specification are in `docs/PROJECT_CREATION_WORKFLOW.md` and ADR-0054; the simulation rules are in `docs/SIMULATION_RULES.md`. Only tranche 1 is authorised and it is documented, not implemented. The platform stays in the validation phase: the root `CLAUDE.md` ("Project definition") holds the exit criterion and the status lines.
+The workflow and the tranche 1 specification are in `docs/PROJECT_CREATION_WORKFLOW.md` and ADR-0054; the simulation rules are in `docs/SIMULATION_RULES.md`. Only tranche 1 is authorised; it is implemented (opt-in per project) and waits for `sim-019`. The platform stays in the validation phase: the root `CLAUDE.md` ("Project definition") holds the exit criterion and the status lines.
 
 ## Numbers
 

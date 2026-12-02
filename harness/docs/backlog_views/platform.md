@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 61, PARTIAL 44, MISSING 149, BLOCKED 0, DEPRECATED 1
+Status: DONE 64, PARTIAL 41, MISSING 149, BLOCKED 0, DEPRECATED 1
 
-## DONE (61)
+## DONE (64)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -107,10 +107,13 @@ Status: DONE 61, PARTIAL 44, MISSING 149, BLOCKED 0, DEPRECATED 1
 **Feature DFN**
 - `DFN-01` (line 1118) DFN-01 (2026-12-02, S2 and S3, branches feat/dfn-06-01-definition-state, feat/dfn-s3-definition-data) (Critical Path) [platform] Done: state definition, transitions open_definition, complete_definitio
 - `DFN-02` (line 1119) DFN-02 (2026-12-02, S7, branch feat/dfn-02-completeness) (Critical Path) [platform] Done: pv.check_all and the page check answer for every discipline at once (before, a wrong plant hid the electrical 
+- `DFN-03` (line 1120) DFN-03 (2026-12-02, S4 and S6, merged to dev) (Critical Path) [platform] Done (S4, branch feat/dfn-03-unknown): an unknown D24 field is accepted at intake, in the profile and in the design basis engin
+- `DFN-04` (line 1121) DFN-04 (2026-12-02, S5 and S7, merged to dev) (Critical Path) [platform] Done (S5, branch feat/dfn-04-connection-type): definition.connection_type is recorded and printed in the design basis; an off-g
+- `DFN-05` (line 1122) DFN-05 (2026-12-02, S6 and S7, merged to dev) (Critical Path) [platform] Done (S6, branch feat/dfn-05-structural-intent): the structural intent in the profile drives the memorandum (scope none does no
 - `DFN-06` (line 1123) DFN-06 (2026-12-02, branch feat/dfn-06-01-definition-state) (Professional Grade) [platform] RACI role requester with the single permission complete_definition (OD-12).
 - `DFN-07` (line 1124) DFN-07 (2026-12-02, branch feat/dfn-07-single-state-list) (Professional Grade) [platform] One list of workflow states: workflow/machine.py and electrical_lv/store.py each hold a copy (OD-13).
 
-## PARTIAL (44)
+## PARTIAL (41)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -176,11 +179,6 @@ Status: DONE 61, PARTIAL 44, MISSING 149, BLOCKED 0, DEPRECATED 1
 - `DSC-04` (line 968) DSC-04 (Critical Path) (2026-11-30, drafted) Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives and their dependencies (config/discovery/studie
 - `DSC-05` (line 969) DSC-05 (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (config/discovery/deliverables.json). Pending r
 - `DSC-15` (line 979) DSC-15 (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (config/discovery/scenarios/sc_01.json to sc_06.json, validated against scenario.schema.json; expected results pending OD-2
-
-**Feature DFN**
-- `DFN-03` (line 1120) DFN-03 (Critical Path) [platform] Done 2026-12-02 (S4, branch feat/dfn-03-unknown): an unknown D24 field is accepted at intake, in the profile and in the design basis engine; the board chain is not_av
-- `DFN-04` (line 1121) DFN-04 (Critical Path) [platform] Done 2026-12-02 (S5, branch feat/dfn-04-connection-type): definition.connection_type is recorded and printed in the design basis; an off-grid plant that does not give
-- `DFN-05` (line 1122) DFN-05 (Critical Path) [platform] Done 2026-12-02 (S6, branch feat/dfn-05-structural-intent): the structural intent in the profile drives the memorandum (scope none does not make it; analysis_only, th
 
 ### Epic: En espera / más adelante
 
@@ -383,7 +381,7 @@ Status: DONE 61, PARTIAL 44, MISSING 149, BLOCKED 0, DEPRECATED 1
 - `DRS-15` (line 1036) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, rule evaluator), contract extraction, responsibility matrix,
 
 **Feature DFN**
-- `DFN-08` (line 1125) DFN-08 (Critical Path) [process] Repeat the end-user simulation of Project 02 under docs/SIMULATION_RULES.md (number sim-019 or the next free one) against the nine acceptance points of docs/PROJECT_CR
+- `DFN-08` (line 1125) DFN-08 (Critical Path) [process] Next: the tranche 1 code is on dev (S1 to S8, opt-in); the persona and the expected results of sim-019 are written; run it from a clean checkout of the release candida
 - `DFN-09` (line 1126) DFN-09 (Professional Grade) [platform] G-01: the words of a request ("techo", "deposito") activate architecture, civil and the lighting service; disciplines must come from facts (Discovery; deferred b
 - `DFN-10` (line 1127) DFN-10 (Professional Grade) [platform] G-08: inverters that do not fit between the rows are a note while the run reads feasible; give the finding a severity or adjust the layout.
 - `DFN-11` (line 1128) DFN-11 (Professional Grade) [platform] G-10: no project registry and no linking of an existing folder (deferred by the owner).
@@ -605,9 +603,6 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `STR-11`
 - `GDE-01`
 - `FDT-01`
-- `DFN-03`
-- `DFN-04`
-- `DFN-05`
 - `DFN-08`
 - `DFN-09`
 - `DFN-10`
