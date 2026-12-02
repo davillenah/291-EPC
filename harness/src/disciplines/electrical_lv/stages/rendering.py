@@ -192,35 +192,12 @@ def _memo_tail(doc):
             {"type": "bullets", "items": [n["en"] for n in doc["not_obtained"]]}, {"type": "h", "text": "Sources"}, {"type": "bullets", "items": doc["sources"]}]
 
 
-def _lightning_report(d, project):
-    """The lightning and earthing memorandum of the PV structure (research-derived, pending verification) as a report."""
-    doc = d["result"]
-    r, s = doc["results"], doc["summary"]
-    e = r["exposure"]
-    blocks = [{"type": "p", "text": f"{PV_DC_LABEL}. {doc['assumptions'][0]['en']}"},
-              {"type": "h", "text": "1. Exposure"}, _kv([("ground flash density (per km2 and year)", e["ng_per_km2_year"]), ("collection area (m2)", e["collection_area"]["collection_area_m2"]), ("location factor", e["events"]["cd"]),
-                                                       ("dangerous events per year", f"{e['events']['nd_per_year']:.4g}")])]
-    if e.get("risk"):
-        blocks += [{"type": "h", "text": "2. Risk"}, _kv([("total risk", f"{e['risk']['total_risk']:.4g}"), ("tolerable risk", e["risk"]["tolerable_risk"]), ("protection needed", "yes" if e["risk"]["protection_needed"] else "no")])]
-    if r["protection"]:
-        pr = r["protection"]
-        blocks += [{"type": "h", "text": "3. Protection"}, _kv([("level", pr["level"]["level"]), ("rolling sphere (m)", pr["level"]["rolling_sphere_m"])] + ([("radius protected by the rod (m)", pr["rod"]["protected_radius_m"])] if pr.get("rod") else []))]
-    if r["earthing"]:
-        a = r["earthing"]
-        rows = [("tolerable touch voltage (V)", a["limits"]["touch_v"]), ("tolerable step voltage (V)", a["limits"]["step_v"]), ("ground potential rise (V)", a["gpr"]["gpr_v"]), ("screening ok", "yes" if a["gpr"]["screening_ok"] else "no")]
-        if a.get("electrodes"):
-            rows += [("electrodes in parallel", a["electrodes"]["electrodes"]), ("resulting resistance (ohm)", a["electrodes"]["resistance_ohm"])]
-        blocks += [{"type": "h", "text": "4. Earthing"}, _kv(rows)]
-    blocks += _memo_tail(doc)
-    return {"title": "Lightning and earthing memorandum", "subtitle": project, "footer": f"Lightning and earthing memorandum - {project}", "page_label": PAGE_LABEL, "blocks": blocks}
-
-
 def _pv_cable_blocks(cables):
     rows = [[c["array"], c["length_m"], c["ambient_c"], c["section_mm2"] if c["ok"] else "not sized", c["design_current_a"], c["ampacity_a"], c.get("drop_pct", "")] for c in cables]
     return [{"type": "h", "text": "DC string cables"}, {"type": "p", "text": PV_DC_LABEL + "."}, _table(["array", "length_m", "ambient_c", "section_mm2", "design_a", "ampacity_a", "drop_pct"], rows)]
 
 
-OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "lightning_memorandum": _lightning_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
+OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
 
 
 def _has_sections(document):
@@ -277,15 +254,23 @@ def _in_spanish(report):
     return out
 
 
+STRUCTURE_REPORTS = {"wind_memorandum": ("wind_memo", "wind_report"), "lightning_memorandum": ("lightning_memo", "lightning_report")}
+
+
+def _structure_report(name, document, project, language):
+    import importlib
+    module, builder = STRUCTURE_REPORTS[name]
+    return getattr(importlib.import_module(f"epc_report.pv.{module}"), builder)(document["result"], project, language)
+
+
 def to_report(name, document, project, language="en"):
     """The report structure of a document, or None when its structure is its own (not rendered). `language` is the one of the project (`es` writes the platform's own words in Spanish)."""
     if name == "descriptive_report" and language == "es" and isinstance(document.get("sections"), list):
         return _descriptive_report_es(document, project)
     if name in PV_TEXT_REPORTS:
         return _pv_text_report(name, document, project, language)                     # the PV memorandum and summary come in English and Spanish from the report engine
-    if name == "wind_memorandum":
-        from epc_report.pv import wind_memo
-        return wind_memo.wind_report(document["result"], project, language)             # the wind memorandum comes in English and Spanish from the report engine
+    if name in STRUCTURE_REPORTS:
+        return _structure_report(name, document, project, language)                   # the wind and lightning memoranda come in English and Spanish from the report engine
     if name == "pv_yield_study":
         return _pv_report(document, project, language)                                 # the yield study is written in the language of the project, not translated after
     report = _lighting_report(document, project, language) if name == "lighting_study" else _to_report(name, document, project)

@@ -39,7 +39,7 @@ Status: DONE 16, PARTIAL 14, MISSING 109, BLOCKED 0, DEPRECATED 2
 
 **Feature PVW**
 - `PVW-01` (line 970) PVW-01 (Professional Grade) (2026-11-30, drafted) PV engineering workflow from client request to as-built: 39 stage cards with the eleven fields, 36 gates, the Discovery interaction (creates, requests
-- `PVW-100` (line 1087) PVW-100 (2026-12-01, branch feat/calc-memory-cable) entries done: C-16 DC string cable, C-17 string fuse, C-18 frame bonding and the wind memorandum (W-01 to W-04) in the fixed layout. Left: the light
+- `PVW-100` (line 1087) PVW-100 (2026-12-01, branch feat/calc-memory-cable) entries done: C-16 DC string cable, C-17 string fuse, C-18 frame bonding the wind memorandum (W-01 to W-04) and the lightning memorandum (L-01 to L-
 - `PVW-100` (line 1089) PVW-100 (2026-12-01, branch feat/calc-memory-cable) first entry done: C-16 DC string cable in the fixed layout. Left: the same layout for the string fuse (C-17), the frame bonding (C-18), the wind mem
 - `PVW-101` (line 1090) PVW-101 (2026-12-01, branch feat/evidence-chain) first slice done: trace index at the end of the PV calculation memorandum (C to N, S, D, A, E and back). Left: the same index in the other documents an
 - `PVW-105` (line 1094) PVW-105 (Critical Path) [platform] Stage 12 of the designed path stopped on the reference project with two files of one transmittal share a name (stages 1 to 11 ran): find the colliding names (two PV 

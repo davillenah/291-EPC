@@ -146,8 +146,8 @@ class Documents(unittest.TestCase):
         self.assertTrue({"1. Geometry of the table", "[W-01] Velocity pressure", "[W-02] Wind forces on the table", "[W-03] Stability of the structure", "Warnings", "Sources"} <= set(heads), heads)
         es = [b["text"] for b in rendering.to_report("wind_memorandum", docs["wind_memorandum"], "P", "es")["blocks"] if b["type"] == "h"]
         self.assertIn("[W-01] Presión de velocidad del viento", es)
-        light = rendering._lightning_report(docs["lightning_memorandum"], "P")
-        self.assertIn("1. Exposure", [b["text"] for b in light["blocks"] if b["type"] == "h"])
+        light = rendering.to_report("lightning_memorandum", docs["lightning_memorandum"], "P", "en")
+        self.assertIn("[L-01] Lightning exposure of the structure", [b["text"] for b in light["blocks"] if b["type"] == "h"])
         self.assertEqual(output_stages.DocumentsStage.structure_documents(NS(results={})), {})
 
     def test_a_run_to_stage_11_renders_both_memoranda_as_files(self):
