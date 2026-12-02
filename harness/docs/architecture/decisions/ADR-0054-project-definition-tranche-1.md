@@ -1,6 +1,6 @@
 # ADR-0054: Project definition, tranche 1 (Definition, Unknown, connection type, structural intent)
 
-Status: accepted (owner decision, 2026-12-02). Implementation: **not implemented**; documented only. Builds on ADR-0045 (Engineering Discovery, still `Proposed`), ADR-0012 (one source of truth per datum) and ADR-0035 (run modes). Specification: `docs/PROJECT_CREATION_WORKFLOW.md`. Rules for the simulation that tests it: `docs/SIMULATION_RULES.md`. Backlog: `DFN-01` to `DFN-12`.
+Status: accepted (owner decision, 2026-12-02). Implementation: **tranche 1 implemented** (slices S1 to S8, merged to `dev` on 2026-12-02, opt-in per project); acceptance pending: the repeat of Project 02 as `sim-019`. Builds on ADR-0045 (Engineering Discovery, still `Proposed`), ADR-0012 (one source of truth per datum) and ADR-0035 (run modes). Specification: `docs/PROJECT_CREATION_WORKFLOW.md`. Rules for the simulation that tests it: `docs/SIMULATION_RULES.md`. Backlog: `DFN-01` to `DFN-12`.
 
 ## Context
 

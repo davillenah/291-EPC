@@ -1,6 +1,6 @@
 # Structural intent form of a PV project (approved direction, 2026-12-02)
 
-Status: direction approved by the owner on 2026-12-02; **nothing is implemented yet** (backlog STR-11). STR-01 resumes only after the repository is stabilised (NORM-02, hygiene, release readiness) and then follows this form and `PV_STRUCTURES_ENGINEERING_WORKFLOW.md`. Tranche 1 of the project definition (ADR-0054, `docs/PROJECT_CREATION_WORKFLOW.md`) takes the smallest part of this form: the scope and responsibility questions as mandatory, the default below, the three separate results and the status line on the cover, the summary and the design basis; it is documented, not implemented. The pre-engineering stop ("project must stop until approval exists") and the external decision record stay deferred.
+Status: direction approved by the owner on 2026-12-02; **the smallest part is implemented** by tranche 1 (backlog `DFN-05`); the rest waits (backlog STR-11). STR-01 resumes only after the repository is stabilised (NORM-02, hygiene, release readiness) and then follows this form and `PV_STRUCTURES_ENGINEERING_WORKFLOW.md`. Tranche 1 of the project definition (ADR-0054, `docs/PROJECT_CREATION_WORKFLOW.md`) takes the smallest part of this form: the scope and responsibility questions as mandatory, the default below, the three separate results and the status line on the cover, the summary and the design basis; it is documented, not implemented. The pre-engineering stop ("project must stop until approval exists") and the external decision record stay deferred.
 
 ## Principle
 
