@@ -75,5 +75,20 @@ class Blocks(unittest.TestCase):
         self.assertEqual(TRACE, before)
 
 
+class Combined(unittest.TestCase):
+    def test_one_view_of_the_package_with_codes_shared_across_documents(self):
+        cat = {"C-05": {"name": {"en": "Series", "es": "Serie"}, "norm": ["x.rule"], "sources": [{"en": "Data sheet", "es": "Hoja"}], "drawings": [], "assumptions": [], "evidence": []},
+               "W-01": {"name": {"en": "Pressure", "es": "Presión"}, "norm": ["x.rule"], "sources": [{"en": "Data sheet", "es": "Hoja"}], "drawings": [], "assumptions": [], "evidence": []}}
+        trace = {"catalogue": cat, "norm_records": [{"id": "x.rule", "title": {"en": "A rule", "es": "Una regla"}, "status": "pending"}], "findings": [], "drawings": []}
+        parts = [({"en": "PV memorandum", "es": "Memoria FV"}, ["C-05"]), ({"en": "Wind memorandum", "es": "Memoria de viento"}, ["W-01"])]
+        c = E.combined(parts, trace, "en")
+        self.assertEqual([r[1] for r in c["forward"]], ["PV memorandum", "Wind memorandum"])
+        self.assertEqual({r[2] for r in c["forward"]}, {"N-01"})                       # one code for the record both documents use
+        self.assertEqual(c["backward"][0][2], "C-05, W-01")                              # and it lists the calculations of both
+        self.assertEqual(E.combined(parts, trace, "es")["forward"][1][1], "Memoria de viento")
+        self.assertEqual(E.combined(parts, {}, "en"), {})
+        self.assertEqual(E.combined([({"en": "x", "es": "x"}, ["Z-99"])], trace, "en"), {})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -31,6 +31,9 @@ def _wrap(text: str, width_pt: float, size: float) -> List[str]:
     return lines
 
 
+FORWARD_WIDTHS = (0.22, 0.17, 0.14, 0.12, 0.12, 0.12, 0.11)          # calculation, document, norms, sources, drawings, assumptions, evidence
+
+
 def layout(data: dict) -> List[list]:
     """Pages of drawing operations; y grows downward."""
     pages: List[list] = [[]]
@@ -100,6 +103,10 @@ def layout(data: dict) -> List[list]:
         titled(index.get("files_title", ""), data.get("columns", []), data.get("rows", []))
     else:
         table(data.get("columns", []), data.get("rows", []))
+    trace = data.get("trace")
+    if trace:                                   # the traceability index of the whole package (PVW-101): calculation to support and back
+        titled(trace["forward_title"], [[c, w] for c, w in zip(trace["forward_columns"], FORWARD_WIDTHS)], trace["forward"])
+        titled(trace["backward_title"], [[c, w] for c, w in zip(trace["backward_columns"], (0.12, 0.6, 0.28))], trace["backward"])
     for title, body in data.get("sections", []):
         lines = _wrap(body, tw, FS)
         need = (len(lines) + 1) * LINE + 10

@@ -58,6 +58,16 @@ class TestTransmittalPdf(unittest.TestCase):
         self.assertEqual(len(self.render(DATA)), 1)
         self.assertNotIn("DELIVERABLES INDEX", self.render(DATA)[0].get_textpage().get_text_range())
 
+    def test_the_package_trace_comes_after_the_files_and_before_the_notes(self):
+        trace = {"title": "T", "forward_title": "FROM CALCULATION TO SUPPORT", "backward_title": "FROM SUPPORT TO CALCULATION", "forward_columns": ["Calculation", "Document", "Norm"],
+                 "forward": [["C-05 Series", "PV memorandum", "N-01"], ["W-01 Pressure", "Wind memorandum", "N-02"]], "backward_columns": ["Code", "Item", "Used by"],
+                 "backward": [["N-01", "A rule", "C-05"], ["N-02", "Another rule", "W-01"]]}
+        text = self.render({**DATA, "trace": trace})[0].get_textpage().get_text_range()
+        for s in ("FROM CALCULATION TO SUPPORT", "W-01 Pressure", "FROM SUPPORT TO CALCULATION", "Another rule"):
+            self.assertIn(s, text)
+        self.assertLess(text.index("CUYO-ELE-001"), text.index("FROM CALCULATION TO SUPPORT"))
+        self.assertLess(text.index("FROM SUPPORT TO CALCULATION"), text.index("Sin observaciones"))
+
 
 if __name__ == "__main__":
     unittest.main()
