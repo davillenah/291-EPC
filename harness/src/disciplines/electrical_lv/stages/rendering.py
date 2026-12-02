@@ -8,6 +8,7 @@ Language: with a project in Spanish the descriptive report is the Spanish text o
   formats   `engine_inputs["documents"]["formats"]` (a subset of pdf, docx, xlsx); a building run (stage 3 routed the floors) renders pdf and docx and the workbook of the documents with tables.
 """
 import hashlib
+import json
 from pathlib import Path
 
 from disciplines.electrical_lv import lux_map
@@ -178,6 +179,24 @@ def _rfq_report(d, project):
                        {"type": "h", "text": "Lines"}, _table(["line", "item", "description", "unit", "quantity"], rows)] + _notes(d)}
 
 
+PV_DC_LABEL = "Research-Derived, Pending Verification / Derivado de investigación, pendiente de verificación"
+
+
+def _kv(rows):
+    return _table(["item", "value"], [[k, v] for k, v in rows])
+
+
+def _memo_tail(doc):
+    """The warnings, what the research did not obtain and the sources: the closing blocks of the research-derived memoranda."""
+    return [{"type": "h", "text": "Warnings"}, {"type": "bullets", "items": doc["warnings"]}, {"type": "h", "text": "Not obtained by the research (inputs of the client)"},
+            {"type": "bullets", "items": [n["en"] for n in doc["not_obtained"]]}, {"type": "h", "text": "Sources"}, {"type": "bullets", "items": doc["sources"]}]
+
+
+def _pv_cable_blocks(cables):
+    rows = [[c["array"], c["length_m"], c["ambient_c"], c["section_mm2"] if c["ok"] else "not sized", c["design_current_a"], c["ampacity_a"], c.get("drop_pct", "")] for c in cables]
+    return [{"type": "h", "text": "DC string cables"}, {"type": "p", "text": PV_DC_LABEL + "."}, _table(["array", "length_m", "ambient_c", "section_mm2", "design_a", "ampacity_a", "drop_pct"], rows)]
+
+
 OWN_REPORTS = {"terminal_block_list": _terminal_block_report, "lighting_study": _lighting_report, "pv_yield_study": _pv_report, "boq": _boq_report, "datasheets": _datasheets_report, "rfq": _rfq_report}
 
 
@@ -235,12 +254,23 @@ def _in_spanish(report):
     return out
 
 
+STRUCTURE_REPORTS = {"wind_memorandum": ("wind_memo", "wind_report"), "lightning_memorandum": ("lightning_memo", "lightning_report")}
+
+
+def _structure_report(name, document, project, language):
+    import importlib
+    module, builder = STRUCTURE_REPORTS[name]
+    return getattr(importlib.import_module(f"epc_report.pv.{module}"), builder)(document["result"], project, language, document.get("trace"))
+
+
 def to_report(name, document, project, language="en"):
     """The report structure of a document, or None when its structure is its own (not rendered). `language` is the one of the project (`es` writes the platform's own words in Spanish)."""
     if name == "descriptive_report" and language == "es" and isinstance(document.get("sections"), list):
         return _descriptive_report_es(document, project)
     if name in PV_TEXT_REPORTS:
         return _pv_text_report(name, document, project, language)                     # the PV memorandum and summary come in English and Spanish from the report engine
+    if name in STRUCTURE_REPORTS:
+        return _structure_report(name, document, project, language)                   # the wind and lightning memoranda come in English and Spanish from the report engine
     if name == "pv_yield_study":
         return _pv_report(document, project, language)                                 # the yield study is written in the language of the project, not translated after
     report = _lighting_report(document, project, language) if name == "lighting_study" else _to_report(name, document, project)
@@ -321,13 +351,31 @@ def _cover_header(project, revision, run_id, status, signed, mode):
     return header + ([["Mode", EDIT_MARK]] if mode == "edit" else [])
 
 
-def transmittal_data(transmittal, project, revision, run_id, rows, records, mode="production", status="draft", signed=None, findings=None):
+def transmittal_data(transmittal, project, revision, run_id, rows, records, mode="production", status="draft", signed=None, findings=None, index=None, trace=None):
     """The data the transmittal renderer of the drawing engine takes: header, a row per issued file (code, name, file, short hash), the review status (and who signed) with the count of unverified norm records, and the open major findings."""
     table = [[str(n), r.get("code") or "", r["name"], r.get("path") or "(structured document)", r["sha256"][:12]] for n, r in enumerate(rows, start=1)]
     sections = [x for x in (["Review", _review_text(records, mode, status, signed)], ["Open findings", findings_text(findings)], ["Accepted findings", accepted_text(findings)]) if x[1]]
     return {"title": "TRANSMITTAL", "subtitle": transmittal, "header": _cover_header(project, revision, run_id, status, signed, mode),
             "columns": [["No", 0.06], ["Code", 0.2], ["Name", 0.28], ["File", 0.34], ["SHA-256", 0.12]], "rows": table,
-            "sections": sections, "footer": f"{project or ''} {transmittal}" + (f" - {EDIT_MARK}" if mode == "edit" else ""), "page_label": PAGE_LABEL}
+            "sections": sections, "footer": f"{project or ''} {transmittal}" + (f" - {EDIT_MARK}" if mode == "edit" else ""), "page_label": PAGE_LABEL, **({"index": index} if index else {}), **({"trace": trace} if trace else {})}
+
+
+DELIVERABLE_INDEX = Path(__file__).resolve().parents[4] / "config" / "deliverable_index.json"
+
+
+def deliverables_index(files, language="en"):
+    """The deliverables index of a transmittal for its cover (PVW-112): a table with a plain-language title, what each file shows, where it was calculated and rendered, and the file;
+    the catalogue is data (`config/deliverable_index.json`), the table is made by `epc_report.core.deliverables_index`. A file the catalogue does not describe says so in the table."""
+    from epc_report.core import deliverables_index as D
+    catalogue = json.loads(DELIVERABLE_INDEX.read_text(encoding="utf-8"))["entries"]
+    table = D.table(files, catalogue, language)
+    return {k: table[k] for k in ("title", "files_title", "columns", "rows")}
+
+
+def package_trace(context, language="en"):
+    """The combined traceability index of the package for the cover of the transmittal (PVW-101); {} without the PV results."""
+    from disciplines.electrical_lv.stages import evidence
+    return evidence.package_trace(context, json.loads(DELIVERABLE_INDEX.read_text(encoding="utf-8"))["entries"], language)
 
 
 def render_transmittal(data, work_dir, transmittal):

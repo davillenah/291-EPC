@@ -1,0 +1,142 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "dc_protection",
+ "records": [
+  {
+   "id": "pv.dc_protection.fuse.lower_factor_iec",
+   "kind": "typical",
+   "title": {
+    "es": "Cota inferior de la corriente del fusible de string, lectura IEC (x Isc)",
+    "en": "Lower bound of the string fuse rating, IEC reading (x Isc)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "DC string protection",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_protection_reference.json",
+    "pointer": "/string_fuse/lower_factor/iec_60364_7_712"
+   },
+   "review_point": "table:pv-dc-protection-reference|fuse:lower_iec",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed",
+    "another reading gives 1.5 x NG x Isc"
+   ],
+   "note": "Research-Derived, Pending Verification (secondary sources, 2026-11-30). 1.5 x Isc (a secondary wiki attributes it to IEC 60364-7-712, 712.433.1.101.2)."
+  },
+  {
+   "id": "pv.dc_protection.fuse.lower_factor_nec",
+   "kind": "typical",
+   "title": {
+    "es": "Cota inferior de la corriente del fusible de string, lectura NEC (x Isc)",
+    "en": "Lower bound of the string fuse rating, NEC reading (x Isc)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "DC string protection",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_protection_reference.json",
+    "pointer": "/string_fuse/lower_factor/nec_690_8_690_9"
+   },
+   "review_point": "table:pv-dc-protection-reference|fuse:lower_nec",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed",
+    "open conflict DGM-05"
+   ],
+   "note": "Research-Derived, Pending Verification (secondary sources, 2026-11-30). 1.25 x 1.25 = 1.5625 x Isc (trade articles, NEC 690.8, 690.9). The larger lower bound governs: it meets both."
+  },
+  {
+   "id": "pv.dc_protection.fuse.upper_factor_iec",
+   "kind": "typical",
+   "title": {
+    "es": "Cota superior de la corriente del fusible de string, lectura IEC (x Isc)",
+    "en": "Upper bound of the string fuse rating, IEC reading (x Isc)"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "1",
+   "applies_to": "DC string protection",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_protection_reference.json",
+    "pointer": "/string_fuse/upper_factor/iec_60364_7_712"
+   },
+   "review_point": "table:pv-dc-protection-reference|fuse:upper_iec",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed",
+    "not found in IEC 62548"
+   ],
+   "note": "Research-Derived, Pending Verification (secondary sources, 2026-11-30). 2.4 x Isc (one wiki); not seen in IEC 62548. The module series fuse limit also applies when given."
+  },
+  {
+   "id": "pv.dc_protection.fuse.needed_when",
+   "kind": "typical",
+   "title": {
+    "es": "Condicion para necesitar fusibles de string: (N - 1) x Isc mayor que la corriente maxima de fusible serie del modulo",
+    "en": "Condition for needing string fuses: (N - 1) x Isc above the module maximum series fuse rating"
+   },
+   "norm": null,
+   "edition": null,
+   "clause": null,
+   "page": {
+    "printed": null,
+    "pdf": null
+   },
+   "unit": "text",
+   "applies_to": "DC string protection",
+   "provenance": "typical",
+   "verification": "unverified",
+   "confidence": "low",
+   "location": {
+    "type": "json",
+    "file": "harness/src/engines/calculation/pv/src/epc_pv/data/dc_protection_reference.json",
+    "pointer": "/string_fuse/needed_when"
+   },
+   "review_point": "table:pv-dc-protection-reference|fuse:needed_when",
+   "status": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "issues": [
+    "no clause confirmed"
+   ],
+   "note": "Research-Derived, Pending Verification (secondary sources, 2026-11-30). Two secondary sources give the same inequality."
+  }
+ ]
+}

@@ -44,5 +44,30 @@ class TestTransmittalPdf(unittest.TestCase):
         self.assertIn("Código", doc[1].get_textpage().get_text_range())           # the header repeats
 
 
+    def test_the_deliverables_index_is_a_second_table_that_continues_on_the_next_page(self):
+        index = {"title": "DELIVERABLES INDEX", "files_title": "FILES AND CHECK VALUES", "columns": [["No", 0.1], ["Deliverable", 0.4], ["What it shows", 0.5]],
+                 "rows": [[str(i), f"Deliverable {i}", "A plain-language description of what the file shows. " * 2] for i in range(1, 60)]}
+        doc = self.render({**DATA, "index": index})
+        self.assertGreater(len(doc), 1)
+        text = "".join(doc[i].get_textpage().get_text_range() for i in range(len(doc)))
+        for s in ("DELIVERABLES INDEX", "FILES AND CHECK VALUES", "Deliverable 1", "Deliverable 59", "CUYO-ELE-001"):
+            self.assertIn(s, text)
+        self.assertLess(text.index("DELIVERABLES INDEX"), text.index("CUYO-ELE-001"))      # the index comes before the list of files
+
+    def test_without_an_index_the_cover_is_as_before(self):
+        self.assertEqual(len(self.render(DATA)), 1)
+        self.assertNotIn("DELIVERABLES INDEX", self.render(DATA)[0].get_textpage().get_text_range())
+
+    def test_the_package_trace_comes_after_the_files_and_before_the_notes(self):
+        trace = {"title": "T", "forward_title": "FROM CALCULATION TO SUPPORT", "backward_title": "FROM SUPPORT TO CALCULATION", "forward_columns": ["Calculation", "Document", "Norm"],
+                 "forward": [["C-05 Series", "PV memorandum", "N-01"], ["W-01 Pressure", "Wind memorandum", "N-02"]], "backward_columns": ["Code", "Item", "Used by"],
+                 "backward": [["N-01", "A rule", "C-05"], ["N-02", "Another rule", "W-01"]]}
+        text = self.render({**DATA, "trace": trace})[0].get_textpage().get_text_range()
+        for s in ("FROM CALCULATION TO SUPPORT", "W-01 Pressure", "FROM SUPPORT TO CALCULATION", "Another rule"):
+            self.assertIn(s, text)
+        self.assertLess(text.index("CUYO-ELE-001"), text.index("FROM CALCULATION TO SUPPORT"))
+        self.assertLess(text.index("FROM SUPPORT TO CALCULATION"), text.index("Sin observaciones"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -26,15 +26,17 @@ Cómo leerlo: **Usa** = de qué depende la unidad; **Lo usan** = quién se rompe
 | `dxf` | `draw` | `draw`, `drawing` | `arch`, `boq`, `draw`, `drawing`, `mld`, `plan`, `report`, `rfq`, `sld`, `symbols`, `titleblock` |
 | `expr` | — | — | — |
 | `feeder_sizing` | `aea90364`, `calc_common`, `voltage_drop` | `aea90364`, `grounding`, `short_circuit` | `aea90364`, `arch`, `boq`, `calc_check`, `calc_common`, `design_basis`, `draw`, `drawing`, `dxf`, `grounding`, `lighting`, `load_balance`, `mld`, `plan`, `report`, `rfq`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `transformer_sizing`, `voltage_drop` |
+| `fire_detection` | — | — | — |
 | `grounding` | `aea90364`, `calc_common`, `feeder_sizing` | `aea90364`, `design_basis`, `selectivity` | `aea90364`, `arch`, `boq`, `calc_check`, `calc_common`, `design_basis`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `lighting`, `load_balance`, `mld`, `plan`, `report`, `rfq`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `transformer_sizing`, `voltage_drop` |
 | `hvac` | — | — | — |
 | `lighting` | `aea90364` | — | — |
+| `lightning` | `structures` | — | — |
 | `load_balance` | `aea90364`, `calc_common` | `aea90364`, `design_basis`, `selectivity` | `aea90364`, `arch`, `boq`, `calc_check`, `calc_common`, `design_basis`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `lighting`, `mld`, `plan`, `report`, `rfq`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `transformer_sizing`, `voltage_drop` |
 | `mld` | `draw` | `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `plan`, `report`, `rfq`, `sld`, `symbols`, `titleblock` |
 | `plan` | `draw` | `boq`, `draw` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `report`, `rfq`, `sld`, `symbols`, `titleblock` |
 | `pv` | — | `boq`, `draw`, `report` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `sld`, `symbols`, `titleblock` |
 | `receptacles` | — | — | — |
-| `report` | `draw`, `pv` | `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `rfq`, `sld`, `symbols`, `titleblock` |
+| `report` | `draw`, `pv`, `structures` | `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `rfq`, `sld`, `symbols`, `titleblock` |
 | `rfq` | `boq`, `datasheets` | — | — |
 | `rules` | — | — | — |
 | `select` | — | — | — |
@@ -42,6 +44,7 @@ Cómo leerlo: **Usa** = de qué depende la unidad; **Lo usan** = quién se rompe
 | `short_circuit` | `aea90364`, `calc_common`, `feeder_sizing` | `aea90364`, `design_basis`, `transformer_sizing` | `aea90364`, `arch`, `boq`, `calc_check`, `calc_common`, `design_basis`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `lighting`, `load_balance`, `mld`, `plan`, `report`, `rfq`, `selectivity`, `sld`, `symbols`, `titleblock`, `transformer_sizing`, `voltage_drop` |
 | `sld` | `draw` | `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `symbols`, `titleblock` |
 | `standards` | — | — | — |
+| `structures` | — | `lightning`, `report` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `lightning`, `mld`, `plan`, `report`, `rfq`, `sld`, `symbols`, `titleblock` |
 | `symbols` | `draw` | `draw`, `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `sld`, `titleblock` |
 | `terminal_blocks` | — | — | — |
 | `titleblock` | `draw` | `draw`, `drawing` | `arch`, `boq`, `draw`, `drawing`, `dxf`, `mld`, `plan`, `report`, `rfq`, `sld`, `symbols` |
@@ -78,9 +81,11 @@ Lo declarado en `pyproject.toml` frente a lo que el código importa de verdad.
 | `dxf` | — | `ezdxf`, `lxml`, `shapely`, `svgelements`, `vtracer` | — |
 | `expr` | — | — | — |
 | `feeder_sizing` | — | `epc-calc-common`, `epc-voltage-drop` | — |
+| `fire_detection` | — | — | — |
 | `grounding` | — | `epc-calc-common`, `epc-feeder-sizing` | — |
 | `hvac` | — | — | — |
 | `lighting` | `engines` | — | `engines` |
+| `lightning` | — | — | — |
 | `load_balance` | — | `epc-calc-common` | — |
 | `mld` | — | `epc-draw` | — |
 | `plan` | — | `epc-draw` | — |
@@ -94,6 +99,7 @@ Lo declarado en `pyproject.toml` frente a lo que el código importa de verdad.
 | `short_circuit` | — | `epc-calc-common`, `epc-feeder-sizing` | — |
 | `sld` | — | `epc-draw` | — |
 | `standards` | `engines`, `jsonschema`, `pypdf`, `pypdfium2` | `jsonschema`, `pillow`, `pypdf`, `pypdfium2` | `engines` |
+| `structures` | — | — | — |
 | `symbols` | — | `epc-draw` | — |
 | `terminal_blocks` | — | — | — |
 | `titleblock` | — | `epc-draw` | — |
@@ -106,17 +112,17 @@ Lo declarado en `pyproject.toml` frente a lo que el código importa de verdad.
 | Plugin | Empaqueta (motor) | Requiere (plugins) | Lo requieren |
 |---|---|---|---|
 | `aea-calc` | `aea90364`, `calc_common`, `feeder_sizing`, `grounding`, `load_balance`, `selectivity`, `short_circuit`, `voltage_drop` | — | `board-design` |
-| `board-design` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `voltage_drop` | `aea-calc`, `dxf-output`, `iec-symbols`, `iram-titleblock`, `mld`, `sld` | — |
+| `board-design` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `structures`, `symbols`, `titleblock`, `voltage_drop` | `aea-calc`, `dxf-output`, `iec-symbols`, `iram-titleblock`, `mld`, `sld` | — |
 | `doc-quality` | `documents` | — | `pm2-docs`, `spec-writer` |
-| `dxf-output` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
+| `dxf-output` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `structures`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
 | `equipment-catalog` | — | — | `procurement` |
-| `iec-symbols` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
+| `iec-symbols` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `structures`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
 | `intake-analysis` | — | — | — |
-| `iram-titleblock` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
-| `mld` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
-| `plan-drawing` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `voltage_drop` | — | — |
+| `iram-titleblock` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `structures`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
+| `mld` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `structures`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
+| `plan-drawing` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `structures`, `symbols`, `titleblock`, `voltage_drop` | — | — |
 | `pm2-docs` | `documents` | `doc-quality` | — |
 | `procurement` | — | `equipment-catalog` | — |
-| `sld` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
+| `sld` | `aea90364`, `arch`, `calc_common`, `draw`, `drawing`, `dxf`, `feeder_sizing`, `grounding`, `load_balance`, `mld`, `plan`, `pv`, `report`, `selectivity`, `short_circuit`, `sld`, `structures`, `symbols`, `titleblock`, `voltage_drop` | — | `board-design` |
 | `spec-writer` | `documents` | `doc-quality` | — |
 | `standard-ingest` | `rules`, `standards` | — | — |

@@ -1,0 +1,93 @@
+{
+ "schema_version": "1.0",
+ "engine": "pv",
+ "topic": "om_reference",
+ "status": "pending review",
+ "label": "Research-Derived, Pending Verification",
+ "_note": {
+  "en": "Preventive operation and maintenance tasks of a grid-connected PV plant and their frequencies, from two low-effort research passes on 2026-11-30. No primary document was read (the NREL best-practices guide, the SolarPower Europe O&M guidelines and IEC 62446-1 were not accessible as text): every task is secondary or a search snippet, and `basis` says which. `every_months` is null where the source gives no number. Not verified; a person replaces these with the maker's manual and the contract.",
+  "es": "Tareas de mantenimiento preventivo de una planta FV conectada a la red y sus frecuencias, de dos pasadas de investigacion de esfuerzo bajo el 2026-11-30. No se leyo ningun documento primario (la guia de buenas practicas de NREL, las guias de O&M de SolarPower Europe y la IEC 62446-1 no estuvieron accesibles como texto): cada tarea es secundaria o un fragmento de busqueda, y `basis` dice cual. `every_months` es null donde la fuente no da un numero. No verificado; una persona lo reemplaza con el manual del fabricante y el contrato."
+ },
+ "tasks": {
+  "visual_inspection": {
+   "en": "General visual inspection: water infiltration, arcing marks, loose wiring, dirt, insecure mounts, corrosion, roof penetrations, animals, overgrowth, erosion, monitoring faults.",
+   "es": "Inspeccion visual general: infiltracion de agua, marcas de arco, cableado flojo, suciedad, soportes inseguros, corrosion, penetraciones de cubierta, animales, vegetacion, erosion, fallas de monitoreo.",
+   "every_months": 1,
+   "basis": "read, secondary: PNNL O&M best-practices page and maintenance checklist for solar PV (a government summary of the NREL guide)",
+   "conflict": "an NREL draft snippet (not read) gives an annual visual inspection; the shorter interval governs"
+  },
+  "production_comparison": {
+   "en": "Record the energy produced and compare it with the estimate and with the history.",
+   "es": "Registrar la energia producida y compararla con la estimada y con el historial.",
+   "every_months": 1,
+   "basis": "read, secondary: PNNL O&M best-practices page",
+   "conflict": null
+  },
+  "safety_labels": {
+   "en": "Check that the safety placards and labels are present and legible.",
+   "es": "Verificar que los carteles y rotulos de seguridad esten presentes y legibles.",
+   "every_months": 1,
+   "basis": "read, secondary: PNNL maintenance checklist",
+   "conflict": null
+  },
+  "inverter_checks": {
+   "en": "Inverter energy validation, air-filter cleaning, fuse integrity and wire connection integrity, at the maker's recommended interval.",
+   "es": "Validacion de energia del inversor, limpieza de filtros de aire, integridad de fusibles y de conexiones, segun el intervalo que recomiende el fabricante.",
+   "every_months": null,
+   "basis": "read, secondary: PNNL O&M best-practices page ('follow manufacturer recommendation'); a yearly filter clean or replace is indicative in a secondary developer guide, not verified",
+   "conflict": null
+  },
+  "module_cleaning": {
+   "en": "Module cleaning: driven by soiling and a cost-benefit judgement of the site, not by a calendar; none is fixed here.",
+   "es": "Limpieza de modulos: depende del ensuciamiento y de un balance costo-beneficio del sitio, no de un calendario; aqui no se fija ninguno.",
+   "every_months": null,
+   "basis": "all sources read or seen say site-specific (arid and low tilt can need monthly, rainy and steep may need none); no number is verified",
+   "conflict": null
+  },
+  "connection_torque_check": {
+   "en": "Electrical connection integrity check (torque and thermal signs), beyond the monthly visual look.",
+   "es": "Control de integridad de las conexiones electricas (torque y signos termicos), ademas de la inspeccion visual mensual.",
+   "every_months": 12,
+   "basis": "search snippet of the NREL guide, not read; the visual part is monthly in the PNNL checklist: the split is an inference, not a source statement",
+   "conflict": "monthly (PNNL visual) against annual (NREL snippet)"
+  },
+  "earthing_electrical_check": {
+   "en": "Annual electrical and ground-connection check.",
+   "es": "Control electrico y de las conexiones a tierra, anual.",
+   "every_months": 12,
+   "basis": "search snippet of the NREL guide, not read",
+   "conflict": null
+  },
+  "thermography": {
+   "en": "Infrared thermography of modules and connections (more often where there is a fire risk).",
+   "es": "Termografia infrarroja de modulos y conexiones (con mas frecuencia si hay riesgo de incendio).",
+   "every_months": 48,
+   "basis": "search snippet citing IEC TS 62446-3 as 'every four years at most', not read",
+   "conflict": null
+  },
+  "sensor_calibration": {
+   "en": "Calibration check of the irradiance and temperature sensors of the monitoring.",
+   "es": "Control de calibracion de los sensores de irradiancia y temperatura del monitoreo.",
+   "every_months": 12,
+   "basis": "search snippet of the NREL guide, not read",
+   "conflict": null
+  },
+  "roof_maintenance": {
+   "en": "Roof inspection where a roof warranty applies.",
+   "es": "Inspeccion de la cubierta cuando rige una garantia de cubierta.",
+   "every_months": 12,
+   "basis": "search snippet of the NREL guide, not read",
+   "conflict": null
+  }
+ },
+ "not_found": {
+  "string_and_combiner_checks": {"en": "No source gave string or combiner box checks or their interval.", "es": "Ninguna fuente dio controles de strings o cajas combinadoras ni su intervalo."},
+  "iv_curve_testing": {"en": "IV-curve testing appears as a commissioning test of IEC 62446-1 (Category 2), not as a recurring maintenance interval.", "es": "El ensayo de curva IV figura como prueba de puesta en marcha de la IEC 62446-1 (Categoria 2), no como intervalo de mantenimiento recurrente."},
+  "spare_parts": {"en": "No source gave a spare-parts strategy.", "es": "Ninguna fuente dio una estrategia de repuestos."},
+  "inverter_replacement": {"en": "No source supports an inverter replacement interval (10 to 15 years was asked about and not found).", "es": "Ninguna fuente respalda un intervalo de reemplazo del inversor (se busco 10 a 15 anios y no se encontro)."},
+  "safety_procedures": {"en": "Lockout and tagout and the live-when-lit DC hazard: the SolarPower Europe guidelines have safety chapters but their text was not obtained.", "es": "Bloqueo y etiquetado y el peligro de CC con tension con luz: las guias de SolarPower Europe tienen capitulos de seguridad pero no se obtuvo el texto."},
+  "response_times": {"en": "Alarm response classes exist (acknowledgement, intervention, resolution time) but no numeric target was found; they belong to the contract.", "es": "Existen clases de respuesta a alarmas (reconocimiento, intervencion, resolucion) pero no se hallo ningun valor numerico; pertenecen al contrato."},
+  "kpis": {"en": "Performance-ratio and availability benchmarks conflict between secondary sources (85 %, 95 %, 80 % of weather-corrected PR): none is recorded.", "es": "Los valores de referencia de PR y disponibilidad se contradicen entre fuentes secundarias (85 %, 95 %, 80 % del PR corregido por clima): no se registra ninguno."},
+  "argentina": {"en": "No Argentine O&M rule was found (AEA 90364-7-712 mentions verification and maintenance; its text was not obtained; no CAMMESA or ENRE O&M rule found).", "es": "No se hallo una regla argentina de O&M (la AEA 90364-7-712 menciona verificacion y mantenimiento; no se obtuvo su texto; no se hallo regla de O&M de CAMMESA ni ENRE)."}
+ }
+}

@@ -21,6 +21,12 @@ def _series_substitution(lang, rng, inv):
 
 
 def _series(lang, array, spec):
+    from epc_report.pv.array_entries import series_entry
+    chain = series_entry(lang, array, spec)
+    return chain if chain else _series_short(lang, array, spec)
+
+
+def _series_short(lang, array, spec):
     s = array["strings"]
     mod, inv = (spec or {}).get("module"), (spec or {}).get("inverter")
     if isinstance(mod, dict) and isinstance(inv, dict):
@@ -42,24 +48,57 @@ def _mppt_substitution(lang, s, spec):
 
 
 def _mppt(lang, array, spec=None):
+    from epc_report.pv.array_entries import mppt_entry
+    chain = mppt_entry(lang, array, spec)
+    return chain if chain else _mppt_short(lang, array, spec)
+
+
+def _mppt_short(lang, array, spec=None):
     s = array["strings"]
     return _calc(lang, "C-09", "c_mppt", f"strings/inverter = {s['strings_per_inverter']}", "N_p ≤ ⌊I_mppt,max / I_mp⌋  and  N_p ≤ ⌊Isc,max / (k·Isc)⌋", _mppt_substitution(lang, s, spec),
                  f"N_p = {s['strings_per_mppt']}", f"N_p ≤ {s['strings_per_mppt_limit']}", "complies" if s["strings_per_mppt"] <= s["strings_per_mppt_limit"] else "fails")
 
 
-def _ratio(lang, array):
-    return _calc(lang, "C-10", "c_ratio", f"N = {array['modules']}; N_inv = {array['inverters']} × {array['inverter_ac_kw']} kW", "P_dc = N_modules · Pmp;  R = P_dc / P_ac,total",
-                 f"P_dc = {array['dc_kwp']} kWp; P_ac,total = {array['ac_kw']} kW", f"R = {array['dc_ac_ratio']}", tr(lang, "ratio_pending"), "not_verified")
+def _ratio(lang, array, spec=None):
+    from epc_report.pv.array_entries import ratio_entry
+    return ratio_entry(lang, array, spec)
 
 
 def _energy(lang, array):
-    return _calc(lang, "C-13", "c_energy", f"H_POA = {array['poa_kwh_m2']} kWh/m²", "E = Σ P_ac·Δt;  Y_f = E / P_dc;  PR = Y_f / H_POA;  FC = E / (P_ac·8760)", tr(lang, "not_returned"),
-                 f"E = {array['ac_kwh']} kWh; Y_f = {array['specific_yield_kwh_kwp']} kWh/kWp; PR = {array['performance_ratio']}; FC = {array['capacity_factor']}", "-", "not_verified")
+    from epc_report.pv.array_entries import energy_entry, annual_hours
+    return energy_entry(lang, array, annual_hours(array))
 
 
 def _shading(lang, result, specs):
     from epc_report.pv.shading_section import shading_blocks      # imported here: the section reads `_calc` of this module
     return shading_blocks(lang, result, specs)
+
+
+def _dc_cable(lang, result):
+    from epc_report.pv.dc_cable_section import dc_cable_blocks      # imported here: the section reads `_calc` of this module
+    return dc_cable_blocks(lang, result)
+
+
+def _dc_protection(lang, result):
+    from epc_report.pv.dc_protection_section import dc_protection_blocks      # imported here: the section reads `_calc` of this module
+    return dc_protection_blocks(lang, result)
+
+
+def _earthing(lang, result):
+    from epc_report.pv.earthing_section import earthing_blocks      # imported here: the section reads `_calc` of this module
+    return earthing_blocks(lang, result)
+
+
+def _present(result):
+    """The calculations the memorandum prints, in order of the document."""
+    charts = result.get("charts") or {}
+    return (["C-05", "C-07", "C-08", "C-09", "C-10", "C-13"] + (["C-14", "C-15"] if charts.get("abacus") and charts.get("disk") else []) + (["C-16"] if result.get("dc_cables") else [])
+            + (["C-17"] if result.get("dc_protection") else []) + (["C-18"] if result.get("earthing") else []))
+
+
+def _trace(lang, d, result):
+    from epc_report.pv.evidence_section import blocks      # imported here: the section reads nothing of this module but the order of the calculations
+    return blocks(_present(result), d.get("trace"), lang)
 
 
 def verifications(lang, arrays):
@@ -90,14 +129,18 @@ def pv_calc_memo(d, inputs, project, lang="en"):
         blocks += _series(lang, a, specs.get(str(a["id"]))) + _mppt(lang, a, specs.get(str(a["id"])))
     blocks += [{"type": "p", "text": tr(lang, "t_strings")}, {"type": "h", "text": tr(lang, "h_power")}, {"type": "p", "text": tr(lang, "l_power")}]
     for a in result["arrays"]:
-        blocks += _ratio(lang, a)
+        blocks += _ratio(lang, a, specs.get(str(a["id"])))
     blocks += [{"type": "p", "text": tr(lang, "t_power")}, {"type": "h", "text": tr(lang, "h_energy")}, {"type": "p", "text": tr(lang, "l_energy")}]
     for a in result["arrays"]:
         blocks += _energy(lang, a)
     blocks += [{"type": "p", "text": tr(lang, "t_energy")}] + _shading(lang, result, specs)
+    blocks += _dc_cable(lang, result)
+    blocks += _dc_protection(lang, result)
+    blocks += _earthing(lang, result)
     blocks += [{"type": "h", "text": tr(lang, "h_pending")}, {"type": "p", "text": tr(lang, "pending_list")},
                {"type": "p", "text": tr(lang, "t_pending")}, {"type": "h", "text": tr(lang, "h_summary")},
                table([tr(lang, k) for k in ("col_calc", "col_mag", "col_val", "col_lim", "col_state")], verifications(lang, result["arrays"]))]
+    blocks += _trace(lang, d, result)
     totals = result["totals"]
     return localize({"title": tr(lang, "memo_title"), "subtitle": project, "footer": f"{tr(lang, 'memo_title')} - {project}", "blocks": blocks,
-                     "facts": {"pv.dc_kwp": totals["dc_kwp"], "pv.ac_kw": totals["ac_kw"], "pv.ac_kwh": totals["ac_kwh"], "pv.modules": sum(a["modules"] for a in result["arrays"])}}, lang)
+                     "facts": {"pv.dc_kwp": totals["dc_kwp"], "pv.ac_kw": totals["ac_kw"], "pv.ac_kwh": totals["ac_kwh"], "pv.modules": sum(a["modules"] for a in result["arrays"])}}, lang, decimals=4)

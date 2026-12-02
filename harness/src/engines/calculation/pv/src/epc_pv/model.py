@@ -17,8 +17,9 @@ class PvError(ValueError):
 
 @dataclass
 class Options:
-    """`transposition`: sky-diffuse model on the tilted plane, `haydavies` (default) or `isotropic`."""
+    """`transposition`: sky-diffuse model on the tilted plane, `haydavies` (default) or `isotropic`; `trace`: also return the intermediate values of the string range."""
     transposition: str = "haydavies"
+    trace: bool = False          # add to each array the intermediate values of the string range (`strings.trace`); off by default so the result of a plain run does not change
 
 
 @dataclass

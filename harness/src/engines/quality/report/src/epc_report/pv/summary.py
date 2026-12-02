@@ -4,6 +4,9 @@ What no engine gives yet (cables, protections, earthing) is written 'not availab
 from epc_report.core.blocks import table
 from epc_report.core.numbers import localize
 from epc_report.pv.calc_memo import count_states
+from epc_report.pv.dc_cable_section import dc_cable_line
+from epc_report.pv.dc_protection_section import dc_protection_line
+from epc_report.pv.earthing_section import earthing_line
 from epc_report.pv.texts import string_word, tr
 
 MAX_OBSERVATIONS = 3
@@ -38,7 +41,7 @@ def _rows(lang, d, inputs, problem):
             [tr(lang, "modules"), f"{sum(x['modules'] for x in result['arrays'])} × {module.get('model', na)} ({module.get('pmax_w', na)} Wp)"],
             [tr(lang, "strings"), tr(lang, "strings_line", strings=strings["strings"], n_series=strings["n_series"], mppt=strings["strings_per_mppt"], limit=strings["strings_per_mppt_limit"], w_strings=string_word(strings["strings"]), w_mppt=string_word(strings["strings_per_mppt"]))],
             [tr(lang, "inverters"), f"{sum(x['inverters'] for x in result['arrays'])} × {inverter.get('model', na)} ({a['inverter_ac_kw']} kW); {tr(lang, 'c_ratio')} {a['dc_ac_ratio']}"],
-            [tr(lang, "dc_cable"), na], [tr(lang, "ac_cable"), na], [tr(lang, "protections"), na], [tr(lang, "earthing"), na],
+            [tr(lang, "dc_cable"), dc_cable_line(lang, result) or na], [tr(lang, "ac_cable"), na], [tr(lang, "protections"), dc_protection_line(lang, result) or na], [tr(lang, "earthing"), earthing_line(lang, result) or na],
             [tr(lang, "energy"), tr(lang, "energy_line", kwh=totals["ac_kwh"], yield_=totals["specific_yield_kwh_kwp"])],
             [tr(lang, "compliance"), tr(lang, "compl_line", ok=ok, no=no, nv=nv)]]
 

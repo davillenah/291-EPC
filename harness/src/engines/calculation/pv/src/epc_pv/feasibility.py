@@ -32,7 +32,7 @@ def technical_summary(result, economics=None):
     """The technical feasibility in one block, from the engine result only (no threshold is invented): what was installed, what it yields and which of the engine's own limits hold."""
     arrays, totals = result["arrays"], result["totals"]
     string_ok = all(a["strings"]["strings_per_mppt"] <= a["strings"]["strings_per_mppt_limit"] for a in arrays)
-    fits = result["layout"]["fits"] if result.get("layout") else (result["roof"]["fits"] if result.get("roof") else True)
+    fits = all(result[k]["fits"] for k in ("layout", "roof") if result.get(k))      # a mixed plant (PVX-03) needs both parts to fit
     clipping = round(100.0 * totals["clipping_kwh"] / (totals["ac_kwh"] + totals["clipping_kwh"]), 2) if totals["ac_kwh"] + totals["clipping_kwh"] else 0.0
     return {"installed": {"modules": result["counts"]["modules"], "dc_kwp": totals["dc_kwp"], "ac_kw": totals["ac_kw"], "inverters": result["counts"]["inverters"]},
             "yield": {"ac_kwh_year": totals["ac_kwh"], "specific_yield_kwh_kwp": totals["specific_yield_kwh_kwp"], "clipping_pct": clipping},

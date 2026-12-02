@@ -1,0 +1,392 @@
+{
+ "schema_version": "1.0",
+ "note": {
+  "en": "Which norm records, sources, drawings and assumptions each calculation of the PV memorandum rests on, for the trace index (PVW-101). Data: an entry says where to look, it holds no value. `norm` are prefixes of norm record ids, `drawings` are keys of the deliverables index, `assumptions` are prefixes of the fields of the findings of the run, `evidence` is the list of evidence items of the client (photographs, measurements) and is empty until the evidence pack exists (PVW-92).",
+  "es": "Qué registros de norma, fuentes, láminas y supuestos sostiene cada cálculo del memorando FV, para el índice de trazabilidad (PVW-101). Datos: una entrada dice dónde mirar, no guarda ningún valor. `norm` son prefijos de ids de registros de norma, `drawings` son claves del índice de entregables, `assumptions` son prefijos de los campos de los hallazgos de la corrida, `evidence` es la lista de elementos de evidencia del cliente (fotografías, mediciones) y está vacía hasta que exista el paquete de evidencia (PVW-92)."
+ },
+ "calculations": {
+  "C-05": {
+   "name": {
+    "en": "Modules in series (limits)",
+    "es": "Módulos en serie (límites)"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Module data sheet (input of the run)",
+     "es": "Hoja de datos del módulo (entrada de la corrida)"
+    },
+    {
+     "en": "Inverter data sheet (catalogue or input of the run)",
+     "es": "Hoja de datos del inversor (catálogo o entrada de la corrida)"
+    }
+   ],
+   "drawings": [
+    "pv_stringing_sheet"
+   ],
+   "assumptions": [],
+   "evidence": []
+  },
+  "C-07": {
+   "name": {
+    "en": "Maximum modules in series",
+    "es": "Máximo de módulos en serie"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Module data sheet (input of the run)",
+     "es": "Hoja de datos del módulo (entrada de la corrida)"
+    },
+    {
+     "en": "Inverter data sheet (catalogue or input of the run)",
+     "es": "Hoja de datos del inversor (catálogo o entrada de la corrida)"
+    }
+   ],
+   "drawings": [
+    "pv_stringing_sheet"
+   ],
+   "assumptions": [],
+   "evidence": []
+  },
+  "C-08": {
+   "name": {
+    "en": "Minimum modules in series",
+    "es": "Mínimo de módulos en serie"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Module data sheet (input of the run)",
+     "es": "Hoja de datos del módulo (entrada de la corrida)"
+    },
+    {
+     "en": "Inverter data sheet (catalogue or input of the run)",
+     "es": "Hoja de datos del inversor (catálogo o entrada de la corrida)"
+    }
+   ],
+   "drawings": [
+    "pv_stringing_sheet"
+   ],
+   "assumptions": [],
+   "evidence": []
+  },
+  "C-09": {
+   "name": {
+    "en": "Strings per MPPT input",
+    "es": "Strings por entrada MPPT"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Inverter data sheet (catalogue or input of the run)",
+     "es": "Hoja de datos del inversor (catálogo o entrada de la corrida)"
+    }
+   ],
+   "drawings": [
+    "pv_stringing_sheet",
+    "pv_sld_sheet"
+   ],
+   "assumptions": [],
+   "evidence": []
+  },
+  "C-10": {
+   "name": {
+    "en": "DC/AC ratio",
+    "es": "Relación CC/CA"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Inverter data sheet (catalogue or input of the run)",
+     "es": "Hoja de datos del inversor (catálogo o entrada de la corrida)"
+    }
+   ],
+   "drawings": [
+    "pv_sld_sheet"
+   ],
+   "assumptions": [],
+   "evidence": []
+  },
+  "C-13": {
+   "name": {
+    "en": "Annual energy and yield",
+    "es": "Energía anual y rendimiento"
+   },
+   "norm": [
+    "pv.typical."
+   ],
+   "sources": [
+    {
+     "en": "PVGIS typical year of the site (weather file of the project)",
+     "es": "Año típico PVGIS del sitio (archivo de clima del proyecto)"
+    },
+    {
+     "en": "Module data sheet (input of the run)",
+     "es": "Hoja de datos del módulo (entrada de la corrida)"
+    }
+   ],
+   "drawings": [
+    "pv_irradiation_disk_sheet"
+   ],
+   "assumptions": [
+    "weather/source",
+    "orientation/chosen",
+    "period/"
+   ],
+   "evidence": []
+  },
+  "C-14": {
+   "name": {
+    "en": "Shading",
+    "es": "Sombras"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Shading loss tables of the engine reference data (shading_loss_tables_ar.json)",
+     "es": "Tablas de pérdidas por sombras de los datos de referencia del motor (shading_loss_tables_ar.json)"
+    },
+    {
+     "en": "PVGIS typical year of the site (weather file of the project)",
+     "es": "Año típico PVGIS del sitio (archivo de clima del proyecto)"
+    }
+   ],
+   "drawings": [
+    "pv_shading_abacus_sheet"
+   ],
+   "assumptions": [],
+   "evidence": []
+  },
+  "C-15": {
+   "name": {
+    "en": "Irradiation by orientation",
+    "es": "Irradiación por orientación"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "PVGIS typical year of the site (weather file of the project)",
+     "es": "Año típico PVGIS del sitio (archivo de clima del proyecto)"
+    }
+   ],
+   "drawings": [
+    "pv_irradiation_disk_sheet"
+   ],
+   "assumptions": [],
+   "evidence": []
+  },
+  "C-16": {
+   "name": {
+    "en": "DC string cable",
+    "es": "Cable de strings de CC"
+   },
+   "norm": [
+    "pv.dc_cable."
+   ],
+   "sources": [
+    {
+     "en": "Module data sheet (Isc, Imp, Vmp of the string)",
+     "es": "Hoja de datos del módulo (Isc, Imp, Vmp del string)"
+    },
+    {
+     "en": "Resistance of the copper conductor at its operating temperature (AC sizing engine)",
+     "es": "Resistencia del conductor de cobre a su temperatura de servicio (motor de dimensionamiento CA)"
+    }
+   ],
+   "drawings": [
+    "pv_cabling_sheet",
+    "pv_layout_sheet"
+   ],
+   "assumptions": [
+    "dc_cable/"
+   ],
+   "evidence": []
+  },
+  "C-17": {
+   "name": {
+    "en": "String fuse",
+    "es": "Fusible de string"
+   },
+   "norm": [
+    "pv.dc_protection."
+   ],
+   "sources": [
+    {
+     "en": "Module data sheet (maximum series fuse)",
+     "es": "Hoja de datos del módulo (fusible serie máximo)"
+    },
+    {
+     "en": "Fuse ratings of the maker's catalogue, given by the client",
+     "es": "Corrientes de fusible del catálogo del fabricante, dadas por el cliente"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [
+    "dc_fuse/",
+    "dc_protection/"
+   ],
+   "evidence": []
+  },
+  "C-18": {
+   "name": {
+    "en": "Frame bonding conductor",
+    "es": "Conductor de equipotencialidad de marcos"
+   },
+   "norm": [
+    "pv.earthing."
+   ],
+   "sources": [],
+   "drawings": [],
+   "assumptions": [
+    "earthing/"
+   ],
+   "evidence": []
+  },
+  "W-01": {
+   "name": {
+    "en": "Velocity pressure",
+    "es": "Presión de velocidad del viento"
+   },
+   "norm": [
+    "structures.wind"
+   ],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "W-02": {
+   "name": {
+    "en": "Wind forces on the table",
+    "es": "Fuerzas del viento sobre la mesa"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "W-03": {
+   "name": {
+    "en": "Stability of the structure",
+    "es": "Estabilidad de la estructura"
+   },
+   "norm": [
+    "structures.stability"
+   ],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "W-04": {
+   "name": {
+    "en": "Dead load of the modules",
+    "es": "Carga permanente de los módulos"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Module data sheet (mass)",
+     "es": "Hoja de datos del módulo (masa)"
+    },
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "L-01": {
+   "name": {
+    "en": "Lightning exposure of the structure",
+    "es": "Exposición de la estructura a los rayos"
+   },
+   "norm": [
+    "lightning.ground_flash_density",
+    "lightning.location_factor_cd"
+   ],
+   "sources": [
+    {
+     "en": "Client site and structure data (input of the run)",
+     "es": "Datos del sitio y de la estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "L-02": {
+   "name": {
+    "en": "Lightning risk",
+    "es": "Riesgo por rayos"
+   },
+   "norm": [
+    "lightning.tolerable_risk"
+   ],
+   "sources": [
+    {
+     "en": "Client site and structure data (input of the run)",
+     "es": "Datos del sitio y de la estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "L-03": {
+   "name": {
+    "en": "Protection by the rolling sphere",
+    "es": "Protección por esfera rodante"
+   },
+   "norm": [
+    "lightning.levels"
+   ],
+   "sources": [
+    {
+     "en": "Client site and structure data (input of the run)",
+     "es": "Datos del sitio y de la estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "L-04": {
+   "name": {
+    "en": "Earthing and touch and step voltages",
+    "es": "Puesta a tierra y tensiones de contacto y de paso"
+   },
+   "norm": [
+    "lightning.touch_step"
+   ],
+   "sources": [
+    {
+     "en": "Client site and structure data (input of the run)",
+     "es": "Datos del sitio y de la estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  }
+ }
+}

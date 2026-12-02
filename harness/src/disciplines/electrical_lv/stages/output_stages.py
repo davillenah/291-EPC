@@ -193,7 +193,16 @@ def pv_equipment(context):
         out += [{"description": f"PV module, array {a['id']}", "unit": "un", "quantity": a["modules"], "source": [a["id"]]},
                 {"description": f"PV string of {st['n_series']} modules in series, array {a['id']}", "unit": "un", "quantity": st["strings"], "source": [a["id"]]},
                 {"description": f"PV inverter, array {a['id']}", "unit": "un", "quantity": a["inverters"], "source": [a["id"]]}]
+    out += pv_cable_equipment(pv)
     return out
+
+
+def pv_cable_equipment(pv):
+    """The DC string cable lines of the BOQ (PV-20, research-derived, pending verification): one line per array whose cable was sized by stage 3; the length is the engine's (`epc_pv.dc_cable_total_m`)."""
+    import epc_pv
+    strings = {a["id"]: a["strings"]["strings"] for a in pv.get("arrays") or []}
+    return [{"description": f"PV string cable {c['section_mm2']} mm2 copper, array {c['array']} (Research-Derived, Pending Verification)", "unit": "m",
+             "quantity": epc_pv.dc_cable_total_m(strings[c["array"]], c["length_m"]), "source": [c["array"]]} for c in pv.get("dc_cables") or [] if c.get("ok") and c["array"] in strings]
 
 
 def tray_equipment(context):
@@ -288,6 +297,13 @@ def document_entry(name, document):
 
 
 PV_TEXT_DOCUMENTS = ("pv_calc_memo", "pv_summary", "pv_descriptive_report", "pv_savings_memo", "pv_economic_memo", "pv_savings_descriptive", "pv_economic_descriptive")
+
+
+def cls_trace(context):
+    """The data of the trace index of the PV memorandum: the catalogue of support, the norm records, the findings of stage 3 and the PV sheets of stage 10 with their plain titles."""
+    import json
+    from disciplines.electrical_lv.stages import evidence, rendering
+    return evidence.trace_for(context, json.loads(rendering.DELIVERABLE_INDEX.read_text(encoding="utf-8"))["entries"])
 
 
 class DocumentsStage(Stage):
@@ -402,6 +418,19 @@ class DocumentsStage(Stage):
         return {"lighting_study": {"document": "lighting_study", "status": "draft", "engine": copy.deepcopy(result["engine"]), "result": copy.deepcopy(result)}}
 
     @staticmethod
+    def structure_documents(context):
+        """{"wind_memorandum": document, "lightning_memorandum": document} of the PV structure when stage 3 produced them (research-derived, pending verification); empty otherwise."""
+        res = context.results.get(3)
+        pv = res.outputs.get("pv") if res is not None and res.status == "ok" else None
+        out = {}
+        for name, engine, function in (("wind_memorandum", "calculation/structures", "epc_structures.wind_memorandum"), ("lightning_memorandum", "calculation/lightning", "epc_lightning.lightning_memorandum")):
+            if (pv or {}).get(name):
+                record = EC.record_for(engine, function)
+                out[name] = {"document": name, "status": "draft", "engine": {"name": record["engine"], "version": record["version"]}, "result": copy.deepcopy(pv[name])}
+        trace = cls_trace(context) if out else None
+        return {n: dict(d, trace=trace) for n, d in out.items()} if trace is not None else out        # the trace index (PVW-101) closes each memorandum
+
+    @staticmethod
     def pv_study(context):
         """{"pv_yield_study" and the seven PV text documents: document} from stage 3 (the engine result as it is, draft; the memorandum and the summary also carry the input of the engine and the problem the person gave in the `pv` section); empty when stage 3 did not run the photovoltaic slice."""
         res = context.results.get(3)
@@ -413,8 +442,11 @@ class DocumentsStage(Stage):
         inputs = copy.deepcopy(result.get("inputs_used") or {})                    # what the engine ran with (the module and the inverter it chose), not the template the person gave
         problem = ((context.engine_inputs or {}).get("pv") or {}).get("problem")
         base = {"status": "draft", "engine": engine, "result": copy.deepcopy(result)}
-        return {"pv_yield_study": dict(base, document="pv_yield_study"),
-                **{n: dict(base, document=n, inputs=inputs, problem=problem) for n in PV_TEXT_DOCUMENTS}}
+        docs = {"pv_yield_study": dict(base, document="pv_yield_study"), **{n: dict(base, document=n, inputs=inputs, problem=problem) for n in PV_TEXT_DOCUMENTS}}
+        trace = cls_trace(context)
+        if trace is not None and "pv_calc_memo" in docs:                       # the trace index (PVW-101) is a section of the calculation memorandum
+            docs["pv_calc_memo"] = dict(docs["pv_calc_memo"], trace=trace)
+        return docs
 
     @staticmethod
     def routing(context):
@@ -445,6 +477,7 @@ class DocumentsStage(Stage):
         calls = [EC.record_for(ENGINE_CHAIN, fn) for fn in self.calls] + [EC.record_for(TERMINAL_ENGINE, TERMINAL_LIST)]
         docs.update(self.lighting_study(context))
         docs.update(self.pv_study(context))
+        docs.update(self.structure_documents(context))
         pending = [{"name": n, "status": "planned"} for n in PENDING_DOCUMENTS]
         pending = self.optional_documents(context, ch, terminals, docs, calls, pending)
         pending = self.cable_list(context, ch, docs, pending)

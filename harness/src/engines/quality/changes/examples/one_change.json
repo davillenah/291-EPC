@@ -1,0 +1,17 @@
+{
+ "previous": [
+  {
+   "id": "C1",
+   "a": 1
+  }
+ ],
+ "current": [
+  {
+   "id": "C1",
+   "a": 2
+  }
+ ],
+ "id_field": "id",
+ "ignore": [],
+ "max_changes": 10
+}

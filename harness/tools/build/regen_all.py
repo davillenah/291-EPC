@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate every generated file in one command (OPT-08), or check that none is stale (COD-15).
 
-  python harness/tools/build/regen_all.py           rewrite: registry, plugins, agents, impact map, engine contracts, error catalogue, norm register report
+  python harness/tools/build/regen_all.py           rewrite: registry, plugins, agents, impact map, engine contracts, error catalogue, norm register report, the blank norm worksheet template
   python harness/tools/build/regen_all.py --check   fail when any generated file is out of date (use it as a pre-commit check)
 
 Order matters: the registry reads the plugins, so plugins go first.
@@ -22,6 +22,8 @@ STEPS = [
     ("engine-contracts", ["engine_contracts.py"], ["engine_contracts.py", "--check"]),
     ("error-catalogue", ["error_catalogue.py"], ["error_catalogue.py", "--check"]),
     ("norm-register", ["norm_register.py", "--report"], ["norm_register.py", "--report", "--check"]),
+    ("backlog-views", ["backlog_views.py"], ["backlog_views.py", "--check"]),
+    ("norm-worksheet", ["validation_templates.py"], ["validation_templates.py", "--check"]),      # the blank audit template (NORM-02); refuses to overwrite a workbook a person filled
 ]
 
 

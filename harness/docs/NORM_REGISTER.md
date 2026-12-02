@@ -4,9 +4,9 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 
 ## Resumen
 
-- Registros a mano: **302** en 33 archivos.
+- Registros a mano: **354** en 40 archivos.
 - Reglas indexadas automáticamente: **200**.
-- Sin cláusula: **202**.
+- Sin cláusula: **254**.
 - Conflictos o duplicados señalados: **21**.
 
 ### Registros a mano por motor, procedencia y estado
@@ -14,12 +14,12 @@ Generado por `python harness/tools/build/norm_register.py --report`; no se edita
 | Motor | Procedencia | Estado | Registros |
 |---|---|---|---:|
 | src | convention | pending | 23 |
-| src | design-default | pending | 57 |
+| src | design-default | pending | 59 |
 | src | illustrative | pending | 3 |
 | src | norm | pending | 133 |
 | src | physics | pending | 14 |
 | src | teaching | pending | 6 |
-| src | typical | pending | 66 |
+| src | typical | pending | 116 |
 
 ### Reglas indexadas por motor
 
@@ -402,6 +402,21 @@ Archivo: `harness/src/engines/cad/drawing/src/epc_drawing/norm_register/plan_she
 | `drawing.code.gap` | - | - | - | `5.0` | mm | design-default | low | pending | duplicates arch sheet_iram.GAP (5.0): duplicates a value defined elsewhere (ADR-0012 single source); no clause |
 | `drawing.code.unit_mm` | - | - | - | `{"4": 1.0, "5": 10.0, "6": 1000.0}` | mm per unit | physics | medium | pending | codes 4/5/6 = mm/cm/m of DXF $INSUNITS |
 
+## fire_detection / fire_detection
+
+Archivo: `harness/src/engines/calculation/fire_detection/src/epc_fire_detection/norm_register/fire_detection.json` (8 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `fire_detection.coverage.nfpa72.smoke` | - | - | - | `fire_detection_reference.json#/coverage/nfpa72/smoke/spacing_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.coverage.bs5839_1.smoke` | - | - | - | `fire_detection_reference.json#/coverage/bs5839_1/smoke/radius_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.coverage.bs5839_1.heat` | - | - | - | `fire_detection_reference.json#/coverage/bs5839_1/heat/radius_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.mcp.bs5839_1` | - | - | - | `fire_detection_reference.json#/manual_call_points/bs5839_1/max_travel_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.power.nfpa72` | - | - | - | `fire_detection_reference.json#/power/nfpa72/standby_h` | h | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.power.nac_voltage` | - | - | - | `fire_detection_reference.json#/power/nac_voltage/allowable_drop_v` | V | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.audibility.nfpa72_sleeping` | - | - | - | `fire_detection_reference.json#/audibility/nfpa72_sleeping/minimum_dba` | dBA | typical | low | pending | no primary standard read; no clause confirmed |
+| `fire_detection.audibility.bs5839_1` | - | - | - | `fire_detection_reference.json#/audibility/bs5839_1/rule_of_thumb_dba` | dBA | typical | low | pending | no primary standard read; no clause confirmed |
+
 ## hvac / constants
 
 Archivo: `harness/src/engines/calculation/hvac/src/epc_hvac/norm_register/constants.json` (3 registros)
@@ -483,6 +498,70 @@ Archivo: `harness/src/engines/calculation/lighting/src/epc_lighting/norm_registe
 | `lighting.params.point_grid` | - | - | - | `params.json#/point_grid` | m | design-default | low | pending | numerical setting; not a norm value |
 | `lighting.params.photometry_max_output_ratio` | - | - | - | `params.json#/photometry_max_output_ratio` | ratio | design-default | low | pending | tolerance setting, no source |
 
+## lightning / lightning
+
+Archivo: `harness/src/engines/calculation/lightning/src/epc_lightning/norm_register/lightning.json` (5 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `lightning.levels` | - | - | - | `lightning_reference.json#/levels` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `lightning.ground_flash_density` | - | - | - | `lightning_reference.json#/ground_flash_density/coefficient` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `lightning.location_factor_cd` | - | - | - | `lightning_reference.json#/location_factor_cd/values` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `lightning.tolerable_risk` | - | - | - | `lightning_reference.json#/tolerable_risk/loss_of_human_life` | 1/year | typical | low | pending | no primary standard read; no clause confirmed |
+| `lightning.touch_step` | - | - | - | `lightning_reference.json#/touch_step/body_current_coefficient` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+
+## pv / dc_cables
+
+Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/dc_cables.json` (7 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `pv.dc_cable.ampacity.free_in_air` | - | - | - | `dc_cable_reference.json#/ampacity_a_at_60c_ambient/free_in_air` | A | typical | medium | pending | no clause; a manufacturer value, not a standard value; only 4, 6 and 10 mm2 were found in a primary document |
+| `pv.dc_cable.ampacity.single_on_surface` | - | - | - | `dc_cable_reference.json#/ampacity_a_at_60c_ambient/single_cable_on_surface` | A | typical | medium | pending | no clause; a manufacturer value, not a standard value |
+| `pv.dc_cable.ampacity.touching_on_surface` | - | - | - | `dc_cable_reference.json#/ampacity_a_at_60c_ambient/two_loaded_cables_touching_on_surface` | A | typical | medium | pending | no clause; a manufacturer value, not a standard value |
+| `pv.dc_cable.ambient_factor` | - | - | - | `dc_cable_reference.json#/ambient_factor` | 1 | typical | medium | pending | no clause; a manufacturer value; differs from the table of a second maker by 0.01 to 0.04 |
+| `pv.dc_cable.max_conductor_temp` | - | - | - | `dc_cable_reference.json#/cable/max_conductor_temp_c` | C | typical | medium | pending | no clause; a manufacturer value |
+| `pv.dc_cable.design.max_drop_pct` | - | - | - | `dc_cable_reference.json#/design/max_drop_pct` | % | design-default | low | pending | no clause; a design default of the harness; sources differ: 1 %, 1.5 %, 2 %, 3 % |
+| `pv.dc_cable.design.conductor_temp_for_drop` | - | - | - | `dc_cable_reference.json#/design/conductor_temp_c_for_drop` | C | design-default | low | pending | no clause; a design default of the harness |
+
+## pv / dc_protection
+
+Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/dc_protection.json` (4 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `pv.dc_protection.fuse.lower_factor_iec` | - | - | - | `dc_protection_reference.json#/string_fuse/lower_factor/iec_60364_7_712` | 1 | typical | low | pending | no clause confirmed; another reading gives 1.5 x NG x Isc |
+| `pv.dc_protection.fuse.lower_factor_nec` | - | - | - | `dc_protection_reference.json#/string_fuse/lower_factor/nec_690_8_690_9` | 1 | typical | low | pending | no clause confirmed; open conflict DGM-05 |
+| `pv.dc_protection.fuse.upper_factor_iec` | - | - | - | `dc_protection_reference.json#/string_fuse/upper_factor/iec_60364_7_712` | 1 | typical | low | pending | no clause confirmed; not found in IEC 62548 |
+| `pv.dc_protection.fuse.needed_when` | - | - | - | `dc_protection_reference.json#/string_fuse/needed_when` | text | typical | low | pending | no clause confirmed |
+
+## pv / earthing
+
+Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/earthing.json` (5 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `pv.earthing.bonding.copper_min` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2/copper` | mm2 | typical | low | pending | no clause confirmed; one source gives 4 mm2 |
+| `pv.earthing.bonding.aluminium_min` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2/aluminium` | mm2 | typical | low | pending | no clause confirmed |
+| `pv.earthing.bonding.steel_min` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2/steel` | mm2 | typical | low | pending | no clause confirmed; single source |
+| `pv.earthing.bonding.copper_lightning` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2_with_lightning_protection/copper` | mm2 | typical | low | pending | no clause confirmed |
+| `pv.earthing.bonding.aluminium_lightning` | - | - | - | `earthing_reference.json#/bonding_conductor/min_mm2_with_lightning_protection/aluminium` | mm2 | typical | low | pending | no clause confirmed |
+
+## pv / om
+
+Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/om.json` (8 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `pv.om.visual_inspection.every_months` | - | - | - | `om_reference.json#/tasks/visual_inspection/every_months` | months | typical | low | pending | no primary document read; no clause confirmed; an NREL draft snippet (not read) gives an annual visual inspection; the shorter interval governs |
+| `pv.om.production_comparison.every_months` | - | - | - | `om_reference.json#/tasks/production_comparison/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.safety_labels.every_months` | - | - | - | `om_reference.json#/tasks/safety_labels/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.connection_torque_check.every_months` | - | - | - | `om_reference.json#/tasks/connection_torque_check/every_months` | months | typical | low | pending | no primary document read; no clause confirmed; monthly (PNNL visual) against annual (NREL snippet) |
+| `pv.om.earthing_electrical_check.every_months` | - | - | - | `om_reference.json#/tasks/earthing_electrical_check/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.thermography.every_months` | - | - | - | `om_reference.json#/tasks/thermography/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.sensor_calibration.every_months` | - | - | - | `om_reference.json#/tasks/sensor_calibration/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+| `pv.om.roof_maintenance.every_months` | - | - | - | `om_reference.json#/tasks/roof_maintenance/every_months` | months | typical | low | pending | no primary document read; no clause confirmed |
+
 ## pv / typical
 
 Archivo: `harness/src/engines/calculation/pv/src/epc_pv/norm_register/typical.json` (18 registros)
@@ -544,6 +623,28 @@ Archivo: `harness/src/engines/calculation/receptacles/src/epc_receptacles/norm_r
 |---|---|---|---|---|---|---|---|---|---|
 | `receptacles.params.corner_clearance_m` | - | - | - | `params.json#/corner_clearance_m` | m | design-default | low | pending | algorithm setting, no clause |
 | `receptacles.params.default_mount_height_m` | - | - | - | `params.json#/default_mount_height_m` | m | design-default | low | pending | 0.3 m vs 771 min 0.15 and 770 band 0.2-0.3; criterion socket_height_m default 0.3 (aea90364 design-criteria): duplicated value |
+
+## structures / structures
+
+Archivo: `harness/src/engines/calculation/structures/src/epc_structures/norm_register/structures.json` (15 registros)
+
+| id | norma | cláusula | página | valor / ubicación | unidad | procedencia | confianza | estado | problemas |
+|---|---|---|---|---|---|---|---|---|---|
+| `structures.wind.en.terrain_categories` | - | - | - | `structures_reference.json#/wind_en1991_1_4/terrain_categories` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.kr_factor` | - | - | - | `structures_reference.json#/wind_en1991_1_4/kr_factor` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.z0_ii` | - | - | - | `structures_reference.json#/wind_en1991_1_4/z0_ii_m` | m | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.air_density` | - | - | - | `structures_reference.json#/wind_en1991_1_4/air_density_kg_m3` | kg/m3 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.peak_factor` | - | - | - | `structures_reference.json#/wind_en1991_1_4/peak_factor_k` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.en.orography_turbulence_factors` | - | - | - | `structures_reference.json#/wind_en1991_1_4/orography_c0` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.asce.exposures` | - | - | - | `structures_reference.json#/wind_asce7/exposures` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.asce.velocity_pressure_coefficient` | - | - | - | `structures_reference.json#/wind_asce7/velocity_pressure_coefficient_si` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.wind.asce.kd` | - | - | - | `structures_reference.json#/wind_asce7/kd_default` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.thermal.aluminium` | - | - | - | `structures_reference.json#/thermal_expansion_per_k/aluminium/value` | 1/K | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.thermal.carbon_steel` | - | - | - | `structures_reference.json#/thermal_expansion_per_k/carbon_steel/value` | 1/K | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.thermal.stainless_304` | - | - | - | `structures_reference.json#/thermal_expansion_per_k/stainless_304/value` | 1/K | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.thermal.stainless_316` | - | - | - | `structures_reference.json#/thermal_expansion_per_k/stainless_316/value` | 1/K | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.stability.partial_factors` | - | - | - | `structures_reference.json#/stability/partial_factor_wind` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
+| `structures.stability.friction` | - | - | - | `structures_reference.json#/stability/friction_concrete_soil_unknown` | 1 | typical | low | pending | no primary standard read; no clause confirmed |
 
 ## terminal_blocks / params
 
@@ -682,6 +783,14 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `dxf.code.fs_rotulo` (-; hand)
 - `dxf.code.px_por_mm` (-; hand)
 - `dxf.layers.lineweights` (-; hand)
+- `fire_detection.audibility.bs5839_1` (-; hand)
+- `fire_detection.audibility.nfpa72_sleeping` (-; hand)
+- `fire_detection.coverage.bs5839_1.heat` (-; hand)
+- `fire_detection.coverage.bs5839_1.smoke` (-; hand)
+- `fire_detection.coverage.nfpa72.smoke` (-; hand)
+- `fire_detection.mcp.bs5839_1` (-; hand)
+- `fire_detection.power.nac_voltage` (-; hand)
+- `fire_detection.power.nfpa72` (-; hand)
 - `hvac.code.air_latent_w_per_ls_kgkg` (-; hand)
 - `hvac.code.air_sensible_w_per_ls_k` (-; hand)
 - `hvac.code.watts_per_refrigeration_ton` (-; hand)
@@ -718,6 +827,11 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `lighting.params.point_grid` (-; hand)
 - `lighting.params.uniformity_limits` (-; hand)
 - `lighting.standard.d351-79.edition` (Decreto 351/79 (Ley 19587), Cap. 12, Anexo IV; hand)
+- `lightning.ground_flash_density` (-; hand)
+- `lightning.levels` (-; hand)
+- `lightning.location_factor_cd` (-; hand)
+- `lightning.tolerable_risk` (-; hand)
+- `lightning.touch_step` (-; hand)
 - `plan.clash.rules` (-; hand)
 - `plan.knowledge.sanitaria_cloacas.pendiente_minima` (-; hand)
 - `plan.params.coordination.story_height_m` (-; hand)
@@ -732,6 +846,30 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `plan.typical.sizing.conduit_mm` (-; hand)
 - `plan.typical.sizing.tray_fill_max_pct` (-; hand)
 - `plan.typical.tray_catalogue` (-; hand)
+- `pv.dc_cable.ambient_factor` (-; hand)
+- `pv.dc_cable.ampacity.free_in_air` (-; hand)
+- `pv.dc_cable.ampacity.single_on_surface` (-; hand)
+- `pv.dc_cable.ampacity.touching_on_surface` (-; hand)
+- `pv.dc_cable.design.conductor_temp_for_drop` (-; hand)
+- `pv.dc_cable.design.max_drop_pct` (-; hand)
+- `pv.dc_cable.max_conductor_temp` (-; hand)
+- `pv.dc_protection.fuse.lower_factor_iec` (-; hand)
+- `pv.dc_protection.fuse.lower_factor_nec` (-; hand)
+- `pv.dc_protection.fuse.needed_when` (-; hand)
+- `pv.dc_protection.fuse.upper_factor_iec` (-; hand)
+- `pv.earthing.bonding.aluminium_lightning` (-; hand)
+- `pv.earthing.bonding.aluminium_min` (-; hand)
+- `pv.earthing.bonding.copper_lightning` (-; hand)
+- `pv.earthing.bonding.copper_min` (-; hand)
+- `pv.earthing.bonding.steel_min` (-; hand)
+- `pv.om.connection_torque_check.every_months` (-; hand)
+- `pv.om.earthing_electrical_check.every_months` (-; hand)
+- `pv.om.production_comparison.every_months` (-; hand)
+- `pv.om.roof_maintenance.every_months` (-; hand)
+- `pv.om.safety_labels.every_months` (-; hand)
+- `pv.om.sensor_calibration.every_months` (-; hand)
+- `pv.om.thermography.every_months` (-; hand)
+- `pv.om.visual_inspection.every_months` (-; hand)
 - `pv.typical.faiman.u0` (-; hand)
 - `pv.typical.faiman.u1` (-; hand)
 - `pv.typical.iam_ashrae_b0` (-; hand)
@@ -759,6 +897,21 @@ Archivo: `harness/src/engines/calculation/transformer_sizing/src/epc_transformer
 - `receptacles.data.uses.workshop` (-; hand)
 - `receptacles.params.corner_clearance_m` (-; hand)
 - `receptacles.params.default_mount_height_m` (-; hand)
+- `structures.stability.friction` (-; hand)
+- `structures.stability.partial_factors` (-; hand)
+- `structures.thermal.aluminium` (-; hand)
+- `structures.thermal.carbon_steel` (-; hand)
+- `structures.thermal.stainless_304` (-; hand)
+- `structures.thermal.stainless_316` (-; hand)
+- `structures.wind.asce.exposures` (-; hand)
+- `structures.wind.asce.kd` (-; hand)
+- `structures.wind.asce.velocity_pressure_coefficient` (-; hand)
+- `structures.wind.en.air_density` (-; hand)
+- `structures.wind.en.kr_factor` (-; hand)
+- `structures.wind.en.orography_turbulence_factors` (-; hand)
+- `structures.wind.en.peak_factor` (-; hand)
+- `structures.wind.en.terrain_categories` (-; hand)
+- `structures.wind.en.z0_ii` (-; hand)
 - `terminal_blocks.params.terminal_sizes` (-; hand)
 - `titleblock.code.t25` (IRAM 4503; hand)
 - `titleblock.layout.default_block` (IRAM 4508; hand)

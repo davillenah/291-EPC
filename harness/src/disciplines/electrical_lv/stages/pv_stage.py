@@ -25,6 +25,18 @@ counterpart of the `lighting` section: the generation side cannot come from the 
   `economics`     `{"energy_price": <client price per kWh>, "currency": <text>, "investment": <optional client cost>}`: the saving is the yearly kWh of the engine times the client's price (all the energy is assumed
                     used on site, no export, no degradation, no price escalation); with an investment the simple payback is investment / saving. Every value is the client's own: none is recorded or invented here.
   without tilt or azimuth   the harness chooses them (`epc_pv.orient.optimal`: facing the equator, tilt searched on the weather year) and says so in one `note` finding.
+  `structure`, `lightning`   the wind memorandum (`epc_structures`) and the lightning and earthing memorandum (`epc_lightning`) of the structure (WND-05, WND-11, WND-12, research-derived, pending verification): `outputs["wind_memorandum"]`,
+                    `outputs["lightning_memorandum"]`, one more engine call each and findings; the wind speed, the net pressure coefficients, the supports, the soil and the risk data are the client's; the table geometry
+                    is taken from the ground layout when not given. See `pv_structure.py`
+  `dc_cables`     `{"length_m", "ambient_c", "installation", "max_drop_pct"}`: the DC string cable of every array (`epc_pv.size_string_cable`, PV-15, research-derived, pending verification): section, design current, ampacity and drop in
+                    `outputs["dc_cables"]`, a note finding and a major finding when no section of the table serves the string; the length, the ambient and the installation are the engineer's. See `pv_dc_cables.py`
+  `dc_protection`   `{"module_max_series_fuse_a", "fuse_ratings_a"}` (both optional): the string fuse window, need and rating of every array (`epc_pv.string_fuse`, PV-16, research-derived, pending verification) in
+                    `outputs["dc_protection"]` and findings; the isolator, surge protection, residual current device and rapid shutdown are not sized (one note says so). See `pv_dc_protection.py`
+  `earthing`      `{"material": "copper"|"aluminium"|"steel", "lightning_protection": bool}` (both optional): the minimum frame bonding conductor (`epc_pv.bonding_conductor`, PV-17, research-derived, pending
+                    verification) in `outputs["earthing"]` and a note on the DC functional earth and the bonding of frames, which the harness does not decide. See `pv_earthing.py`
+  `om`            `{"intervals_months": {<task>: <months>}, "exclude": [<task>]}`, both optional: the operation and maintenance plan (`epc_pv.om_plan`, PV-23, research-derived, pending verification) in
+                    `outputs["om_plan"]` and one note finding; an interval the research did not give stays empty until the client gives it. See `pv_om.py`
+  `roof` with `layout`   a mixed plant (PVX-03): the arrays of `document` are the ground arrays (placed by the layout) and the roof planes add theirs; ids must differ.
   with `layout`     the plant layout (`epc_pv.plan_layout`: tables, inverters, station, strings on each table) is added as `outputs["layout"]`, one more engine call, a `major` finding when the
                     tables do not fit the site, and stage 10 draws the layout, stringing and cabling plans and the single-line diagram of the plant from it (`pv_drawings.py`)
 
@@ -42,7 +54,7 @@ ENGINE = "calculation/pv"
 FUNCTION = "epc_pv.run"
 LAYOUT_FUNCTION = "epc_pv.plan_layout"
 # `problem`: one line of text the person gives (consumption, tariff, the need); the summary prints it, the stage does not read it.
-KEYS = ("document", "options", "layout", "weather_file", "roof", "flat_roof", "roof_dxf", "economics", "charts", "problem")
+KEYS = ("document", "options", "layout", "weather_file", "roof", "flat_roof", "roof_dxf", "economics", "charts", "problem", "structure", "lightning", "dc_cables", "dc_protection", "earthing", "om")
 NOT_PROVIDED = "pv inputs not provided"
 
 
@@ -64,6 +76,19 @@ def layout_finding(n, run_id, slug, geometry):
             "evidence": [f"engine {FUNCTION} / {LAYOUT_FUNCTION}"], "status": "open"}
 
 
+def _check_optional_sections(section):
+    """The optional sections (`dc_cables`, `structure`, `lightning`) are checked before the stage uses them: a problem blocks the stage with its reasons."""
+    from disciplines.electrical_lv.stages import pv_dc_cables, pv_dc_protection, pv_earthing, pv_om, pv_structure
+    problems = pv_dc_cables.check(section["dc_cables"]) if section.get("dc_cables") is not None else []
+    problems += pv_dc_protection.check(section["dc_protection"]) if section.get("dc_protection") is not None else []
+    problems += pv_earthing.check(section["earthing"]) if section.get("earthing") is not None else []
+    problems += pv_om.check(section["om"]) if section.get("om") is not None else []
+    for key in pv_structure.KEYS:
+        problems += pv_structure.check(section[key], key) if section.get(key) is not None else []
+    if problems:
+        raise StageInputError(problems)
+
+
 def _section(context):
     section = (context.engine_inputs or {}).get("pv")
     if section is None:
@@ -75,6 +100,7 @@ def _section(context):
         raise StageInputError([f"unknown input(s) {', '.join(unknown)}"])
     if not isinstance(section.get("options", {}), dict):
         raise StageInputError(["`options` must be an object"])
+    _check_optional_sections(section)
     return section
 
 
@@ -438,6 +464,16 @@ def _dxf_planes(section, inputs_dir):
     return dict(roof, planes=read["planes"]), read["warnings"]
 
 
+def _mixed_arrays(section, document, result):
+    """The arrays of the plant (PVX-03): those of the roof planes; when the section also has a ground `layout`, the arrays of `document` stay (a mixed plant) and the ids must differ."""
+    if section.get("layout") is None or not document.get("arrays"):
+        return result["arrays"]
+    clash = sorted({str(a["id"]) for a in document["arrays"]} & {str(a["id"]) for a in result["arrays"]})
+    if clash:
+        raise StageInputError([f"a mixed plant needs different array ids on the roof and on the ground: {', '.join(clash)} / una planta mixta necesita ids de arreglo distintos en cubierta y en terreno: {', '.join(clash)}"])
+    return list(document["arrays"]) + list(result["arrays"])
+
+
 def _with_roof(section, inputs_dir=None):
     """(section, roof result or None, orientation chosen or None): the arrays come from the roof planes; tilt and azimuth missing are chosen by the engine."""
     if section.get("roof") is None:
@@ -460,7 +496,7 @@ def _with_roof(section, inputs_dir=None):
         raise StageInputError([f"roof: {exc} / {exc.es}"]) from exc
     if not result["arrays"]:
         raise StageInputError(["roof: no module fits on the planes (smaller than one module plus the setbacks) / ningún módulo cabe en los planos (menores que un módulo más los retiros)"])
-    return dict(section, document=dict(document, arrays=result["arrays"])), dict(result, warnings=warned + result["warnings"] + picked), chosen
+    return dict(section, document=dict(document, arrays=_mixed_arrays(section, document, result))), dict(result, warnings=warned + result["warnings"] + picked), chosen
 
 
 def _with_orientation(section):
@@ -477,10 +513,22 @@ def chosen_keys(chosen):
     return {k: chosen[k] for k in ORIENTATION_KEYS}
 
 
+def judged(summary, findings):
+    """The technical feasibility after the findings of the run (SIM-28): it is not feasible while a `major` finding is open (a failed foundation or stability check, a layout that does not fit), and the
+    open ones are listed. Only what the run itself produced is used: no threshold is invented."""
+    majors = sorted({f["field"] for f in findings if f["severity"] == "major"})
+    return dict(summary, open_major_findings=majors, feasible=bool(summary["feasible"] and not majors))
+
+
+def epc_pv_error():
+    import epc_pv
+    return epc_pv.PvError
+
+
 def _run(section):
     import epc_pv
     try:
-        options = epc_pv.Options(**(section.get("options") or {}))
+        options = epc_pv.Options(**{**(section.get("options") or {}), "trace": True})                    # the memorandum shows the substitution of the string range
         return epc_pv.run(section["document"], options).as_dict()
     except epc_pv.PvError as exc:
         raise StageInputError([f"{exc} / {exc.es}"]) from exc
@@ -576,14 +624,69 @@ class PvStage(Stage):
             out += [fn(first + len(out) + 1, context.pipeline_run_id, self.spec.slug, value)] if value else []
         return out + [equipment_finding(first + len(out) + k, context.pipeline_run_id, self.spec.slug, w) for k, w in enumerate(equipment, start=1)]
 
+    @staticmethod
+    def _ground_only(document, result):
+        """(document, result) with only the arrays the layout places: the arrays of the roof planes of a mixed plant (PVX-03) are left out."""
+        roof_ids = {str(a["id"]) for a in (result.get("roof") or {}).get("arrays", [])}
+        if not roof_ids:
+            return document, result
+        return (dict(document, arrays=[a for a in document["arrays"] if str(a["id"]) not in roof_ids]),
+                dict(result, arrays=[a for a in result["arrays"] if str(a["id"]) not in roof_ids]))
+
     def _with_layout(self, context, section, result, state):
         """(result, warnings, calls, findings) with the plant layout added when the section has one."""
         warnings, calls, findings = state
         if section.get("layout") is None:
             return result, warnings, calls, findings
-        geometry = _layout(section, _document_of(section), result)
+        document, ground = self._ground_only(_document_of(section), result)
+        geometry = _layout(section, document, ground)
         findings = findings + ([layout_finding(1, context.pipeline_run_id, self.spec.slug, geometry)] if not geometry["fits"] else [])
         return dict(result, layout=geometry), warnings + geometry["warnings"], calls + [EC.record_for(ENGINE, LAYOUT_FUNCTION)], findings
+
+    def _with_structure(self, context, section, result, findings, calls):
+        """The wind memorandum of `structure` and the lightning memorandum of `lightning` (WND-05, WND-11, WND-12, research-derived, pending verification); unchanged without them."""
+        from disciplines.electrical_lv.stages import pv_structure
+        try:
+            docs, extra, used = pv_structure.compute(section, result, context.pipeline_run_id, self.spec.slug, len(findings) + 1)
+        except ValueError as exc:                       # the engines' errors are ValueError with an `es` text
+            raise StageInputError([f"{exc} / {getattr(exc, 'es', '')}".rstrip(" /")]) from exc
+        return dict(result, **docs), findings + extra, calls + used
+
+    def _with_dc_cables(self, context, section, result, findings, calls):
+        """The DC string cables when the section gives `dc_cables` (PV-15, research-derived, pending verification); the result, findings and calls unchanged otherwise."""
+        from disciplines.electrical_lv.stages import pv_dc_cables
+        try:
+            rows, extra, used = pv_dc_cables.compute(section, result, context.pipeline_run_id, self.spec.slug, len(findings) + 1)
+        except epc_pv_error() as exc:
+            raise StageInputError([f"{exc} / {exc.es}"]) from exc
+        return (dict(result, dc_cables=rows) if rows else result), findings + extra, calls + used
+
+    def _with_dc_protection(self, context, section, result, findings, calls):
+        """The string fuse window and the research notes when the section gives `dc_protection` (PV-16, research-derived, pending verification); unchanged otherwise."""
+        from disciplines.electrical_lv.stages import pv_dc_protection
+        try:
+            rows, extra, used = pv_dc_protection.compute(section, result, context.pipeline_run_id, self.spec.slug, len(findings) + 1)
+        except epc_pv_error() as exc:
+            raise StageInputError([f"{exc} / {exc.es}"]) from exc
+        return (dict(result, dc_protection=rows) if rows else result), findings + extra, calls + used
+
+    def _with_earthing(self, context, section, result, findings, calls):
+        """The frame bonding conductor and the research notes when the section gives `earthing` (PV-17, research-derived, pending verification); unchanged otherwise."""
+        from disciplines.electrical_lv.stages import pv_earthing
+        try:
+            rows, extra, used = pv_earthing.compute(section, context.pipeline_run_id, self.spec.slug, len(findings) + 1)
+        except epc_pv_error() as exc:
+            raise StageInputError([f"{exc} / {exc.es}"]) from exc
+        return (dict(result, earthing=rows[0]) if rows else result), findings + extra, calls + used
+
+    def _with_om_plan(self, context, section, result, findings, calls):
+        """The O&M plan when the section gives `om` (PV-23, research-derived, pending verification); unchanged otherwise."""
+        from disciplines.electrical_lv.stages import pv_om
+        try:
+            plan, extra, used = pv_om.compute(section, context.pipeline_run_id, self.spec.slug, len(findings) + 1)
+        except epc_pv_error() as exc:
+            raise StageInputError([f"{exc} / {exc.es}"]) from exc
+        return (dict(result, om_plan=plan) if plan else result), findings + extra, calls + used
 
     def execute(self, context):
         if _section(context) is None:
@@ -602,9 +705,15 @@ class PvStage(Stage):
         result, warnings, calls, findings = self._with_layout(context, section, result, (warnings, calls, findings))
         findings += self._notes(context, found, len(findings))
         findings += [warning_finding(len(findings) + n, context.pipeline_run_id, self.spec.slug, w) for n, w in enumerate(warnings, start=1)]
+        result, findings, calls = self._with_dc_cables(context, section, result, findings, calls)
+        result, findings, calls = self._with_dc_protection(context, section, result, findings, calls)
+        result, findings, calls = self._with_earthing(context, section, result, findings, calls)
+        result, findings, calls = self._with_om_plan(context, section, result, findings, calls)
+        result, findings, calls = self._with_structure(context, section, result, findings, calls)
         totals, counts = result["totals"], result["counts"]
         from epc_pv import feasibility
         result = dict(result, technical_feasibility=feasibility.technical_summary(result, section.get("economics")))
+        result = dict(result, technical_feasibility=judged(result["technical_feasibility"], findings))
         result = dict(result, inputs_used={k: copy.deepcopy(section["document"][k]) for k in ("site", "arrays") if k in section["document"]})   # what the engine ran with (module and inverter chosen), without the weather: the reports read it
         charts, chart_calls = charts_of(section, result)
         result, calls = dict(result, charts=charts) if charts else result, calls + chart_calls

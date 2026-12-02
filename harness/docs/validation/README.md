@@ -20,6 +20,22 @@ La tarea MIG-43 (regeneración oficial de los resultados de referencia) sigue de
 
 Nada queda aprobado hasta que usted completa el veredicto; los libros no modifican el registro de normas.
 
+## Plantilla y copia de trabajo (NORM-02)
+
+Hay dos archivos con dos funciones distintas:
+
+- **La plantilla generada** (`norm_verification_worksheet.xlsx` en el repositorio): siempre en blanco, la regenera la herramienta desde el registro de normas y la prueba de frescura la compara celda por celda. Nadie la completa.
+- **Su copia de trabajo**: un libro **fuera del repositorio** que usted completa. Se crea con `--review-copy`:
+
+```
+python harness/tools/build/validation_templates.py --review-copy RUTA/mi_revision.xlsx
+python harness/tools/build/validation_templates.py --review-copy RUTA/mi_revision.xlsx --carry-from RUTA/mi_revision.xlsx   # tras un cambio del registro: conserva sus veredictos por id
+```
+
+La herramienta **nunca sobrescribe** un libro donde una persona escribió algo (se detiene y no escribe nada), y `--carry-from` traslada los veredictos fila por fila según el id del registro; los ids que ya no existen se listan, no se descartan.
+
+Si el registro de normas cambia, la plantilla en blanco se regenera con `python harness/tools/build/regen_all.py` (junto con los demás archivos generados); nunca se pierde un libro completado, porque la herramienta se niega a sobrescribirlo.
+
 ## Regenerar y comprobar
 
 ```

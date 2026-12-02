@@ -115,6 +115,46 @@ MESSAGES: Dict[str, Dict[str, str]] = {
     "err_pvgis_payload": {"en": "the PVGIS answer is not the expected one: {detail}", "es": "la respuesta de PVGIS no es la esperada: {detail}"},
     "err_pvgis_shape": {"en": "the PVGIS typical year has {n} hours and {expected} consecutive hours are needed", "es": "el año típico de PVGIS tiene {n} horas y se necesitan {expected} horas consecutivas"},
     "err_choice": {"en": "{name} must be one of {choices} (got {value!r})", "es": "{name} debe ser uno de {choices} (se recibió {value!r})"},
+    "err_dc_cable_installation": {
+        "en": "DC cable: the installation `{installation}` is not one of {options}.",
+        "es": "Cable de CC: la instalación `{installation}` no es una de {options}.",
+    },
+    "err_dc_cable_ambient": {
+        "en": "DC cable: the ambient temperature {ambient_c} C is above the {limit_c} C of the cable table; there is no factor for it.",
+        "es": "Cable de CC: la temperatura ambiente {ambient_c} C supera los {limit_c} C de la tabla del cable; no hay factor para ella.",
+    },
+    "err_dc_cable_number": {
+        "en": "DC cable: `{field}` must be a number above 0.",
+        "es": "Cable de CC: `{field}` debe ser un número mayor que 0.",
+    },
+    "dc_cable_not_sized": {
+        "en": "DC cable: no section of the table ({sections} mm2) carries {design_a} A and keeps the drop under {limit_pct} % at {length_m} m: {reason}. Parallel or larger cables are not calculated; add the data of the cable bought.",
+        "es": "Cable de CC: ninguna sección de la tabla ({sections} mm2) lleva {design_a} A y mantiene la caída bajo {limit_pct} % a {length_m} m: {reason}. No se calculan cables en paralelo ni mayores; agregue los datos del cable comprado.",
+    },
+    "err_dc_protection_number": {
+        "en": "DC protection: `{field}` must be a number above 0 (a whole number from 1 for the strings).",
+        "es": "Protección de CC: `{field}` debe ser un número mayor que 0 (un entero desde 1 para los strings).",
+    },
+    "dc_fuse_conflict": {
+        "en": "String fuse: the module maximum series fuse rating is below the lower bound {lower} A (the window is {lower} to {upper} A); the readings of the sources cannot all be met. Decide with the owner and the module datasheet; no fuse is chosen.",
+        "es": "Fusible de string: la corriente máxima de fusible serie del módulo está por debajo de la cota inferior {lower} A (la ventana es de {lower} a {upper} A); no se pueden cumplir todas las lecturas de las fuentes. Decida con el dueño y la hoja de datos del módulo; no se elige fusible.",
+    },
+    "err_earthing_input": {
+        "en": "Earthing: `material` must be one of {materials} and `lightning_protection` true or false.",
+        "es": "Puesta a tierra: `material` debe ser uno de {materials} y `lightning_protection` verdadero o falso.",
+    },
+    "earthing_not_sized": {
+        "en": "No source gave a minimum section for a {material} bonding conductor with lightning protection: it is not sized.",
+        "es": "Ninguna fuente dio una sección mínima para un conductor de equipotencialidad de {material} con protección contra rayos: no se dimensiona.",
+    },
+    "err_om_input": {
+        "en": "O&M plan: `{field}` is not a task of the plan, or an interval is not a whole number of months from 1 to 120.",
+        "es": "Plan de O&M: `{field}` no es una tarea del plan, o un intervalo no es un número entero de meses de 1 a 120.",
+    },
+    "om_plan_unverified": {
+        "en": "The tasks and intervals are Research-Derived, Pending Verification: no primary document was read. Replace them with the maker's manuals, the contract and the standard; what the research did not find is listed in `not_found`.",
+        "es": "Las tareas y los intervalos son Research-Derived, Pending Verification: no se leyó ningún documento primario. Reemplácelos con los manuales del fabricante, el contrato y la norma; lo que la investigación no encontró figura en `not_found`.",
+    },
 }
 
 LABELS: Dict[str, Dict[str, str]] = {
