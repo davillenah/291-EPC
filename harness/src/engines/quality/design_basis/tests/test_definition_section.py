@@ -4,7 +4,7 @@ import unittest
 
 import epc_design_basis
 from epc_design_basis import build_design_basis_document, design_basis_to_text
-from epc_design_basis.errors import DesignBasisError
+from epc_design_basis import DesignBasisError
 
 from test_design_basis import items, profile
 

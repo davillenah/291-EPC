@@ -172,7 +172,7 @@ def titleblock_request(context, target):
 
 def unavailable_fields(context):
     """The D24 supply fields (`earthing_system`, `short_circuit_level`) that the project marks Unknown or Not applicable and that have no value: the board chain cannot run without them."""
-    profile = context.profile or {}
+    profile = getattr(context, "profile", None) or {}
     supply = profile.get("supply") or {}
     return [key for key in d24_marked(profile) if supply.get(key) in (None, "", {})]
 
