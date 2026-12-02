@@ -102,7 +102,7 @@ Only Definition, "I do not know", the connection type and the structural intent 
 
 ## 6. Exit criterion and acceptance for the repeat of Project 02
 
-Harness is not ready for the first real PV project until tranche 1 is implemented, Project 02 is repeated successfully under `SIMULATION_RULES.md`, the critical gaps are closed or formally accepted, and there is objective evidence that the whole flow works. The sentence that may be said then, and not before, is in the root `CLAUDE.md`, section "Project definition".
+Harness is not ready for the first real PV project until the exit criterion is met. The official exit criterion (owner, 2026-12-02) is exactly these five points: (1) the documentation pull request is merged; (2) tranche 1 is implemented; (3) the Project 01 benchmark is intact; (4) `sim-019` is executed; (5) `sim-019` is approved against the acceptance criteria of tranche 1. Nothing else is an exit criterion: Discovery, NORM-01, `PVW-99` to `PVW-104` and the other deferred programs are not. The only question `sim-019` answers is whether Harness can run a PV project correctly using the new flow. The repeat of Project 02 runs as `sim-019` under `SIMULATION_RULES.md`. The sentence that may be said then, and not before, is in the root `CLAUDE.md`, section "Project definition".
 
 Acceptance of the repetition (written before it runs):
 

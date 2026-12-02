@@ -27,7 +27,7 @@ An end-user simulation of project creation (Project 02, 2026-12-02, a fictional 
 - A state `definition` before `intake_done`, with new transitions; a project created the old way still goes `init -> intake_done`.
 - The existing `feasible` flag keeps its meaning; the new status lines are added beside it. Golden files never change; any change to `feasible` is a separate decision.
 - The three results are reported separately; a result with an unknown structure says so on the cover, the summary and the design basis.
-- Harness stays in the validation phase: it is not ready for the first real PV project until tranche 1 is implemented, Project 02 is repeated successfully under the new rules, and the critical gaps are closed or formally accepted (root `CLAUDE.md`, "Project definition").
+- Harness stays in the validation phase: it is not ready for the first real PV project until the five-point exit criterion of the root `CLAUDE.md` ("Project definition") is met: this PR merged, tranche 1 implemented, the Project 01 benchmark intact, `sim-019` executed and approved against the acceptance criteria of tranche 1. The gaps listed in `docs/PROJECT_CREATION_WORKFLOW.md` are the record of what the acceptance criteria check, not additional exit requirements.
 
 ## What does not change
 
