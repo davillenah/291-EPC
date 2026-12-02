@@ -28,6 +28,17 @@ def series_range(module: Dict[str, float], inverter: Dict[str, float], t_min_c: 
     return {"s_min": int(s_min), "s_max": int(s_max)}
 
 
+def series_trace(module: Dict[str, float], inverter: Dict[str, float], t_min_c: float, t_cell_max_c: float) -> Dict[str, float]:
+    """The intermediate values of `series_range` (the temperatures, the corrected voltages and the two limits before rounding), so that a memorandum can show the substitution. Same formulas, nothing new."""
+    beta = module["beta_voc_pct_c"] / 100.0
+    beta_vmp = module.get("beta_vmp_pct_c", module["beta_voc_pct_c"]) / 100.0
+    voc_cold = module["voc_v"] * (1.0 + beta * (t_min_c - 25.0))
+    vmp_cold = module["vmp_v"] * (1.0 + beta_vmp * (t_min_c - 25.0))
+    vmp_hot = module["vmp_v"] * (1.0 + beta_vmp * (t_cell_max_c - 25.0))
+    return {"t_min_c": round(t_min_c, 3), "t_cell_max_c": round(t_cell_max_c, 3), "beta_voc_pct_c": module["beta_voc_pct_c"], "beta_vmp_pct_c": beta_vmp * 100.0, "voc_cold_v": round(voc_cold, 4), "vmp_cold_v": round(vmp_cold, 4),
+            "vmp_hot_v": round(vmp_hot, 4), "s_max_voc": round(inverter["vdc_max_v"] / voc_cold, 4), "s_max_mppt": round(inverter["mppt_v_max"] / vmp_cold, 4), "s_min_raw": round(inverter["mppt_v_min"] / vmp_hot, 4)}
+
+
 def choose_series(rng: Dict[str, int], module: Dict[str, float], inverter: Dict[str, float], policy: str, given, array_id: str) -> int:
     """The number of modules in series: the given one if it is allowed, else by the policy (`mid_mppt`: Vmp at STC closest to the middle of the MPPT window)."""
     if rng["s_min"] > rng["s_max"]:

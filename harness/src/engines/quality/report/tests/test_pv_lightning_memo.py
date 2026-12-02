@@ -4,19 +4,18 @@ import json
 import pathlib
 import unittest
 
-from epc_lightning import lightning_memorandum
 from epc_report.pv import lightning_memo as L
 
-EXAMPLE = pathlib.Path(__import__("epc_lightning").__file__).parents[2] / "examples" / "lightning_structure.json"
+DOC = json.loads((pathlib.Path(__file__).parent / "fixtures" / "lightning_memo_doc.json").read_text(encoding="utf-8"))      # the document epc_lightning gives for its example structure
 ORDER = ["Result", "Criterion", "Formula", "Inputs", "Substitution", "Intermediate results", "Evidence", "Normative reference", "Conclusion"]
 
 
-def text(spec, lang="en"):
-    return str(L.lightning_report(lightning_memorandum(spec), "P", lang)["blocks"])
+def text(doc, lang="en"):
+    return str(L.lightning_report(doc, "P", lang)["blocks"])
 
 
 class Report(unittest.TestCase):
-    spec = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    spec = DOC
 
     def test_four_entries_in_order_each_with_its_nine_fields(self):
         t = text(self.spec)
@@ -40,14 +39,15 @@ class Report(unittest.TestCase):
         for w in ("[L-01] Exposición de la estructura a los rayos", "Sustitución", "Referencia normativa", "10.000 V"):
             self.assertIn(w, es, w)
         bare = copy.deepcopy(self.spec)
-        for k in ("risk", "protection_level", "rods", "earthing"):
-            del bare[k]
+        del bare["results"]["exposure"]["risk"]
+        bare["results"]["protection"] = {}
+        bare["results"]["earthing"] = {}
         t = text(bare)
         self.assertIn("[L-01]", t)
         for n in ("[L-02]", "[L-03]", "[L-04]"):
             self.assertNotIn(n, t)
         level_only = copy.deepcopy(self.spec)
-        del level_only["rods"]
+        del level_only["results"]["protection"]["rod"]
         self.assertIn("no rod given", text(level_only))
 
 

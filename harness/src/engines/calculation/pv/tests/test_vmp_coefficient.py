@@ -22,5 +22,15 @@ class TestVmpCoefficient(unittest.TestCase):
         self.assertNotIn("wind_proxy", codes(run(given)))
 
 
+class SeriesTrace(unittest.TestCase):
+    def test_the_trace_repeats_the_range_and_is_off_by_default(self):
+        rng = strings.series_range(MODULE, INVERTER, -5.0, 70.0)
+        tr = strings.series_trace(MODULE, INVERTER, -5.0, 70.0)
+        import math
+        self.assertEqual(min(math.floor(tr["s_max_voc"]), math.floor(tr["s_max_mppt"])), rng["s_max"])
+        self.assertEqual(max(1, math.ceil(tr["s_min_raw"])), rng["s_min"])
+        self.assertAlmostEqual(MODULE["voc_v"] * (1 + MODULE["beta_voc_pct_c"] / 100 * (-5 - 25)), tr["voc_cold_v"], places=3)
+
+
 if __name__ == "__main__":
     unittest.main()

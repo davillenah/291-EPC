@@ -21,6 +21,12 @@ def _series_substitution(lang, rng, inv):
 
 
 def _series(lang, array, spec):
+    from epc_report.pv.array_entries import series_entry
+    chain = series_entry(lang, array, spec)
+    return chain if chain else _series_short(lang, array, spec)
+
+
+def _series_short(lang, array, spec):
     s = array["strings"]
     mod, inv = (spec or {}).get("module"), (spec or {}).get("inverter")
     if isinstance(mod, dict) and isinstance(inv, dict):
@@ -42,19 +48,25 @@ def _mppt_substitution(lang, s, spec):
 
 
 def _mppt(lang, array, spec=None):
+    from epc_report.pv.array_entries import mppt_entry
+    chain = mppt_entry(lang, array, spec)
+    return chain if chain else _mppt_short(lang, array, spec)
+
+
+def _mppt_short(lang, array, spec=None):
     s = array["strings"]
     return _calc(lang, "C-09", "c_mppt", f"strings/inverter = {s['strings_per_inverter']}", "N_p ≤ ⌊I_mppt,max / I_mp⌋  and  N_p ≤ ⌊Isc,max / (k·Isc)⌋", _mppt_substitution(lang, s, spec),
                  f"N_p = {s['strings_per_mppt']}", f"N_p ≤ {s['strings_per_mppt_limit']}", "complies" if s["strings_per_mppt"] <= s["strings_per_mppt_limit"] else "fails")
 
 
-def _ratio(lang, array):
-    return _calc(lang, "C-10", "c_ratio", f"N = {array['modules']}; N_inv = {array['inverters']} × {array['inverter_ac_kw']} kW", "P_dc = N_modules · Pmp;  R = P_dc / P_ac,total",
-                 f"P_dc = {array['dc_kwp']} kWp; P_ac,total = {array['ac_kw']} kW", f"R = {array['dc_ac_ratio']}", tr(lang, "ratio_pending"), "not_verified")
+def _ratio(lang, array, spec=None):
+    from epc_report.pv.array_entries import ratio_entry
+    return ratio_entry(lang, array, spec)
 
 
 def _energy(lang, array):
-    return _calc(lang, "C-13", "c_energy", f"H_POA = {array['poa_kwh_m2']} kWh/m²", "E = Σ P_ac·Δt;  Y_f = E / P_dc;  PR = Y_f / H_POA;  FC = E / (P_ac·8760)", tr(lang, "not_returned"),
-                 f"E = {array['ac_kwh']} kWh; Y_f = {array['specific_yield_kwh_kwp']} kWh/kWp; PR = {array['performance_ratio']}; FC = {array['capacity_factor']}", "-", "not_verified")
+    from epc_report.pv.array_entries import energy_entry, annual_hours
+    return energy_entry(lang, array, annual_hours(array))
 
 
 def _shading(lang, result, specs):
@@ -117,7 +129,7 @@ def pv_calc_memo(d, inputs, project, lang="en"):
         blocks += _series(lang, a, specs.get(str(a["id"]))) + _mppt(lang, a, specs.get(str(a["id"])))
     blocks += [{"type": "p", "text": tr(lang, "t_strings")}, {"type": "h", "text": tr(lang, "h_power")}, {"type": "p", "text": tr(lang, "l_power")}]
     for a in result["arrays"]:
-        blocks += _ratio(lang, a)
+        blocks += _ratio(lang, a, specs.get(str(a["id"])))
     blocks += [{"type": "p", "text": tr(lang, "t_power")}, {"type": "h", "text": tr(lang, "h_energy")}, {"type": "p", "text": tr(lang, "l_energy")}]
     for a in result["arrays"]:
         blocks += _energy(lang, a)
@@ -131,4 +143,4 @@ def pv_calc_memo(d, inputs, project, lang="en"):
     blocks += _trace(lang, d, result)
     totals = result["totals"]
     return localize({"title": tr(lang, "memo_title"), "subtitle": project, "footer": f"{tr(lang, 'memo_title')} - {project}", "blocks": blocks,
-                     "facts": {"pv.dc_kwp": totals["dc_kwp"], "pv.ac_kw": totals["ac_kw"], "pv.ac_kwh": totals["ac_kwh"], "pv.modules": sum(a["modules"] for a in result["arrays"])}}, lang)
+                     "facts": {"pv.dc_kwp": totals["dc_kwp"], "pv.ac_kw": totals["ac_kw"], "pv.ac_kwh": totals["ac_kwh"], "pv.modules": sum(a["modules"] for a in result["arrays"])}}, lang, decimals=4)
