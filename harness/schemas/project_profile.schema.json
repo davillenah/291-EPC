@@ -121,8 +121,10 @@
     "properties": {
       "project_code": {"type": "string"},
       "client": {"properties": {"name": {"type": "string"}}},
-      "site": {"properties": {"address": {"type": "string"}, "installation_type": {"type": "string"}}},
-      "supply": {"properties": {"earthing_system": {"type": ["string", "null"]}, "short_circuit_level": {"type": ["object", "null"]}}}
-    }
+      "site": {"properties": {"address": {"type": "string"}, "installation_type": {"type": "string"}}}
+    },
+    "if": {"required": ["definition"]},
+    "then": {"properties": {"supply": {"properties": {"earthing_system": {"type": ["string", "null"]}, "short_circuit_level": {"type": ["object", "null"]}}}}},
+    "else": {"properties": {"supply": {"properties": {"earthing_system": {"type": "string"}, "short_circuit_level": {"type": "object"}}}}}
   }
 }
