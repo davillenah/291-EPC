@@ -85,6 +85,11 @@ def check_approval(review_status, records):
         raise ApprovalBlocked(f"cannot approve for construction: {len(bad)} norm record(s) not verified ({shown})")
 
 
+def structural_field(structural):
+    """{"structural": block} for a package of the new flow (ADR-0054: the structural status the review reads), nothing for any other."""
+    return {"structural": copy.deepcopy(structural)} if structural else {}
+
+
 def mode_field(mode):
     """{"mode": "edit"} for a package made in edit mode (ADR-0035: norm records not verified did not stop it, and it is not for production); nothing for production."""
     return {"mode": "edit"} if mode == "edit" else {}
@@ -104,7 +109,7 @@ def files_of(files):
 
 
 def build_manifest(*, transmittal, title, revision, run_id, inputs_manifest, engine_calls, normative_profile, findings, files,
-                   review_status=DRAFT, norm_reader=read_norm_records, mode="production"):
+                   review_status=DRAFT, norm_reader=read_norm_records, mode="production", structural=None):
     """The manifest dict of one transmittal; raises `ManifestError` (or `ApprovalBlocked`) instead of returning a wrong one.
 
     `files` is [{name, title, path, sha256}] (see `files_of`). `normative_profile` is the profile's `normative_profile` (its `revisions` are copied).
@@ -119,6 +124,7 @@ def build_manifest(*, transmittal, title, revision, run_id, inputs_manifest, eng
         "files": files_of(files), "findings": copy.deepcopy(findings), "review_status": review_status,
         "signed": None, "superseded_signature": None, "supersedes": None, "superseded_by": None}
     manifest.update(mode_field(mode))
+    manifest.update(structural_field(structural))
     errors = check(manifest)
     if errors:
         raise ManifestError(errors)

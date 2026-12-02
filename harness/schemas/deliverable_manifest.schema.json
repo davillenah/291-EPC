@@ -268,6 +268,18 @@
       ],
       "description": "Follows the workflow: draft (the run), for_review (submitted), approved and issued (edit mode: not for production) or approved_for_construction and issued (production: D21 guards it). `signed` is filled by `approve`."
     },
+    "structural": {
+      "type": "object",
+      "description": "Present only in a package of the new flow (ADR-0054): the structural intent and its status words; `approval_pending` is true when the scope requires a structural approval that nobody gave, and then the package is never approved for construction (OD-16).",
+      "required": ["scope", "analysis", "approval", "approval_pending"],
+      "properties": {
+        "scope": {"type": "string", "enum": ["none", "analysis_only", "approval_required"]},
+        "analysis": {"type": "string", "minLength": 1},
+        "approval": {"type": "string", "minLength": 1},
+        "approval_pending": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
     "mode": {
       "type": "string",
       "enum": [
