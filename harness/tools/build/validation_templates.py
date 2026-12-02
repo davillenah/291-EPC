@@ -607,25 +607,17 @@ def check(reg, folder: Path) -> list:
     return problems
 
 
-def owner_input(expected: dict, found: dict) -> list:
-    """The cells a person filled: non-empty on disk where the generated template is empty ('Sheet!A1' list)."""
-    out = []
-    for sheet, data in found["sheets"].items():
-        template = (expected["sheets"].get(sheet) or {}).get("cells", {})
-        out += [f"{sheet}!{c}" for c, v in data["cells"].items() if v not in (None, "") and template.get(c) in (None, "")]
-    return sorted(out)
+def owner_input(wb) -> list:
+    """The cells a person filled: a value in a cell of the owner colour ('Sheet!A1' list). The columns the template locks never count, so a template
+    that is only out of date (rows moved when the register grew) is not mistaken for completed work."""
+    return sorted(f"{ws.title}!{c.coordinate}" for ws in wb.worksheets for row in ws.iter_rows() for c in row
+                  if c.value not in (None, "") and c.fill.fill_type == "solid" and str(c.fill.fgColor.rgb).endswith(str(OWNER_FILL.fgColor.rgb)[-6:]))
 
 
 def completed_files(reg, folder: Path) -> dict:
     """{file name: cells a person filled} of the workbooks already in `folder` (empty when none carries owner input)."""
-    found = {}
-    for name, build in builders(reg).items():
-        path = folder / name
-        if path.is_file():
-            cells = owner_input(snapshot(roundtrip(build())), snapshot(load_workbook(path)))
-            if cells:
-                found[name] = cells
-    return found
+    found = {name: owner_input(load_workbook(folder / name)) for name in builders(reg) if (folder / name).is_file()}
+    return {name: cells for name, cells in found.items() if cells}
 
 
 def write_all(reg, folder: Path):
@@ -636,11 +628,18 @@ def write_all(reg, folder: Path):
 
 
 def write_protected(reg, folder: Path):
-    """`write_all` that refuses (nothing is written) when a workbook of `folder` already holds what a person typed."""
+    """Writes the templates that are missing or out of date, and only those (a template that is current is left byte for byte as it is).
+    Refuses, writing nothing, when a workbook of `folder` already holds what a person typed."""
     taken = completed_files(reg, folder)
     if taken:
         raise CompletedWorkbook(dict(taken))
-    write_all(reg, folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, build in builders(reg).items():
+        path = folder / name
+        if path.is_file() and not differences(snapshot(roundtrip(build())), snapshot(load_workbook(path)), name):
+            continue
+        build().save(path)
+        print(f"wrote {path}")
 
 
 class CompletedWorkbook(Exception):
@@ -679,7 +678,7 @@ def review_copy(reg, dest: Path, carry_from: Path = None) -> int:
     if dest.resolve().is_relative_to(REPO.resolve()):
         print(f"the review copy must be outside the repository ({REPO}): the file in the repository is the generated template")
         return 2
-    if dest.is_file() and carry_from is None and owner_input(snapshot(roundtrip(build_worksheet(reg))), snapshot(load_workbook(dest))):
+    if dest.is_file() and carry_from is None and owner_input(load_workbook(dest)):
         print(f"{dest} already holds a person's work: pass --carry-from {dest} to keep it, or choose another destination")
         return 2
     wb = build_worksheet(reg)

@@ -34,6 +34,8 @@ python harness/tools/build/validation_templates.py --review-copy RUTA/mi_revisio
 
 La herramienta **nunca sobrescribe** un libro donde una persona escribió algo (se detiene y no escribe nada), y `--carry-from` traslada los veredictos fila por fila según el id del registro; los ids que ya no existen se listan, no se descartan.
 
+Si el registro de normas cambia, la plantilla en blanco se regenera con `python harness/tools/build/regen_all.py` (junto con los demás archivos generados); nunca se pierde un libro completado, porque la herramienta se niega a sobrescribirlo.
+
 ## Regenerar y comprobar
 
 ```
