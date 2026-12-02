@@ -14,7 +14,7 @@ from pathlib import Path
 from disciplines.electrical_lv.norm_records import VERIFIED, read_norm_records
 from disciplines.electrical_lv.stages import engine_calls as EC
 from disciplines.electrical_lv.stages.base import D24_UNKNOWN, Stage, StageInputError, reason
-from disciplines.electrical_lv.stages import rendering, specification, studies
+from disciplines.electrical_lv.stages import rendering, specification, structural_status, studies
 from disciplines.electrical_lv.stages.cable_list import board_diagram_assembly, cable_list_document
 from disciplines.electrical_lv.stages.circuit_view import circuit_view
 from disciplines.electrical_lv.stages.plan_drawings import FUNCTION as PLAN_FUNCTION, ENGINE as PLAN_ENGINE, place_on_sheets, sheet_options, write_floor_plans
@@ -536,6 +536,8 @@ class DocumentsStage(Stage):
             raise StageInputError([reason(exc)]) from exc
         if not formats or not context.work_dir:
             return {}
-        done, used = rendering.render_all(docs, (context.profile or {}).get("project_code") or "", Path(context.work_dir) / "documents", formats, getattr(context, "mode", "production"), (context.profile or {}).get("language") or "en")
+        language = (context.profile or {}).get("language") or "en"
+        done, used = rendering.render_all(docs, (context.profile or {}).get("project_code") or "", Path(context.work_dir) / "documents", formats, getattr(context, "mode", "production"), language,
+                                          structural_status.document_block(context.profile, list(docs), "draft", language))
         calls.extend(used)
         return {"rendered": done}

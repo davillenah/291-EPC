@@ -351,10 +351,10 @@ def _cover_header(project, revision, run_id, status, signed, mode):
     return header + ([["Mode", EDIT_MARK]] if mode == "edit" else [])
 
 
-def transmittal_data(transmittal, project, revision, run_id, rows, records, mode="production", status="draft", signed=None, findings=None, index=None, trace=None):
+def transmittal_data(transmittal, project, revision, run_id, rows, records, mode="production", status="draft", signed=None, findings=None, index=None, trace=None, structural=("", "")):
     """The data the transmittal renderer of the drawing engine takes: header, a row per issued file (code, name, file, short hash), the review status (and who signed) with the count of unverified norm records, and the open major findings."""
     table = [[str(n), r.get("code") or "", r["name"], r.get("path") or "(structured document)", r["sha256"][:12]] for n, r in enumerate(rows, start=1)]
-    sections = [x for x in (["Review", _review_text(records, mode, status, signed)], ["Open findings", findings_text(findings)], ["Accepted findings", accepted_text(findings)]) if x[1]]
+    sections = [x for x in (["Review", _review_text(records, mode, status, signed)], ["Open findings", findings_text(findings)], ["Accepted findings", accepted_text(findings)], list(structural)) if x[1]]
     return {"title": "TRANSMITTAL", "subtitle": transmittal, "header": _cover_header(project, revision, run_id, status, signed, mode),
             "columns": [["No", 0.06], ["Code", 0.2], ["Name", 0.28], ["File", 0.34], ["SHA-256", 0.12]], "rows": table,
             "sections": sections, "footer": f"{project or ''} {transmittal}" + (f" - {EDIT_MARK}" if mode == "edit" else ""), "page_label": PAGE_LABEL, **({"index": index} if index else {}), **({"trace": trace} if trace else {})}
@@ -387,18 +387,25 @@ def render_transmittal(data, work_dir, transmittal):
     return out.relative_to(work_dir).as_posix(), EC.record_for(ENGINE, "epc_drawing.export.transmittal_pdf.render")
 
 
-def _reports(docs, project, mode="production", language="en"):
-    """([(name, report)] of the documents that have a report structure, [names of the ones that do not])."""
-    every = [(name, marked(to_report(name, document, project, language), mode, language)) for name, document in docs.items()]
+def stamped(report, block):
+    """The report with `block` (the structural status of the new flow, ADR-0054) opening it; the report as it is when there is no block or no list of blocks."""
+    if report is None or block is None or not report.get("blocks"):
+        return report
+    return dict(report, blocks=[block] + list(report["blocks"]))
+
+
+def _reports(docs, project, mode="production", language="en", block=None):
+    """([(name, report)] of the documents that have a report structure, [names of the ones that do not]); `block` opens every report that has blocks."""
+    every = [(name, stamped(marked(to_report(name, document, project, language), mode, language), block)) for name, document in docs.items()]
     return [(n, r) for n, r in every if r is not None], [n for n, r in every if r is None]
 
 
-def render_all(docs, project, out_dir, formats, mode="production", language="en"):
+def render_all(docs, project, out_dir, formats, mode="production", language="en", block=None):
     """Writes the files of the documents under `out_dir`; returns ({"files": [...], "not_rendered": [...]}, engine calls)."""
     from epc_drawing.export import tables_xlsx
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    reports, skipped = _reports(docs, project, mode, language)
+    reports, skipped = _reports(docs, project, mode, language, block)
     files = _render_files(reports, out_dir, formats)
     book = out_dir / f"{project or 'documents'}_tables.xlsx"
     if "xlsx" in formats and tables_xlsx.write_tables(book, _sheets(reports)):

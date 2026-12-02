@@ -77,3 +77,28 @@ def lines(status, review_status, language="en"):
     analysis, approval, study = LABELS["es" if es else "en"]
     word = lambda w: ES.get(w, w) if es else w            # noqa: E731
     return [f"{study}: {word(PV_STUDY.get(review_status, 'DRAFT'))}", f"{analysis}: {word(status['analysis'])}", f"{approval}: {word(status['approval'])}"]
+
+
+def manifest_block(profile, documents):
+    """The `structural` block of the manifest of a project of the new flow (what the approval guard of OD-16 reads); {} for any other project."""
+    status = status_of(profile, documents)
+    return {} if status is None else {"structural": status}
+
+
+def cover_section(profile, documents, review_status, language="en"):
+    """[title, text] of the structural status for the cover of the transmittal, empty text when the project is not of the new flow."""
+    title = "Estado estructural" if language == "es" else "Structural status"
+    return [title, "\n".join(lines(status_of(profile, documents), review_status, language) + unknown_line(profile, language))]
+
+
+def document_block(profile, documents, review_status, language="en"):
+    """The block that opens a rendered document: the three lines side by side; None for a project that is not of the new flow."""
+    shown = lines(status_of(profile, documents), review_status, language) + unknown_line(profile, language)
+    return {"type": "bullets", "items": shown} if shown else None
+
+
+def unknown_line(profile, language="en"):
+    """[line] naming the data the project marked Unknown (to be obtained), in English or Spanish; [] when there is none (ADR-0054: the documents say what is unknown)."""
+    unknown = ((profile or {}).get("definition") or {}).get("unknown") or []
+    label = "Datos marcados como desconocidos (a obtener)" if language == "es" else "Data marked Unknown (to be obtained)"
+    return [f"{label}: {', '.join(unknown)}"] if unknown else []

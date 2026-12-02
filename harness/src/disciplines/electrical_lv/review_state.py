@@ -11,12 +11,19 @@ import copy
 import tempfile
 from pathlib import Path
 
+from disciplines.electrical_lv.stages import structural_status as SS
+
 REVIEW_STATUS = {"submit_for_review": "for_review", "approve": "approved", "issue": "issued"}
+
+
+def _for_construction(manifest):
+    """True when an approval may say `for construction`: production, and no structural approval that the scope requires is still pending (OD-16)."""
+    return manifest.get("mode") != "edit" and not (manifest.get("structural") or {}).get("approval_pending")
 
 
 def status_after(transition, manifest):
     """The `review_status` a manifest takes after a transition; None when the transition does not touch it."""
-    if transition == "approve" and manifest.get("mode") != "edit":
+    if transition == "approve" and _for_construction(manifest):
         return "approved_for_construction"
     return REVIEW_STATUS.get(transition)
 
@@ -55,9 +62,12 @@ def _cover(store, token, manifest):
         return
     from disciplines.electrical_lv.stages import rendering
     project = manifest["title"].split()[0]
+    profile = store.read_profile() or {}
+    language = profile.get("language") or "en"
+    structural = SS.cover_section(profile, [f["name"] for f in manifest["files"]], manifest["review_status"], language)
     data = rendering.transmittal_data(manifest["transmittal"], project, manifest["revision"], manifest["pipeline_run_id"], manifest["files"], manifest["normative_profile"]["norm_records"],
                                       manifest.get("mode", "production"), manifest["review_status"], manifest["signed"], manifest["findings"],
-                                      index=rendering.deliverables_index(manifest["files"], (store.read_profile() or {}).get("language") or "en"))
+                                      index=rendering.deliverables_index(manifest["files"], language), structural=structural)
     with tempfile.TemporaryDirectory() as tmp:
         source, _call = rendering.render_transmittal(data, tmp, manifest["transmittal"])
         store.copy_deliverable(token, Path(tmp) / source, rel)
