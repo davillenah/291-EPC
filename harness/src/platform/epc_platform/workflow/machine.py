@@ -1,4 +1,4 @@
-"""The project lifecycle: init -> intake_done -> running -> draft_ready -> in_review -> corrected -> (rerun) running ... -> approved -> issued.
+"""The project lifecycle: init -> [definition] -> intake_done -> running -> draft_ready -> in_review -> corrected -> (rerun) running ... -> approved -> issued.
 
 TRANSITIONS: name -> (from state, to state). Who may trigger each one is in `permissions.rules.TRIGGERS` (RACI); `approve` also needs
 the permission to `sign` deliverables and `issue` the permission to `issue` them (both checked with `permissions.enforce`).
@@ -10,12 +10,15 @@ A transition is applied only if every guard passes: it is then written to `revie
 short write session of its own, `workflow-<n>`) and appended to the event log as `ok`. A refusal appends a `denied` event and raises.
 """
 from disciplines.electrical_lv import review_state
-from disciplines.electrical_lv.store import ProjectStore
+from disciplines.electrical_lv.store import WORKFLOW_STATES, ProjectStore
 from epc_platform.permissions import Decision, PermissionDenied, enforce, may_trigger
 from epc_platform.permissions import rules as R
 
-STATES = ("init", "intake_done", "running", "draft_ready", "in_review", "corrected", "approved", "issued")
+STATES = WORKFLOW_STATES      # one list of states, owned by the store that validates `reviews/workflow.json` (DFN-07, OD-13)
 TRANSITIONS = {
+    "open_definition": ("init", "definition"),
+    "complete_definition": ("definition", "intake_done"),
+    "reopen_definition": ("intake_done", "definition"),
     "complete_intake": ("init", "intake_done"),
     "start_run": ("intake_done", "running"),
     "finish_run": ("running", "draft_ready"),

@@ -5,6 +5,8 @@ from epc_platform.workflow import WorkflowBlocked, WorkflowError
 
 # state -> transitions that bring a project to `running` (a run may also continue a project that is already running)
 ENTRY = {"init": ("complete_intake", "start_run"), "intake_done": ("start_run",), "corrected": ("rerun",), "running": ()}
+# a state that is refused with its own code and reason (ADR-0054): the project is being defined and has no run until the requester completes the definition
+NOT_RUNNABLE = {"definition": ("in_definition", "the project is being defined: complete the definition (complete_definition) before running it")}
 
 
 def _not_a_trigger(workflow, name, actor, run_id):
@@ -33,7 +35,8 @@ def enter_running(workflow, actor, run_id):
     """Walk the project to `running` (complete_intake, start_run or rerun as the state requires)."""
     state = workflow.state
     if state not in ENTRY:
-        raise ApiError("bad_state", f"a run needs a project in {sorted(ENTRY)}, it is {state}")
+        code, text = NOT_RUNNABLE.get(state, ("bad_state", f"a run needs a project in {sorted(ENTRY)}, it is {state}"))
+        raise ApiError(code, text)
     for name in ENTRY[state]:
         apply(workflow, name, actor, run_id)
     return workflow.state

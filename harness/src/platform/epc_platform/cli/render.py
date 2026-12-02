@@ -84,6 +84,7 @@ def _transition(data):
 
 
 RENDERERS = {"init": _init, "run": _run, "status": _status, "review": _review, "submit": _transition, "approve": _transition, "issue": _transition,
+             "definition open": _transition, "definition complete": _transition, "definition reopen": _transition,
              "engines list": _engines_list, "engines info": _engines_info, "norms": _norms, "norms-pending": _norms_pending, "stages": _stages}
 
 

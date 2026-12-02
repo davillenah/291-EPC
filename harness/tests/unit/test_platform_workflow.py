@@ -36,6 +36,10 @@ class Base(unittest.TestCase):
 
 
 class TransitionTests(Base):
+    def test_there_is_one_list_of_states(self):
+        from disciplines.electrical_lv import store
+        self.assertIs(STATES, store.WORKFLOW_STATES)      # DFN-07: the machine and the store that validates the workflow file share one list
+
     def test_the_table_covers_the_lifecycle(self):
         self.assertEqual(STATES[0], "init")
         self.assertEqual(STATES[-1], "issued")

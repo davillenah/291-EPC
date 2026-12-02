@@ -7,13 +7,14 @@ The pipeline itself is not a role: it writes `ssot/`, `runs/`, `deliverables/` t
 """
 ENGINEER = "engineer_of_record"
 REVIEWER = "reviewing_engineer"
+REQUESTER = "requester"        # the person who asks for the project: completes its definition and nothing else (ADR-0054, OD-12)
 ORCHESTRATOR = "orchestrator"
 ELECTRICAL_LV = "electrical_lv"
 CALC_CHECK = "calc_check"
 DOCUMENTATION = "documentation"
 PROCUREMENT = "procurement"
 
-PEOPLE = (ENGINEER, REVIEWER)
+PEOPLE = (ENGINEER, REVIEWER, REQUESTER)
 AGENTS = (ORCHESTRATOR, ELECTRICAL_LV, CALC_CHECK, DOCUMENTATION, PROCUREMENT)
 PRODUCERS = (ELECTRICAL_LV, DOCUMENTATION, PROCUREMENT)
 ROLES = PEOPLE + AGENTS
@@ -59,6 +60,9 @@ DEFAULT_RULE = ("D-99", "not allowed by any rule (default deny)")
 
 # Who may trigger each workflow transition (RACI rows), see epc_platform.workflow.
 TRIGGERS = {
+    "open_definition": (ENGINEER, ORCHESTRATOR),
+    "complete_definition": (REQUESTER,),
+    "reopen_definition": (ENGINEER, ORCHESTRATOR),
     "complete_intake": (ENGINEER, ORCHESTRATOR),
     "start_run": (ORCHESTRATOR,),
     "finish_run": (ORCHESTRATOR,),

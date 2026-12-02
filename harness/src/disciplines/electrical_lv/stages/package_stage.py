@@ -27,7 +27,7 @@ from pathlib import Path
 from disciplines.electrical_lv import naming
 from disciplines.electrical_lv.manifest import DRAFT, ManifestError, build_manifest, sha256_file, supersede
 from disciplines.electrical_lv.norm_records import VERIFIED, read_norm_records
-from disciplines.electrical_lv.stages import rendering
+from disciplines.electrical_lv.stages import rendering, structural_status
 from disciplines.electrical_lv.stages.base import Stage, StageInputError
 from disciplines.electrical_lv.stages.calc_check_stage import by_severity, engine_inputs_for_check, run_dict
 
@@ -289,7 +289,8 @@ class PackageIssueStage(Stage):
             return build_manifest(transmittal=transmittal, title=f"{project} {transmittal} revision {context.revision}".strip(), revision=context.revision,
                                   run_id=context.pipeline_run_id, inputs_manifest=self._inputs(context), engine_calls=run_engine_calls(context),
                                   normative_profile=(context.profile or {}).get("normative_profile"), files=files,
-                                  findings=run_findings(context) + list(extra), review_status=DRAFT, norm_reader=lambda _p: records, mode=getattr(context, "mode", "production"))
+                                  findings=run_findings(context) + list(extra), review_status=DRAFT, norm_reader=lambda _p: records, mode=getattr(context, "mode", "production"),
+                                  **structural_status.manifest_block(context.profile, [f["name"] for f in files]))
         except ManifestError as exc:
             raise StageInputError(exc.errors) from exc
 
@@ -400,7 +401,8 @@ class PackageIssueStage(Stage):
             return []
         language = (context.profile or {}).get("language") or "en"
         data = rendering.transmittal_data(transmittal, (context.profile or {}).get("project_code"), context.revision, context.pipeline_run_id, rows, records, getattr(context, "mode", "production"),
-                                         findings=findings, index=rendering.deliverables_index(rows, language), trace=rendering.package_trace(context, language))
+                                         findings=findings, index=rendering.deliverables_index(rows, language), trace=rendering.package_trace(context, language),
+                                         structural=structural_status.cover_section(context.profile, [r["name"] for r in rows], "draft", language))
         source, call = rendering.render_transmittal(data, context.work_dir, transmittal)
         copies.append({"source": source, "to": f"deliverables/{transmittal}/{transmittal}_transmittal.pdf"})
         return [call]

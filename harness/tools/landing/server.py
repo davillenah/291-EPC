@@ -26,6 +26,7 @@ PATHS = [str(SRC), str(SRC / "platform")] + [str(p) for p in sorted(SRC.glob("en
 sys.path[:0] = PATHS
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brief  # noqa: E402
+import definition  # noqa: E402
 import build  # noqa: E402
 import house  # noqa: E402
 import pv  # noqa: E402
@@ -280,9 +281,9 @@ def _pv(selected, flat, submit):
         return None, None
     if "electrical" not in selected:
         return {"state": "invalid", "errors": [], "problem": {"code": "pv_needs_electrical", "detail": ""}}, None
-    problem = pv.check(flat, building="architectural" in selected)
-    if problem:
-        return {"state": "invalid", "errors": [], "problem": problem}, None
+    problems = pv.check_all(flat, building="architectural" in selected)
+    if problems:
+        return {"state": "invalid", "errors": [], "problem": problems[0], "problems": problems}, None
     if not submit:
         return {"state": "valid", "errors": []}, None
     try:
@@ -302,8 +303,57 @@ def _merge_pv(data, pv_data):
     return dict(data, inputs=inputs, files=pv_data["files"])
 
 
-def _launch(root, folder, code, data, created):
-    """Writes the plans as intake inputs (before the run freezes them) and starts the run; the job id, or None when the project was not created."""
+def new_flow(flat):
+    return definition.new_flow(flat)
+
+
+def _stops_at_pv(pv_result, submit):
+    """A submit stops at an invalid plant (nothing is created); a check goes on to answer for every other discipline too."""
+    return bool(submit and (pv_result or {}).get("state") == "invalid")
+
+
+def _with_definition(report, results, flat, selected):
+    """The report with what is still missing for the definition, for a project of the new flow; any other report as it is."""
+    return dict(report, definition=definition_report(results, flat, selected)) if new_flow(flat) else report
+
+
+def definition_report(results, flat, selected):
+    return definition.definition_report(results, flat, selected)
+
+
+def _store_run_data(store, data):
+    return definition.store_run_data(store, data)
+
+
+def ready(default_root, payload):
+    """`Ready` of a project of the new flow: check the whole form at once; when nothing is missing the requester completes the definition and the run starts. A form with gaps changes nothing."""
+    flat = dict(payload.get("answers", {}))
+    root, code, error = _checked_root(payload, default_root)
+    if error or not code or not definition.new_flow(flat):
+        return {"state": "refused", "error": error or "not_new_flow"}
+    checked = handle(default_root, dict(payload, answers=flat), False)
+    if _incomplete(checked):
+        return {"state": "incomplete", "definition": checked.get("definition"), "results": checked["results"]}
+    return _complete_and_start(root, code, payload)
+
+
+def _incomplete(checked):
+    """True when the check of the whole form found anything missing or wrong."""
+    return bool((checked.get("definition") or {}).get("problems")) or any(r.get("state") == "invalid" for r in checked["results"].values())
+
+
+def _complete_and_start(root, code, payload):
+    """The requester completes the definition and the run starts with the loads and the engine inputs stored at submit."""
+    stored = definition.read_run_data(Path(root) / code)
+    if stored is None:
+        return {"state": "refused", "error": "no_stored_inputs"}
+    done = run_epc(root, ["--projects-root", str(root), "--actor-role", "requester", "--actor-id", payload.get("requester_id") or "requester", "definition", "complete", code])
+    return {"state": "started", "job": runner.start(run_epc, root, code, *stored)} if done.get("ok") else {"state": "refused", "detail": done}
+
+
+def _launch(root, folder, code, data, created, hold=False):
+    """Writes the plans as intake inputs (before the run freezes them) and starts the run; the job id, or None when the project was not created. A project of the new flow (`hold`) is
+    only prepared: its loads and engine inputs are stored with the other inputs and the run waits for `ready` (ADR-0054: the project is defined before it is run)."""
     if not (data and created):
         return None
     from disciplines.electrical_lv.store import ProjectStore
@@ -312,6 +362,8 @@ def _launch(root, folder, code, data, created):
         store.write_input(f"plans/{name}", text)
     for name, text in data.get("files", {}).items():
         store.write_input(name, text)
+    if hold:
+        return _store_run_data(store, data)
     return runner.start(run_epc, root, code, data["loads"], data["inputs"])
 
 
@@ -342,14 +394,14 @@ def handle(default_root, payload, submit):
     if refused:
         return refused
     arch, pv_result, data = _building_and_plant(selected, flat, submit)
-    if (pv_result or {}).get("state") == "invalid":
+    if _stops_at_pv(pv_result, submit):
         return {"results": {"pv": pv_result}}
     results, folder, created = _run_disciplines(selected, root, code, flat, payload, submit)
     results.update({k: v for k, v in (("architectural", arch), ("pv", pv_result)) if v})
-    report = {"results": results}
+    report = _with_definition({"results": results}, results, flat, selected)
     if submit:
         report["saved_docs"] = save_docs(folder or root, created, payload)
-        report["job"] = _launch(root, folder, code, data, created)
+        report["job"] = _launch(root, folder, code, data, created, hold=new_flow(flat))
     return report
 
 
@@ -431,6 +483,8 @@ def make_handler(root):
                 return self._send(200, handle(root, payload, False))
             if self.path == "/api/submit":
                 return self._send(200, handle(root, payload, True))
+            if self.path == "/api/ready":
+                return self._send(200, ready(root, payload))
             self._send(404, {"error": "not found"})
 
         def log_message(self, *a):

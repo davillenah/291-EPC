@@ -3,11 +3,13 @@ from epc_design_basis.errors import DesignBasisError
 
 HEADER = "BASE DE DISENO (borrador)"
 SECTION_TITLES = {"identification": "Identificacion del proyecto", "supply": "Datos de alimentacion", "normative_profile": "Perfil normativo",
-                  "design_criteria": "Criterios de diseno y limites", "assumptions": "Supuestos", "requirements": "Requisitos y puntos abiertos",
+                  "definition": "Definicion del proyecto", "design_criteria": "Criterios de diseno y limites", "assumptions": "Supuestos", "requirements": "Requisitos y puntos abiertos",
                   "values_note": "Que significan los valores"}
 LABELS = {"project_code": "Codigo de proyecto", "client_name": "Cliente", "site_address": "Sitio", "site_country": "Pais", "site_installation_type": "Tipo de instalacion",
           "language": "Idioma", "supply_source": "Fuente de alimentacion", "supply_voltage": "Tension de alimentacion", "earthing_system": "Esquema de puesta a tierra",
-          "short_circuit_level": "Nivel de cortocircuito", "short_circuit_origin": "Origen del nivel de cortocircuito", "jurisdiction": "Jurisdiccion",
+          "short_circuit_level": "Nivel de cortocircuito", "short_circuit_origin": "Origen del nivel de cortocircuito", "jurisdiction": "Jurisdiccion", "connection_type": "Tipo de conexion", "unknown_fields": "Datos marcados como desconocidos (a obtener)",
+          "not_applicable_fields": "Datos marcados como no aplicables", "structural_scope": "Alcance estructural", "structural_inputs_by": "Quien aporta los datos estructurales",
+          "structural_approver": "Quien aprueba la estructura",
           "criteria_set": "Conjunto de criterios de diseno", "criteria_exceptions": "Excepciones a los criterios", "c_min": "Factor de tension c minimo",
           "system_voltage_to_earth": "Tension fase-tierra del sistema", "what_the_values_mean": "Nota"}
 PREFIXES = (("voltage_drop_limit.", "Limite de caida de tension: "), ("disconnection_time.sectional.", "Tiempo maximo de desconexion de seccionales: "),

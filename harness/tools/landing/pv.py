@@ -176,6 +176,26 @@ def _engineering_problem(v):
     return _layout_pair_problem(v) or _dc_problem(v) or PSF.problem(v, v["mode"]) or PLF.problem(v, v["mode"])
 
 
+def _range_problem(v):
+    """The first value out of its range or a mode that does not exist, as {code, detail}, or None."""
+    if v["mode"] not in MODES:
+        return {"code": "pv_range", "detail": "mode"}
+    return next(({"code": "pv_range", "detail": f"{n} {lo}..{hi}"} for n, (lo, hi) in RANGES.items() if n in v and not lo <= v[n] <= hi), None)
+
+
+def check_all(flat, building=False):
+    """Every problem of the form at once, as [{code, detail}] (one answer for the whole form, DFN-02): each group is checked on its own, so a wrong group does not hide the others.
+    The first one is what `check` answers."""
+    v, problem = values_of(flat)
+    if problem:
+        return [problem]
+    missing = [k for k in REQUIRED if k not in v]
+    if missing:
+        return [{"code": "pv_missing", "detail": ", ".join(missing)}]
+    groups = (_range_problem(v), _site_problem(v), _catalog_problem(v), _layout_pair_problem(v), _dc_problem(v), PSF.problem(v, v["mode"]), PLF.problem(v, v["mode"]), _missing(v, building))
+    return [p for p in groups if p]
+
+
 def check(flat, building=False):
     """The first problem of the form as {code, detail}, or None. Catalog gaps are asked, never filled: a null `isc_max_input_a` must be typed by the person."""
     v, problem = values_of(flat)

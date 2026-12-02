@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 56, PARTIAL 41, MISSING 145, BLOCKED 0, DEPRECATED 1
+Status: DONE 64, PARTIAL 41, MISSING 149, BLOCKED 0, DEPRECATED 1
 
-## DONE (56)
+## DONE (64)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -77,29 +77,41 @@ Status: DONE 56, PARTIAL 41, MISSING 145, BLOCKED 0, DEPRECATED 1
 ### Epic: Otras áreas (eléctricas: iluminación, tomacorrientes y el editor de planos)
 
 **Feature QA**
-- `QA-01` (line 895) QA-01 (2026-11-09) Pruebas intermitentes resueltas. Backend: (1) una generación nueva recibía 409 si llegaba mientras la anterior, ya en «done», publicaba los estudios; ahora espera a que termine (job
+- `QA-01` (line 897) QA-01 (2026-11-09) Pruebas intermitentes resueltas. Backend: (1) una generación nueva recibía 409 si llegaba mientras la anterior, ya en «done», publicaba los estudios; ahora espera a que termine (job
 
 **Feature AGT**
-- `AGT-01` (line 899) AGT-01 (2026-11-09) Agentes especialistas de la disciplina eléctrica en harness/.claude/agents/ (12 electrical-: cargas, conductores, protecciones, tierra y descargas, iluminación, fuerza motriz, resp
+- `AGT-01` (line 901) AGT-01 (2026-11-09) Agentes especialistas de la disciplina eléctrica en harness/.claude/agents/ (12 electrical-: cargas, conductores, protecciones, tierra y descargas, iluminación, fuerza motriz, resp
 
 **Feature LGT**
-- `LGT-01a` (line 930) LGT-01a (2026-12-01) Form fields for the lightning and earthing of a ground plant (branch feat/landing-pv-dc-inputs). Project 01 has no lightning data: no benchmark. Still open: the memorandum report 
+- `LGT-01a` (line 932) LGT-01a (2026-12-01) Form fields for the lightning and earthing of a ground plant (branch feat/landing-pv-dc-inputs). Project 01 has no lightning data: no benchmark. Still open: the memorandum report 
 
 **Feature STR**
-- `STR-02a` (line 931) STR-02a (2026-12-01) Form fields for the wind and the structure of a ground plant (branch feat/landing-pv-dc-inputs). Still open: lightning fields (LGT-01), foundations other than the pile, roof plant
+- `STR-02a` (line 933) STR-02a (2026-12-01) Form fields for the wind and the structure of a ground plant (branch feat/landing-pv-dc-inputs). Still open: lightning fields (LGT-01), foundations other than the pile, roof plant
 
 **Feature GDE**
-- `GDE-01a` (line 941) GDE-01a (2026-12-01) Form fields for the PV DC side: string cable, string fuse, frame bonding and O&M plan (branch feat/landing-pv-dc-inputs). Still open: wind and structure (STR-02), lightning (LGT-0
+- `GDE-01a` (line 943) GDE-01a (2026-12-01) Form fields for the PV DC side: string cable, string fuse, frame bonding and O&M plan (branch feat/landing-pv-dc-inputs). Still open: wind and structure (STR-02), lightning (LGT-0
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature DEC**
-- `DEC-09` (line 957) DEC-09 (Critical Path) (2026-11-30) Intake reader audit per format: docs/governance/phase_0/INTAKE_READER_AUDIT.md. Only DXF plans are read by the pipeline; DWG, DOCX, XLSX, PPTX, text and photographs
-- `DEC-10` (line 958) DEC-10 (Critical Path) (2026-11-30) Register technology spike: docs/governance/phase_0/REGISTER_TECHNOLOGY_SPIKE.md. A spreadsheet as the live store passed 8 of 9 criteria (20,000 rows read in 3.1 s, 
-- `DEC-12` (line 960) DEC-12 (Critical Path) (2026-11-30) Baseline: commit 761df7a, tag baseline-pre-discovery-2026-11-30, record in docs/governance/phase_0/BASELINE_SNAPSHOT.md (four reference fingerprints, golden fingerp
+- `DEC-09` (line 959) DEC-09 (Critical Path) (2026-11-30) Intake reader audit per format: docs/governance/phase_0/INTAKE_READER_AUDIT.md. Only DXF plans are read by the pipeline; DWG, DOCX, XLSX, PPTX, text and photographs
+- `DEC-10` (line 960) DEC-10 (Critical Path) (2026-11-30) Register technology spike: docs/governance/phase_0/REGISTER_TECHNOLOGY_SPIKE.md. A spreadsheet as the live store passed 8 of 9 criteria (20,000 rows read in 3.1 s, 
+- `DEC-12` (line 962) DEC-12 (Critical Path) (2026-11-30) Baseline: commit 761df7a, tag baseline-pre-discovery-2026-11-30, record in docs/governance/phase_0/BASELINE_SNAPSHOT.md (four reference fingerprints, golden fingerp
 
 **Feature DRS**
-- `DRS-01` (line 998) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable procedure to research, model and validate a discipline from in
+- `DRS-01` (line 1000) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable procedure to research, model and validate a discipline from in
+
+**Feature PLT**
+- `PLT-01` (line 1111) PLT-01 (2026-12-02) (platform, independent of the structures work, owner 2026-12-01) The default run mode file harness/config/default_run_mode says production on origin/dev and on origin/main; the pol
+
+**Feature DFN**
+- `DFN-01` (line 1118) DFN-01 (2026-12-02, S2 and S3, branches feat/dfn-06-01-definition-state, feat/dfn-s3-definition-data) (Critical Path) [platform] Done: state definition, transitions open_definition, complete_definitio
+- `DFN-02` (line 1119) DFN-02 (2026-12-02, S7, branch feat/dfn-02-completeness) (Critical Path) [platform] Done: pv.check_all and the page check answer for every discipline at once (before, a wrong plant hid the electrical 
+- `DFN-03` (line 1120) DFN-03 (2026-12-02, S4 and S6, merged to dev) (Critical Path) [platform] Done (S4, branch feat/dfn-03-unknown): an unknown D24 field is accepted at intake, in the profile and in the design basis engin
+- `DFN-04` (line 1121) DFN-04 (2026-12-02, S5 and S7, merged to dev) (Critical Path) [platform] Done (S5, branch feat/dfn-04-connection-type): definition.connection_type is recorded and printed in the design basis; an off-g
+- `DFN-05` (line 1122) DFN-05 (2026-12-02, S6 and S7, merged to dev) (Critical Path) [platform] Done (S6, branch feat/dfn-05-structural-intent): the structural intent in the profile drives the memorandum (scope none does no
+- `DFN-06` (line 1123) DFN-06 (2026-12-02, branch feat/dfn-06-01-definition-state) (Professional Grade) [platform] RACI role requester with the single permission complete_definition (OD-12).
+- `DFN-07` (line 1124) DFN-07 (2026-12-02, branch feat/dfn-07-single-state-list) (Professional Grade) [platform] One list of workflow states: workflow/machine.py and electrical_lv/store.py each hold a copy (OD-13).
 
 ## PARTIAL (41)
 
@@ -145,38 +157,38 @@ Status: DONE 56, PARTIAL 41, MISSING 145, BLOCKED 0, DEPRECATED 1
 ### Epic: Otras áreas (eléctricas: iluminación, tomacorrientes y el editor de planos)
 
 **Feature STR**
-- `STR-01` (line 926) STR-01 (Critical Path) [electrical_lv] Structure wind memorandum (2026-12-01). Done: dead load of the modules, force sensitivity, the feasibility judged by open major findings, laterally loaded pile i
+- `STR-01` (line 928) STR-01 (Critical Path) [electrical_lv] Structure wind memorandum (2026-12-01). Done: dead load of the modules, force sensitivity, the feasibility judged by open major findings, laterally loaded pile i
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature DEC**
-- `DEC-01` (line 949) DEC-01 (Critical Path) ADR-0045 Engineering Discovery as a first-class component, drafted 2026-11-30 (docs/architecture/decisions/ADR-0045-engineering-discovery-first-class-component.md, Proposed). Ac
-- `DEC-02` (line 950) DEC-02 (Critical Path) ADR-0046 fact register and fact ownership, drafted 2026-11-30 (Proposed). Acceptance open.
-- `DEC-03` (line 951) DEC-03 (Critical Path) ADR-0047 register model, single source and authored judgement, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-02 and OD-03.
-- `DEC-04` (line 952) DEC-04 (Critical Path) ADR-0048 project layout v2, transmittal references and revisions in file names, drafted 2026-11-30 (Proposed; reverses PRD 10.3 once accepted). Acceptance open; needs OD-01, OD-
-- `DEC-05` (line 953) DEC-05 (Professional Grade) ADR-0049 interface governance and change propagation, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-05.
-- `DEC-06` (line 954) DEC-06 (Professional Grade) ADR-0050 traceable reproducibility, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-11.
-- `DEC-07` (line 955) DEC-07 (Critical Path) ADR-0051 the multi-discipline platform (resolves FDA-20), drafted 2026-11-30 (Proposed). Acceptance open; needs OD-10.
-- `DEC-08` (line 956) DEC-08 (Critical Path) Owner decisions prepared (docs/governance/phase_0/OWNER_DECISIONS.md: OD-01 to OD-13 architecture, OD-20 to OD-25 data). To record in this backlog as decisions when the owner an
-- `DEC-11` (line 959) DEC-11 (Critical Path) Scenario library of six scenarios (docs/governance/phase_0/SCENARIO_LIBRARY.md, data in config/discovery/scenarios/). The expected results are proposals pending the owner's conf
+- `DEC-01` (line 951) DEC-01 (Critical Path) ADR-0045 Engineering Discovery as a first-class component, drafted 2026-11-30 (docs/architecture/decisions/ADR-0045-engineering-discovery-first-class-component.md, Proposed). Ac
+- `DEC-02` (line 952) DEC-02 (Critical Path) ADR-0046 fact register and fact ownership, drafted 2026-11-30 (Proposed). Acceptance open.
+- `DEC-03` (line 953) DEC-03 (Critical Path) ADR-0047 register model, single source and authored judgement, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-02 and OD-03.
+- `DEC-04` (line 954) DEC-04 (Critical Path) ADR-0048 project layout v2, transmittal references and revisions in file names, drafted 2026-11-30 (Proposed; reverses PRD 10.3 once accepted). Acceptance open; needs OD-01, OD-
+- `DEC-05` (line 955) DEC-05 (Professional Grade) ADR-0049 interface governance and change propagation, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-05.
+- `DEC-06` (line 956) DEC-06 (Professional Grade) ADR-0050 traceable reproducibility, drafted 2026-11-30 (Proposed). Acceptance open; needs OD-11.
+- `DEC-07` (line 957) DEC-07 (Critical Path) ADR-0051 the multi-discipline platform (resolves FDA-20), drafted 2026-11-30 (Proposed). Acceptance open; needs OD-10.
+- `DEC-08` (line 958) DEC-08 (Critical Path) Owner decisions prepared (docs/governance/phase_0/OWNER_DECISIONS.md: OD-01 to OD-13 architecture, OD-20 to OD-25 data). To record in this backlog as decisions when the owner an
+- `DEC-11` (line 961) DEC-11 (Critical Path) Scenario library of six scenarios (docs/governance/phase_0/SCENARIO_LIBRARY.md, data in config/discovery/scenarios/). The expected results are proposals pending the owner's conf
 
 **Feature DSC**
-- `DSC-01` (line 963) DSC-01 (Critical Path) (2026-11-30, drafted) Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, deliverables, intake sets, result and scenario 
-- `DSC-02` (line 964) DSC-02 (Critical Path) (2026-11-30, drafted) Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (config/discovery/fact_catalogue.json), genera
-- `DSC-03` (line 965) DSC-03 (Critical Path) (2026-11-30, drafted) Rule base v1: 64 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, assumptions) in config/discovery/rules.json, 
-- `DSC-04` (line 966) DSC-04 (Critical Path) (2026-11-30, drafted) Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives and their dependencies (config/discovery/studie
-- `DSC-05` (line 967) DSC-05 (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (config/discovery/deliverables.json). Pending r
-- `DSC-15` (line 977) DSC-15 (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (config/discovery/scenarios/sc_01.json to sc_06.json, validated against scenario.schema.json; expected results pending OD-2
+- `DSC-01` (line 965) DSC-01 (Critical Path) (2026-11-30, drafted) Discovery data model: JSON Schemas of the vocabulary, fact row, fact catalogue, thresholds, rules, studies, deliverables, intake sets, result and scenario 
+- `DSC-02` (line 966) DSC-02 (Critical Path) (2026-11-30, drafted) Fact catalogue seed: 106 keys with owner, supplier, minimum status, users and the question in both languages (config/discovery/fact_catalogue.json), genera
+- `DSC-03` (line 967) DSC-03 (Critical Path) (2026-11-30, drafted) Rule base v1: 64 rules (classification, activation, exclusion, contradictions, missing facts, studies, gates, assumptions) in config/discovery/rules.json, 
+- `DSC-04` (line 968) DSC-04 (Critical Path) (2026-11-30, drafted) Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives and their dependencies (config/discovery/studie
+- `DSC-05` (line 969) DSC-05 (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (config/discovery/deliverables.json). Pending r
+- `DSC-15` (line 979) DSC-15 (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (config/discovery/scenarios/sc_01.json to sc_06.json, validated against scenario.schema.json; expected results pending OD-2
 
 ### Epic: En espera / más adelante
 
 **Feature NAM**
-- `NAM-01` (line 1242) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
+- `NAM-01` (line 1261) File-name convention (owner, 2026-11-24): harness/docs/NAMING.md, gate check file-names, legacy list harness/tools/ci/file_names_legacy.json (can only shrink). Done: six data files renamed. Pending: r
 
 **Feature REP**
-- `REP-01` (line 1247) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
+- `REP-01` (line 1266) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
 
-## MISSING (145)
+## MISSING (149)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -282,108 +294,112 @@ Status: DONE 56, PARTIAL 41, MISSING 145, BLOCKED 0, DEPRECATED 1
 - `HRN-62` (line 624) HRN-62 Engineer of record and sign-off gates. Decided: D20, D21 (2026-11-10).
 - `HRN-63` (line 630) HRN-63 Run manifest and stage invalidation.
 - `HRN-64` (line 635) HRN-64 Critical /init data. Decided: D24 (2026-11-10).
-- `HRN-65` (line 641) HRN-65 Two MCP server entries.
-- `HRN-66` (line 646) HRN-66 Missing roster skills.
-- `HRN-67` (line 651) HRN-67 check- skills with clause anchors; clean agent prompts.
-- `HRN-68` (line 656) HRN-68 Wait for jobs and recover stuck state.
-- `HRN-69` (line 661) HRN-69 Ghost circuits after removing loads.
-- `HRN-70` (line 666) HRN-70 Explicit board defaults. Decided: D24 (2026-11-10).
-- `HRN-71` (line 672) HRN-71 Idempotent issue.
-- `HRN-72` (line 677) HRN-72 Stale statements in docs/harness.
-- `HRN-73` (line 684) HRN-73 Adopt the reference-case suite.
-- `HRN-74` (line 689) HRN-74 Official-value cases. (blocked until the owner provides official worked examples)
-- `HRN-76` (line 707) HRN-76 Final migration: fresh repository from zero (Owner) - only on the owner's explicit request (D7).
+- `HRN-65` (line 642) HRN-65 Two MCP server entries.
+- `HRN-66` (line 647) HRN-66 Missing roster skills.
+- `HRN-67` (line 652) HRN-67 check- skills with clause anchors; clean agent prompts.
+- `HRN-68` (line 657) HRN-68 Wait for jobs and recover stuck state.
+- `HRN-69` (line 662) HRN-69 Ghost circuits after removing loads.
+- `HRN-70` (line 667) HRN-70 Explicit board defaults. Decided: D24 (2026-11-10).
+- `HRN-71` (line 674) HRN-71 Idempotent issue.
+- `HRN-72` (line 679) HRN-72 Stale statements in docs/harness.
+- `HRN-73` (line 686) HRN-73 Adopt the reference-case suite.
+- `HRN-74` (line 691) HRN-74 Official-value cases. (blocked until the owner provides official worked examples)
+- `HRN-76` (line 709) HRN-76 Final migration: fresh repository from zero (Owner) - only on the owner's explicit request (D7).
 
 ### Epic: Otras áreas (eléctricas: iluminación, tomacorrientes y el editor de planos)
 
 **Feature PLG**
-- `PLG-01` (line 887) PLG-01 Tres convenciones de estructura conviven. El agente nuevo usa 16 secciones en un solo archivo; el skill y el agente anterior usaban 9 capítulos (Alcance, Informe descriptivo, Normas, Materiales
-- `PLG-02` (line 889) PLG-02 El verificador no revisa el archivo único. specification_verifier lista NN_Nombre.md y marca como fuera de patrón cualquier otro archivo; hace falta un modo para un pliego en un solo archivo (l
-- `PLG-03` (line 890) PLG-03 Pasos 2, 5 y 6 del skill (puerta por capítulo, guardado por capítulo, autocontrol por capítulo) a reescribir según la estructura que se elija.
-- `PLG-05` (line 891) PLG-05 Modo de guardado: el agente puede escribir en el proyecto; confirmar que solo lo haga en 02-engineering/TECHNICAL_SPECS/ y nunca sobrescriba (hoy lo dice su prompt, no hay una restricción técni
+- `PLG-01` (line 889) PLG-01 Tres convenciones de estructura conviven. El agente nuevo usa 16 secciones en un solo archivo; el skill y el agente anterior usaban 9 capítulos (Alcance, Informe descriptivo, Normas, Materiales
+- `PLG-02` (line 891) PLG-02 El verificador no revisa el archivo único. specification_verifier lista NN_Nombre.md y marca como fuera de patrón cualquier otro archivo; hace falta un modo para un pliego en un solo archivo (l
+- `PLG-03` (line 892) PLG-03 Pasos 2, 5 y 6 del skill (puerta por capítulo, guardado por capítulo, autocontrol por capítulo) a reescribir según la estructura que se elija.
+- `PLG-05` (line 893) PLG-05 Modo de guardado: el agente puede escribir en el proyecto; confirmar que solo lo haga en 02-engineering/TECHNICAL_SPECS/ y nunca sobrescriba (hoy lo dice su prompt, no hay una restricción técni
 
 **Feature AGT**
-- `AGT-03` (line 900) AGT-03 Enlazar los agentes eléctricos a los plugins que los usan (agents en su plugin.json) y probarlos con un proyecto real.
+- `AGT-03` (line 902) AGT-03 Enlazar los agentes eléctricos a los plugins que los usan (agents en su plugin.json) y probarlos con un proyecto real.
 
 **Feature STR**
-- `STR-02` (line 927) STR-02 (Professional Grade) [platform] The landing form has no wind or structure fields, so the designed path cannot carry engine_inputs.pv.structure: add wind speed, exposure or terrain, net pressure
-- `STR-03` (line 932) STR-03 (Critical Path) [fact] (2026-12-02, discipline research of the PV structures, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Discovery facts for structures: the inputs marked proposed in s
-- `STR-04` (line 933) STR-04 (Critical Path) [platform] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Input classification of the structural discipline as data: for every input its need level (prepare, p
-- `STR-05` (line 934) STR-05 (Critical Path) [platform] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Provisional inputs: a value of the class never used to let the engine run is a named assumption (name
-- `STR-06` (line 935) STR-06 (Critical Path) [platform] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Base and anchorage model: separate the resisting weight designed by a person from the required weight
-- `STR-07` (line 936) STR-07 (Professional Grade) [calculation] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Module rated-load check: the computed pressure against the rated mechanical load of the modul
-- `STR-08` (line 937) STR-08 (Critical Path) [calculation] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Load combinations and serviceability: a combination table owned by the engineer of record (inputs,
-- `STR-09` (line 938) STR-09 (Professional Grade) [gate] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Structural decision gates G-BASIS, G-FDN and G-STR with deciders and what each unlocks (G-ENV exists
-- `STR-10` (line 939) STR-10 (Professional Grade) [calculation] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Dynamic and thermal checks of a long slender table (flutter, galloping, fatigue, expansion jo
-- `STR-11` (line 940) STR-11 (Critical Path) [platform] (2026-12-02, owner decision, harness/docs/PV_STRUCTURAL_INTENT_FORM.md) Structural intent: structural analysis is not structural approval. Implement the structural in
+- `STR-02` (line 929) STR-02 (Professional Grade) [platform] The landing form has no wind or structure fields, so the designed path cannot carry engine_inputs.pv.structure: add wind speed, exposure or terrain, net pressure
+- `STR-03` (line 934) STR-03 (Critical Path) [fact] (2026-12-02, discipline research of the PV structures, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Discovery facts for structures: the inputs marked proposed in s
+- `STR-04` (line 935) STR-04 (Critical Path) [platform] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Input classification of the structural discipline as data: for every input its need level (prepare, p
+- `STR-05` (line 936) STR-05 (Critical Path) [platform] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Provisional inputs: a value of the class never used to let the engine run is a named assumption (name
+- `STR-06` (line 937) STR-06 (Critical Path) [platform] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Base and anchorage model: separate the resisting weight designed by a person from the required weight
+- `STR-07` (line 938) STR-07 (Professional Grade) [calculation] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Module rated-load check: the computed pressure against the rated mechanical load of the modul
+- `STR-08` (line 939) STR-08 (Critical Path) [calculation] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Load combinations and serviceability: a combination table owned by the engineer of record (inputs,
+- `STR-09` (line 940) STR-09 (Professional Grade) [gate] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Structural decision gates G-BASIS, G-FDN and G-STR with deciders and what each unlocks (G-ENV exists
+- `STR-10` (line 941) STR-10 (Professional Grade) [calculation] (2026-12-02, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Dynamic and thermal checks of a long slender table (flutter, galloping, fatigue, expansion jo
+- `STR-11` (line 942) STR-11 (Critical Path) [platform] (2026-12-02, owner decision, harness/docs/PV_STRUCTURAL_INTENT_FORM.md) Structural intent: structural analysis is not structural approval. Implement the structural in
 
 **Feature LGT**
-- `LGT-01` (line 928) LGT-01 (Professional Grade) [electrical_lv] Lightning memorandum, what remains after the port (2026-12-01): the landing form has no lightning fields (risk probabilities, protection level, earthing dat
+- `LGT-01` (line 930) LGT-01 (Professional Grade) [electrical_lv] Lightning memorandum, what remains after the port (2026-12-01): the landing form has no lightning fields (risk probabilities, protection level, earthing dat
 
 **Feature MIX**
-- `MIX-01` (line 929) MIX-01 (Professional Grade) [electrical_lv] Two capabilities of the local line that sat in the mixed plants test and are not ported (2026-12-01): (a) SIM-24, a note finding for a ground or flat-roof s
+- `MIX-01` (line 931) MIX-01 (Professional Grade) [electrical_lv] Two capabilities of the local line that sat in the mixed plants test and are not ported (2026-12-01): (a) SIM-24, a note finding for a ground or flat-roof s
 
 **Feature GDE**
-- `GDE-01` (line 942) GDE-01 (Professional Grade) [platform] What remains of the engine inputs work of the local line (2026-12-01): keep the engine_inputs a run was given and read them back (saved_engine_inputs in the API,
+- `GDE-01` (line 944) GDE-01 (Professional Grade) [platform] What remains of the engine inputs work of the local line (2026-12-01): keep the engine_inputs a run was given and read them back (saved_engine_inputs in the API,
 
 **Feature FDT**
-- `FDT-01` (line 943) FDT-01 (Professional Grade) [fire_protection] Fire detection, what remains after the engine port (2026-12-01): no stage or discipline calls epc_fire_detection on origin/dev (2026-12-01: the fire prote
+- `FDT-01` (line 945) FDT-01 (Professional Grade) [fire_protection] Fire detection, what remains after the engine port (2026-12-01): no stage or discipline calls epc_fire_detection on origin/dev (2026-12-01: the fire prote
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
 **Feature DEC**
-- `DEC-13` (line 961) DEC-13 (Professional Grade) Docs check: every R item of docs/governance/DISCOVERY_PLATFORM_ROADMAP.md has an accepted decision before its phase starts.
-- `DEC-14` (line 962) DEC-14 (Professional Grade) Environment: mypy is not installed in the local virtual environment, so harness/tests/architecture/test_typed_modules.py fails locally although CI installs it (requirements
-- `DEC-15` (line 1031) DEC-15 (Critical Path) [adr] Amend ADR-0045 (four readiness levels; contract and tender context; precedence) and ADR-0046 (multi-instance assets; controlled vocabularies for choice facts) before their
-- `DEC-16` (line 1032) DEC-16 (Critical Path) [adr] Amend ADR-0047 and ADR-0049 (gates catalogue, three-valued gate outcomes, G-IFC preconditions, iteration clusters). Horizon 2026-12-01 06:00.
-- `DEC-17` (line 1033) DEC-17 (Professional Grade) [adr] Amend ADR-0048 (document formats, signatures, register columns) and ADR-0050 (norm review state in the traceability chain).
+- `DEC-13` (line 963) DEC-13 (Professional Grade) Docs check: every R item of docs/governance/DISCOVERY_PLATFORM_ROADMAP.md has an accepted decision before its phase starts.
+- `DEC-14` (line 964) DEC-14 (Professional Grade) Environment: mypy is not installed in the local virtual environment, so harness/tests/architecture/test_typed_modules.py fails locally although CI installs it (requirements
+- `DEC-15` (line 1033) DEC-15 (Critical Path) [adr] Amend ADR-0045 (four readiness levels; contract and tender context; precedence) and ADR-0046 (multi-instance assets; controlled vocabularies for choice facts) before their
+- `DEC-16` (line 1034) DEC-16 (Critical Path) [adr] Amend ADR-0047 and ADR-0049 (gates catalogue, three-valued gate outcomes, G-IFC preconditions, iteration clusters). Horizon 2026-12-01 06:00.
+- `DEC-17` (line 1035) DEC-17 (Professional Grade) [adr] Amend ADR-0048 (document formats, signatures, register columns) and ADR-0050 (norm review state in the traceability chain).
 
 **Feature DSC**
-- `DSC-06` (line 968) DSC-06 (Critical Path) Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable facts, contradictions, chains, gates, readiness; fails loudly on a m
-- `DSC-07` (line 969) DSC-07 (Critical Path) Contradiction detection: conflicting facts and requirements of another project type, from the facts and the reader.
-- `DSC-08` (line 970) DSC-08 (Critical Path) Dependency chains and decision gates generated from the study catalogue and the rules.
-- `DSC-09` (line 971) DSC-09 (Critical Path) Engine package, epc discover command and registration in the gate (parallel-safe, ADR-0038 and ADR-0042); the files of config/discovery/ are read through the platform.
-- `DSC-10` (line 972) DSC-10 (Critical Path) Intake sets and readiness computation (Ready, Partially Ready, Blocked); the schema is in config/discovery/schema/intake_sets.schema.json.
-- `DSC-11` (line 973) DSC-11 (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum statuses of OD-22.
-- `DSC-12` (line 974) DSC-12 (Critical Path) Document types of Discovery in the document catalogue: Discovery Report, Information Request List, Study Plan, Deliverables Plan.
-- `DSC-13` (line 975) DSC-13 (Critical Path) Discovery Report generator in English and Spanish, .docx and .pdf.
-- `DSC-14` (line 976) DSC-14 (Critical Path) Information Request List generator, with named unreadable-format items that say which format to send instead.
+- `DSC-06` (line 970) DSC-06 (Critical Path) Reasoning function (pure, ADR-0038): scope, classification as a consequence, missing, blocking and refinable facts, contradictions, chains, gates, readiness; fails loudly on a m
+- `DSC-07` (line 971) DSC-07 (Critical Path) Contradiction detection: conflicting facts and requirements of another project type, from the facts and the reader.
+- `DSC-08` (line 972) DSC-08 (Critical Path) Dependency chains and decision gates generated from the study catalogue and the rules.
+- `DSC-09` (line 973) DSC-09 (Critical Path) Engine package, epc discover command and registration in the gate (parallel-safe, ADR-0038 and ADR-0042); the files of config/discovery/ are read through the platform.
+- `DSC-10` (line 974) DSC-10 (Critical Path) Intake sets and readiness computation (Ready, Partially Ready, Blocked); the schema is in config/discovery/schema/intake_sets.schema.json.
+- `DSC-11` (line 975) DSC-11 (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum statuses of OD-22.
+- `DSC-12` (line 976) DSC-12 (Critical Path) Document types of Discovery in the document catalogue: Discovery Report, Information Request List, Study Plan, Deliverables Plan.
+- `DSC-13` (line 977) DSC-13 (Critical Path) Discovery Report generator in English and Spanish, .docx and .pdf.
+- `DSC-14` (line 978) DSC-14 (Critical Path) Information Request List generator, with named unreadable-format items that say which format to send instead.
 
 **Feature PRJ**
-- `PRJ-01` (line 978) PRJ-01 (Professional Grade) class (study or calculation) in the document catalogue (schemas/document_catalog.json) and a check; the Discovery catalogues already keep them apart.
+- `PRJ-01` (line 980) PRJ-01 (Professional Grade) class (study or calculation) in the document catalogue (schemas/document_catalog.json) and a check; the Discovery catalogues already keep them apart.
 
 **Feature DRS**
-- `DRS-02` (line 999) DRS-02 (Professional Grade) Use the skill on the next discipline; the order is the owner's decision (structures, civil, geotechnical, lightning, earthing, fire detection, fire suppression, SCADA, comm
-- `DRS-03` (line 1000) DRS-03 (Professional Grade) Discipline investigation: structures (stage cards, facts, studies, calculations, deliverables, gates, readiness, validation, backlog).
-- `DRS-04` (line 1001) DRS-04 (Professional Grade) Discipline investigation: civil and foundations.
-- `DRS-05` (line 1002) DRS-05 (Professional Grade) Discipline investigation: geotechnical.
-- `DRS-06` (line 1003) DRS-06 (Professional Grade) Discipline investigation: lightning protection.
-- `DRS-07` (line 1004) DRS-07 (Professional Grade) Discipline investigation: earthing.
-- `DRS-08` (line 1005) DRS-08 (Professional Grade) Discipline investigation: fire detection (detection only).
-- `DRS-09` (line 1006) DRS-09 (Professional Grade) Discipline investigation: fire suppression.
-- `DRS-10` (line 1007) DRS-10 (Professional Grade) Discipline investigation: SCADA.
-- `DRS-11` (line 1008) DRS-11 (Professional Grade) Discipline investigation: communications.
-- `DRS-12` (line 1009) DRS-12 (Professional Grade) Discipline investigation: medium voltage.
-- `DRS-13` (line 1010) DRS-13 (Professional Grade) Discipline investigation: low voltage.
-- `DRS-14` (line 1011) DRS-14 (Professional Grade) Discipline investigation: HVAC.
-- `DRS-15` (line 1034) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, rule evaluator), contract extraction, responsibility matrix,
+- `DRS-02` (line 1001) DRS-02 (Professional Grade) Use the skill on the next discipline; the order is the owner's decision (structures, civil, geotechnical, lightning, earthing, fire detection, fire suppression, SCADA, comm
+- `DRS-03` (line 1002) DRS-03 (Professional Grade) Discipline investigation: structures (stage cards, facts, studies, calculations, deliverables, gates, readiness, validation, backlog).
+- `DRS-04` (line 1003) DRS-04 (Professional Grade) Discipline investigation: civil and foundations.
+- `DRS-05` (line 1004) DRS-05 (Professional Grade) Discipline investigation: geotechnical.
+- `DRS-06` (line 1005) DRS-06 (Professional Grade) Discipline investigation: lightning protection.
+- `DRS-07` (line 1006) DRS-07 (Professional Grade) Discipline investigation: earthing.
+- `DRS-08` (line 1007) DRS-08 (Professional Grade) Discipline investigation: fire detection (detection only).
+- `DRS-09` (line 1008) DRS-09 (Professional Grade) Discipline investigation: fire suppression.
+- `DRS-10` (line 1009) DRS-10 (Professional Grade) Discipline investigation: SCADA.
+- `DRS-11` (line 1010) DRS-11 (Professional Grade) Discipline investigation: communications.
+- `DRS-12` (line 1011) DRS-12 (Professional Grade) Discipline investigation: medium voltage.
+- `DRS-13` (line 1012) DRS-13 (Professional Grade) Discipline investigation: low voltage.
+- `DRS-14` (line 1013) DRS-14 (Professional Grade) Discipline investigation: HVAC.
+- `DRS-15` (line 1036) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, rule evaluator), contract extraction, responsibility matrix,
 
-**Feature PLT**
-- `PLT-01` (line 1109) PLT-01 (platform, independent of the structures work, owner 2026-12-01) The default run mode file harness/config/default_run_mode says production on origin/dev and on origin/main; the policy of ADR-00
+**Feature DFN**
+- `DFN-08` (line 1125) DFN-08 (Critical Path) [process] Next: the tranche 1 code is on dev (S1 to S8, opt-in); the persona and the expected results of sim-019 are written; run it from a clean checkout of the release candida
+- `DFN-09` (line 1126) DFN-09 (Professional Grade) [platform] G-01: the words of a request ("techo", "deposito") activate architecture, civil and the lighting service; disciplines must come from facts (Discovery; deferred b
+- `DFN-10` (line 1127) DFN-10 (Professional Grade) [platform] G-08: inverters that do not fit between the rows are a note while the run reads feasible; give the finding a severity or adjust the layout.
+- `DFN-11` (line 1128) DFN-11 (Professional Grade) [platform] G-10: no project registry and no linking of an existing folder (deferred by the owner).
+- `DFN-12` (line 1129) DFN-12 (Professional Grade) [deliverable] G-06 follow-up: what the check structure_holds_the_modules computes and whether its name reads as a structural verdict; the project summary and the design bas
 
 ### Epic: En espera / más adelante
 
 **Feature AGT**
-- `AGT-02` (line 1132) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
+- `AGT-02` (line 1151) AGT-02 Mismos agentes especialistas para las demás disciplinas (civil, mecánica, climatización, cañerías, instrumentación, telecomunicaciones, incendio), uno por cada especialidad, con el mismo format
 
 **Feature PLG**
-- `PLG-04` (line 1199) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
+- `PLG-04` (line 1218) PLG-04 Probar el agente con un pliego real: el HVAC de incoming/ (Parte 4, Especificaciones Particulares) como caso de comparación.
 
 **Feature ENG**
-- `ENG-01` (line 1243) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its children, not one package per discipline: a 2D engine (plans, 
+- `ENG-01` (line 1262) Parent engines with children: 2D, 3D, reports and calculations (owner, 2026-11-27). The owner wants one parent engine per family with its children, not one package per discipline: a 2D engine (plans, 
 
 **Feature INP**
-- `INP-01` (line 1245) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
+- `INP-01` (line 1264) Any file in, read by the model (owner, 2026-11-24): one intake reader per format that hands the model what is in the file. Today only DXF plans are read by the pipeline (epc_arch); PDF and spreadsheet
 
 ## DEPRECATED (1)
 
@@ -587,7 +603,11 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `STR-11`
 - `GDE-01`
 - `FDT-01`
-- `PLT-01`
+- `DFN-08`
+- `DFN-09`
+- `DFN-10`
+- `DFN-11`
+- `DFN-12`
 - `AGT-02`
 - `PLG-04`
 - `NAM-01`

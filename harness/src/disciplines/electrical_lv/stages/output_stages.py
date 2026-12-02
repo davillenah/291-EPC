@@ -13,8 +13,8 @@ from pathlib import Path
 
 from disciplines.electrical_lv.norm_records import VERIFIED, read_norm_records
 from disciplines.electrical_lv.stages import engine_calls as EC
-from disciplines.electrical_lv.stages.base import Stage, StageInputError, reason
-from disciplines.electrical_lv.stages import rendering, specification, studies
+from disciplines.electrical_lv.stages.base import D24_UNKNOWN, Stage, StageInputError, reason
+from disciplines.electrical_lv.stages import rendering, specification, structural_status, studies
 from disciplines.electrical_lv.stages.cable_list import board_diagram_assembly, cable_list_document
 from disciplines.electrical_lv.stages.circuit_view import circuit_view
 from disciplines.electrical_lv.stages.plan_drawings import FUNCTION as PLAN_FUNCTION, ENGINE as PLAN_ENGINE, place_on_sheets, sheet_options, write_floor_plans
@@ -79,6 +79,9 @@ class DrawingsStage(Stage):
         return Path(context.work_dir) / "drawings" / name
 
     def execute(self, context):
+        return self._without_board(context) if EC.unavailable_fields(context) else self._with_board(context)
+
+    def _with_board(self, context):
         from epc_drawing import board_design
         ch = EC.chain(context)
         name = ch["form"]["board"]["name"]
@@ -95,6 +98,22 @@ class DrawingsStage(Stage):
         unify_dxf(target / "out", drawing_date(context))
         outputs = {"directory": f"drawings/{name}/out", "files": list_files(target / "out"), "summary": {k: copy.deepcopy(summary[k]) for k in SUMMARY_KEYS}}
         return self.result("ok", outputs=dict(outputs, **extra), engine_calls=calls)
+
+    def _without_board(self, context):
+        """The drawings that do not need the board calculation, when a D24 supply datum is Unknown or Not applicable (a project of the new flow, ADR-0054): the PV sheets, the
+        plans of the routed floors and the 3D model. The single-line and multi-line diagrams of the board are not drawn: they would need the short-circuit level and the earthing scheme."""
+        name = (EC.inputs_of(context).get("board") or {}).get("name") or (context.profile or {}).get("project_code")
+        target = self._target(context, name)
+        calls = []
+        extra = self._floor_plans(context, target, name, calls)
+        extra.update(self._pv_drawings(context, target, name, calls))
+        extra.update(self._model3d(context, target, name, calls))
+        unify_dxf(target / "out", drawing_date(context))
+        files = list_files(target / "out")
+        if not files:
+            return self.result("not_available", message="no drawing is made without the board calculation (D24 supply data are Unknown or Not applicable, ADR-0054) and the project has no plant, plan or model to draw", reason=D24_UNKNOWN)
+        outputs = {"directory": f"drawings/{name}/out", "files": files, "summary": {}, "board_diagrams": "not drawn: D24 supply data are Unknown or Not applicable"}
+        return self.result("ok", outputs=dict(outputs, **extra), engine_calls=calls, message="board diagrams not drawn (D24 unknown)")
 
     def _assembly(self, context, ch):
         """The four-source diagram assembly of the board (see `diagram_assembler`)."""
@@ -272,6 +291,7 @@ DESIGN_BASIS_BUILD = "epc_design_basis.build_design_basis_document"
 DESIGN_BASIS_ENGINE = "quality/design_basis"
 DESIGN_BASIS_PENDING_NAME = "design basis"
 NO_DESIGN_BASIS = "no_design_basis"
+NO_BOARD = "D24 supply data are Unknown or Not applicable: the board calculation is not run, so this document is not made (ADR-0054)"
 
 
 DESCRIPTIVE_BUILD = "epc_descriptive_report.build_descriptive_report"
@@ -464,7 +484,27 @@ class DocumentsStage(Stage):
         docs.update(studies.build(context, ch["memo"], routing))
         return [p for p in pending if p["name"] not in (CABLE_LIST_PENDING_NAME, SPECIFICATION_PENDING_NAME)]
 
+    def _without_board(self, context):
+        """The documents that do not need the board calculation, when a D24 supply datum is Unknown or Not applicable (a project of the new flow, ADR-0054): the PV studies and
+        memoranda, the lighting study, the structure memoranda and the design basis. The board memorandum, the summary of the board, the terminal list, the bill of quantities, the datasheets,
+        the request for quotation, the cable list and the descriptive report stay pending with the reason."""
+        docs, calls = {}, []
+        docs.update(self.lighting_study(context))
+        docs.update(self.pv_study(context))
+        docs.update(self.structure_documents(context))
+        pending = [{"name": n, "status": "planned", "reason": NO_BOARD} for n in PENDING_DOCUMENTS]
+        pending = self.design_basis_document(context, docs, calls, pending)
+        pending = [p for p in pending if p["name"] != DESIGN_BASIS_PENDING_NAME]
+        if not docs:
+            return self.result("not_available", message=NO_BOARD, reason=D24_UNKNOWN)
+        outputs = {"documents": [document_entry(n, d) for n, d in docs.items()], "memo_summary": {}, "pending_documents": pending}
+        outputs.update(self.rendered(context, docs, calls))
+        return self.result("ok", outputs=outputs, engine_calls=calls, message="board documents not made (D24 unknown)")
+
     def execute(self, context):
+        return self._without_board(context) if EC.unavailable_fields(context) else self._with_board(context)
+
+    def _with_board(self, context):
         import epc_terminal_blocks
         from epc_aea90364 import board_memo
         ch = EC.chain(context)
@@ -496,6 +536,8 @@ class DocumentsStage(Stage):
             raise StageInputError([reason(exc)]) from exc
         if not formats or not context.work_dir:
             return {}
-        done, used = rendering.render_all(docs, (context.profile or {}).get("project_code") or "", Path(context.work_dir) / "documents", formats, getattr(context, "mode", "production"), (context.profile or {}).get("language") or "en")
+        language = (context.profile or {}).get("language") or "en"
+        done, used = rendering.render_all(docs, (context.profile or {}).get("project_code") or "", Path(context.work_dir) / "documents", formats, getattr(context, "mode", "production"), language,
+                                          structural_status.document_block(context.profile, list(docs), "draft", language))
         calls.extend(used)
         return {"rendered": done}

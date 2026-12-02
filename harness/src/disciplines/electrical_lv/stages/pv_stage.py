@@ -645,12 +645,12 @@ class PvStage(Stage):
 
     def _with_structure(self, context, section, result, findings, calls):
         """The wind memorandum of `structure` and the lightning memorandum of `lightning` (WND-05, WND-11, WND-12, research-derived, pending verification); unchanged without them."""
-        from disciplines.electrical_lv.stages import pv_structure
+        from disciplines.electrical_lv.stages import pv_structure, structural_status as SS
         try:
-            docs, extra, used = pv_structure.compute(section, result, context.pipeline_run_id, self.spec.slug, len(findings) + 1)
+            docs, extra, used = pv_structure.compute(SS.without_structure(context.profile, section), result, context.pipeline_run_id, self.spec.slug, len(findings) + 1)
         except ValueError as exc:                       # the engines' errors are ValueError with an `es` text
             raise StageInputError([f"{exc} / {getattr(exc, 'es', '')}".rstrip(" /")]) from exc
-        return dict(result, **docs), findings + extra, calls + used
+        return dict(result, **docs), findings + SS.adapt(context.profile, extra), calls + used
 
     def _with_dc_cables(self, context, section, result, findings, calls):
         """The DC string cables when the section gives `dc_cables` (PV-15, research-derived, pending verification); the result, findings and calls unchanged otherwise."""
