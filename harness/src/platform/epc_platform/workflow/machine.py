@@ -10,11 +10,11 @@ A transition is applied only if every guard passes: it is then written to `revie
 short write session of its own, `workflow-<n>`) and appended to the event log as `ok`. A refusal appends a `denied` event and raises.
 """
 from disciplines.electrical_lv import review_state
-from disciplines.electrical_lv.store import ProjectStore
+from disciplines.electrical_lv.store import WORKFLOW_STATES, ProjectStore
 from epc_platform.permissions import Decision, PermissionDenied, enforce, may_trigger
 from epc_platform.permissions import rules as R
 
-STATES = ("init", "intake_done", "running", "draft_ready", "in_review", "corrected", "approved", "issued")
+STATES = WORKFLOW_STATES      # one list of states, owned by the store that validates `reviews/workflow.json` (DFN-07, OD-13)
 TRANSITIONS = {
     "complete_intake": ("init", "intake_done"),
     "start_run": ("intake_done", "running"),
