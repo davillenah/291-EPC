@@ -91,6 +91,18 @@ def _submit(session, args):
     return api.submit(_project(session, args), session.actor, clock=session.clock)
 
 
+def _definition_open(session, args):
+    return api.open_definition(_project(session, args), session.actor, clock=session.clock)
+
+
+def _definition_complete(session, args):
+    return api.complete_definition(_project(session, args), session.actor, clock=session.clock)
+
+
+def _definition_reopen(session, args):
+    return api.reopen_definition(_project(session, args), session.actor, clock=session.clock)
+
+
 def _approve(session, args):
     return api.approve(_project(session, args), session.actor, clock=session.clock, accept_major=args.accept_major)
 
@@ -150,6 +162,9 @@ COMMANDS = {c.key: c for c in (
     Command("submit", "put a finished run in review (draft_ready -> in_review); then the engineer of record approves", "submit", _submit, (PROJECT,)),
     Command("approve", "approve the reviewed deliverables (engineer of record; D21 guard)", "approve", _approve, (PROJECT, (("--accept-major",), {"metavar": "REASON", "help": "written reason of the engineer of record to go on with major findings still open (they are marked accepted in the manifest); without it the step is refused while one is open"}))),
     Command("issue", "issue the approved deliverables (D21 guard)", "issue", _issue, (PROJECT, (("--accept-major",), {"metavar": "REASON", "help": "written reason of the engineer of record to go on with major findings still open (they are marked accepted in the manifest); without it the step is refused while one is open"}))),
+    Command("definition open", "open the definition of a new project (init -> definition): it stops before any run (ADR-0054)", "open_definition", _definition_open, (PROJECT,)),
+    Command("definition complete", "the requester says the definition is ready (definition -> intake_done)", "complete_definition", _definition_complete, (PROJECT,)),
+    Command("definition reopen", "back to the definition before the first run (intake_done -> definition)", "reopen_definition", _definition_reopen, (PROJECT,)),
     Command("engines list", "list the engine packages", "list_engines", _engines_list, (PROJECT_OPT,)),
     Command("engines info", "version and public modules of one engine", "engine_info", _engines_info,
             ((("name",), {"help": "engine package (epc_sld) or area (sld)"}), PROJECT_OPT)),

@@ -87,6 +87,18 @@ def epc_project_submit(ctx: Context, args: dict):
     return _api().submit(_dir(ctx, args), ctx.who(), clock=ctx.now)
 
 
+def epc_project_open_definition(ctx: Context, args: dict):
+    return _api().open_definition(_dir(ctx, args), ctx.who(), clock=ctx.now)
+
+
+def epc_project_complete_definition(ctx: Context, args: dict):
+    return _api().complete_definition(_dir(ctx, args), ctx.who(), clock=ctx.now)
+
+
+def epc_project_reopen_definition(ctx: Context, args: dict):
+    return _api().reopen_definition(_dir(ctx, args), ctx.who(), clock=ctx.now)
+
+
 def epc_project_approve(ctx: Context, args: dict):
     return _api().approve(_dir(ctx, args), ctx.who(), clock=ctx.now)
 
@@ -121,6 +133,12 @@ def register(reg: Registry) -> None:
                       epc_project_review, dict(PROJECT, corrections={"type": "array", "items": OBJECT}), ["project", "corrections"], full))
     reg.register(Tool("epc_project_submit", "Put a finished run in review (workflow transition `submit_for_review`: draft_ready -> in_review); it approves and signs nothing.",
                       epc_project_submit, PROJECT, ["project"], full))
+    reg.register(Tool("epc_project_open_definition", "Open the definition of a new project (workflow transition `open_definition`: init -> definition): the project is defined before any run.",
+                      epc_project_open_definition, PROJECT, ["project"], full))
+    reg.register(Tool("epc_project_complete_definition", "The requester says the definition is ready (workflow transition `complete_definition`: definition -> intake_done); it approves and signs nothing.",
+                      epc_project_complete_definition, PROJECT, ["project"], full))
+    reg.register(Tool("epc_project_reopen_definition", "Back to the definition before the first run (workflow transition `reopen_definition`: intake_done -> definition).",
+                      epc_project_reopen_definition, PROJECT, ["project"], full))
     reg.register(Tool("epc_project_approve", "Approve the reviewed deliverables (workflow transition `approve`: engineer of record only; refused while a norm value is not verified, D21).",
                       epc_project_approve, PROJECT, ["project"], full))
     reg.register(Tool("epc_project_issue", "Issue the approved deliverables (workflow transition `issue`; refused while a norm value is not verified, D21).",

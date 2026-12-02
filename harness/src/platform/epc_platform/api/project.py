@@ -153,6 +153,30 @@ def submit(project_dir, actor, *, clock):
 
 
 @api_call
+def open_definition(project_dir, actor, *, clock):
+    """The workflow transition `open_definition` (init -> definition): the project stops to be defined before any run (ADR-0054, tranche 1)."""
+    root, who = existing_project(project_dir), actor_of(actor)
+    state = flow.apply(Workflow(root, open_log(root, clock)), "open_definition", who, "definition")
+    return ok({"workflow_state": state})
+
+
+@api_call
+def complete_definition(project_dir, actor, *, clock):
+    """The workflow transition `complete_definition` (definition -> intake_done): the requester says the definition is ready. It approves and signs nothing."""
+    root, who = existing_project(project_dir), actor_of(actor)
+    state = flow.apply(Workflow(root, open_log(root, clock)), "complete_definition", who, "definition")
+    return ok({"workflow_state": state})
+
+
+@api_call
+def reopen_definition(project_dir, actor, *, clock):
+    """The workflow transition `reopen_definition` (intake_done -> definition): back to the definition before the first run."""
+    root, who = existing_project(project_dir), actor_of(actor)
+    state = flow.apply(Workflow(root, open_log(root, clock)), "reopen_definition", who, "definition")
+    return ok({"workflow_state": state})
+
+
+@api_call
 def approve(project_dir, actor, *, clock, accept_major=None):
     """The workflow transition `approve` (in_review -> approved): engineer of record only, `sign` permission, and the D21 guard."""
     root, who = existing_project(project_dir), actor_of(actor)

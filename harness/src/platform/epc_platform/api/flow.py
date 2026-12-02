@@ -32,6 +32,8 @@ def apply(workflow, name, actor, run_id, review=None, accept_major=None):
 def enter_running(workflow, actor, run_id):
     """Walk the project to `running` (complete_intake, start_run or rerun as the state requires)."""
     state = workflow.state
+    if state == "definition":
+        raise ApiError("in_definition", "the project is being defined: complete the definition (complete_definition) before running it")
     if state not in ENTRY:
         raise ApiError("bad_state", f"a run needs a project in {sorted(ENTRY)}, it is {state}")
     for name in ENTRY[state]:
