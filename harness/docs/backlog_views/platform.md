@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 59, PARTIAL 42, MISSING 153, BLOCKED 0, DEPRECATED 1
+Status: DONE 60, PARTIAL 41, MISSING 153, BLOCKED 0, DEPRECATED 1
 
-## DONE (59)
+## DONE (60)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -105,10 +105,11 @@ Status: DONE 59, PARTIAL 42, MISSING 153, BLOCKED 0, DEPRECATED 1
 - `PLT-01` (line 1111) PLT-01 (2026-12-02) (platform, independent of the structures work, owner 2026-12-01) The default run mode file harness/config/default_run_mode says production on origin/dev and on origin/main; the pol
 
 **Feature DFN**
+- `DFN-01` (line 1118) DFN-01 (2026-12-02, S2 and S3, branches feat/dfn-06-01-definition-state, feat/dfn-s3-definition-data) (Critical Path) [platform] Done: state definition, transitions open_definition, complete_definitio
 - `DFN-06` (line 1123) DFN-06 (2026-12-02, branch feat/dfn-06-01-definition-state) (Professional Grade) [platform] RACI role requester with the single permission complete_definition (OD-12).
 - `DFN-07` (line 1124) DFN-07 (2026-12-02, branch feat/dfn-07-single-state-list) (Professional Grade) [platform] One list of workflow states: workflow/machine.py and electrical_lv/store.py each hold a copy (OD-13).
 
-## PARTIAL (42)
+## PARTIAL (41)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -174,9 +175,6 @@ Status: DONE 59, PARTIAL 42, MISSING 153, BLOCKED 0, DEPRECATED 1
 - `DSC-04` (line 968) DSC-04 (Critical Path) (2026-11-30, drafted) Study catalogue: 29 entries, 15 studies and 14 calculations kept apart, with the facts each needs and gives and their dependencies (config/discovery/studie
 - `DSC-05` (line 969) DSC-05 (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (config/discovery/deliverables.json). Pending r
 - `DSC-15` (line 979) DSC-15 (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (config/discovery/scenarios/sc_01.json to sc_06.json, validated against scenario.schema.json; expected results pending OD-2
-
-**Feature DFN**
-- `DFN-01` (line 1118) DFN-01 (Critical Path) [platform] Done 2026-12-02 (S2): state definition, transitions open_definition, complete_definition, reopen_definition, epc run refused with in_definition, API, CLI epc definiti
 
 ### Epic: En espera / más adelante
 
@@ -605,7 +603,6 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `STR-11`
 - `GDE-01`
 - `FDT-01`
-- `DFN-01`
 - `DFN-02`
 - `DFN-03`
 - `DFN-04`

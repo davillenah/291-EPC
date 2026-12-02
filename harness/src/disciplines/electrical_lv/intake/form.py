@@ -26,12 +26,46 @@ def critical_errors(answers):
     return [f"supply.{key}: D24 {label} is mandatory and has no default" for key, label in CRITICAL if supply.get(key) in (None, "", {})]
 
 
+IDENTIFICATION = ("project_code", "language", "client.name", "site.address")      # what identifies the project: never unknown or not applicable (ADR-0054, OD-10)
+
+
+def _value_at(answers, path):
+    """The value of a dotted path in the answers, or None when it is absent."""
+    node = answers
+    for part in path.split("."):
+        if not isinstance(node, dict) or part not in node:
+            return None
+        node = node[part]
+    return node
+
+
+def definition_errors(answers):
+    """Coherence of the `definition` section (ADR-0054): a field listed as unknown or not applicable holds no value, is not listed twice and is not an identification field."""
+    definition = answers.get("definition") if isinstance(answers, dict) else None
+    if not isinstance(definition, dict):
+        return []
+    unknown, na = definition.get("unknown") or [], definition.get("not_applicable") or []
+    if not (isinstance(unknown, list) and isinstance(na, list)):
+        return []                      # the schema reports it
+    errors = []
+    for kind, paths in (("unknown", unknown), ("not_applicable", na)):
+        for path in paths:
+            if not isinstance(path, str):
+                continue
+            if path in IDENTIFICATION:
+                errors.append(f"definition.{kind}: {path} identifies the project and cannot be {kind.replace('_', ' ')}")
+            elif _value_at(answers, path) not in (None, "", {}):
+                errors.append(f"definition.{kind}: {path} is listed but a value was given")
+    errors += [f"definition: {p} is listed as unknown and as not applicable" for p in unknown if isinstance(p, str) and p in na]
+    return errors
+
+
 def validate_answers(answers):
-    """All errors of the answers: D24 data first, then the schema (without repeating a D24 field)."""
+    """All errors of the answers: D24 data first, then the schema (without repeating a D24 field), then the coherence of the definition section."""
     errors = critical_errors(answers)
     flagged = tuple(e.split(":")[0] for e in errors)
     schema_errors = [e for e in validate(answers, load_schema("intake_answers.schema.json")) if not e.startswith(flagged)]
-    return errors + schema_errors
+    return errors + schema_errors + definition_errors(answers)
 
 
 def check_answers(answers):
