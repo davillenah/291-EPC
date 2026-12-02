@@ -19,6 +19,7 @@ An end-user simulation of project creation (Project 02, 2026-12-02, a fictional 
 9. **OD-15.** The connection type is recorded, printed and used to gate the form; it changes no calculation in tranche 1.
 10. **Structural intent default (owner, 2026-12-02):** analysis only, informational, project may continue. Structural analysis is not structural approval: three separate results (project, structural analysis, structural approval); Harness never approves.
 11. **Discovery is the source of truth;** the proposal is a client-facing view of it, never a second source.
+12. **The structural status does not block the PV study (owner clarification, 2026-12-02).** `Structural approval: NOT EVALUATED` stays an objective technical status, but with the intent analysis only or no structural analysis it neither blocks nor makes infeasible the PV project: the PV study may be completed, issued and considered valid as a PV study while the approval stays pending (`NOT EVALUATED` or `EXTERNAL ENGINEER REQUIRED`), provided the status is stated clearly in the deliverables. The purpose of the structural intent is to stop a PV result from being read as a structural approval, never to stop PV engineering. Whether such a package may be marked "approved for construction" is open (OD-16).
 
 ## Consequences
 

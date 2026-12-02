@@ -327,7 +327,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - WAITING_FOR_DATA (2): `PVW-03`, `PV-12`
 - WAITING_FOR_OWNER (11): `PVW-01`, `PVW-02`, `PVW-04`, `PVW-09`, `PVW-16`, `PVW-17`, `PVW-28`, `PVW-35`, `PVW-37`, `PVW-40`, `PVW-107`
 
-## Mentioned by tasks of other disciplines (41)
+## Mentioned by tasks of other disciplines (42)
 
 Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task to see how it relates.
 
@@ -364,6 +364,7 @@ Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task
 - `DRS-01` [DONE] (platform, line 1000) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable pr
 - `DRS-15` [MISSING] (platform, line 1036) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, 
 - `DFN-04` [MISSING] (platform, line 1121) DFN-04 (Critical Path) [platform] connection_type (grid-tied, off-grid, hybrid), required for PV, gates the supply questions; recorded and p
+- `DFN-05` [MISSING] (platform, line 1122) DFN-05 (Critical Path) [platform] Structural intent in the form and the three separate results, with the status line on the cover, the summa
 - `DFN-08` [MISSING] (platform, line 1125) DFN-08 (Critical Path) [process] Repeat the end-user simulation of Project 02 under docs/SIMULATION_RULES.md (number sim-019 or the next fre
 - `DFN-10` [MISSING] (platform, line 1127) DFN-10 (Professional Grade) [platform] G-08: inverters that do not fit between the rows are a note while the run reads feasible; give the fi
 - `AUD-03` [MISSING] (electrical_lv, line 1258) AUD-03 (H7, H8) epc_pv aún no lee row_spacing_kf.json, typical_losses_reference.json, solar_resource_reference.json, tracker_ratio_by_provin

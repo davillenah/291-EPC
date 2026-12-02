@@ -37,7 +37,7 @@ A simulation of project creation (Project 02, a fictional warehouse roof, 2026-1
 |---|---|
 | States | `Provided`, `Unknown (to be obtained)`, `Not applicable`, stored with the answers, never as a typed fake value |
 | Which fields | Any, except the identification of the project (code, client, language, site) and what the pipeline cannot start without (for PV: mode and coordinates) |
-| Effect on the run | An unknown does not stop the run and fills nothing. It becomes a finding (a note; a major finding where the unknown is a D24 item or a structural input), a line in the project summary and the design basis, and a **block on `approve` and `issue`** while a D24 item stays unknown, as unverified norm records block today (D21) |
+| Effect on the run | An unknown does not stop the run and fills nothing. It becomes a finding (a note by default; a major finding only where the unknown is a D24 item; an unknown structural input is a note, see 3.5), a line in the project summary and the design basis, and a **block on `approve` and `issue`** while a D24 item stays unknown, as unverified norm records block today (D21) |
 | D24 | An unknown earthing scheme or short-circuit level is allowed at creation and blocks approval; for an off-grid plant they are `Not applicable` and the bus data are asked. This amends the effect of D24 (ADR-0054) |
 | Never | A value for an unknown is never invented, estimated or defaulted by the platform. A person may type a named, dated, provisional assumption; it is labelled as such |
 
@@ -58,6 +58,21 @@ Source: `PV_STRUCTURAL_INTENT_FORM.md`. Tranche 1 takes the smallest part that c
 | Effect | One line on the cover, summary, design basis and each structural page: `Structural analysis: <state>` and `Structural approval: NOT REQUESTED / NOT EVALUATED / EXTERNAL ENGINEER REQUIRED`. Three separate results (project, structural analysis, structural approval); the existing `feasible` flag keeps its meaning and the new lines are added beside it. With scope "no analysis" the wind and structure stages are skipped and the summary says so |
 | Deferred | "Project must stop until approval exists" (a pre-engineering gate), the external decision record, the provisional-input registry beyond the notes above |
 | Rule | Harness never approves. Any status other than `NOT REQUESTED` and `NOT EVALUATED` is set by a person |
+
+### 3.5 The structural status does not block the PV study
+
+Owner clarification, 2026-12-02. `Structural approval: NOT EVALUATED` is an objective technical status and stays so while the real anchorage, foundation, soil and approved wind basis are missing. It is **not** a block of the photovoltaic study and **not** a statement that the PV project is infeasible. The purpose of the structural intent is never to stop PV engineering; it is to prevent a PV result from being read as a structural approval.
+
+| Structural intent | What the PV project may do |
+|---|---|
+| No structural analysis | The PV study is produced in full; the wind and structure stages are skipped; the status line reads `NOT REQUESTED` |
+| Analysis only (the default) | The PV study is produced in full; the structural analysis is produced as informative; failing structural checks on provisional inputs are notes, not major findings, and do not change the project result; the status line reads `NOT EVALUATED`, or `EXTERNAL ENGINEER REQUIRED` when an external engineer is named as approver |
+| Approval required, by an external engineer | The PV study is produced in full; the status is `EXTERNAL ENGINEER REQUIRED` (then `PENDING EXTERNAL REVIEW`) with the hand-over list for that engineer |
+| Approval required, within the Harness workflow | Deferred with the approval gate; no approval while any provisional structural input remains |
+
+In every row the PV study may be completed, issued and considered valid as a PV study, provided the structural status is stated clearly in the deliverables: on the cover, the summary, the design basis and each structural page. The full PV scope stays available while the status is pending: the PV study, the electrical design, the energy yield and losses, the layout, the stringing, the protections, the electrical calculations, the calculation memoranda and the PV deliverables. The two are separated formally: PV engineering, and structural approval. Closing that separation is a main goal of tranche 1.
+
+Not decided here: whether a package may be marked "approved for construction" while the structural approval is not evaluated (the D21 rule on unreviewed norm values already limits that mark). It is recorded as an open question for the owner (OD-16) and the deliverables must state the structural status either way.
 
 ## 4. Target flow (deferred by the owner)
 
@@ -98,6 +113,7 @@ Acceptance of the repetition (written before it runs):
 7. The cover and the summary state the structural analysis and the structural approval separately; approval reads NOT EVALUATED.
 8. `approve` and `issue` refuse while a D24 item is unknown.
 9. The Project 01 benchmark is unchanged: 55,619.162 kWh/year, 1485.555 kWh/kWp, 969.236 Pa, 1991.6 kg, 6 mm2, 0.856 %.
+10. With the intent analysis only or no structural analysis, the PV study is produced and can be issued while the structural approval reads NOT EVALUATED or EXTERNAL ENGINEER REQUIRED; the status is on the cover and is never read as a block of the PV project.
 
 ## 7. Risks and what does not change
 
