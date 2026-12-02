@@ -363,7 +363,7 @@ Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task
 - `DSC-11` [MISSING] (platform, line 975) DSC-11 (Critical Path) Intake sets of electrical LV, PV, structures, lightning, earthing, fire detection, HSE and survey; needs the minimum 
 - `DRS-01` [DONE] (platform, line 1000) DRS-01 (Professional Grade) (2026-11-30) Local skill discipline-research (the user's skill folder, not in the repository): the repeatable pr
 - `DRS-15` [MISSING] (platform, line 1036) DRS-15 (Professional Grade) [skill] Improve the local skill with the methods of the PV validation loop: analysis tools (consistency script, 
-- `DFN-04` [MISSING] (platform, line 1121) DFN-04 (Critical Path) [platform] connection_type (grid-tied, off-grid, hybrid), required for PV, gates the supply questions; recorded and p
+- `DFN-04` [PARTIAL] (platform, line 1121) DFN-04 (Critical Path) [platform] Done 2026-12-02 (S5, branch feat/dfn-04-connection-type): definition.connection_type is recorded and print
 - `DFN-05` [MISSING] (platform, line 1122) DFN-05 (Critical Path) [platform] Structural intent in the form and the three separate results, with the status line on the cover, the summa
 - `DFN-08` [MISSING] (platform, line 1125) DFN-08 (Critical Path) [process] Repeat the end-user simulation of Project 02 under docs/SIMULATION_RULES.md (number sim-019 or the next fre
 - `DFN-10` [MISSING] (platform, line 1127) DFN-10 (Professional Grade) [platform] G-08: inverters that do not fit between the rows are a note while the run reads feasible; give the fi

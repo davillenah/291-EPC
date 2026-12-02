@@ -26,11 +26,19 @@ def _get(data, *path):
     return data
 
 
+def _off_grid_gap(profile, definition, path):
+    """True for a D24 supply field of an off-grid plant that the project did not give: an off-grid plant has no grid supply, so the field is Not applicable (ADR-0054)."""
+    key = path.split(".")[-1]
+    given = ((profile.get("supply") or {}).get(key)) not in (None, "", {})
+    return definition.get("connection_type") == "off_grid" and key in dict(CRITICAL) and not given
+
+
 def marked(profile, path):
-    """True when the profile's `definition` section marks the field as Unknown or Not applicable (a project of the new flow, ADR-0054): it stays empty and is shown as such."""
+    """True when the profile's `definition` section marks the field as Unknown or Not applicable (a project of the new flow, ADR-0054), or it is a D24 field that an off-grid plant did
+    not give: it stays empty and is shown as such."""
     definition = profile.get("definition") if isinstance(profile, dict) else None
     definition = definition if isinstance(definition, dict) else {}
-    return path in (definition.get("unknown") or []) or path in (definition.get("not_applicable") or [])
+    return path in (definition.get("unknown") or []) or path in (definition.get("not_applicable") or []) or _off_grid_gap(profile, definition, path)
 
 
 def _missing(profile, supply, key):
