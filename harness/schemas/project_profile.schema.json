@@ -78,6 +78,31 @@
       },
       "additionalProperties": false
     },
+    "definition": {
+      "type": "object",
+      "description": "Project definition (ADR-0054, tranche 1): present only in a project of the new flow; its presence opens the Definition state at `epc init`. An unknown field is absent from the answers and listed in `unknown`; nothing is written in its place.",
+      "required": ["flow"],
+      "properties": {
+        "flow": {"type": "string", "enum": ["definition"]},
+        "connection_type": {"type": "string", "enum": ["grid_tied", "off_grid", "hybrid"]},
+        "unknown": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "not_applicable": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "structural_intent": {
+          "type": "object",
+          "required": ["scope"],
+          "properties": {
+            "scope": {"type": "string", "enum": ["none", "analysis_only", "approval_required"]},
+            "inputs_by": {"type": "array", "items": {"type": "string", "enum": ["client", "epc", "external_structural_engineer", "owner_engineer", "unknown"]}},
+            "approver": {"type": "array", "items": {"type": "string", "enum": ["client", "epc", "external_structural_engineer", "owner_engineer", "unknown"]}},
+            "available_inputs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "provisional_inputs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "notes": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "language": {"type": "string", "enum": ["es", "en"]},
     "engineer_of_record": {
       "type": "object",

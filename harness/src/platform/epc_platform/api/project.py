@@ -51,7 +51,15 @@ def init_project(projects_root, project_code, answers, *, clock, actor, client=N
     log = open_log(root, clock)
     gate(log, who, "create", "inputs", f"projects/{code}", run_id="init")
     log.append({"pipeline_run_id": "init", "actor": who, "action": "init", "target": f"projects/{code}", "result": "ok", "detail": {}})
-    return ok({"project": code, "path": str(root), "workflow_state": Workflow(root, log).state})
+    workflow = Workflow(root, log)
+    _open_definition_of_new_flow(workflow, who, full)
+    return ok({"project": code, "path": str(root), "workflow_state": workflow.state})
+
+
+def _open_definition_of_new_flow(workflow, who, answers):
+    """The new flow (ADR-0054): answers that carry the `definition` section stop the project to be defined before any run; any other project stays in `init`."""
+    if "definition" in answers:
+        flow.apply(workflow, "open_definition", who, "init")
 
 
 def _new_root(projects_root, code, client, description):
