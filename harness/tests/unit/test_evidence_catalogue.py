@@ -35,6 +35,11 @@ class Catalogue(unittest.TestCase):
                 self.assertTrue(source["en"] and source["es"], (cid, source))
             self.assertEqual(entry["evidence"], [], cid)                   # no evidence item exists before the evidence pack (PVW-92)
 
+    def test_the_wind_and_lightning_entries_are_in_the_catalogue_and_the_registers_are_read(self):
+        self.assertTrue({"W-01", "W-02", "W-03", "W-04", "L-01", "L-02", "L-03", "L-04"} <= set(evidence.catalogue()))
+        ids = {r["id"] for r in RECORDS}
+        self.assertTrue(any(i.startswith("structures.wind") for i in ids) and any(i.startswith("lightning.") for i in ids))
+
     def test_every_calculation_the_memorandum_prints_is_in_the_catalogue(self):
         self.assertTrue(set(calc_memo._present({"charts": {"abacus": 1, "disk": 1}, "dc_cables": [1], "dc_protection": [1], "earthing": {}, "x": 1}) + ["C-18"]) <= set(evidence.catalogue()))
 

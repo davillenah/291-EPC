@@ -9,6 +9,7 @@ from typing import Any, Dict, List
 from epc_report.core.blocks import table
 from epc_report.core.numbers import localize
 from epc_report.pv import memory_layout as M
+from epc_report.pv.evidence_section import blocks as trace_blocks
 from epc_report.pv.texts import tr
 
 DECIMALS = 4              # the substitutions of this memorandum must be repeatable: constants such as K_z = 0.9186 and A = 161.5303 m2 keep their four places
@@ -172,7 +173,12 @@ def _tail(lang: str, doc: Dict[str, Any]) -> List[Dict[str, Any]]:
             {"type": "bullets", "items": [n[lang] if isinstance(n, dict) else str(n) for n in doc["not_obtained"]]}, {"type": "h", "text": _t(lang, "h_src")}, {"type": "bullets", "items": doc["sources"]}]
 
 
-def wind_report(doc: Dict[str, Any], project: str, language: str = "en") -> Dict[str, Any]:
+def present(doc: Dict[str, Any]) -> List[str]:
+    """The entries of the memorandum, in order of the document (W-04 only when the dead load was computed)."""
+    return ["W-01", "W-02", "W-03"] + (["W-04"] if doc.get("dead_load") else [])
+
+
+def wind_report(doc: Dict[str, Any], project: str, language: str = "en", trace: Dict[str, Any] = None) -> Dict[str, Any]:
     """The report structure of the wind memorandum `doc` (the engine document), in `language`."""
     lang = _lang(language)
     ge = doc["results"]["geometry"]
@@ -180,7 +186,7 @@ def wind_report(doc: Dict[str, Any], project: str, language: str = "en") -> Dict
     assumption = doc["assumptions"][0]
     blocks = [{"type": "p", "text": f"{doc['label']}. {assumption[lang] if isinstance(assumption, dict) else assumption}"}, {"type": "h", "text": _t(lang, "h_geom")},
               table(list(T["kv"][0 if lang == "en" else 1]), [[T["g_rows"][n][0 if lang == "en" else 1], M.number(ge[k])] for n, k in enumerate(keys)])]
-    blocks += _pressure(lang, doc) + _forces(lang, doc) + _stability(lang, doc) + _dead_load(lang, doc) + _sensitivity(lang, doc) + _other(lang, doc) + _tail(lang, doc)
+    blocks += _pressure(lang, doc) + _forces(lang, doc) + _stability(lang, doc) + _dead_load(lang, doc) + _sensitivity(lang, doc) + _other(lang, doc) + _tail(lang, doc) + trace_blocks(present(doc), trace, lang)
     title = _t(lang, "title")
     report = {"title": title, "subtitle": project, "footer": f"{title} - {project}", "page_label": "Page {n} of {total}" if lang == "en" else "Página {n} de {total}", "blocks": blocks}
     return localize(report, lang, decimals=DECIMALS)

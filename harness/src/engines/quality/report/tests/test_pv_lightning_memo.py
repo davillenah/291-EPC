@@ -13,6 +13,21 @@ ORDER = ["Result", "Criterion", "Formula", "Inputs", "Substitution", "Intermedia
 def text(doc, lang="en"):
     return str(L.lightning_report(doc, "P", lang)["blocks"])
 
+TRACE = {"catalogue": {"L-01": {"name": {"en": "n", "es": "n"}, "norm": ["x.rule"], "sources": [{"en": "Client data", "es": "Datos del cliente"}], "drawings": [], "assumptions": [], "evidence": []}},
+         "norm_records": [{"id": "x.rule", "title": {"en": "A rule", "es": "Una regla"}, "status": "pending"}], "findings": [], "drawings": []}
+
+
+class Trace(unittest.TestCase):
+    def test_the_trace_index_closes_the_memorandum_and_the_entries_present_follow_the_data(self):
+        self.assertNotIn("Trace index", text(DOC))
+        self.assertIn("Trace index", str(L.lightning_report(DOC, "P", "en", TRACE)["blocks"]))
+        self.assertEqual(L.present(DOC), ["L-01", "L-02", "L-03", "L-04"])
+        bare = copy.deepcopy(DOC)
+        del bare["results"]["exposure"]["risk"]
+        bare["results"]["protection"] = {}
+        bare["results"]["earthing"] = {}
+        self.assertEqual(L.present(bare), ["L-01"])
+
 
 class Report(unittest.TestCase):
     spec = DOC

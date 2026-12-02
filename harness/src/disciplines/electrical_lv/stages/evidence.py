@@ -13,18 +13,26 @@ def catalogue():
     return json.loads(EVIDENCE_CATALOGUE.read_text(encoding="utf-8"))["calculations"]
 
 
-def norm_records():
-    """[{id, title, status}] of every record of the norm register of the PV engine (`epc_pv/norm_register/*.json`)."""
+def _register_dirs():
+    """The norm register folders of the engines whose calculations the memoranda trace: the PV engine, the structures engine and the lightning engine."""
+    import epc_lightning
     import epc_pv
+    import epc_structures
+    return [Path(m.__file__).resolve().parent / "norm_register" for m in (epc_pv, epc_structures, epc_lightning)]
+
+
+def norm_records():
+    """[{id, title, status}] of every record of the norm registers of the PV, structures and lightning engines (`<engine>/norm_register/*.json`)."""
     out = []
-    for f in sorted((Path(epc_pv.__file__).resolve().parent / "norm_register").glob("*.json")):
-        out += [{"id": r["id"], "title": r.get("title"), "status": r.get("status")} for r in json.loads(f.read_text(encoding="utf-8")).get("records", [])]
+    for folder in _register_dirs():
+        for f in sorted(folder.glob("*.json")):
+            out += [{"id": r["id"], "title": r.get("title"), "status": r.get("status")} for r in json.loads(f.read_text(encoding="utf-8")).get("records", [])]
     return out
 
 
 def findings_of(res):
     """[{id, field, value}] of the findings of a stage result (the assumptions and notes of the run)."""
-    return [{"id": f["id"], "field": f.get("field", ""), "value": f.get("value")} for f in (res.findings if res is not None else [])]
+    return [{"id": f["id"], "field": f.get("field", ""), "value": f.get("value")} for f in (getattr(res, "findings", None) or [])]
 
 
 def drawings_of(context, deliverable_catalogue):

@@ -25,6 +25,19 @@ ORDER = ["Result", "Criterion", "Formula", "Inputs", "Substitution", "Intermedia
 def text(blocks):
     return str(blocks)
 
+TRACE = {"catalogue": {"W-03": {"name": {"en": "n", "es": "n"}, "norm": ["x.rule"], "sources": [{"en": "Client data", "es": "Datos del cliente"}], "drawings": [], "assumptions": [], "evidence": []}},
+         "norm_records": [{"id": "x.rule", "title": {"en": "A rule", "es": "Una regla"}, "status": "pending"}], "findings": [], "drawings": []}
+
+
+class Trace(unittest.TestCase):
+    def test_the_trace_index_closes_the_memorandum_only_when_trace_data_is_given(self):
+        self.assertNotIn("Trace index", text(W.wind_report(DOC, "P", "en")["blocks"]))
+        t = text(W.wind_report(DOC, "P", "es", TRACE)["blocks"])
+        self.assertIn("Índice de trazabilidad", t)
+        self.assertIn("x.rule", t)
+        self.assertEqual(W.present(DOC), ["W-01", "W-02", "W-03", "W-04"])
+        self.assertEqual(W.present(dict(DOC, dead_load=None)), ["W-01", "W-02", "W-03"])
+
 
 class Report(unittest.TestCase):
     def test_every_result_has_its_nine_fields_in_order_and_the_entries_come_in_order(self):
