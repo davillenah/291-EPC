@@ -22,11 +22,13 @@ ORC = M.ORC
 CODE = "PARITY-1"
 # CLI subcommand -> api function it calls
 CLI_TO_API = {"init": "init_project", "run": "run_pipeline", "status": "status", "review": "review", "submit": "submit", "approve": "approve", "issue": "issue",
+              "definition open": "open_definition", "definition complete": "complete_definition", "definition reopen": "reopen_definition",
               "engines list": "list_engines", "engines info": "engine_info", "engines schema": "engine_schema", "engines inputs": "engine_inputs_guide", "norms": "norm_records", "norms-pending": "norms_pending",
               "stages": "stage_table"}
 # MCP tool -> api function it calls (every tool of the server; the older tools that read the parked web backend were archived in MIG-38b)
 MCP_TO_API = {"epc_project_init": "init_project", "epc_pipeline_run": "run_pipeline", "epc_project_status": "status", "epc_project_review": "review", "epc_project_submit": "submit",
-              "epc_project_approve": "approve", "epc_project_issue": "issue", "epc_engine_list": "list_engines", "epc_engine_info": "engine_info", "epc_engine_schema": "engine_schema", "epc_engine_inputs_guide": "engine_inputs_guide",
+              "epc_project_approve": "approve", "epc_project_issue": "issue", "epc_project_open_definition": "open_definition", "epc_project_complete_definition": "complete_definition",
+              "epc_project_reopen_definition": "reopen_definition", "epc_engine_list": "list_engines", "epc_engine_info": "engine_info", "epc_engine_schema": "engine_schema", "epc_engine_inputs_guide": "engine_inputs_guide",
               "epc_norm_records": "norm_records", "epc_norms_pending": "norms_pending", "epc_stage_table": "stage_table"}
 MCP_ONLY = set()          # every MCP tool calls an api function since MIG-38b (the older web-backend tools were archived)
 API_HELPERS = {"ApiError", "fail", "ok", "project_path"}
@@ -181,7 +183,7 @@ class ParityTable(unittest.TestCase):
         self.assertEqual(public, set(MCP_TO_API.values()))
 
     def test_the_write_commands_are_write_tools_in_the_full_profile_only(self):
-        writes = {"init_project", "run_pipeline", "review", "submit", "approve", "issue"}
+        writes = {"init_project", "run_pipeline", "review", "submit", "approve", "issue", "open_definition", "complete_definition", "reopen_definition"}
         readonly = set(M.REGISTRY.names("readonly"))
         for tool, name in MCP_TO_API.items():
             self.assertEqual(tool in readonly, name not in writes, tool)

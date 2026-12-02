@@ -84,9 +84,20 @@ class MatrixTests(unittest.TestCase):
 
     def test_the_role_lists_match_the_prd(self):
         self.assertEqual(set(R.AGENTS), {"orchestrator", "electrical_lv", "calc_check", "documentation", "procurement"})
-        self.assertEqual(len(R.ROLES), 7)
+        self.assertEqual(len(R.ROLES), 8)      # the 7 of the PRD plus the requester of the project definition (ADR-0054, OD-12)
         self.assertEqual(len(R.PATH_CLASSES), 10)
         self.assertEqual(len(R.ACTIONS), 7)
+
+    def test_the_requester_can_only_complete_the_definition(self):
+        self.assertTrue(may_trigger(R.REQUESTER, "complete_definition"))
+        for name in ("open_definition", "reopen_definition", "complete_intake", "start_run", "submit_for_review", "approve", "issue"):
+            self.assertFalse(may_trigger(R.REQUESTER, name), name)
+        for role in (R.ENGINEER, R.ORCHESTRATOR):
+            self.assertTrue(may_trigger(role, "open_definition"))
+            self.assertFalse(may_trigger(role, "complete_definition"))
+        self.assertFalse(check(R.REQUESTER, R.WRITE, R.INPUTS).allowed)
+        self.assertFalse(check(R.REQUESTER, R.SIGN, R.DELIVERABLES).allowed)
+        self.assertTrue(check(R.REQUESTER, R.READ, R.SSOT).allowed)
 
     def test_triggers(self):
         self.assertTrue(may_trigger(R.ENGINEER, "approve"))
