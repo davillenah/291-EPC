@@ -26,12 +26,19 @@ def _get(data, *path):
     return data
 
 
+def marked(profile, path):
+    """True when the profile's `definition` section marks the field as Unknown or Not applicable (a project of the new flow, ADR-0054): it stays empty and is shown as such."""
+    definition = profile.get("definition") if isinstance(profile, dict) else None
+    definition = definition if isinstance(definition, dict) else {}
+    return path in (definition.get("unknown") or []) or path in (definition.get("not_applicable") or [])
+
+
 def check_profile(profile):
-    """ValueError listing every D24 field missing in the profile (the same field names as the discipline)."""
+    """ValueError listing every D24 field missing in the profile (the same field names as the discipline); a field marked Unknown or Not applicable is not missing."""
     if not isinstance(profile, dict):
         raise DesignBasisError("err_profile_not_object")
     supply = profile.get("supply") or {}
-    missing = [f"supply.{key} ({label})" for key, label in CRITICAL if supply.get(key) in (None, "", {})]
+    missing = [f"supply.{key} ({label})" for key, label in CRITICAL if supply.get(key) in (None, "", {}) and not marked(profile, f"supply.{key}")]
     if missing:
         raise DesignBasisError("err_d24_missing", missing='; '.join(missing))
 
@@ -72,7 +79,7 @@ def identification(profile):
 def supply_section(profile, issues):
     supply = profile.get("supply") or {}
     voltage, level = supply.get("voltage") or {}, supply.get("short_circuit_level") or {}
-    if isinstance(level, dict) and not level.get("origin"):
+    if isinstance(level, dict) and not level.get("origin") and not marked(profile, "supply.short_circuit_level"):
         issues.append("supply.short_circuit_level.origin is missing in the profile")
     items = [item("supply_source", "Supply source", supply.get("source"), None, "profile.supply.source"),
              item("supply_voltage", "Supply voltage", voltage.get("value"), voltage.get("unit"), "profile.supply.voltage"),
@@ -80,6 +87,23 @@ def supply_section(profile, issues):
              item("short_circuit_level", "Short-circuit level", level.get("value"), level.get("unit"), "profile.supply.short_circuit_level"),
              item("short_circuit_origin", "Origin of the short-circuit level", level.get("origin"), None, "profile.supply.short_circuit_level.origin")]
     return _section("supply", "Supply data", items)
+
+
+def definition_section(profile):
+    """The project definition of a project of the new flow (ADR-0054): the connection type, the data marked Unknown or Not applicable and the structural intent; None for any other project."""
+    definition = profile.get("definition") if isinstance(profile, dict) else None
+    if not isinstance(definition, dict):
+        return None
+    intent = definition.get("structural_intent") or {}
+    where = "profile.definition."
+    items = [item("connection_type", "Connection type", definition.get("connection_type"), None, where + "connection_type"),
+             item("unknown_fields", "Data marked Unknown (to be obtained)", list(definition.get("unknown") or []), None, where + "unknown"),
+             item("not_applicable_fields", "Data marked Not applicable", list(definition.get("not_applicable") or []), None, where + "not_applicable")]
+    if intent:
+        items += [item("structural_scope", "Structural scope", intent.get("scope"), None, where + "structural_intent.scope"),
+                  item("structural_inputs_by", "Who supplies the structural inputs", list(intent.get("inputs_by") or []), None, where + "structural_intent.inputs_by"),
+                  item("structural_approver", "Who approves the structure", list(intent.get("approver") or []), None, where + "structural_intent.approver")]
+    return _section("definition", "Project definition", items)
 
 
 def normative_section(profile):
@@ -122,7 +146,8 @@ def build_design_basis_document(profile, *, criteria=None, assumptions=None, req
     listed = assumptions_of(assumptions)
     issues, records = [], []
     requirement_section, open_items = requirements_section(requirements)
-    sections = [identification(profile), supply_section(profile, issues), normative_section(profile),
+    sections = [identification(profile), supply_section(profile, issues), definition_section(profile), normative_section(profile),
                 criteria_section(profile, criteria, status, insulation_rules, issues, records), assumptions_section(listed), requirement_section,
                 _section("values_note", "What the values mean", [item("what_the_values_mean", "Note", NOTE)])]
+    sections = [s for s in sections if s is not None]          # the definition section exists only for a project of the new flow
     return {"sections": sections, "issues": issues, "assumptions": listed, "open_items": open_items, "norm_records": records, "status": STATUS}

@@ -54,8 +54,19 @@ def _finding(n, run_id, stage, index, req):
     }
 
 
+def _unmet(stage, context, table=None):
+    reqs = (table if table is not None else load_preconditions()).get(stage, [])
+    return [(i, r) for i, r in enumerate(reqs, start=1) if not CHECKS[r["kind"]](r, context)]
+
+
 def check_preconditions(stage, context, run_id="run-0", table=None):
     """Findings for the preconditions of `stage` that `context` does not meet (fixed order, empty when met)."""
-    reqs = (table if table is not None else load_preconditions()).get(stage, [])
-    unmet = [(i, r) for i, r in enumerate(reqs, start=1) if not CHECKS[r["kind"]](r, context)]
-    return [_finding(n, run_id, stage, i, r) for n, (i, r) in enumerate(unmet, start=1)]
+    return [_finding(n, run_id, stage, i, r) for n, (i, r) in enumerate(_unmet(stage, context, table), start=1)]
+
+
+def waits_for_unavailable(stage, context, reason, table=None):
+    """True when every unmet precondition of `stage` is an earlier stage that is `not_available` for `reason` (a project of the new flow whose D24 datum is Unknown, ADR-0054):
+    the stage is then `not_available` too, not blocked."""
+    unmet = _unmet(stage, context, table)
+    return bool(unmet) and all(r["kind"] == "stage_ok" and getattr(context.results.get(r["stage"]), "status", None) == "not_available"
+                               and getattr(context.results.get(r["stage"]), "reason", None) == reason for _, r in unmet)

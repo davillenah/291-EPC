@@ -23,7 +23,8 @@ import copy
 import importlib
 
 from disciplines.electrical_lv.stages import pv_feeders as PF
-from disciplines.electrical_lv.stages.base import StageInputError, reason
+from disciplines.electrical_lv.intake.form import d24_marked
+from disciplines.electrical_lv.stages.base import ChainUnavailable, StageInputError, reason
 from disciplines.electrical_lv.stages.mappings import (
     KIND_TAG_PREFIX, KIND_TOPOLOGY, OVERRIDE_KEYS, PHASE_CODE, POWER_UNITS_WITH_FP)
 
@@ -170,8 +171,14 @@ def titleblock_request(context, target):
 
 
 def chain(context):
-    """The raw engine result of the whole board calculation, computed once per run: form, data, calc, memo, tags, kinds, calls."""
+    """The raw engine result of the whole board calculation, computed once per run: form, data, calc, memo, tags, kinds, calls.
+
+    `ChainUnavailable` when a D24 supply datum is marked Unknown or Not applicable and has no value (a project of the new flow): nothing is calculated on a default."""
     if "chain" not in context.engine_cache:
+        supply = (context.profile or {}).get("supply") or {}
+        absent = [key for key in d24_marked(context.profile or {}) if supply.get(key) in (None, "", {})]
+        if absent:
+            raise ChainUnavailable(absent)
         form, tags, kinds = build_form(context)
         criteria = inputs_of(context).get("criteria")
         data, res, memo = _run(form, criteria)

@@ -19,11 +19,25 @@ class IntakeError(ValueError):
         self.errors = list(errors)
 
 
+def marked(doc, path):
+    """True when a project of the new flow (ADR-0054) marked the field `path` as Unknown or Not applicable in its `definition` section (answers or profile)."""
+    definition = doc.get("definition") if isinstance(doc, dict) else None
+    definition = definition if isinstance(definition, dict) else {}
+    return path in (definition.get("unknown") or []) or path in (definition.get("not_applicable") or [])
+
+
+def d24_marked(doc):
+    """The D24 supply fields (`earthing_system`, `short_circuit_level`) that the project marked as Unknown or Not applicable: they have no value and are not invented."""
+    return [key for key, _ in CRITICAL if marked(doc, f"supply.{key}")]
+
+
 def critical_errors(answers):
-    """D24 errors for missing critical supply data (empty when both are present)."""
+    """D24 errors for missing critical supply data (empty when both are present). A field the new flow marks Unknown or Not applicable is not an error: it stays empty,
+    becomes a finding and blocks approval, never a default (ADR-0054)."""
     supply = answers.get("supply") if isinstance(answers, dict) else None
     supply = supply if isinstance(supply, dict) else {}
-    return [f"supply.{key}: D24 {label} is mandatory and has no default" for key, label in CRITICAL if supply.get(key) in (None, "", {})]
+    return [f"supply.{key}: D24 {label} is mandatory and has no default" for key, label in CRITICAL
+            if supply.get(key) in (None, "", {}) and not marked(answers, f"supply.{key}")]
 
 
 IDENTIFICATION = ("project_code", "language", "client.name", "site.address")      # what identifies the project: never unknown or not applicable (ADR-0054, OD-10)
@@ -64,7 +78,8 @@ def validate_answers(answers):
     """All errors of the answers: D24 data first, then the schema (without repeating a D24 field), then the coherence of the definition section."""
     errors = critical_errors(answers)
     flagged = tuple(e.split(":")[0] for e in errors)
-    schema_errors = [e for e in validate(answers, load_schema("intake_answers.schema.json")) if not e.startswith(flagged)]
+    exempt = tuple(f"supply.{key}: is required" for key in d24_marked(answers)) + (("supply: is required",) if d24_marked(answers) else ())
+    schema_errors = [e for e in validate(answers, load_schema("intake_answers.schema.json")) if not e.startswith(flagged) and e not in exempt]
     return errors + schema_errors + definition_errors(answers)
 
 
