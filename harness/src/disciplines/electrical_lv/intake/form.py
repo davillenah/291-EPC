@@ -31,13 +31,17 @@ def d24_marked(doc):
     return [key for key, _ in CRITICAL if marked(doc, f"supply.{key}")]
 
 
+def missing_d24(doc, supply, key):
+    """True when the D24 field `key` has no value in `supply` and the project did not mark it Unknown or Not applicable (ADR-0054)."""
+    return supply.get(key) in (None, "", {}) and not marked(doc, f"supply.{key}")
+
+
 def critical_errors(answers):
     """D24 errors for missing critical supply data (empty when both are present). A field the new flow marks Unknown or Not applicable is not an error: it stays empty,
     becomes a finding and blocks approval, never a default (ADR-0054)."""
     supply = answers.get("supply") if isinstance(answers, dict) else None
     supply = supply if isinstance(supply, dict) else {}
-    return [f"supply.{key}: D24 {label} is mandatory and has no default" for key, label in CRITICAL
-            if supply.get(key) in (None, "", {}) and not marked(answers, f"supply.{key}")]
+    return [f"supply.{key}: D24 {label} is mandatory and has no default" for key, label in CRITICAL if missing_d24(answers, supply, key)]
 
 
 IDENTIFICATION = ("project_code", "language", "client.name", "site.address")      # what identifies the project: never unknown or not applicable (ADR-0054, OD-10)
@@ -79,13 +83,18 @@ def definition_errors(answers):
     return [e for e in errors if e]
 
 
+def _schema_errors(answers, flagged):
+    """The schema errors of the answers, without a D24 field that was already reported and without the "is required" of a D24 field the project marked Unknown or Not applicable (ADR-0054)."""
+    marked_keys = d24_marked(answers)
+    exempt = tuple(f"supply.{key}: is required" for key in marked_keys) + (("supply: is required",) if marked_keys else ())
+    return [e for e in validate(answers, load_schema("intake_answers.schema.json")) if not e.startswith(flagged) and e not in exempt]
+
+
 def validate_answers(answers):
     """All errors of the answers: D24 data first, then the schema (without repeating a D24 field), then the coherence of the definition section."""
     errors = critical_errors(answers)
     flagged = tuple(e.split(":")[0] for e in errors)
-    exempt = tuple(f"supply.{key}: is required" for key in d24_marked(answers)) + (("supply: is required",) if d24_marked(answers) else ())
-    schema_errors = [e for e in validate(answers, load_schema("intake_answers.schema.json")) if not e.startswith(flagged) and e not in exempt]
-    return errors + schema_errors + definition_errors(answers)
+    return errors + _schema_errors(answers, flagged) + definition_errors(answers)
 
 
 def check_answers(answers):

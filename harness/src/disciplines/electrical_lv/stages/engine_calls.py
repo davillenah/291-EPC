@@ -170,15 +170,26 @@ def titleblock_request(context, target):
     return context.engine_cache[key]
 
 
+def unavailable_fields(context):
+    """The D24 supply fields (`earthing_system`, `short_circuit_level`) that the project marks Unknown or Not applicable and that have no value: the board chain cannot run without them."""
+    profile = context.profile or {}
+    supply = profile.get("supply") or {}
+    return [key for key in d24_marked(profile) if supply.get(key) in (None, "", {})]
+
+
+def require_d24_values(context):
+    """`ChainUnavailable` when some D24 field of the board chain has no value (ADR-0054); nothing otherwise."""
+    absent = unavailable_fields(context)
+    if absent:
+        raise ChainUnavailable(absent)
+
+
 def chain(context):
     """The raw engine result of the whole board calculation, computed once per run: form, data, calc, memo, tags, kinds, calls.
 
     `ChainUnavailable` when a D24 supply datum is marked Unknown or Not applicable and has no value (a project of the new flow): nothing is calculated on a default."""
     if "chain" not in context.engine_cache:
-        supply = (context.profile or {}).get("supply") or {}
-        absent = [key for key in d24_marked(context.profile or {}) if supply.get(key) in (None, "", {})]
-        if absent:
-            raise ChainUnavailable(absent)
+        require_d24_values(context)
         form, tags, kinds = build_form(context)
         criteria = inputs_of(context).get("criteria")
         data, res, memo = _run(form, criteria)

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from disciplines.electrical_lv.norm_records import VERIFIED, read_norm_records
 from disciplines.electrical_lv.stages import engine_calls as EC
-from disciplines.electrical_lv.stages.base import D24_UNKNOWN, ChainUnavailable, Stage, StageInputError, reason
+from disciplines.electrical_lv.stages.base import D24_UNKNOWN, Stage, StageInputError, reason
 from disciplines.electrical_lv.stages import rendering, specification, studies
 from disciplines.electrical_lv.stages.cable_list import board_diagram_assembly, cable_list_document
 from disciplines.electrical_lv.stages.circuit_view import circuit_view
@@ -79,11 +79,11 @@ class DrawingsStage(Stage):
         return Path(context.work_dir) / "drawings" / name
 
     def execute(self, context):
+        return self._without_board(context) if EC.unavailable_fields(context) else self._with_board(context)
+
+    def _with_board(self, context):
         from epc_drawing import board_design
-        try:
-            ch = EC.chain(context)
-        except ChainUnavailable:
-            return self._without_board(context)
+        ch = EC.chain(context)
         name = ch["form"]["board"]["name"]
         target = self._target(context, name)
         summary = board_design.design(copy.deepcopy(ch["form"]), target, name, ch["criteria"], None, diagrams=self._diagrams(context), drawing_date=drawing_date(context),
@@ -502,12 +502,12 @@ class DocumentsStage(Stage):
         return self.result("ok", outputs=outputs, engine_calls=calls, message="board documents not made (D24 unknown)")
 
     def execute(self, context):
+        return self._without_board(context) if EC.unavailable_fields(context) else self._with_board(context)
+
+    def _with_board(self, context):
         import epc_terminal_blocks
         from epc_aea90364 import board_memo
-        try:
-            ch = EC.chain(context)
-        except ChainUnavailable:
-            return self._without_board(context)
+        ch = EC.chain(context)
         memo = ch["memo"]
         try:
             terminals = epc_terminal_blocks.build_terminal_list(ch["form"]["board"]["name"], terminal_circuits(ch))
