@@ -84,6 +84,10 @@ Everything new is written in English. Existing Spanish names, keys, comments and
 
 Engineering lessons and standard solutions (not code) live in `docs/lessons/` (`README.md`, `TEMPLATE.md`, `INDEX.md`). After a simulation, an exercise or a real project, write one lesson per finding; before designing something new, check the index. No norm values, no copyrighted text, no real client data in a lesson; only the owner moves a lesson to `standard`.
 
+## Project definition and simulations (owner decisions, 2026-12-02)
+
+The workflow and the tranche 1 specification are in `docs/PROJECT_CREATION_WORKFLOW.md` and ADR-0054; the simulation rules are in `docs/SIMULATION_RULES.md`. Only tranche 1 is authorised and it is documented, not implemented. The platform stays in the validation phase: the root `CLAUDE.md` ("Project definition") holds the exit criterion and the status lines.
+
 ## Numbers
 
 No agent writes a number by hand. Every value comes from an engine (through the MCP server or the `epc` CLI) and is traceable to its inputs, engine version and norm record. Skills never contain norm values.

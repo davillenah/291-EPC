@@ -57,3 +57,4 @@ Format: `ADR-NNNN-title.md` with Status, Context, Decision, Consequences. A deci
 | [0051](ADR-0051-multi-discipline-platform.md) | The platform serves several disciplines through one discipline interface (resolves FDA-20) | Proposed (draft, Phase 0) |
 | [0052](ADR-0052-authority-of-sources.md) | Sources have an authority rank; an explicit owner brief outranks inferred interpretations | Proposed (draft) |
 | [0053](ADR-0053-engine-classification-and-single-source-preservation.md) | Classification of the empty engines, `pmo` as a duplicate, and single source of truth preservation (renumbered from the local ADR-0043) | Accepted (owner, 2026-11-29) |
+| [0054](ADR-0054-project-definition-tranche-1.md) | Project definition, tranche 1: Definition state, "I do not know", connection type, structural intent (documented, not implemented) | Accepted (owner, 2026-12-02) |
