@@ -187,9 +187,22 @@ class ReviewWork(Base):
             self.assertEqual((folder / V.WORKSHEET).read_bytes(), before)
             self.assertEqual(V.main(["--out", str(folder)]), 2)
 
+    def test_only_the_stale_template_is_rewritten(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            V.write_all(self.reg, folder)
+            spike = (folder / V.SPIKE).read_bytes()
+            wb = load_workbook(folder / V.WORKSHEET)
+            wb[V.SHEET_VERIF]["C2"].value = "a stale registry id"            # a locked column of the template: stale, not completed
+            wb[V.SHEET_VERIF]["E400"].value = "a row that moved"
+            wb.save(folder / V.WORKSHEET)
+            V.write_protected(self.reg, folder)
+            self.assertEqual(V.check(self.reg, folder), [])
+            self.assertEqual((folder / V.SPIKE).read_bytes(), spike)          # the current one is not touched
+
     def test_a_completed_copy_is_seen_as_owner_input_and_a_blank_one_is_not(self):
-        expected = V.snapshot(V.roundtrip(V.build_worksheet(self.reg)))
-        self.assertEqual(V.owner_input(expected, V.snapshot(load_workbook(self.tmp / V.WORKSHEET))), [])
+        self.assertEqual(V.owner_input(load_workbook(self.tmp / V.WORKSHEET)), [])
+        self.assertEqual(V.owner_input(load_workbook(self.tmp / V.SPIKE)), [])
 
     def test_the_verdicts_are_carried_by_registry_id_and_missing_ids_are_listed(self):
         with tempfile.TemporaryDirectory() as folder:
