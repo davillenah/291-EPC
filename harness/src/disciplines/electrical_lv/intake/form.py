@@ -53,25 +53,30 @@ def _value_at(answers, path):
     return node
 
 
+def _path_error(answers, kind, path):
+    """The reason one listed path is incoherent (identification field, or it holds a value), or None."""
+    if path in IDENTIFICATION:
+        return f"definition.{kind}: {path} identifies the project and cannot be {kind.replace('_', ' ')}"
+    if _value_at(answers, path) not in (None, "", {}):
+        return f"definition.{kind}: {path} is listed but a value was given"
+    return None
+
+
+def _listed(definition, kind):
+    """The strings of a list of the section; [] when it is absent or not a list (the schema reports that)."""
+    value = definition.get(kind)
+    return [p for p in value if isinstance(p, str)] if isinstance(value, list) else []
+
+
 def definition_errors(answers):
     """Coherence of the `definition` section (ADR-0054): a field listed as unknown or not applicable holds no value, is not listed twice and is not an identification field."""
     definition = answers.get("definition") if isinstance(answers, dict) else None
     if not isinstance(definition, dict):
         return []
-    unknown, na = definition.get("unknown") or [], definition.get("not_applicable") or []
-    if not (isinstance(unknown, list) and isinstance(na, list)):
-        return []                      # the schema reports it
-    errors = []
-    for kind, paths in (("unknown", unknown), ("not_applicable", na)):
-        for path in paths:
-            if not isinstance(path, str):
-                continue
-            if path in IDENTIFICATION:
-                errors.append(f"definition.{kind}: {path} identifies the project and cannot be {kind.replace('_', ' ')}")
-            elif _value_at(answers, path) not in (None, "", {}):
-                errors.append(f"definition.{kind}: {path} is listed but a value was given")
-    errors += [f"definition: {p} is listed as unknown and as not applicable" for p in unknown if isinstance(p, str) and p in na]
-    return errors
+    unknown, na = _listed(definition, "unknown"), _listed(definition, "not_applicable")
+    errors = [_path_error(answers, kind, path) for kind, paths in (("unknown", unknown), ("not_applicable", na)) for path in paths]
+    errors += [f"definition: {p} is listed as unknown and as not applicable" for p in unknown if p in na]
+    return [e for e in errors if e]
 
 
 def validate_answers(answers):
