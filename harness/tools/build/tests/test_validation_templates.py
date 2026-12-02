@@ -166,5 +166,60 @@ class Check(Base):
             self.assertEqual(V.main(["--check", "--out", name]), 1)
 
 
+class ReviewWork(Base):
+    """NORM-02: the template stays blank, the reviewer works on a copy outside the repository, and nothing a person typed is ever overwritten."""
+
+    def filled(self, path, row=2, value="Verificado"):
+        wb = load_workbook(path)
+        wb[V.SHEET_VERIF].cell(row=row, column=V.HEADERS.index("Veredicto") + 1).value = value
+        wb.save(path)
+
+    def test_the_generator_refuses_to_overwrite_a_workbook_a_person_filled(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            V.write_all(self.reg, folder)
+            V.write_protected(self.reg, folder)                # a blank template is regenerated freely
+            self.filled(folder / V.WORKSHEET)
+            before = (folder / V.WORKSHEET).read_bytes()
+            with self.assertRaises(V.CompletedWorkbook) as raised:
+                V.write_protected(self.reg, folder)
+            self.assertIn(V.WORKSHEET, raised.exception.files)
+            self.assertEqual((folder / V.WORKSHEET).read_bytes(), before)
+            self.assertEqual(V.main(["--out", str(folder)]), 2)
+
+    def test_a_completed_copy_is_seen_as_owner_input_and_a_blank_one_is_not(self):
+        expected = V.snapshot(V.roundtrip(V.build_worksheet(self.reg)))
+        self.assertEqual(V.owner_input(expected, V.snapshot(load_workbook(self.tmp / V.WORKSHEET))), [])
+
+    def test_the_verdicts_are_carried_by_registry_id_and_missing_ids_are_listed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            done = Path(folder) / "done.xlsx"
+            V.build_worksheet(self.reg).save(done)
+            self.filled(done, row=3, value="Rechazar")
+            wb = load_workbook(done)
+            ws = wb[V.SHEET_VERIF]
+            ws.cell(row=5, column=V.HEADERS.index("Veredicto") + 1).value = "Corregir"
+            ws.cell(row=5, column=V.HEADERS.index("Id del registro") + 1).value = "gone.record"      # a record that left the register
+            wb.save(done)
+            fresh = V.build_worksheet(self.reg)
+            carried, orphans = V.carry_verdicts(fresh, done)
+            verdict = V.HEADERS.index("Veredicto") + 1
+            self.assertEqual((carried, orphans), (1, ["gone.record"]))
+            self.assertEqual(fresh[V.SHEET_VERIF].cell(row=3, column=verdict).value, "Rechazar")
+            self.assertIsNone(fresh[V.SHEET_VERIF].cell(row=2, column=verdict).value)
+
+    def test_the_review_copy_lives_outside_the_repository_and_keeps_a_person_s_work(self):
+        self.assertEqual(V.review_copy(self.reg, V.REPO / "harness" / "docs" / "validation" / "copy.xlsx"), 2)
+        self.assertFalse((V.REPO / "harness" / "docs" / "validation" / "copy.xlsx").exists())
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder) / "review.xlsx"
+            self.assertEqual(V.review_copy(self.reg, dest), 0)
+            self.filled(dest, row=4, value="Pendiente")
+            self.assertEqual(V.review_copy(self.reg, dest), 2)                     # would erase the verdict
+            self.assertEqual(V.review_copy(self.reg, dest, carry_from=dest), 0)    # carrying it keeps it
+            verdict = V.HEADERS.index("Veredicto") + 1
+            self.assertEqual(load_workbook(dest)[V.SHEET_VERIF].cell(row=4, column=verdict).value, "Pendiente")
+
+
 if __name__ == "__main__":
     unittest.main()
