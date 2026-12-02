@@ -528,7 +528,7 @@ def epc_pv_error():
 def _run(section):
     import epc_pv
     try:
-        options = epc_pv.Options(**(section.get("options") or {}))
+        options = epc_pv.Options(**{**(section.get("options") or {}), "trace": True})                    # the memorandum shows the substitution of the string range
         return epc_pv.run(section["document"], options).as_dict()
     except epc_pv.PvError as exc:
         raise StageInputError([f"{exc} / {exc.es}"]) from exc

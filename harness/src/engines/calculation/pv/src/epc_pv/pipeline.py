@@ -261,6 +261,8 @@ def _array_run(spec: Dict[str, Any], index: int, site: Dict[str, Any], w: Dict[s
     notes = list(lay["warnings"])
     p_array = dict(p, losses_pct={k: v for k, v in p["losses_pct"].items() if k != "shading"}) if computed else p
     result = _array_result(spec, lay, _energy(spec, lay, series, w, inst, p_array), series, w)
+    if opts.trace:
+        result["strings"]["trace"] = strings.series_trace(spec["module"], spec["inverter"], t_min, max(series["cell"]))
     if computed:
         result["shading_loss_pct"] = _shading_loss_pct(series)
         notes.append(item("shading_computed", array=result["id"], loss=result["shading_loss_pct"]))
