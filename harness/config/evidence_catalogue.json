@@ -242,6 +242,151 @@
     "earthing/"
    ],
    "evidence": []
+  },
+  "W-01": {
+   "name": {
+    "en": "Velocity pressure",
+    "es": "Presión de velocidad del viento"
+   },
+   "norm": [
+    "structures.wind"
+   ],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "W-02": {
+   "name": {
+    "en": "Wind forces on the table",
+    "es": "Fuerzas del viento sobre la mesa"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "W-03": {
+   "name": {
+    "en": "Stability of the structure",
+    "es": "Estabilidad de la estructura"
+   },
+   "norm": [
+    "structures.stability"
+   ],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "W-04": {
+   "name": {
+    "en": "Dead load of the modules",
+    "es": "Carga permanente de los módulos"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Module data sheet (mass)",
+     "es": "Hoja de datos del módulo (masa)"
+    },
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "L-01": {
+   "name": {
+    "en": "Lightning exposure of the structure",
+    "es": "Exposición de la estructura a los rayos"
+   },
+   "norm": [
+    "lightning.ground_flash_density",
+    "lightning.location_factor_cd"
+   ],
+   "sources": [
+    {
+     "en": "Client site and structure data (input of the run)",
+     "es": "Datos del sitio y de la estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "L-02": {
+   "name": {
+    "en": "Lightning risk",
+    "es": "Riesgo por rayos"
+   },
+   "norm": [
+    "lightning.tolerable_risk"
+   ],
+   "sources": [
+    {
+     "en": "Client site and structure data (input of the run)",
+     "es": "Datos del sitio y de la estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "L-03": {
+   "name": {
+    "en": "Protection by the rolling sphere",
+    "es": "Protección por esfera rodante"
+   },
+   "norm": [
+    "lightning.levels"
+   ],
+   "sources": [
+    {
+     "en": "Client site and structure data (input of the run)",
+     "es": "Datos del sitio y de la estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "L-04": {
+   "name": {
+    "en": "Earthing and touch and step voltages",
+    "es": "Puesta a tierra y tensiones de contacto y de paso"
+   },
+   "norm": [
+    "lightning.touch_step"
+   ],
+   "sources": [
+    {
+     "en": "Client site and structure data (input of the run)",
+     "es": "Datos del sitio y de la estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
   }
  }
 }

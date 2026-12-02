@@ -427,7 +427,8 @@ class DocumentsStage(Stage):
             if (pv or {}).get(name):
                 record = EC.record_for(engine, function)
                 out[name] = {"document": name, "status": "draft", "engine": {"name": record["engine"], "version": record["version"]}, "result": copy.deepcopy(pv[name])}
-        return out
+        trace = cls_trace(context) if out else None
+        return {n: dict(d, trace=trace) for n, d in out.items()} if trace is not None else out        # the trace index (PVW-101) closes each memorandum
 
     @staticmethod
     def pv_study(context):

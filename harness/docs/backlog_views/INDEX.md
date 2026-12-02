@@ -6,7 +6,7 @@ P0, P1 and P2 are a temporary priority (owner decision 2026-11-29): P0 electrica
 | Priority | Discipline | DONE | PARTIAL | MISSING | BLOCKED | DEPRECATED | Total |
 |---|---|---|---|---|---|---|---|
 | P0 | [electrical_lv](electrical_lv.md) | 92 | 24 | 122 | 2 | 0 | 240 |
-| P1 | [renewables](renewables.md) | 16 | 14 | 109 | 0 | 2 | 141 |
+| P1 | [renewables](renewables.md) | 16 | 15 | 108 | 0 | 2 | 141 |
 | P2 | [civil_structural](civil_structural.md) | 0 | 0 | 1 | 0 | 0 | 1 |
 | P2 | [electrical_mv](electrical_mv.md) | 0 | 0 | 0 | 0 | 0 | 0 |
 | P2 | [fire_protection](fire_protection.md) | 0 | 0 | 0 | 0 | 0 | 0 |

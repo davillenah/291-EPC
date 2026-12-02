@@ -260,7 +260,7 @@ STRUCTURE_REPORTS = {"wind_memorandum": ("wind_memo", "wind_report"), "lightning
 def _structure_report(name, document, project, language):
     import importlib
     module, builder = STRUCTURE_REPORTS[name]
-    return getattr(importlib.import_module(f"epc_report.pv.{module}"), builder)(document["result"], project, language)
+    return getattr(importlib.import_module(f"epc_report.pv.{module}"), builder)(document["result"], project, language, document.get("trace"))
 
 
 def to_report(name, document, project, language="en"):

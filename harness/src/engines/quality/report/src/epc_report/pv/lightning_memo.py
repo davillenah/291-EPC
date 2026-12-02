@@ -7,6 +7,7 @@ from typing import Any, Dict, List
 
 from epc_report.core.numbers import localize
 from epc_report.pv import memory_layout as M
+from epc_report.pv.evidence_section import blocks as trace_blocks
 from epc_report.pv.wind_memo import DECIMALS, T as WT, _lang, _tail
 
 T = {
@@ -124,12 +125,17 @@ def _earthing(lang, doc):
     return M.entry_titled(lang, "L-04", _t(lang, "l04"), _common(lang, doc, v))
 
 
-def lightning_report(doc: Dict[str, Any], project: str, language: str = "en") -> Dict[str, Any]:
+def present(doc: Dict[str, Any]) -> List[str]:
+    r = doc["results"]
+    return ["L-01"] + (["L-02"] if r["exposure"].get("risk") else []) + (["L-03"] if r["protection"] else []) + (["L-04"] if r["earthing"] else [])
+
+
+def lightning_report(doc: Dict[str, Any], project: str, language: str = "en", trace: Dict[str, Any] = None) -> Dict[str, Any]:
     """The report structure of the lightning memorandum `doc` (the engine document), in `language`."""
     lang = _lang(language)
     assumption = doc["assumptions"][0]
     blocks: List[Dict[str, Any]] = [{"type": "p", "text": f"{doc['label']}. {assumption[lang] if isinstance(assumption, dict) else assumption}"}]
-    blocks += _exposure(lang, doc) + _risk(lang, doc) + _protection(lang, doc) + _earthing(lang, doc) + _tail(lang, doc)
+    blocks += _exposure(lang, doc) + _risk(lang, doc) + _protection(lang, doc) + _earthing(lang, doc) + _tail(lang, doc) + trace_blocks(present(doc), trace, lang)
     title = _t(lang, "title")
     report = {"title": title, "subtitle": project, "footer": f"{title} - {project}", "page_label": "Page {n} of {total}" if lang == "en" else "Página {n} de {total}", "blocks": blocks}
     return localize(report, lang, decimals=DECIMALS)
