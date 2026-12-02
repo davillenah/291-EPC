@@ -19,11 +19,24 @@ class IntakeError(ValueError):
         self.errors = list(errors)
 
 
-def marked(doc, path):
-    """True when a project of the new flow (ADR-0054) marked the field `path` as Unknown or Not applicable in its `definition` section (answers or profile)."""
+def _definition_of(doc):
     definition = doc.get("definition") if isinstance(doc, dict) else None
-    definition = definition if isinstance(definition, dict) else {}
-    return path in (definition.get("unknown") or []) or path in (definition.get("not_applicable") or [])
+    return definition if isinstance(definition, dict) else {}
+
+
+def _off_grid_gap(doc, definition, path):
+    """True for a D24 supply field of an off-grid plant that the project did not give: an off-grid plant has no grid supply, so the field is Not applicable (ADR-0054)."""
+    return definition.get("connection_type") == "off_grid" and path in D24_PATHS and _value_at(doc, path) in (None, "", {})
+
+
+def marked(doc, path):
+    """True when a project of the new flow (ADR-0054) marked the field `path` as Unknown or Not applicable in its `definition` section (answers or profile), or when it is a D24 supply
+    field that an off-grid plant did not give."""
+    definition = _definition_of(doc)
+    return path in (definition.get("unknown") or []) or path in (definition.get("not_applicable") or []) or _off_grid_gap(doc, definition, path)
+
+
+D24_PATHS = tuple(f"supply.{key}" for key, _ in CRITICAL)
 
 
 def d24_marked(doc):

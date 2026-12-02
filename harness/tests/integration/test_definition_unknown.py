@@ -22,9 +22,9 @@ REQUESTER = ("--actor-role", "requester", "--actor-id", "req-1")
 class NewFlowRun(S.SyntheticRun):
     """The reference PV project created with the `definition` section: D24 unknown, and the definition completed by the requester before the run (edit mode, to be mode-independent)."""
 
-    def init(self, unknown=tuple(D24), extra=None):
+    def init(self, unknown=tuple(D24), extra=None, drop=None):
         answers = S.read_json(self.folder / "intake_answers.json")
-        for path in unknown:
+        for path in (unknown if drop is None else drop):
             node = answers
             *parents, leaf = path.split(".")
             for part in parents:

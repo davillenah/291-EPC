@@ -48,6 +48,19 @@ class DefinitionSectionTests(unittest.TestCase):
         with self.assertRaises(DesignBasisError):
             build_design_basis_document(p)
 
+    def test_an_off_grid_plant_does_not_need_the_grid_supply_data_but_a_grid_tied_one_does(self):
+        for connection, fails in (("off_grid", False), ("grid_tied", True), ("hybrid", True)):
+            with self.subTest(connection=connection):
+                p = profile()
+                p["supply"].pop("earthing_system")
+                p["supply"].pop("short_circuit_level")
+                p["definition"] = {"flow": "definition", "connection_type": connection}
+                if fails:
+                    with self.assertRaises(DesignBasisError):
+                        build_design_basis_document(p)
+                else:
+                    self.assertEqual(items(build_design_basis_document(p), "definition")["connection_type"]["value"], "off_grid")
+
     def test_the_spanish_text_names_the_section_and_its_items(self):
         text = design_basis_to_text(build_design_basis_document(new_flow()))
         for word in ("Definicion del proyecto", "Tipo de conexion", "Datos marcados como desconocidos", "Alcance estructural"):

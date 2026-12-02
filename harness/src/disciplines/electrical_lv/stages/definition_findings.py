@@ -4,9 +4,8 @@ A D24 supply datum (the earthing scheme, the available short-circuit level) that
 are refused while it is open unless the engineer of record accepts it in writing (rule SIM-07). Any other unknown datum, structural ones included, is a `note`: it is carried to the documents
 and never blocks the PV study (owner, 2026-12-02). A project of the old flow has no `definition` section and gets no finding from here.
 """
-from disciplines.electrical_lv.intake.form import CRITICAL
+from disciplines.electrical_lv.intake.form import CRITICAL, D24_PATHS
 
-D24_PATHS = tuple(f"supply.{key}" for key, _ in CRITICAL)
 LABELS = {f"supply.{key}": label for key, label in CRITICAL}
 
 
