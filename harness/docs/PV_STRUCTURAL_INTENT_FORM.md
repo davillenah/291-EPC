@@ -1,6 +1,6 @@
 # Structural intent form of a PV project (approved direction, 2026-12-02)
 
-Status: direction approved by the owner on 2026-12-02; **nothing is implemented yet** (backlog STR-11). STR-01 resumes only after the repository is stabilised (NORM-02, hygiene, release readiness) and then follows this form and `PV_STRUCTURES_ENGINEERING_WORKFLOW.md`.
+Status: direction approved by the owner on 2026-12-02; **nothing is implemented yet** (backlog STR-11). STR-01 resumes only after the repository is stabilised (NORM-02, hygiene, release readiness) and then follows this form and `PV_STRUCTURES_ENGINEERING_WORKFLOW.md`. Tranche 1 of the project definition (ADR-0054, `docs/PROJECT_CREATION_WORKFLOW.md`) takes the smallest part of this form: the scope and responsibility questions as mandatory, the default below, the three separate results and the status line on the cover, the summary and the design basis; it is documented, not implemented. The pre-engineering stop ("project must stop until approval exists") and the external decision record stay deferred.
 
 ## Principle
 
@@ -51,3 +51,9 @@ The answers become facts of the structural discipline (`structure.scope`, `struc
 ## What a project says when the structure is not approved
 
 On the cover, in the design basis and on each structural page, in the language of the project: `Structural approval: NOT EVALUATED` / `EXTERNAL REVIEW REQUIRED` / `PENDING REVIEW`; never `feasible`, never `approved`. Project 01 today: reproducible; structural analysis computed (FAIL with the provisional anchorage); structural approval NOT EVALUATED.
+
+## Tranche 1 (owner decisions, 2026-12-02; ADR-0054)
+
+Decided: the split into three independent results (project, structural analysis, structural approval); the scope and the responsibility as the mandatory questions; the default when the form is missing (analysis only, informational, project may continue); Harness never approves, the engineer of record or an external engineer does. Still open: whether the same form applies to disciplines other than PV.
+
+Tranche 1 adds one line on the cover, the summary, the design basis and each structural page: `Structural analysis: <state>` and `Structural approval: NOT REQUESTED / NOT EVALUATED / EXTERNAL ENGINEER REQUIRED`. The existing `feasible` flag keeps its meaning; the new lines are added beside it. Backlog: `DFN-05` and `STR-11`.

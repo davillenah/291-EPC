@@ -1,0 +1,32 @@
+# ADR-0054: Project definition, tranche 1 (Definition, Unknown, connection type, structural intent)
+
+Status: accepted (owner decision, 2026-12-02). Implementation: **not implemented**; documented only. Builds on ADR-0045 (Engineering Discovery, still `Proposed`), ADR-0012 (one source of truth per datum) and ADR-0035 (run modes). Specification: `docs/PROJECT_CREATION_WORKFLOW.md`. Rules for the simulation that tests it: `docs/SIMULATION_RULES.md`. Backlog: `DFN-01` to `DFN-12`.
+
+## Context
+
+An end-user simulation of project creation (Project 02, 2026-12-02, a fictional warehouse roof) showed that the platform creates and runs a project but does not understand what the user does not know. A user who declared the roof structure and the wind basis unknown received a feasible result and 38 deliverables with no explicit statement that the structure was not evaluated (G-06). The form had no way to say "I do not know" (G-03), no connection type (G-04), and the run started as soon as the form was sent (G-11). The engines are not the bottleneck; the layer between the user and the engineering is.
+
+## Decision
+
+1. **OD-4, who approves before engineering.** The requester approves objectives, scope, assumptions and strategy; the engineer of record takes note. The approval never covers norms, results or calculations, and is never given by an agent. (The approval gate itself is deferred, see 2; this fixes what it will mean.)
+2. **OD-8, scope.** Only tranche 1 is authorised: the Definition state, "I do not know", the connection type and the structural intent. **Deferred, not authorised:** project registry and linking an existing folder, the fact register as a component, Discovery, the Project Execution Proposal, the approval gate before engineering, the technical table of agents.
+3. **OD-9, D24.** An unknown earthing scheme or short-circuit level is allowed at creation and **blocks `approve` and `issue`**, as unverified norm records do (D21). It is never filled with a default. For an off-grid plant they are `Not applicable` and the bus data are asked. The D24 text in BACKLOG HRN-64 and HRN-70 is not edited; both items carry a note.
+4. **OD-10.** Any field may be `Unknown`, except the identification of the project (code, client, language, site) and what the pipeline cannot start without (for PV: mode and coordinates).
+5. **OD-11.** The new flow is opt-in per project until the exit criterion of the root `CLAUDE.md` is met; then it becomes the default.
+6. **OD-12.** A new RACI role `requester`, whose only new permission is `complete_definition`. The engineer of record keeps `approve` and `issue`.
+7. **OD-13.** One list of workflow states in the code (today `workflow/machine.py` and `electrical_lv/store.py` each hold one), done as part of building tranche 1.
+8. **OD-14, accepted gaps for the exit criterion.** G-01 and G-10 as deferred by decision 2; G-05 as closed only by Discovery; G-08 as a separate item.
+9. **OD-15.** The connection type is recorded, printed and used to gate the form; it changes no calculation in tranche 1.
+10. **Structural intent default (owner, 2026-12-02):** analysis only, informational, project may continue. Structural analysis is not structural approval: three separate results (project, structural analysis, structural approval); Harness never approves.
+11. **Discovery is the source of truth;** the proposal is a client-facing view of it, never a second source.
+
+## Consequences
+
+- A state `definition` before `intake_done`, with new transitions; a project created the old way still goes `init -> intake_done`.
+- The existing `feasible` flag keeps its meaning; the new status lines are added beside it. Golden files never change; any change to `feasible` is a separate decision.
+- The three results are reported separately; a result with an unknown structure says so on the cover, the summary and the design basis.
+- Harness stays in the validation phase: it is not ready for the first real PV project until tranche 1 is implemented, Project 02 is repeated successfully under the new rules, and the critical gaps are closed or formally accepted (root `CLAUDE.md`, "Project definition").
+
+## What does not change
+
+The 12-stage pipeline, the engines, the goldens, norm records and their review, D15, D26, D21, the edit and production modes, `epc init` and `epc run` as commands, and the rule that agents write no number by hand.
