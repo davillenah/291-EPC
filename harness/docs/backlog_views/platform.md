@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 57, PARTIAL 41, MISSING 156, BLOCKED 0, DEPRECATED 1
+Status: DONE 58, PARTIAL 41, MISSING 155, BLOCKED 0, DEPRECATED 1
 
-## DONE (57)
+## DONE (58)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -104,6 +104,9 @@ Status: DONE 57, PARTIAL 41, MISSING 156, BLOCKED 0, DEPRECATED 1
 **Feature PLT**
 - `PLT-01` (line 1111) PLT-01 (2026-12-02) (platform, independent of the structures work, owner 2026-12-01) The default run mode file harness/config/default_run_mode says production on origin/dev and on origin/main; the pol
 
+**Feature DFN**
+- `DFN-07` (line 1124) DFN-07 (2026-12-02, branch feat/dfn-07-single-state-list) (Professional Grade) [platform] One list of workflow states: workflow/machine.py and electrical_lv/store.py each hold a copy (OD-13).
+
 ## PARTIAL (41)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
@@ -179,7 +182,7 @@ Status: DONE 57, PARTIAL 41, MISSING 156, BLOCKED 0, DEPRECATED 1
 **Feature REP**
 - `REP-01` (line 1266) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
 
-## MISSING (156)
+## MISSING (155)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -378,7 +381,6 @@ Status: DONE 57, PARTIAL 41, MISSING 156, BLOCKED 0, DEPRECATED 1
 - `DFN-04` (line 1121) DFN-04 (Critical Path) [platform] connection_type (grid-tied, off-grid, hybrid), required for PV, gates the supply questions; recorded and printed; no calculation changes in tranche 1. Closes G-04.
 - `DFN-05` (line 1122) DFN-05 (Critical Path) [platform] Structural intent in the form and the three separate results, with the status line on the cover, the summary and the design basis. Same work as the smallest part of S
 - `DFN-06` (line 1123) DFN-06 (Professional Grade) [platform] RACI role requester with the single permission complete_definition (OD-12).
-- `DFN-07` (line 1124) DFN-07 (Professional Grade) [platform] One list of workflow states: workflow/machine.py and electrical_lv/store.py each hold a copy (OD-13).
 - `DFN-08` (line 1125) DFN-08 (Critical Path) [process] Repeat the end-user simulation of Project 02 under docs/SIMULATION_RULES.md (number sim-019 or the next free one) against the nine acceptance points of docs/PROJECT_CR
 - `DFN-09` (line 1126) DFN-09 (Professional Grade) [platform] G-01: the words of a request ("techo", "deposito") activate architecture, civil and the lighting service; disciplines must come from facts (Discovery; deferred b
 - `DFN-10` (line 1127) DFN-10 (Professional Grade) [platform] G-08: inverters that do not fit between the rows are a note while the run reads feasible; give the finding a severity or adjust the layout.
@@ -607,7 +609,6 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `DFN-04`
 - `DFN-05`
 - `DFN-06`
-- `DFN-07`
 - `DFN-08`
 - `DFN-09`
 - `DFN-10`
