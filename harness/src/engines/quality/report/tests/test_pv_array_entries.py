@@ -2,7 +2,6 @@
 import math
 import unittest
 
-from epc_pv import strings
 from epc_report.pv import array_entries as A
 
 MODULE = {"voc_v": 49.5, "vmp_v": 41.3, "isc_a": 18.49, "imp_a": 17.44, "pmax_w": 720.0, "beta_voc_pct_c": -0.27, "beta_vmp_pct_c": -0.34}
@@ -12,8 +11,8 @@ ORDER = ["Result", "Criterion", "Formula", "Inputs", "Substitution", "Intermedia
 
 
 def array():
-    rng = strings.series_range(MODULE, INVERTER, -5.0, 70.0)
-    tr = strings.series_trace(MODULE, INVERTER, -5.0, 70.0)
+    rng = {"s_min": 12, "s_max": 20}                 # what epc_pv.strings gives for this module and inverter at -5 C and 70 C
+    tr = {"t_min_c": -5.0, "t_cell_max_c": 70.0, "beta_voc_pct_c": -0.27, "beta_vmp_pct_c": -0.34, "voc_cold_v": 53.5095, "vmp_cold_v": 45.5126, "vmp_hot_v": 34.9811, "s_max_voc": 20.5571, "s_max_mppt": 21.9719, "s_min_raw": 11.4347}
     return {"id": "A1", "modules": 52, "inverters": 1, "inverter_ac_kw": 100.0, "dc_kwp": 37.44, "ac_kw": 100.0, "dc_ac_ratio": 0.3744, "poa_kwh_m2": 1900.0, "ac_kwh": 55619.162, "clipping_kwh": 0.0, "dc_kwh": 57000.0,
             "specific_yield_kwh_kwp": 1485.5, "performance_ratio": 0.7819, "capacity_factor": round(55619.162 / (100.0 * 8760), 5),
             "strings": {"n_series": 13, "series_range": rng, "trace": tr, "strings": 4, "strings_per_inverter": 4, "strings_per_mppt": 2, "strings_per_mppt_limit": 2}}
