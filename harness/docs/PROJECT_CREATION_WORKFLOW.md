@@ -72,7 +72,9 @@ Owner clarification, 2026-12-02. `Structural approval: NOT EVALUATED` is an obje
 
 In every row the PV study may be completed, issued and considered valid as a PV study, provided the structural status is stated clearly in the deliverables: on the cover, the summary, the design basis and each structural page. The full PV scope stays available while the status is pending: the PV study, the electrical design, the energy yield and losses, the layout, the stringing, the protections, the electrical calculations, the calculation memoranda and the PV deliverables. The two are separated formally: PV engineering, and structural approval. Closing that separation is a main goal of tranche 1.
 
-Not decided here: whether a package may be marked "approved for construction" while the structural approval is not evaluated (the D21 rule on unreviewed norm values already limits that mark). It is recorded as an open question for the owner (OD-16) and the deliverables must state the structural status either way.
+**Approved for construction (OD-16 = NO, owner, 2026-12-02).** A package cannot be declared "Approved for Construction" while the structural approval that the project scope requires stays pending. This is in addition to the D21 rule on unreviewed norm values. What is allowed is unchanged: the PV study can be issued, approved, used and considered complete within its scope. What must never happen is that the documentation leads a reader to believe that a structural approval exists when it was never issued.
+
+The two statuses are shown side by side, each with its own value, for example `PV study: Approved` and `Structural approval: NOT EVALUATED`. The first is never read as the second, and the second is never presented as a failure of the first.
 
 ## 4. Target flow (deferred by the owner)
 
