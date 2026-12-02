@@ -39,6 +39,8 @@ def _grouped_slice(res, n, first, slugs):
     slug = SLICES[n][0]
     outputs = res["outputs"].get(slug) if res["status"] == "ok" else None
     mine = [f for f in res["findings"] if f.get("document") == slug or (first and f.get("document") not in slugs)]
+    if res["status"] == "ok" and slug not in res["outputs"]:      # a slice that was not run (D24 unknown, ADR-0054): it is not_available, not an ok slice with missing outputs
+        res = dict(res, status="not_available")
     return _slice(res, n, outputs or {}, mine)
 
 

@@ -6,6 +6,7 @@ from disciplines.electrical_lv.intake.profile import build_profile
 from disciplines.electrical_lv.requirements.design_basis import build_design_basis
 from disciplines.electrical_lv.requirements.verify_inputs import verify_inputs
 from disciplines.electrical_lv.stages.base import Stage, StageInputError, reason
+from disciplines.electrical_lv.stages.definition_findings import unknown_findings
 from disciplines.electrical_lv.stages.grouped import GroupedStage
 
 
@@ -32,7 +33,7 @@ class IntakeStage(Stage):
         except (IntakeError, LoadListError) as exc:
             raise StageInputError(exc.errors) from exc
         outputs = {"profile": context.profile, "inputs_manifest": context.inputs_manifest, "loads": context.loads}
-        return self.result("ok", outputs={k: v for k, v in outputs.items() if v is not None})
+        return self.result("ok", outputs={k: v for k, v in outputs.items() if v is not None}, findings=unknown_findings(context))
 
 
 class RequirementsStage(Stage):

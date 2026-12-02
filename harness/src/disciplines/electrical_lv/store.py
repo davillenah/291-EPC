@@ -265,6 +265,16 @@ class ProjectStore:
 
     def write_profile(self, token, profile):
         self._write_checked(token, PROFILE, profile, "project_profile.schema.json")
+        self._d24_check(profile)
+
+    @staticmethod
+    def _d24_check(profile):
+        """D24 for a profile that is no longer a template: the earthing scheme and the short-circuit level have a value, unless the project of the new flow marks them Unknown or Not applicable (ADR-0054)."""
+        from disciplines.electrical_lv.intake.form import CRITICAL, marked
+        supply = profile.get("supply") or {}
+        missing = [f"supply.{key}" for key, _ in CRITICAL if supply.get(key) in (None, "", {}) and not marked(profile, f"supply.{key}")]
+        if profile.get("status") != "template" and missing:
+            raise StoreError([f"{PROFILE}: D24 data missing and not marked Unknown or Not applicable: {', '.join(missing)}"])
 
     def write_state(self, token, state):
         self._write_checked(token, STATE, state, "master_project_state.schema.json")

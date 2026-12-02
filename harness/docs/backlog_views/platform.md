@@ -3,7 +3,7 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 60, PARTIAL 41, MISSING 153, BLOCKED 0, DEPRECATED 1
+Status: DONE 60, PARTIAL 42, MISSING 152, BLOCKED 0, DEPRECATED 1
 
 ## DONE (60)
 
@@ -109,7 +109,7 @@ Status: DONE 60, PARTIAL 41, MISSING 153, BLOCKED 0, DEPRECATED 1
 - `DFN-06` (line 1123) DFN-06 (2026-12-02, branch feat/dfn-06-01-definition-state) (Professional Grade) [platform] RACI role requester with the single permission complete_definition (OD-12).
 - `DFN-07` (line 1124) DFN-07 (2026-12-02, branch feat/dfn-07-single-state-list) (Professional Grade) [platform] One list of workflow states: workflow/machine.py and electrical_lv/store.py each hold a copy (OD-13).
 
-## PARTIAL (41)
+## PARTIAL (42)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -176,6 +176,9 @@ Status: DONE 60, PARTIAL 41, MISSING 153, BLOCKED 0, DEPRECATED 1
 - `DSC-05` (line 969) DSC-05 (Professional Grade) (2026-11-30, drafted) Deliverables catalogue: 49 deliverables with class, phase, folder of the 12-folder layout and producer (config/discovery/deliverables.json). Pending r
 - `DSC-15` (line 979) DSC-15 (Critical Path) (2026-11-30, assets) The six scenarios as oracle data (config/discovery/scenarios/sc_01.json to sc_06.json, validated against scenario.schema.json; expected results pending OD-2
 
+**Feature DFN**
+- `DFN-03` (line 1120) DFN-03 (Critical Path) [platform] Done 2026-12-02 (S4, branch feat/dfn-03-unknown): an unknown D24 field is accepted at intake, in the profile and in the design basis engine; the board chain is not_av
+
 ### Epic: En espera / más adelante
 
 **Feature NAM**
@@ -184,7 +187,7 @@ Status: DONE 60, PARTIAL 41, MISSING 153, BLOCKED 0, DEPRECATED 1
 **Feature REP**
 - `REP-01` (line 1266) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
 
-## MISSING (153)
+## MISSING (152)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -378,7 +381,6 @@ Status: DONE 60, PARTIAL 41, MISSING 153, BLOCKED 0, DEPRECATED 1
 
 **Feature DFN**
 - `DFN-02` (line 1119) DFN-02 (Critical Path) [platform] Completeness check of the whole form in one answer, grouped and bilingual: required fields of every discipline, incomplete groups, fields the backend requires but the
-- `DFN-03` (line 1120) DFN-03 (Critical Path) [platform] "I do not know": field and section states Provided, Unknown, Not applicable; an unknown becomes a finding, a line in the summary and the design basis, and blocks appr
 - `DFN-04` (line 1121) DFN-04 (Critical Path) [platform] connection_type (grid-tied, off-grid, hybrid), required for PV, gates the supply questions; recorded and printed; no calculation changes in tranche 1. Closes G-04.
 - `DFN-05` (line 1122) DFN-05 (Critical Path) [platform] Structural intent in the form and the three separate results, with the status line on the cover, the summary and the design basis. Same work as the smallest part of S
 - `DFN-08` (line 1125) DFN-08 (Critical Path) [process] Repeat the end-user simulation of Project 02 under docs/SIMULATION_RULES.md (number sim-019 or the next free one) against the nine acceptance points of docs/PROJECT_CR

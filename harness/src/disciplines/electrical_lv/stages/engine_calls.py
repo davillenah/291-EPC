@@ -23,7 +23,8 @@ import copy
 import importlib
 
 from disciplines.electrical_lv.stages import pv_feeders as PF
-from disciplines.electrical_lv.stages.base import StageInputError, reason
+from disciplines.electrical_lv.intake.form import d24_marked
+from disciplines.electrical_lv.stages.base import ChainUnavailable, StageInputError, reason
 from disciplines.electrical_lv.stages.mappings import (
     KIND_TAG_PREFIX, KIND_TOPOLOGY, OVERRIDE_KEYS, PHASE_CODE, POWER_UNITS_WITH_FP)
 
@@ -169,9 +170,26 @@ def titleblock_request(context, target):
     return context.engine_cache[key]
 
 
+def unavailable_fields(context):
+    """The D24 supply fields (`earthing_system`, `short_circuit_level`) that the project marks Unknown or Not applicable and that have no value: the board chain cannot run without them."""
+    profile = getattr(context, "profile", None) or {}
+    supply = profile.get("supply") or {}
+    return [key for key in d24_marked(profile) if supply.get(key) in (None, "", {})]
+
+
+def require_d24_values(context):
+    """`ChainUnavailable` when some D24 field of the board chain has no value (ADR-0054); nothing otherwise."""
+    absent = unavailable_fields(context)
+    if absent:
+        raise ChainUnavailable(absent)
+
+
 def chain(context):
-    """The raw engine result of the whole board calculation, computed once per run: form, data, calc, memo, tags, kinds, calls."""
+    """The raw engine result of the whole board calculation, computed once per run: form, data, calc, memo, tags, kinds, calls.
+
+    `ChainUnavailable` when a D24 supply datum is marked Unknown or Not applicable and has no value (a project of the new flow): nothing is calculated on a default."""
     if "chain" not in context.engine_cache:
+        require_d24_values(context)
         form, tags, kinds = build_form(context)
         criteria = inputs_of(context).get("criteria")
         data, res, memo = _run(form, criteria)

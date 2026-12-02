@@ -5,7 +5,7 @@ cannot run returns `not_available` with an explicit message and NO outputs, neve
 """
 from dataclasses import asdict, dataclass, field
 
-from disciplines.electrical_lv.rules.design_rules import check_preconditions
+from disciplines.electrical_lv.rules.design_rules import check_preconditions, waits_for_unavailable
 
 STATUSES = ("ok", "not_available", "blocked", "failed")
 VERIFIER = "input-verifier"
@@ -19,12 +19,24 @@ def reason(exc):
     return f"{en} | {es}" if en and es and en != es else str(exc)
 
 
+D24_UNKNOWN = "d24_unknown"      # reason of a `not_available` stage: a D24 supply datum is Unknown or Not applicable in the new flow (ADR-0054)
+
+
 class StageInputError(ValueError):
     """The inputs of a stage are incomplete or wrong; the stage is `blocked`. `errors` lists every reason."""
 
     def __init__(self, errors):
         super().__init__("; ".join(errors))
         self.errors = list(errors)
+
+
+class ChainUnavailable(StageInputError):
+    """The board calculation chain cannot run because a D24 supply datum has no value and the project says so (Unknown or Not applicable). The stages that need the chain are
+    `not_available`, not blocked; nothing is run on a default. Only a project of the new flow can raise it: the old flow refuses at intake instead."""
+
+    def __init__(self, fields):
+        self.fields = list(fields)
+        super().__init__(["the calculation of the board needs " + " and ".join(f"supply.{f}" for f in self.fields) + ", marked Unknown or Not applicable: it is not run (D24, ADR-0054)"])
 
 
 @dataclass
@@ -159,13 +171,25 @@ class Stage:
             return self.result("not_available", message=message, reason=self.reason_code())
         pre = check_preconditions(self.number, context, context.pipeline_run_id)
         if pre:
-            return self.result("blocked", findings=pre, message=f"preconditions of stage {self.number} not met", reason="precondition")
+            return self._not_ready(context, pre)
         return self._guarded(context)
+
+    def _not_ready(self, context, pre):
+        """The result of a stage whose preconditions are not met: `not_available` when every unmet one is an earlier stage that is not available because D24 data are Unknown (ADR-0054), else `blocked`."""
+        if waits_for_unavailable(self.number, context, D24_UNKNOWN):
+            return self.result("not_available", message=f"stage {self.number} needs an earlier stage that is not available: D24 supply data are Unknown or Not applicable (ADR-0054)", reason=D24_UNKNOWN)
+        return self.result("blocked", findings=pre, message=f"preconditions of stage {self.number} not met", reason="precondition")
+
+    def _input_problem(self, context, exc):
+        """`not_available` for the board chain that a project of the new flow does not run (D24 Unknown, ADR-0054), `blocked` for any other input problem."""
+        if isinstance(exc, ChainUnavailable):
+            return self.result("not_available", message=str(exc), reason=D24_UNKNOWN)
+        return self._blocked(context, exc.errors, "ST-01")
 
     def _guarded(self, context):
         try:
             return self.execute(context)
         except StageInputError as exc:
-            return self._blocked(context, exc.errors, "ST-01")
+            return self._input_problem(context, exc)
         except Exception as exc:  # a stage must report, not crash the run
             return self.result("failed", message=f"{type(exc).__name__}: {exc}", reason="exception")

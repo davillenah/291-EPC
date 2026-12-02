@@ -5,14 +5,14 @@ be in the profile (it is never defaulted here either).
 """
 import copy
 
-from disciplines.electrical_lv.intake.form import CRITICAL, IntakeError
+from disciplines.electrical_lv.intake.form import CRITICAL, IntakeError, missing_d24
 
 COPIED = ("project_code", "normative_profile", "supply", "language")
 
 
 def _check_profile(profile):
     supply = profile.get("supply") or {}
-    errors = [f"supply.{key}: D24 {label} is missing in the profile" for key, label in CRITICAL if supply.get(key) in (None, "", {})]
+    errors = [f"supply.{key}: D24 {label} is missing in the profile" for key, label in CRITICAL if missing_d24(profile, supply, key)]
     if errors:
         raise IntakeError(errors)
 
