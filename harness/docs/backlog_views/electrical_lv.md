@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 92, PARTIAL 25, MISSING 121, BLOCKED 2, DEPRECATED 0
+Status: DONE 93, PARTIAL 24, MISSING 121, BLOCKED 2, DEPRECATED 0
 
-## DONE (92)
+## DONE (93)
 
 ### Epic: Siguiente (repo nuevo, 2026-11-13)
 
@@ -136,6 +136,11 @@ Status: DONE 92, PARTIAL 25, MISSING 121, BLOCKED 2, DEPRECATED 0
 **Feature S1**
 - `S1-B02` (line 921) S1-B02 El lector devuelve 27 muros donde se dibujaron 11 (los muros se parten en tramos entre aberturas y encuentros, no es un error) y en la planta alta P1 lee 7 de 8 ventanas: falta la del muro nort
 
+### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
+
+**Feature NORM**
+- `NORM-02` (line 1110) NORM-02 (Professional Grade) [platform] Separate the generated norm worksheet template from the reviewer's work copy (owner observation, 2026-12-01). Found by reading validation_templates.py: norm_ver
+
 ### Epic: En espera / más adelante
 
 **Feature ARQ**
@@ -143,7 +148,7 @@ Status: DONE 92, PARTIAL 25, MISSING 121, BLOCKED 2, DEPRECATED 0
 - `ARQ-27` (line 1166) ARQ-27 El DXF ignora CIRCLE ("not read: 12 circle"): las burbujas de los ejes se pierden y la lámina sale sin ejes dibujados, solo con las letras. Leerlos como arcos de 360° y mandarlos a anotaciones.
 - `ARQ-28` (line 1167) ARQ-28 Los códigos de rótulo con dígito en la sigla (N1-01, P1-02) no se reconocen: quedan pegados al nombre ("HABITACIÓN 101 N1-01") y no se lee la superficie escrita (written_m2 vacío). TAG_CODE y T
 
-## PARTIAL (25)
+## PARTIAL (24)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -185,11 +190,6 @@ Status: DONE 92, PARTIAL 25, MISSING 121, BLOCKED 2, DEPRECATED 0
 
 **Feature TRZ**
 - `TRZ-10` (line 870) TRZ-10 Biblioteca de símbolos del catálogo, con rotación. — Hecho: giro del símbolo (también en el DXF). Falta: elegir el símbolo con una vista previa.
-
-### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
-
-**Feature NORM**
-- `NORM-02` (line 1110) NORM-02 (Professional Grade) [platform] Separate the generated norm worksheet template from the reviewer's work copy (owner observation, 2026-12-01). Found by reading validation_templates.py: norm_ver
 
 ### Epic: En espera / más adelante
 
@@ -545,7 +545,3 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - WAITING_FOR_DATA (9): `SYM-06`, `E4-13`, `E4-08`, `E5-02`, `E5-03`, `ILU-03`, `ILU-04`, `TOM-02`, `AUD-04`
 - WAITING_FOR_OWNER (12): `DGM-10`, `SYM-OD`, `DGM-04`, `E2-12`, `E2-13`, `E2-11`, `E2-10`, `ARQ-25`, `TRZ-25`, `ESP-03`, `AUD-01`, `AUD-03`
 - WAITING_FOR_STANDARD (11): `NORM-01`, `PRB-04`, `DGM-05`, `DGM-06`, `E2-05`, `E5-05`, `E5-01`, `E5-04`, `ILU-01`, `ILU-02`, `TOM-01`
-
-### Not classified
-
-- `NORM-02`
