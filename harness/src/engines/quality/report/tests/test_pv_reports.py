@@ -141,5 +141,15 @@ class TestPvShadingSection(unittest.TestCase):
         self.assertTrue(report_pdf.render_bytes(calc_memo.pv_calc_memo(d, INPUTS, "P-1", "es"), datetime.datetime(2026, 1, 1)).startswith(b"%PDF"))
         self.assertTrue(report_docx.render_bytes(narrative.pv_descriptive_report(d, "P-1", None, "en"), datetime.datetime(2026, 1, 1)).startswith(b"PK"))
 
+    def test_the_shading_entries_have_the_nine_fields_in_order(self):
+        for lang, fields in (("en", ["Result", "Criterion", "Formula", "Inputs", "Substitution", "Intermediate results", "Evidence", "Normative reference", "Conclusion"]),
+                             ("es", ["Resultado", "Criterio", "Fórmula", "Datos de entrada", "Sustitución", "Resultados intermedios", "Evidencia", "Referencia normativa", "Conclusión"])):
+            t = texts(self.memo(lang, True))
+            for ident in ("[C-14]", "[C-15]"):
+                i = t.index(ident)
+                nxt = t[i:i + 6000]
+                pos = [nxt.index(f) for f in fields]
+                self.assertEqual(pos, sorted(pos), (lang, ident))
+
     def test_without_charts_the_section_is_left_out(self):
         self.assertNotIn("Shading and irradiation", texts(self.memo("en", False)))
