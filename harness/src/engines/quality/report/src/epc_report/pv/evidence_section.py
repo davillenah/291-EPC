@@ -141,3 +141,31 @@ def blocks(present: List[str], trace: Dict[str, Any], language: str = "en") -> L
     if not any(r["E"] for r in got["calc"].values()):
         out.append({"type": "p", "text": TEXT["no_evidence"][lang]})
     return out
+
+
+COMBINED = {
+    "title": {"en": "Traceability index of the package", "es": "Índice de trazabilidad del paquete"},
+    "forward": {"en": "From each calculation of the package to its support", "es": "De cada cálculo del paquete a su respaldo"},
+    "backward": {"en": "From each item to the calculations of the package that use it", "es": "De cada elemento a los cálculos del paquete que lo usan"},
+    "cols_forward": {"en": ("Calculation", "Document", "Norms", "Sources", "Drawings", "Assumptions", "Evidence"), "es": ("Cálculo", "Documento", "Normas", "Fuentes", "Láminas", "Supuestos", "Evidencia")},
+}
+
+
+def _combined_rows(got: Dict[str, Any], where: Dict[str, str], lang: str):
+    none, to = TEXT["none"][lang], TEXT["to"][lang]
+    cell = lambda codes: _runs(codes, to) if codes else none      # noqa: E731
+    forward = [[f"{cid} {_text(r['name'], lang)}", where[cid], cell(r["N"]), cell(r["S"]), cell(r["D"]), cell(r["A"]), cell(r["E"])] for cid, r in got["calc"].items()]
+    back = [[code, _describe(i, lang), ", ".join(i["used_by"])] for code, i in sorted(got["items"].items(), key=lambda kv: (ORDER.index(kv[1]["kind"]), kv[0]))]
+    return forward, back
+
+
+def combined(parts: List[Any], trace: Dict[str, Any], language: str = "en") -> Dict[str, Any]:
+    """One view of the whole package for the transmittal: the calculations of every memorandum (`parts` is [(document title {en, es}, [calculation ids])]), the support of each and the way back.
+    {} when there is nothing to trace. The codes are numbered across the package, so a norm record or a source used by two memoranda has one code and lists the calculations of both."""
+    got = links([cid for _, ids in parts for cid in ids], trace) if trace and trace.get("catalogue") else {"calc": {}}
+    if not got["calc"]:
+        return {}
+    lang = _lang(language)
+    forward, back = _combined_rows(got, {cid: _text(title, lang) for title, ids in parts for cid in ids}, lang)
+    return {"title": COMBINED["title"][lang], "forward_title": COMBINED["forward"][lang], "backward_title": COMBINED["backward"][lang], "forward_columns": list(COMBINED["cols_forward"][lang]), "forward": forward,
+            "backward_columns": list(TEXT["cols_back"][lang]), "backward": back}

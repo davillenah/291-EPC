@@ -53,3 +53,19 @@ def trace_for(context, deliverable_catalogue):
     if res is None or res.status != "ok":
         return None
     return {"catalogue": catalogue(), "norm_records": norm_records(), "findings": findings_of(res), "drawings": drawings_of(context, deliverable_catalogue)}
+
+
+def package_trace(context, deliverable_catalogue, language="en"):
+    """The combined traceability index of the package for the transmittal cover: the calculations of the PV, wind and lightning memoranda that stage 3 produced, or {} when it did not run."""
+    from epc_report.pv import calc_memo, evidence_section, lightning_memo, wind_memo
+    from epc_report.pv.texts import tr
+    trace = trace_for(context, deliverable_catalogue)
+    pv = context.results[3].outputs.get("pv") if trace is not None else None
+    if not pv:
+        return {}
+    parts = [({"en": tr("en", "memo_title"), "es": tr("es", "memo_title")}, calc_memo._present(pv))]
+    if pv.get("wind_memorandum"):
+        parts.append(({"en": wind_memo.T["title"][0], "es": wind_memo.T["title"][1]}, wind_memo.present(pv["wind_memorandum"])))
+    if pv.get("lightning_memorandum"):
+        parts.append(({"en": lightning_memo.T["title"][0], "es": lightning_memo.T["title"][1]}, lightning_memo.present(pv["lightning_memorandum"])))
+    return evidence_section.combined(parts, trace, language)

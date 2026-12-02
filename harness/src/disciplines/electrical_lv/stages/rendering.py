@@ -351,13 +351,13 @@ def _cover_header(project, revision, run_id, status, signed, mode):
     return header + ([["Mode", EDIT_MARK]] if mode == "edit" else [])
 
 
-def transmittal_data(transmittal, project, revision, run_id, rows, records, mode="production", status="draft", signed=None, findings=None, index=None):
+def transmittal_data(transmittal, project, revision, run_id, rows, records, mode="production", status="draft", signed=None, findings=None, index=None, trace=None):
     """The data the transmittal renderer of the drawing engine takes: header, a row per issued file (code, name, file, short hash), the review status (and who signed) with the count of unverified norm records, and the open major findings."""
     table = [[str(n), r.get("code") or "", r["name"], r.get("path") or "(structured document)", r["sha256"][:12]] for n, r in enumerate(rows, start=1)]
     sections = [x for x in (["Review", _review_text(records, mode, status, signed)], ["Open findings", findings_text(findings)], ["Accepted findings", accepted_text(findings)]) if x[1]]
     return {"title": "TRANSMITTAL", "subtitle": transmittal, "header": _cover_header(project, revision, run_id, status, signed, mode),
             "columns": [["No", 0.06], ["Code", 0.2], ["Name", 0.28], ["File", 0.34], ["SHA-256", 0.12]], "rows": table,
-            "sections": sections, "footer": f"{project or ''} {transmittal}" + (f" - {EDIT_MARK}" if mode == "edit" else ""), "page_label": PAGE_LABEL, **({"index": index} if index else {})}
+            "sections": sections, "footer": f"{project or ''} {transmittal}" + (f" - {EDIT_MARK}" if mode == "edit" else ""), "page_label": PAGE_LABEL, **({"index": index} if index else {}), **({"trace": trace} if trace else {})}
 
 
 DELIVERABLE_INDEX = Path(__file__).resolve().parents[4] / "config" / "deliverable_index.json"
@@ -370,6 +370,12 @@ def deliverables_index(files, language="en"):
     catalogue = json.loads(DELIVERABLE_INDEX.read_text(encoding="utf-8"))["entries"]
     table = D.table(files, catalogue, language)
     return {k: table[k] for k in ("title", "files_title", "columns", "rows")}
+
+
+def package_trace(context, language="en"):
+    """The combined traceability index of the package for the cover of the transmittal (PVW-101); {} without the PV results."""
+    from disciplines.electrical_lv.stages import evidence
+    return evidence.package_trace(context, json.loads(DELIVERABLE_INDEX.read_text(encoding="utf-8"))["entries"], language)
 
 
 def render_transmittal(data, work_dir, transmittal):

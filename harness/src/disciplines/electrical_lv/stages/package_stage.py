@@ -398,8 +398,9 @@ class PackageIssueStage(Stage):
         in the manifest. Returns the engine calls."""
         if "pdf" not in rendering.formats_of(context) or not context.work_dir:
             return []
+        language = (context.profile or {}).get("language") or "en"
         data = rendering.transmittal_data(transmittal, (context.profile or {}).get("project_code"), context.revision, context.pipeline_run_id, rows, records, getattr(context, "mode", "production"),
-                                         findings=findings, index=rendering.deliverables_index(rows, (context.profile or {}).get("language") or "en"))
+                                         findings=findings, index=rendering.deliverables_index(rows, language), trace=rendering.package_trace(context, language))
         source, call = rendering.render_transmittal(data, context.work_dir, transmittal)
         copies.append({"source": source, "to": f"deliverables/{transmittal}/{transmittal}_transmittal.pdf"})
         return [call]
