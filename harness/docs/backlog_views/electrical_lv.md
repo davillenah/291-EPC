@@ -3,7 +3,7 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 92, PARTIAL 24, MISSING 122, BLOCKED 2, DEPRECATED 0
+Status: DONE 92, PARTIAL 25, MISSING 121, BLOCKED 2, DEPRECATED 0
 
 ## DONE (92)
 
@@ -143,7 +143,7 @@ Status: DONE 92, PARTIAL 24, MISSING 122, BLOCKED 2, DEPRECATED 0
 - `ARQ-27` (line 1165) ARQ-27 El DXF ignora CIRCLE ("not read: 12 circle"): las burbujas de los ejes se pierden y la lámina sale sin ejes dibujados, solo con las letras. Leerlos como arcos de 360° y mandarlos a anotaciones.
 - `ARQ-28` (line 1166) ARQ-28 Los códigos de rótulo con dígito en la sigla (N1-01, P1-02) no se reconocen: quedan pegados al nombre ("HABITACIÓN 101 N1-01") y no se lee la superficie escrita (written_m2 vacío). TAG_CODE y T
 
-## PARTIAL (24)
+## PARTIAL (25)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -186,6 +186,11 @@ Status: DONE 92, PARTIAL 24, MISSING 122, BLOCKED 2, DEPRECATED 0
 **Feature TRZ**
 - `TRZ-10` (line 870) TRZ-10 Biblioteca de símbolos del catálogo, con rotación. — Hecho: giro del símbolo (también en el DXF). Falta: elegir el símbolo con una vista previa.
 
+### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
+
+**Feature NORM**
+- `NORM-02` (line 1109) NORM-02 (Professional Grade) [platform] Separate the generated norm worksheet template from the reviewer's work copy (owner observation, 2026-12-01). Found by reading validation_templates.py: norm_ver
+
 ### Epic: En espera / más adelante
 
 **Feature TRZ**
@@ -197,7 +202,7 @@ Status: DONE 92, PARTIAL 24, MISSING 122, BLOCKED 2, DEPRECATED 0
 **Feature DRW**
 - `DRW-02` (line 1243) One drawing engine, called and parallel (owner, 2026-11-24, ADR-0042 accepted 2026-11-25): epc_draw with one function per kind of drawing over one kernel; every call receives all its data and returns 
 
-## MISSING (122)
+## MISSING (121)
 
 ### Epic: Siguiente (repo nuevo, 2026-11-13)
 
@@ -279,11 +284,6 @@ Status: DONE 92, PARTIAL 24, MISSING 122, BLOCKED 2, DEPRECATED 0
 - `SIM-05` (line 910) SIM-05 (T-05, T-07) Bloque guiado para cargas y engine_inputs (luminarias, tomas, estudios, HVAC, tierra) y que el agente electrical_lv pueda guardar las respuestas sin intervención manual.
 - `SIM-13` (line 918) SIM-13 (B-10) Plano eléctrico de PB: el edificio ocupa poca hoja y los circuitos tapan los muros; ajustar escala y capas (observado, no medido).
 - `SIM-16` (line 922) SIM-16 (B-13) Iluminación: entrada de coeficiente de utilización en el formulario; hoy se usa una tabla ilustrativa. Aclaración 2026-11-17: el motor ya toma el coeficiente por ambiente (coefficient_of
-
-### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
-
-**Feature NORM**
-- `NORM-02` (line 1109) NORM-02 (Professional Grade) [platform] Separate the generated norm worksheet template from the reviewer's work copy (owner observation, 2026-12-01). Found by reading validation_templates.py: norm_ver
 
 ### Epic: En espera / más adelante
 
