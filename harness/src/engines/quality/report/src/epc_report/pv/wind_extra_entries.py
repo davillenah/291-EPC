@@ -20,7 +20,7 @@ T = {
     "w06": ("Foundation: short pile under lateral load", "Fundación: pilote corto con carga lateral"),
     "l_for": ("H_u = 0.5·γ·d·L³·K_p / (e + L);  K_p = tan²(45° + φ/2);  allowable = H_u / SF", "H_u = 0,5·γ·d·L³·K_p / (e + L);  K_p = tan²(45° + φ/2);  admisible = H_u / CS"),
     "l_in": ("d = {d} m; L = {l} m; γ = {g} N/m³; φ = {phi}°; e = {e} m; SF = {sf}; lateral demand {dem} N", "d = {d} m; L = {l} m; γ = {g} N/m³; φ = {phi}°; e = {e} m; CS = {sf}; demanda lateral {dem} N"),
-    "l_sub": ("H_u = 0.5 × {g} × {d} × {l}³ × {kp} / ({e} + {l}) = {hu} N;  allowable = {hu} / {sf} = {al} N", "H_u = 0,5 × {g} × {d} × {l}³ × {kp} / ({e} + {l}) = {hu} N;  admisible = {hu} / {sf} = {al} N"),
+    "l_sub": ("H_u = 0.5 × {g} × {d} × ({l})³ × {kp} / ({e} + {l}) = {hu} N;  allowable = {hu} / {sf} = {al} N", "H_u = 0,5 × {g} × {d} × ({l})³ × {kp} / ({e} + {l}) = {hu} N;  admisible = {hu} / {sf} = {al} N"),
     "l_int": ("K_p = {kp}; valid for a short rigid free-head pile in cohesionless soil only", "K_p = {kp}; válido solo para un pilote corto y rígido, de cabeza libre, en suelo sin cohesión"),
     "w07": ("Foundation: footing base pressure", "Fundación: presión en la base de la zapata"),
     "f_res": ("q_max = {qmax} Pa; q_min = {qmin} Pa; allowable {al} Pa", "q_máx = {qmax} Pa; q_mín = {qmin} Pa; admisible {al} Pa"),
@@ -89,7 +89,7 @@ def _thermal(lang, thermal, evidence):
     g = M.number
     run, joints = thermal["expansion"], thermal.get("joints")
     x = g(run["expansion_mm"])
-    f = dict(mat=run["material"], a=g(run["alpha_per_k"]), l=g(run["length_m"]), dt=g(run["temperature_swing_k"]), x=x,
+    f = dict(mat=run["material"], a=M.sci(run["alpha_per_k"]), l=g(run["length_m"]), dt=g(run["temperature_swing_k"]), x=x,
              per=_t(lang, "t_per", x=g(joints["movement_per_joint_mm"])) if joints else "")
     tail = _t(lang, "t_tail", x=x, per=g(joints["movement_per_joint_mm"]), n=joints["joints"]) if joints else ""
     return {"f_result": _t(lang, "t_res", x=x, joints=_t(lang, "t_joints", n=joints["joints"]) if joints else ""), "f_criterion": _t(lang, "t_crit"), "f_formula": _t(lang, "t_for"),

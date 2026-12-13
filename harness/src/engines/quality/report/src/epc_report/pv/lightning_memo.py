@@ -8,12 +8,15 @@ from typing import Any, Dict, List
 
 from epc_report.core.numbers import localize
 from epc_report.pv import memory_layout as M
+from epc_report.pv.memory_layout import sci
 from epc_report.pv.evidence_section import blocks as trace_blocks
 from epc_report.pv.wind_memo import DECIMALS, T as WT, _lang, _tail
 
 T = {
     "title": ("Lightning and earthing memorandum", "Memoria de rayos y puesta a tierra"),
     "l01": ("Lightning exposure of the structure", "Exposición de la estructura a los rayos"), "l02": ("Lightning risk", "Riesgo por rayos"),
+    "loc_surrounded_by_higher": ("surrounded by higher objects", "rodeada de objetos más altos"), "loc_surrounded_by_same_height": ("surrounded by objects of the same height or lower", "rodeada de objetos de igual o menor altura"),
+    "loc_isolated": ("isolated", "aislada"), "loc_isolated_on_hilltop": ("isolated on a hilltop", "aislada en la cima de una colina"),
     "h_na": ("Not available", "No disponible"),
     "na_l02": ("{t}: not available, the probability and loss of each risk component and the tolerable risk were not given.", "{t}: no disponible, no se dieron la probabilidad y la pérdida de cada componente de riesgo ni el riesgo tolerable."),
     "na_l03": ("{t}: not available, the protection level was not given.", "{t}: no disponible, no se dio el nivel de protección."),
@@ -56,14 +59,6 @@ T = {
 }
 
 
-def sci(x) -> str:
-    """A small figure as a mantissa times a power of ten, so that the report's number localizer cannot round it to zero."""
-    if x == 0:
-        return "0"
-    exp = int(f"{x:e}".split("e")[1])
-    return f"{x / 10 ** exp:.4g} × 10^{exp}"
-
-
 def _t(lang, key, **f):
     s = T[key][0 if lang == "en" else 1]
     return s.format(**f) if f else s
@@ -78,7 +73,7 @@ def _exposure(lang, doc):
     g, e, site = M.number, doc["results"]["exposure"], (doc.get("inputs") or {}).get("site", {})
     a, ev = e["collection_area"], e["events"]
     src = _t(lang, "src_given") if "ng_per_km2_year" in site else _t(lang, "src_days", td=g(site.get("thunderstorm_days")))
-    f = dict(l=g(a["length_m"]), w=g(a["width_m"]), h=g(a["height_m"]), ad=g(a["collection_area_m2"]), ng=g(e["ng_per_km2_year"]), cd=g(ev["cd"]), loc=ev["location"], nd=sci(ev["nd_per_year"]), src=src)
+    f = dict(l=g(a["length_m"]), w=g(a["width_m"]), h=g(a["height_m"]), ad=g(a["collection_area_m2"]), ng=g(e["ng_per_km2_year"]), cd=g(ev["cd"]), loc=_t(lang, "loc_" + ev["location"]), nd=sci(ev["nd_per_year"]), src=src)
     v = _common(lang, doc, {"f_result": _t(lang, "e_res", **f), "f_criterion": _t(lang, "none"), "f_formula": _t(lang, "e_for"), "f_inputs": _t(lang, "e_in", **f), "f_subst": _t(lang, "e_sub", **f),
                             "f_inter": _t(lang, "e_int", **f), "f_concl": _t(lang, "e_concl", **f)})
     return M.entry_titled(lang, "L-01", _t(lang, "l01"), v)

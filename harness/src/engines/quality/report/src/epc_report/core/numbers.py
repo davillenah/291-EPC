@@ -9,7 +9,7 @@ DECIMALS = 2
 SEPARATORS = {"en": (",", "."), "es": (".", ",")}       # (thousands, decimal)
 _SCIENTIFIC = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?e[+-]?\d+(?![\w.])", re.I)
 _NEGATIVE_ZERO = re.compile(r"(?<![\w.])-(0(?:\.0+)?)(?![\w.]|\d)")
-_NUMBER = re.compile(r"\d{4}-\d{2}-\d{2}|(?<![\w.,])(\d+)(?:\.(\d+))?(?![\w]|\.\d)")
+_NUMBER = re.compile(r"\d{4}-\d{2}-\d{2}|(?<![\w.,])(\d+)(?:\.(\d+))?(?![^\W²³]|\.\d)")
 
 
 def _write(match, lang, decimals=DECIMALS):
