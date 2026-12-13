@@ -3,7 +3,7 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 16, PARTIAL 13, MISSING 108, BLOCKED 0, DEPRECATED 2
+Status: DONE 16, PARTIAL 13, MISSING 116, BLOCKED 0, DEPRECATED 2
 
 ## DONE (16)
 
@@ -58,7 +58,7 @@ Status: DONE 16, PARTIAL 13, MISSING 108, BLOCKED 0, DEPRECATED 2
 - `PVX-12` (line 1253) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
 - `PVX-14` (line 1255) PV engine, what is done and what waits (2026-11-26, owner: "all that does not depend on me"). Done, each with tests and no golden touched: shading of the direct beam (far horizon site.horizon, row to 
 
-## MISSING (108)
+## MISSING (116)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -177,6 +177,16 @@ Status: DONE 16, PARTIAL 13, MISSING 108, BLOCKED 0, DEPRECATED 2
 - `PVX-20` (line 1269) Parts library from STEP, bill of materials (owner, 2026-11-27). Owner's idea: read a STEP of a real piece (first an MV cell, then UPN profiles), analyse it in full detail, and generate code, so that l
 - `PVX-19` (line 1270) 3D through SolidCraft (owner, 2026-11-27). FreeCAD is disabled, not removed (pv_drawings.FREECAD_ENABLED = False, the skill marked disabled; default model3d_format is dxf). Rules (owner): the 3D is as
 - `PVX-16` (line 1271) Leftovers of the PV drawing round (owner, 2026-11-26). (a) 0-Viewport on the PV 3D model and on the plan and architecture DXF (files.framed). (b) Split the 2D sheets of plants over 200 MWp (PVX-02), a
+
+**Feature PVW**
+- `PVW-113` (line 1278) PVW-113 (Critical Path) [platform] Stage 10 is blocked (titleblock-request.json not found) for a PV plant with a layout when the D24 supply data are Unknown: no drawings and no documents (G-S1 of sim-
+- `PVW-114` (line 1279) PVW-114 (Critical Path) [platform] Off-grid is accepted by the form and designed as a grid-connected plant: no load, autonomy or battery is asked and no message says storage is not supported (sim-022)
+- `PVW-115` (line 1280) PVW-115 (Critical Path) [platform] Wind and foundations of a ground plant: the force is computed on all tables as one run (pv_structure.py, _layout_table), while the form's resisting weight, supports 
+- `PVW-116` (line 1281) PVW-116 (Critical Path) [deliverable] PV calculation memorandum: it says the orientation is the client's when the harness chose it; two sections are numbered 6; the summary table omits C-16 to C-18 (s
+- `PVW-117` (line 1282) PVW-117 (Professional Grade) [deliverable] English text in the Spanish wind and lightning memoranda (warnings, research gaps, risk component name, tolerable-risk note) and in the D24 form errors (sim-
+- `PVW-118` (line 1283) PVW-118 (Professional Grade) [platform] The form has no fields for the footing (W-07) and thermal (W-08) checks, and the wind memorandum does not list them as not available (sim-021).
+- `PVW-119` (line 1284) PVW-119 (Critical Path) [scenario] Verify the orientation study: at latitude -33 it gives 40 deg tilt and azimuth 45 as best and 94.97 % for tilt 30 north; check the azimuth convention and the time zo
+- `PVW-120` (line 1285) PVW-120 (Professional Grade) [platform] A person who wants to lower a bill is never asked for the consumption; the roof is filled (217.75 kWp, sim-020). Ask consumption or bill and size from it.
 
 ## DEPRECATED (2)
 
@@ -326,6 +336,17 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 
 - WAITING_FOR_DATA (2): `PVW-03`, `PV-12`
 - WAITING_FOR_OWNER (11): `PVW-01`, `PVW-02`, `PVW-04`, `PVW-09`, `PVW-16`, `PVW-17`, `PVW-28`, `PVW-35`, `PVW-37`, `PVW-40`, `PVW-107`
+
+### Not classified
+
+- `PVW-113`
+- `PVW-114`
+- `PVW-115`
+- `PVW-116`
+- `PVW-117`
+- `PVW-118`
+- `PVW-119`
+- `PVW-120`
 
 ## Mentioned by tasks of other disciplines (43)
 
