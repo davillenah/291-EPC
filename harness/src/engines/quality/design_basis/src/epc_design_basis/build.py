@@ -102,6 +102,7 @@ def supply_section(profile, issues):
     items = [item("supply_source", "Supply source", supply.get("source"), None, "profile.supply.source"),
              item("supply_voltage", "Supply voltage", voltage.get("value"), voltage.get("unit"), "profile.supply.voltage"),
              item("earthing_system", "Earthing system", supply.get("earthing_system"), None, "profile.supply.earthing_system"),
+             *([item("earthing_origin", "Origin of the earthing system", supply["earthing_origin"], None, "profile.supply.earthing_origin")] if supply.get("earthing_origin") else []),
              item("short_circuit_level", "Short-circuit level", level.get("value"), level.get("unit"), "profile.supply.short_circuit_level"),
              item("short_circuit_origin", "Origin of the short-circuit level", level.get("origin"), None, "profile.supply.short_circuit_level.origin")]
     return _section("supply", "Supply data", items)

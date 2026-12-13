@@ -7,7 +7,7 @@
    "id": "structures.wind.en.terrain_categories",
    "kind": "typical",
    "title": {
-    "es": "Terrain categories: roughness length z0 and minimum height zmin (EN 1991-1-4 style)",
+    "es": "Categorías de terreno: longitud de rugosidad z0 y altura mínima zmin (al estilo de EN 1991-1-4)",
     "en": "Terrain categories: roughness length z0 and minimum height zmin (EN 1991-1-4 style)"
    },
    "norm": null,
@@ -41,7 +41,7 @@
    "id": "structures.wind.en.kr_factor",
    "kind": "typical",
    "title": {
-    "es": "Terrain factor k_r = 0.19 (z0 / z0,II)^0.07",
+    "es": "Factor de terreno k_r = 0,19 (z0 / z0,II)^0,07",
     "en": "Terrain factor k_r = 0.19 (z0 / z0,II)^0.07"
    },
    "norm": null,
@@ -75,7 +75,7 @@
    "id": "structures.wind.en.z0_ii",
    "kind": "typical",
    "title": {
-    "es": "Reference roughness length z0,II",
+    "es": "Longitud de rugosidad de referencia z0,II",
     "en": "Reference roughness length z0,II"
    },
    "norm": null,
@@ -109,7 +109,7 @@
    "id": "structures.wind.en.air_density",
    "kind": "typical",
    "title": {
-    "es": "Air density for the peak velocity pressure",
+    "es": "Densidad del aire para la presión de velocidad pico",
     "en": "Air density for the peak velocity pressure"
    },
    "norm": null,
@@ -143,7 +143,7 @@
    "id": "structures.wind.en.peak_factor",
    "kind": "typical",
    "title": {
-    "es": "Peak factor 7 of q_p = (1 + 7 Iv) 0.5 rho vm^2",
+    "es": "Factor pico 7 de q_p = (1 + 7 Iv) 0,5 rho vm^2",
     "en": "Peak factor 7 of q_p = (1 + 7 Iv) 0.5 rho vm^2"
    },
    "norm": null,
@@ -177,7 +177,7 @@
    "id": "structures.wind.en.orography_turbulence_factors",
    "kind": "typical",
    "title": {
-    "es": "Orography c0, turbulence kI, directional and season factors",
+    "es": "Orografía c0, turbulencia kI, factores de dirección y de estación",
     "en": "Orography c0, turbulence kI, directional and season factors"
    },
    "norm": null,
@@ -211,7 +211,7 @@
    "id": "structures.wind.asce.exposures",
    "kind": "typical",
    "title": {
-    "es": "Exposure constants alpha and zg (B, C, D)",
+    "es": "Constantes de exposición alfa y zg (B, C, D)",
     "en": "Exposure constants alpha and zg (B, C, D)"
    },
    "norm": null,
@@ -245,7 +245,7 @@
    "id": "structures.wind.asce.velocity_pressure_coefficient",
    "kind": "typical",
    "title": {
-    "es": "Velocity pressure coefficient 0.613 (SI)",
+    "es": "Coeficiente de presión de velocidad 0,613 (SI)",
     "en": "Velocity pressure coefficient 0.613 (SI)"
    },
    "norm": null,
@@ -279,7 +279,7 @@
    "id": "structures.wind.asce.kd",
    "kind": "typical",
    "title": {
-    "es": "Wind directionality factor Kd",
+    "es": "Factor de direccionalidad del viento Kd",
     "en": "Wind directionality factor Kd"
    },
    "norm": null,
@@ -313,7 +313,7 @@
    "id": "structures.thermal.aluminium",
    "kind": "typical",
    "title": {
-    "es": "Linear thermal expansion of aluminium",
+    "es": "Dilatación térmica lineal del aluminio",
     "en": "Linear thermal expansion of aluminium"
    },
    "norm": null,
@@ -347,7 +347,7 @@
    "id": "structures.thermal.carbon_steel",
    "kind": "typical",
    "title": {
-    "es": "Linear thermal expansion of carbon steel",
+    "es": "Dilatación térmica lineal del acero al carbono",
     "en": "Linear thermal expansion of carbon steel"
    },
    "norm": null,
@@ -381,7 +381,7 @@
    "id": "structures.thermal.stainless_304",
    "kind": "typical",
    "title": {
-    "es": "Linear thermal expansion of stainless steel 304",
+    "es": "Dilatación térmica lineal del acero inoxidable 304",
     "en": "Linear thermal expansion of stainless steel 304"
    },
    "norm": null,
@@ -415,7 +415,7 @@
    "id": "structures.thermal.stainless_316",
    "kind": "typical",
    "title": {
-    "es": "Linear thermal expansion of stainless steel 316",
+    "es": "Dilatación térmica lineal del acero inoxidable 316",
     "en": "Linear thermal expansion of stainless steel 316"
    },
    "norm": null,
@@ -449,7 +449,7 @@
    "id": "structures.stability.partial_factors",
    "kind": "typical",
    "title": {
-    "es": "Partial factors for stability (0.9 permanent favourable, 1.5 wind)",
+    "es": "Factores parciales de estabilidad (0,9 permanente favorable, 1,5 viento)",
     "en": "Partial factors for stability (0.9 permanent favourable, 1.5 wind)"
    },
    "norm": null,
@@ -483,7 +483,7 @@
    "id": "structures.stability.friction",
    "kind": "typical",
    "title": {
-    "es": "Friction coefficient where the surface is unknown",
+    "es": "Coeficiente de fricción cuando la superficie es desconocida",
     "en": "Friction coefficient where the surface is unknown"
    },
    "norm": null,

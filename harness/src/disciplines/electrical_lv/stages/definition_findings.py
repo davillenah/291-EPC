@@ -25,4 +25,16 @@ def unknown_findings(context):
                        if d24 else f"Obtain {label} when it is available and give it in the form. / Obtenga {label} cuando esté disponible y cárguelo en el formulario."),
             "evidence": [f"definition.unknown lists {path}"], "status": "open",
         })
-    return findings
+    return findings + _storage_findings(definition, run_id, len(findings))
+
+
+def _storage_findings(definition, run_id, before):
+    """A plant without (or with partial) grid is studied without its storage: a `major` finding says so."""
+    need = definition.get("storage_need")
+    if definition.get("connection_type") not in ("off_grid", "hybrid") or not need:
+        return []
+    return [{"id": f"F-{before + 1:04d}", "run_id": run_id, "verifier": "input-verifier", "severity": "major", "document": "intake", "field": "definition/storage", "value": None,
+             "expected": "batteries, charger and off-grid equipment sized for the declared consumption",
+             "clause": "ADR-0054 (connection type)",
+             "action": "Only the solar array is studied; batteries and off-grid equipment are not sized. / Solo se estudia el generador solar; las baterías y los equipos sin red no se dimensionan.",
+             "evidence": [f"definition.connection_type is {definition['connection_type']}", f"definition.storage_need: {need}"], "status": "open"}]

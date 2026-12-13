@@ -4,6 +4,7 @@ All notable changes. Format: Keep a Changelog; versions follow `harness/docs/BRA
 
 
 ### Unreleased (one drawing engine)
+- Findings of sim-020 to sim-022 (owner decisions, 2026-12-13): TT earthing by default with its origin printed; stage 10 no longer blocks without the board calculation; off-grid and hybrid ask the storage data; structure data are per table or per plant; the PV memorandum numbers its sections, completes its summary and says who chose the orientation; wind and lightning warnings and sources in both languages.
 - MIX-01: a ground or flat-roof plant without structure data raises the note that wind, ballast and foundations are not calculated; a transformer smaller than the inverter AC power of the plant is a major finding.
 - PV calculation memorandum: when the simulation does not cover a year, the capacity factor substitution no longer reads `× not available`.
 - Fixed, found by rendering the wind and lightning memoranda from the real engines: in Spanish the thermal expansion coefficient read `0,00` (now written as a power of ten), numbers followed by a square or a cube kept the decimal point, and the lightning location factor was an English key.

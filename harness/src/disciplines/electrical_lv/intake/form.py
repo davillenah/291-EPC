@@ -19,6 +19,32 @@ class IntakeError(ValueError):
         self.errors = list(errors)
 
 
+DEFAULT_EARTHING = "TT"      # owner decision 2026-12-13 (ADR-0054, D24 amended): an earthing scheme the person does not give is TT, and the project says so
+DEFAULT_EARTHING_ORIGIN = "default TT (owner decision 2026-12-13); not given by the client, confirm on site"
+
+
+def _keeps_earthing(supply, definition):
+    """True when no default applies: a scheme was given, the person said it does not apply, or the plant is off-grid."""
+    given = supply.get("earthing_system") not in (None, "")
+    return given or "supply.earthing_system" in (definition.get("not_applicable") or []) or definition.get("connection_type") == "off_grid"
+
+
+def with_defaults(answers):
+    """A copy of the answers with the earthing scheme TT when the person gave none (nor marked it not applicable, nor is the plant off-grid): the origin is recorded and the
+    field leaves the Unknown list. The short-circuit level has no default."""
+    if not isinstance(answers, dict):
+        return answers
+    supply = answers.get("supply") if isinstance(answers.get("supply"), dict) else {}
+    definition = _definition_of(answers)
+    path = "supply.earthing_system"
+    if _keeps_earthing(supply, definition):
+        return answers
+    out = dict(answers, supply=dict(supply, earthing_system=DEFAULT_EARTHING, earthing_origin=DEFAULT_EARTHING_ORIGIN))
+    if path in (definition.get("unknown") or []):
+        out["definition"] = dict(definition, unknown=[p for p in definition["unknown"] if p != path])
+    return out
+
+
 def _definition_of(doc):
     definition = doc.get("definition") if isinstance(doc, dict) else None
     return definition if isinstance(definition, dict) else {}
@@ -105,6 +131,7 @@ def _schema_errors(answers, flagged):
 
 def validate_answers(answers):
     """All errors of the answers: D24 data first, then the schema (without repeating a D24 field), then the coherence of the definition section."""
+    answers = with_defaults(answers)
     errors = critical_errors(answers)
     flagged = tuple(e.split(":")[0] for e in errors)
     return errors + _schema_errors(answers, flagged) + definition_errors(answers)

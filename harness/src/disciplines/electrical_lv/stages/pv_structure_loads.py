@@ -19,9 +19,11 @@ def split(spec):
     return spec, {k: spec.pop(k) for k in EXTRA_KEYS if k in spec}
 
 
-def table_modules(result):
-    """The modules the structure carries: those of the tables of the ground layout, else all the modules of the plant."""
+def table_modules(result, one_table=False):
+    """The modules the structure carries: those of the tables of the ground layout (of the fullest one when the data are per table), else all the modules of the plant."""
     tables = (result.get("layout") or {}).get("tables")
+    if tables and one_table:
+        return max(int(t["modules"]) for t in tables)
     return sum(int(t["modules"]) for t in tables) if tables else int(result["counts"]["modules"])
 
 
@@ -59,14 +61,14 @@ def _dead_load_finding(dead, n, run_id, slug):
                     ["engine epc_structures.dead_load"])
 
 
-def attach(doc, extras, result, run_id, slug, first_number):
+def attach(doc, extras, result, run_id, slug, first_number, one_table=False):
     """(doc with `dead_load` and `sensitivity` added, findings, engine function names called): the keys exist only for what was asked or could be computed."""
     import epc_structures
     findings, called = [], []
     mass, source = module_mass(extras, result)
     dead = None
     if mass is not None:
-        dead = epc_structures.dead_load(mass, table_modules(result), length_m=doc["results"]["geometry"]["length_m"], racking_kg=extras.get("racking_kg"))
+        dead = epc_structures.dead_load(mass, table_modules(result, one_table), length_m=doc["results"]["geometry"]["length_m"], racking_kg=extras.get("racking_kg"))
         dead = dict(dead, mass_source=source)
         called.append("epc_structures.dead_load")
     findings.append(_dead_load_finding(dead, first_number, run_id, slug))

@@ -22,13 +22,18 @@ def check(given, name):
     return [] if isinstance(given, dict) and given else [f"`{name}` must be a non-empty object"]
 
 
+def per_table(section):
+    """True when the client's weight, supports and pile data are those of one table (else they are read as those of the whole plant)."""
+    return (((section.get("structure") or {}).get("structure")) or {}).get("data_per") == "table"
+
+
 def _layout_table(section, result):
     """The table of the ground layout as the wind geometry: {lowest_edge_height_m, depth_m, length_m, tilt_deg} or None without a layout."""
     layout = result.get("layout")
     if not layout:
         return None
     table, tilts = layout["table"], layout.get("tilts_deg") or {}
-    count = (layout.get("counts") or {}).get("tables", 1)
+    count = 1 if per_table(section) else (layout.get("counts") or {}).get("tables", 1)      # the unit the weight, supports and piles refer to
     clearance = (section.get("layout") or {}).get("front_clearance_m")
     if clearance is None or not tilts:
         return None
@@ -73,9 +78,12 @@ def _wind_findings(doc, n, run_id, slug):
     es = (f"Memoria de viento ({r['wind']['method']}): presión de velocidad {q} Pa a {r['wind']['height_m']:g} m, succión {r['forces']['cases']['suction']['normal_n']:.0f} N sobre la mesa; "
           f"resistida por {s['resisted_by']}; por apoyo {s['per_support_tension_n']:.0f} N de tracción y {s['per_support_shear_n']:.0f} N de corte; lastre pedido si resiste el peso: {s['required_ballast_kg']:.0f} kg. {LABEL}.")
     out = [_finding(n, run_id, slug, "structure/wind_memorandum", "note", en, es, "values verified by the engineer of record", [f"engine {FUNCTION_WIND}"])]
+    if not (doc["inputs"].get("structure") or {}).get("data_per"):
+        out.append(_finding(n + len(out), run_id, slug, "structure/data_basis", "note", "It is not stated whether the weight, supports and pile data are per table or for the whole plant: they are read as those of the whole plant.",
+                            "No se indica si el peso, los apoyos y los datos de pilotes son por mesa o de toda la planta: se leen como los de toda la planta.", "the unit of the structure data stated", ["engine_inputs.pv.structure.structure.data_per"]))
     failed = sorted(k for k, ok in s["checks"].items() if not ok)
     if failed:
-        out.append(_finding(n + 1, run_id, slug, "structure/wind_check", "major", f"These checks of the wind memorandum fail: {', '.join(failed)}. {LABEL}.",
+        out.append(_finding(n + len(out), run_id, slug, "structure/wind_check", "major", f"These checks of the wind memorandum fail: {', '.join(failed)}. {LABEL}.",
                             f"Estas verificaciones de la memoria de viento no se cumplen: {', '.join(failed)}. {LABEL}.", "every check of the memorandum passes", [f"engine {FUNCTION_WIND}"]))
     return out
 
@@ -101,7 +109,7 @@ def _wind(section, result, run_id, slug, first_number, EC):
     spec, extras = PL.split(wind_spec(section, result, slug))
     doc = epc_structures.wind_memorandum(spec)
     findings = _wind_findings(doc, first_number, run_id, slug)
-    doc, extra, called = PL.attach(doc, extras, result, run_id, slug, first_number + len(findings))
+    doc, extra, called = PL.attach(doc, extras, result, run_id, slug, first_number + len(findings), per_table(section))
     return doc, findings + extra, [EC.record_for(ENGINE_WIND, FUNCTION_WIND)] + [EC.record_for(ENGINE_WIND, f) for f in called]
 
 

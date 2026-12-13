@@ -16,6 +16,7 @@ from disciplines.electrical_lv.store import ProjectStore   # noqa: E402
 
 FOLDER = S.REPO / "harness" / "tests" / "golden_projects" / "reference_pv_plant"
 D24 = ["supply.earthing_system", "supply.short_circuit_level"]
+STILL_UNKNOWN = ["supply.short_circuit_level"]      # an earthing scheme the person does not give is TT by default (owner decision 2026-12-13)
 REQUESTER = ("--actor-role", "requester", "--actor-id", "req-1")
 
 
@@ -79,7 +80,8 @@ class UnknownD24Tests(unittest.TestCase):
         self.assertEqual({n: got[n] for n in (1, 2, 3, 4, 9, 11, 12)}, {n: "ok" for n in (1, 2, 3, 4, 9, 11, 12)})
         self.assertEqual({n: got[n] for n in (5, 6, 7, 8, 10)}, {n: "not_available" for n in (5, 6, 7, 8, 10)})
         profile = self.run_.ssot("stage_01_intake.json")["outputs"]["profile"]
-        self.assertIsNone(profile["supply"]["earthing_system"])
+        self.assertEqual(profile["supply"]["earthing_system"], "TT")
+        self.assertIn("not given by the client", profile["supply"]["earthing_origin"])
         self.assertIsNone(profile["supply"]["short_circuit_level"])
 
     def test_the_plant_is_still_calculated(self):
@@ -89,7 +91,7 @@ class UnknownD24Tests(unittest.TestCase):
 
     def test_each_unknown_is_a_finding_and_the_d24_ones_are_major(self):
         mine = [f for f in self.findings() if f["field"].startswith("definition/unknown/")]
-        self.assertEqual(sorted((f["field"], f["severity"]) for f in mine), [(f"definition/unknown/{p}", "major") for p in sorted(D24)])
+        self.assertEqual(sorted((f["field"], f["severity"]) for f in mine), [(f"definition/unknown/{p}", "major") for p in sorted(STILL_UNKNOWN)])
         for finding in mine:
             self.assertIn(" / ", finding["action"])               # English and Spanish
         self.assertFalse([f for f in self.findings() if f["severity"] == "blocking"])

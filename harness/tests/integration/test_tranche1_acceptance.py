@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import synthetic_lv as S                                   # noqa: E402
-from test_definition_unknown import D24, FOLDER, NewFlowRun    # noqa: E402
+from test_definition_unknown import D24, FOLDER, STILL_UNKNOWN, NewFlowRun    # noqa: E402
 
 LANDING = S.REPO / "harness" / "tools" / "landing"
 sys.path.insert(0, str(LANDING))
@@ -53,16 +53,17 @@ class NewFlow(unittest.TestCase):
 
     def test_point_02_earthing_and_short_circuit_are_marked_unknown_and_no_value_is_typed(self):
         profile = self.run_.ssot("stage_01_intake.json")["outputs"]["profile"]
-        self.assertEqual(profile["definition"]["unknown"], D24)
-        self.assertIsNone(profile["supply"]["earthing_system"])
+        self.assertEqual(profile["definition"]["unknown"], STILL_UNKNOWN)
+        self.assertEqual(profile["supply"]["earthing_system"], "TT")
         self.assertIsNone(profile["supply"]["short_circuit_level"])
 
     def test_point_06_the_unknowns_reach_the_findings_and_the_documents(self):
         self.assertEqual(self.code, 0, self.answer)
         mine = sorted(f["field"] for f in self.findings() if f["field"].startswith("definition/unknown/"))
-        self.assertEqual(mine, [f"definition/unknown/{p}" for p in sorted(D24)])
+        self.assertEqual(mine, [f"definition/unknown/{p}" for p in sorted(STILL_UNKNOWN)])
         text = docx_text(next(self.docs.glob("*design_basis.docx")))
-        self.assertIn("Data marked Unknown (to be obtained): supply.earthing_system, supply.short_circuit_level", text)
+        self.assertIn("Data marked Unknown (to be obtained): supply.short_circuit_level", text)
+        self.assertIn("not given by the client", text)
 
     def test_point_07_the_documents_state_the_analysis_and_the_approval_separately(self):
         for path in self.docs.glob("*.docx"):

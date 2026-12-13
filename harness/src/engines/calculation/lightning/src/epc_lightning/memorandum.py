@@ -11,12 +11,8 @@ from epc_lightning.errors import LightningError
 from epc_lightning.messages import text
 from epc_lightning.reference import reference, tag
 
-SOURCES = [
-    "Research record docs/governance/RESEARCH_PV_WIND_STRUCTURE.md (2026-11-30): two low-effort research passes; no primary standard was read.",
-    "IEC 62305-2 style risk: collection area and dangerous events from a search snippet and the author's memory; probabilities and losses are the client's inputs.",
-    "IEC 62305-1 protection levels and rolling sphere: search snippets (a manual and blogs); the table was not read.",
-    "IEEE Std 80 tolerable touch and step voltages: a secondary page and paper snippets; Cs is an input.",
-]
+SOURCE_CODES = ("src_record", "src_iec2", "src_iec1", "src_ieee80")
+SOURCES = [text(code)["en"] for code in SOURCE_CODES]
 
 
 def _need(spec: Dict[str, Any], key: str) -> Dict[str, Any]:
@@ -70,10 +66,9 @@ def _earthing(spec: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-def _warnings() -> List[str]:
-    return ["Whether a PV array and its frames need air terminals and how they join the lightning protection was not found in any source: the protection geometry here is a rolling-sphere check of the client's rod, not a design.",
-            "The touch and step check is a screening on the ground potential rise; the real layout's touch and step voltages are not calculated.",
-            "Surge protection, the bonding between columns and the electrode lengths of IEC 62305-3 are not calculated."]
+def _warnings() -> List[Dict[str, str]]:
+    """The warnings of the document in both languages."""
+    return [text("warn_terminals"), text("warn_screening"), text("warn_surge")]
 
 
 def lightning_memorandum(spec: Dict[str, Any]) -> Dict[str, Any]:
@@ -86,5 +81,6 @@ def lightning_memorandum(spec: Dict[str, Any]) -> Dict[str, Any]:
     summary = {"protection_needed": (exposure.get("risk") or {}).get("protection_needed"), "earthing_screening_ok": None if gpr is None else gpr["screening_ok"],
                "electrodes": (results["earthing"].get("electrodes") or {}).get("electrodes")}
     return tag({"document": "lightning_memorandum", "title": {"en": "Lightning and earthing memorandum", "es": "Memoria de rayos y puesta a tierra"}, "project": spec.get("project"), "inputs": copy.deepcopy(spec),
-                "results": results, "summary": summary, "assumptions": [text("unverified")], "warnings": _warnings(), "sources": list(SOURCES),
+                "results": results, "summary": summary, "assumptions": [text("unverified")], "warnings": [w["en"] for w in _warnings()], "sources": list(SOURCES),
+                "warnings_i18n": _warnings(), "sources_i18n": [text(code) for code in SOURCE_CODES],
                 "not_obtained": [{"id": k, "en": v["en"], "es": v["es"]} for k, v in reference()["not_obtained"].items()]})

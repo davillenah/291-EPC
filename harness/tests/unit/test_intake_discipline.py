@@ -36,8 +36,8 @@ class FormTests(unittest.TestCase):
         bad = copy.deepcopy(ANSWERS)
         bad["supply"] = {}
         errors = validate_answers(bad)
-        self.assertEqual(len([e for e in errors if "D24" in e]), 2)
-        self.assertTrue(any("earthing_system" in e for e in errors))
+        self.assertEqual(len([e for e in errors if "D24" in e]), 1)
+        self.assertFalse(any("earthing_system" in e for e in errors))       # TT by default (owner decision 2026-12-13)
         self.assertTrue(any("short_circuit_level" in e for e in errors))
 
     def test_unknown_field_and_bad_scheme_are_rejected(self):

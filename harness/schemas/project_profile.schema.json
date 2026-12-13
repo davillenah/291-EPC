@@ -36,6 +36,7 @@
           "additionalProperties": false
         },
         "earthing_system": {"type": ["string", "null"], "enum": ["TT", "TN", "IT", null]},
+        "earthing_origin": {"type": "string", "minLength": 1},
         "short_circuit_level": {
           "type": ["object", "null"],
           "required": ["value", "unit", "origin"],
@@ -87,6 +88,17 @@
         "connection_type": {"type": "string", "enum": ["grid_tied", "off_grid", "hybrid"]},
         "unknown": {"type": "array", "items": {"type": "string", "minLength": 1}},
         "not_applicable": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "storage_need": {
+          "type": "object",
+          "description": "Off-grid or hybrid plant: what the person needs from the storage. The harness does not size batteries yet; the array study runs only when the person asks for it.",
+          "properties": {
+            "daily_energy_kwh": {"type": "number", "exclusiveMinimum": 0},
+            "peak_load_kw": {"type": "number", "exclusiveMinimum": 0},
+            "autonomy_days": {"type": "number", "exclusiveMinimum": 0},
+            "array_only": {"type": "string", "enum": ["yes", "no"]}
+          },
+          "additionalProperties": false
+        },
         "structural_intent": {
           "type": "object",
           "required": ["scope"],
