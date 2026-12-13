@@ -53,6 +53,7 @@ class Report(unittest.TestCase):
         es = text(self.spec, "es")
         for w in ("[L-01] Exposición de la estructura a los rayos", "Sustitución", "Referencia normativa", "10.000 V"):
             self.assertIn(w, es, w)
+        self.assertIn("(aislada)", es)
         bare = copy.deepcopy(self.spec)
         del bare["results"]["exposure"]["risk"]
         bare["results"]["protection"] = {}

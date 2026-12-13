@@ -119,7 +119,12 @@ class Report(unittest.TestCase):
         for v in ("[W-05]", "allowable = 4000 / 2 = 2000 N", "[W-06]", "does not hold (utilisation 1.5)", "[W-07]", "e = 1000 / 10,000 = 0.1 m", "[W-08]", "expansion joints: 8"):
             self.assertIn(v, t, v)
         self.assertNotIn("Foundation checks:", t)
-        self.assertIn("[W-05] Fundación: arranque del pilote", text(W.wind_report(d, "P", "es")["blocks"]))
+        es = text(W.wind_report(d, "P", "es")["blocks"])
+        self.assertIn("[W-05] Fundación: arranque del pilote", es)
+        self.assertIn("α = 2,3 × 10^-5 1/K", es)                               # a small coefficient is never rounded to 0,00
+        self.assertIn("× (2)³ ×", es)
+        from epc_report.core.numbers import text as written
+        self.assertEqual(written("v = 27.4115² and 2.5³ m²", "es", 4), "v = 27,4115² and 2,5³ m²")          # a number with a power is still a number
 
 
 if __name__ == "__main__":

@@ -19,3 +19,11 @@ def entry_titled(lang, ident, title, values):
 def number(x):
     """A number as the memorandum writes it (up to ten significant figures, no trailing zeros); other values are left as they are."""
     return format(x, ".10g") if isinstance(x, (int, float)) and not isinstance(x, bool) else x
+
+
+def sci(x) -> str:
+    """A small figure as a mantissa times a power of ten, so that the report's number localizer cannot round it to zero."""
+    if x == 0:
+        return "0"
+    exp = int(f"{x:e}".split("e")[1])
+    return f"{x / 10 ** exp:.4g} × 10^{exp}"
