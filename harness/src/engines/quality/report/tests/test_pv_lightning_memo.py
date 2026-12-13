@@ -61,6 +61,10 @@ class Report(unittest.TestCase):
         self.assertIn("[L-01]", t)
         for n in ("[L-02]", "[L-03]", "[L-04]"):
             self.assertNotIn(n, t)
+        for w in ("Not available", "Lightning risk: not available", "Protection by the rolling sphere: not available", "Earthing and touch and step voltages: not available"):
+            self.assertIn(w, t, w)
+        self.assertIn("No disponible", text(bare, "es"))
+        self.assertNotIn("Not available", text(self.spec))
         level_only = copy.deepcopy(self.spec)
         del level_only["results"]["protection"]["rod"]
         self.assertIn("no rod given", text(level_only))

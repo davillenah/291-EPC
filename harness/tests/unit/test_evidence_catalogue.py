@@ -36,7 +36,7 @@ class Catalogue(unittest.TestCase):
             self.assertEqual(entry["evidence"], [], cid)                   # no evidence item exists before the evidence pack (PVW-92)
 
     def test_the_wind_and_lightning_entries_are_in_the_catalogue_and_the_registers_are_read(self):
-        self.assertTrue({"W-01", "W-02", "W-03", "W-04", "L-01", "L-02", "L-03", "L-04"} <= set(evidence.catalogue()))
+        self.assertTrue({"W-01", "W-02", "W-03", "W-04", "W-05", "W-06", "W-07", "W-08", "L-01", "L-02", "L-03", "L-04"} <= set(evidence.catalogue()))
         ids = {r["id"] for r in RECORDS}
         self.assertTrue(any(i.startswith("structures.wind") for i in ids) and any(i.startswith("lightning.") for i in ids))
 

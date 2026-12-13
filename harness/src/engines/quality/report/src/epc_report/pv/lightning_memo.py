@@ -1,6 +1,7 @@
 """The lightning and earthing memorandum of the PV structure (PVW-100, STR-01) as a report in English or Spanish, every result in the nine fields of the client standard.
 
-Entries: L-01 exposure, L-02 risk, L-03 protection by the rolling sphere, L-04 earthing (tolerable voltages, ground potential rise, electrodes). Entries whose data the client did not give are left out.
+Entries: L-01 exposure, L-02 risk, L-03 protection by the rolling sphere, L-04 earthing (tolerable voltages, ground potential rise, electrodes). An entry whose data the client did not give is left out and listed as
+not available, with the data that would make it (client standard section 3).
 Nothing is calculated here: every number is one the engine returned. Research-Derived, Pending Verification.
 """
 from typing import Any, Dict, List
@@ -13,6 +14,10 @@ from epc_report.pv.wind_memo import DECIMALS, T as WT, _lang, _tail
 T = {
     "title": ("Lightning and earthing memorandum", "Memoria de rayos y puesta a tierra"),
     "l01": ("Lightning exposure of the structure", "Exposición de la estructura a los rayos"), "l02": ("Lightning risk", "Riesgo por rayos"),
+    "h_na": ("Not available", "No disponible"),
+    "na_l02": ("{t}: not available, the probability and loss of each risk component and the tolerable risk were not given.", "{t}: no disponible, no se dieron la probabilidad y la pérdida de cada componente de riesgo ni el riesgo tolerable."),
+    "na_l03": ("{t}: not available, the protection level was not given.", "{t}: no disponible, no se dio el nivel de protección."),
+    "na_l04": ("{t}: not available, the earthing data (fault current, resistance, soil) were not given.", "{t}: no disponible, no se dieron los datos de puesta a tierra (corriente de falla, resistencia, suelo)."),
     "l03": ("Protection by the rolling sphere", "Protección por esfera rodante"), "l04": ("Earthing and touch and step voltages", "Puesta a tierra y tensiones de contacto y de paso"),
     "none": ("none: an exposure figure used by the entries that follow", "ninguno: es una cifra de exposición usada por las entradas siguientes"),
     "e_res": ("N_d = {nd} dangerous events per year (N_g = {ng} per km2 and year, A_d = {ad} m2)", "N_d = {nd} eventos peligrosos por año (N_g = {ng} por km2 y año, A_d = {ad} m2)"),
@@ -125,6 +130,14 @@ def _earthing(lang, doc):
     return M.entry_titled(lang, "L-04", _t(lang, "l04"), _common(lang, doc, v))
 
 
+def _not_available(lang, doc):
+    missing = [n for n in ("L-02", "L-03", "L-04") if n not in present(doc)]
+    if not missing:
+        return []
+    keys = [n.replace("-0", "0").lower() for n in missing]
+    return [{"type": "h", "text": _t(lang, "h_na")}, {"type": "bullets", "items": [_t(lang, "na_" + k, t=_t(lang, k)) for k in keys]}]
+
+
 def present(doc: Dict[str, Any]) -> List[str]:
     r = doc["results"]
     return ["L-01"] + (["L-02"] if r["exposure"].get("risk") else []) + (["L-03"] if r["protection"] else []) + (["L-04"] if r["earthing"] else [])
@@ -135,7 +148,7 @@ def lightning_report(doc: Dict[str, Any], project: str, language: str = "en", tr
     lang = _lang(language)
     assumption = doc["assumptions"][0]
     blocks: List[Dict[str, Any]] = [{"type": "p", "text": f"{doc['label']}. {assumption[lang] if isinstance(assumption, dict) else assumption}"}]
-    blocks += _exposure(lang, doc) + _risk(lang, doc) + _protection(lang, doc) + _earthing(lang, doc) + _tail(lang, doc) + trace_blocks(present(doc), trace, lang)
+    blocks += _exposure(lang, doc) + _risk(lang, doc) + _protection(lang, doc) + _earthing(lang, doc) + _not_available(lang, doc) + _tail(lang, doc) + trace_blocks(present(doc), trace, lang)
     title = _t(lang, "title")
     report = {"title": title, "subtitle": project, "footer": f"{title} - {project}", "page_label": "Page {n} of {total}" if lang == "en" else "Página {n} de {total}", "blocks": blocks}
     return localize(report, lang, decimals=DECIMALS)

@@ -1,7 +1,8 @@
 """The wind calculation memorandum of the PV structure (PVW-100, STR-01): the engine document (`epc_structures.wind_memorandum`) as a report in English or Spanish, every result in the fixed layout
 of the client standard (result, criterion, formula, inputs, substitution, intermediate results, evidence, normative reference, conclusion).
 
-Entries: W-01 velocity pressure, W-02 forces on the table, W-03 stability, W-04 dead load. The sensitivity to the net coefficient, the foundation checks and the thermal movement follow as tables.
+Entries: W-01 velocity pressure, W-02 forces on the table, W-03 stability, W-04 dead load, W-05 to W-07 foundation checks and W-08 thermal movement (`wind_extra_entries`). The sensitivity to the
+net coefficient follows as a table, and so does a foundation check whose data the document does not carry.
 Nothing is calculated here: every number is one the engine returned (its answers carry the inputs and constants, so a reader can repeat each substitution). Research-Derived, Pending Verification.
 """
 from typing import Any, Dict, List
@@ -9,6 +10,7 @@ from typing import Any, Dict, List
 from epc_report.core.blocks import table
 from epc_report.core.numbers import localize
 from epc_report.pv import memory_layout as M
+from epc_report.pv import wind_extra_entries as X
 from epc_report.pv.evidence_section import blocks as trace_blocks
 from epc_report.pv.texts import tr
 
@@ -157,14 +159,12 @@ def _scalars(item: Dict[str, Any]) -> List[List[Any]]:
 
 
 def _other(lang: str, doc: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """The foundation checks and the thermal movement, as tables of what the engine returned (not yet in the fixed layout)."""
-    out: List[Dict[str, Any]] = []
+    """The entries of the foundation checks and the thermal movement; a check without its data stays a table of what the engine returned."""
+    out: List[Dict[str, Any]] = X.blocks(lang, doc, _t(lang, "evidence"))
     for name, item in (doc["results"].get("foundation") or {}).items():
+        if name in X.written(doc):
+            continue
         out += [{"type": "h", "text": f"{_t(lang, 'h_found')}: {name}"}, table(list(T["kv"][0 if lang == "en" else 1]), _scalars(item))]
-    th = doc["results"].get("thermal")
-    if th:
-        rows = _scalars(th["expansion"]) + [[f"joints.{k}", v] for k, v in (th.get("joints") or {}).items() if k not in ("label", "status")]
-        out += [{"type": "h", "text": _t(lang, "h_therm")}, table(list(T["kv"][0 if lang == "en" else 1]), rows)]
     return out
 
 
@@ -174,8 +174,8 @@ def _tail(lang: str, doc: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def present(doc: Dict[str, Any]) -> List[str]:
-    """The entries of the memorandum, in order of the document (W-04 only when the dead load was computed)."""
-    return ["W-01", "W-02", "W-03"] + (["W-04"] if doc.get("dead_load") else [])
+    """The entries of the memorandum, in order of the document (W-04 only when the dead load was computed, W-05 to W-08 only when the engine ran them)."""
+    return ["W-01", "W-02", "W-03"] + (["W-04"] if doc.get("dead_load") else []) + X.present(doc)
 
 
 def wind_report(doc: Dict[str, Any], project: str, language: str = "en", trace: Dict[str, Any] = None) -> Dict[str, Any]:
