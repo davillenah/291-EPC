@@ -301,7 +301,7 @@ def pipeline():
         code, answer = run.run()
         digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()    # noqa: E731
         ssot = {p.name: digest(p) for p in run.stage_files()}
-        delivered = {str(p.relative_to(run.project)): digest(p) for p in sorted((run.project / "deliverables").rglob("*")) if p.is_file()}
+        delivered = {p.relative_to(run.project).as_posix(): digest(p) for p in sorted((run.project / "deliverables").rglob("*")) if p.is_file()}
         return {"exit_code": code, "stage_files": ssot, "delivered": delivered, "engines_by_stage": STAGES}
     finally:
         run.cleanup()

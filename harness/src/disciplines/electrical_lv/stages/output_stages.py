@@ -33,7 +33,7 @@ def sha256_of(path):
 def list_files(root):
     """Every file under `root` as {path (posix, relative), bytes, sha256}, sorted by path."""
     root = Path(root)
-    return [{"path": p.relative_to(root).as_posix(), "bytes": p.stat().st_size, "sha256": sha256_of(p)} for p in sorted(root.rglob("*")) if p.is_file()]
+    return [{"path": p.relative_to(root).as_posix(), "bytes": p.stat().st_size, "sha256": sha256_of(p)} for p in sorted(root.rglob("*"), key=lambda f: f.relative_to(root).as_posix()) if p.is_file()]
 
 
 def drawing_date(context):

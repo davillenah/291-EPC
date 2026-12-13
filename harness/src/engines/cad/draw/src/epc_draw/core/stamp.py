@@ -2,7 +2,7 @@
 
 ezdxf stamps every file it writes: `$TDCREATE`/`$TDUPDATE` (Julian dates of "now"), `$VERSIONGUID`/`$FINGERPRINTGUID` (random) and the two marker strings of its
 metadata dictionary (`CREATED_BY_EZDXF`, `WRITTEN_BY_EZDXF`, "<version> @ <now>"), and the CLASS records are in the order of a `set`. `Drawing.saveas` renews the update time and the version GUID on every write, so setting the
-header once is not enough: `save` pins the values again inside the write. Without a stamp nothing here changes the file: `save(doc, path)` is `doc.saveas(path)`.
+header once is not enough: `save` pins the values again inside the write. Without a stamp nothing here changes the file: `save(doc, path)` is `doc.saveas(path)` with LF line ends.
 
 Checked against ezdxf 1.4.x (`Drawing._update_metadata`); the tests of this engine fail if a newer ezdxf stamps something else.
 """
@@ -95,8 +95,11 @@ def new_document(version: str = "R2018", *, setup: bool = False, stamp: Optional
 
 
 def save(doc, path, stamp: Optional[Stamp] = None) -> None:
-    """`doc.saveas(path)`; with a stamp the pinned values are written (ezdxf renews them inside the write, so they are put back right after it does)."""
-    _write(doc, path, stamp, lambda target: doc.saveas(target))
+    """`doc.saveas(path)` with LF line ends on every system, so the file holds the bytes of `to_text` (ADR-0042); with a stamp the pinned values are written (ezdxf renews them
+    inside the write, so they are put back right after it does)."""
+    doc.filename = str(path)
+    with open(path, "w", encoding=doc.output_encoding, errors="dxfreplace", newline="\n") as target:
+        _write(doc, target, stamp, doc.write)
 
 
 def to_text(doc, stamp: Optional[Stamp] = None) -> str:
