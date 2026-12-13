@@ -68,6 +68,19 @@ def warning_finding(n, run_id, slug, warning):
             "action": "Review the warning or correct the input.", "evidence": [f"engine {FUNCTION}"], "status": "open"}
 
 
+def wind_finding(n, run_id, slug, front_height_m):
+    """A note finding (SIM-24): a ground or flat-roof structure is laid out but its wind loads, ballast, foundations and structure are not calculated (the roof mode says the same with `roof_wind_pending`)."""
+    high = f" The lowest module edge is {front_height_m:g} m above the ground: a raised structure is more exposed." if front_height_m and front_height_m >= 2.0 else ""
+    en = ("Wind suction and uplift, overturning, ballast, foundations, the structure and its connections are not calculated for this structure: they need the structure data and the wind code, and no wind value is "
+          "recorded in the norm register. The layout is a geometric proposal, not a structural design." + high)
+    es = ("La succión y el levantamiento por viento, el vuelco, el lastre, las fundaciones, la estructura y sus uniones no se calculan para esta estructura: requieren los datos de la estructura y la norma de viento, y no hay "
+          "ningún valor de viento en el registro de normas. La implantación es una propuesta geométrica, no un diseño estructural." + (f" El borde inferior de los módulos está a {front_height_m:g} m del suelo: una estructura elevada está más expuesta." if high else ""))
+    return {"id": f"F-{n:04d}", "run_id": run_id, "verifier": "calc-check", "severity": "note", "document": slug, "field": "structure/wind_pending", "value": {"en": en, "es": es},
+            "expected": "wind loads and structural verification by the engineer of record", "clause": "SIM-24: not calculated",
+            "action": "Verify the structure, the foundations and the ballast for wind with the structure data and the wind code / Verifique la estructura, las fundaciones y el lastre por viento con los datos de la estructura y la norma de viento.",
+            "evidence": [f"engine {FUNCTION}", "epc_pv.flatroof structure.not_calculated"], "status": "open"}
+
+
 def layout_finding(n, run_id, slug, geometry):
     """A major finding: some tables of the plant do not fit the site (the engine says how many)."""
     left = geometry["counts"]["tables_left_out"]
@@ -643,6 +656,13 @@ class PvStage(Stage):
         findings = findings + ([layout_finding(1, context.pipeline_run_id, self.spec.slug, geometry)] if not geometry["fits"] else [])
         return dict(result, layout=geometry), warnings + geometry["warnings"], calls + [EC.record_for(ENGINE, LAYOUT_FUNCTION)], findings
 
+    def _with_wind(self, context, section, result, findings):
+        """The wind note of a ground or flat-roof structure (SIM-24); a roof plant has its own `roof_wind_pending` warning."""
+        if not result.get("layout") or section.get("structure") is not None:       # with a wind memorandum the note is replaced by its findings
+            return findings
+        height = (section.get("layout") or {}).get("front_clearance_m")
+        return findings + [wind_finding(len(findings) + 1, context.pipeline_run_id, self.spec.slug, height if isinstance(height, (int, float)) else None)]
+
     def _with_structure(self, context, section, result, findings, calls):
         """The wind memorandum of `structure` and the lightning memorandum of `lightning` (WND-05, WND-11, WND-12, research-derived, pending verification); unchanged without them."""
         from disciplines.electrical_lv.stages import pv_structure, structural_status as SS
@@ -710,6 +730,7 @@ class PvStage(Stage):
         result, findings, calls = self._with_earthing(context, section, result, findings, calls)
         result, findings, calls = self._with_om_plan(context, section, result, findings, calls)
         result, findings, calls = self._with_structure(context, section, result, findings, calls)
+        findings = self._with_wind(context, section, result, findings)
         totals, counts = result["totals"], result["counts"]
         from epc_pv import feasibility
         result = dict(result, technical_feasibility=feasibility.technical_summary(result, section.get("economics")))

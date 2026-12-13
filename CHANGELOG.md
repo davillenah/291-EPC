@@ -4,6 +4,7 @@ All notable changes. Format: Keep a Changelog; versions follow `harness/docs/BRA
 
 
 ### Unreleased (one drawing engine)
+- MIX-01: a ground or flat-roof plant without structure data raises the note that wind, ballast and foundations are not calculated; a transformer smaller than the inverter AC power of the plant is a major finding.
 - PV calculation memorandum: when the simulation does not cover a year, the capacity factor substitution no longer reads `× not available`.
 - Fixed, found by rendering the wind and lightning memoranda from the real engines: in Spanish the thermal expansion coefficient read `0,00` (now written as a power of ten), numbers followed by a square or a cube kept the decimal point, and the lightning location factor was an English key.
 - PV memoranda (PVW-100): the wind memorandum writes the foundation checks (W-05 pile pull-out, W-06 short pile under lateral load, W-07 footing) and the thermal movement (W-08) in the nine fields, with their trace index entries; the lightning memorandum lists the entries it cannot make as not available, with the data they need.

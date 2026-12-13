@@ -73,11 +73,12 @@ class Memoranda(unittest.TestCase):
         self.assertFalse(res.outputs["pv"]["technical_feasibility"]["feasible"])
         self.assertIn("structure/wind_check", res.outputs["pv"]["technical_feasibility"]["open_major_findings"])
 
-    def test_without_the_sections_nothing_changes(self):
+    def test_without_the_sections_nothing_changes_and_only_the_wind_note_is_raised(self):
         res = stage(structure=False, lightning=False)
         pv = res.outputs["pv"]
         self.assertNotIn("wind_memorandum", pv)
-        self.assertFalse([f for f in res.findings if f["field"].split("/")[0] in ("structure", "lightning")])
+        raised = [(f["field"], f["severity"]) for f in res.findings if f["field"].split("/")[0] in ("structure", "lightning")]
+        self.assertEqual(raised, [("structure/wind_pending", "note")])                       # MIX-01 (SIM-24): a structure that is not calculated is said, never silent
 
     def test_bad_sections_block_the_stage_with_a_reason(self):
         for sec_key, bad in (("structure", {}), ("structure", [1]), ("lightning", "x")):

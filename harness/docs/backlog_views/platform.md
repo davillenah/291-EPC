@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 65, PARTIAL 41, MISSING 149, BLOCKED 0, DEPRECATED 1
+Status: DONE 66, PARTIAL 41, MISSING 148, BLOCKED 0, DEPRECATED 1
 
-## DONE (65)
+## DONE (66)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -81,6 +81,9 @@ Status: DONE 65, PARTIAL 41, MISSING 149, BLOCKED 0, DEPRECATED 1
 
 **Feature AGT**
 - `AGT-01` (line 901) AGT-01 (2026-11-09) Agentes especialistas de la disciplina eléctrica en harness/.claude/agents/ (12 electrical-: cargas, conductores, protecciones, tierra y descargas, iluminación, fuerza motriz, resp
+
+**Feature MIX**
+- `MIX-01` (line 931) MIX-01 (Professional Grade) [electrical_lv] (2026-12-13: both ported from the baseline with their tests) Two capabilities of the local line that sat in the mixed plants test and are not ported (2026-1
 
 **Feature LGT**
 - `LGT-01a` (line 932) LGT-01a (2026-12-01) Form fields for the lightning and earthing of a ground plant (branch feat/landing-pv-dc-inputs). Project 01 has no lightning data: no benchmark. Still open: the memorandum report 
@@ -193,7 +196,7 @@ Status: DONE 65, PARTIAL 41, MISSING 149, BLOCKED 0, DEPRECATED 1
 **Feature REP**
 - `REP-01` (line 1268) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
 
-## MISSING (149)
+## MISSING (148)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -336,9 +339,6 @@ Status: DONE 65, PARTIAL 41, MISSING 149, BLOCKED 0, DEPRECATED 1
 
 **Feature LGT**
 - `LGT-01` (line 930) LGT-01 (Professional Grade) [electrical_lv] Lightning memorandum, what remains after the port (2026-12-01): the landing form has no lightning fields (risk probabilities, protection level, earthing dat
-
-**Feature MIX**
-- `MIX-01` (line 931) MIX-01 (Professional Grade) [electrical_lv] Two capabilities of the local line that sat in the mixed plants test and are not ported (2026-12-01): (a) SIM-24, a note finding for a ground or flat-roof s
 
 **Feature GDE**
 - `GDE-01` (line 944) GDE-01 (Professional Grade) [platform] What remains of the engine inputs work of the local line (2026-12-01): keep the engine_inputs a run was given and read them back (saved_engine_inputs in the API,
@@ -596,7 +596,6 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `STR-01`
 - `STR-02`
 - `LGT-01`
-- `MIX-01`
 - `STR-03`
 - `STR-04`
 - `STR-05`
