@@ -12,6 +12,7 @@ Errors are part of the behaviour: a call that raises is stored as `{"error": "<T
 """
 import importlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -287,6 +288,16 @@ STAGES = {"intake": ["epc_calc_common"], "requirements_inputs": ["epc_design_bas
           "package_issue": ["epc_documents"]}
 
 
+REFERENCE_BASE = "/tmp/tmp00000000"                       # the length of the temp folder of the machine that recorded the golden file
+
+
+def _at_reference_base(data, base):
+    """A stage file as if its project lived under the reference temp folder: `naming.longest_path` is the length of an absolute path (the Windows path warning),
+    so it follows the temp folder of the machine. Only that number is shifted; what is below the folder still counts."""
+    shift = len(REFERENCE_BASE) - len(str(base.resolve()))                 # resolved, as the project store measures it (Windows short names)
+    return re.sub(rb'("longest_path": )([1-9][0-9]*)', lambda m: m.group(1) + str(int(m.group(2)) + shift).encode(), data)
+
+
 def pipeline():
     """The whole synthetic project, pinned: the statuses and a SHA-256 of every file of the `.epc/ssot` folder and of every delivered file (names, not paths of the machine)."""
     import hashlib
@@ -300,7 +311,7 @@ def pipeline():
         run.init()
         code, answer = run.run()
         digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()    # noqa: E731
-        ssot = {p.name: digest(p) for p in run.stage_files()}
+        ssot = {p.name: hashlib.sha256(_at_reference_base(p.read_bytes(), run.base)).hexdigest() for p in run.stage_files()}
         delivered = {p.relative_to(run.project).as_posix(): digest(p) for p in sorted((run.project / "deliverables").rglob("*")) if p.is_file()}
         return {"exit_code": code, "stage_files": ssot, "delivered": delivered, "engines_by_stage": STAGES}
     finally:

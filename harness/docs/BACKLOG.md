@@ -1141,7 +1141,7 @@ The integration phase is closed: every PORT decision of the capability ledger is
 7. **NORM-02** separate the generated norm worksheet template from the reviewer's work copy (NORM-01 stays the owner's review).
 8. Owner decisions that open work: DEFER inverter efficiency curve, DEFER parallel conductors (PRB-04, `PVW-68`), DEFER board and package behaviours, REPLACE PV economics, lightning data of Project 01 (none exists).
 
-- [ ] **HRN-77** (2026-12-13) The Windows gate still differs from the golden in one file, `stage_12_package_issue.json` (characterization of the synthetic project); Linux CI is green. Inputs, DXF files, norm records and stages 1 to 11 are identical on both systems, so compare the whole stage 12 file from a Linux run (needs the Python requirements installed there) with the Windows one. The golden file is not edited.
+- [x] **HRN-77** (2026-12-13, done: the cause was `naming.longest_path`, the length of an absolute path, which followed the temp folder of the machine; the characterization now compares it at the reference folder) The Windows gate still differs from the golden in one file, `stage_12_package_issue.json` (characterization of the synthetic project); Linux CI is green. Inputs, DXF files, norm records and stages 1 to 11 are identical on both systems, so compare the whole stage 12 file from a Linux run (needs the Python requirements installed there) with the Windows one. The golden file is not edited.
 
 ## En espera / más adelante
 Nada de esto se hace hasta que el dueño lo pida.
