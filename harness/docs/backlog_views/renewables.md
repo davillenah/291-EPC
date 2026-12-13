@@ -3,7 +3,7 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 19, PARTIAL 15, MISSING 111, BLOCKED 0, DEPRECATED 2
+Status: DONE 19, PARTIAL 15, MISSING 112, BLOCKED 0, DEPRECATED 2
 
 ## DONE (19)
 
@@ -67,7 +67,7 @@ Status: DONE 19, PARTIAL 15, MISSING 111, BLOCKED 0, DEPRECATED 2
 - `PVW-115` (line 1280) PVW-115 (Critical Path) [platform] Wind and foundations of a ground plant: the force is computed on all tables as one run (pv_structure.py, _layout_table), while the form's resisting weight, supports 
 - `PVW-117` (line 1282) PVW-117 (Professional Grade) [deliverable] English text in the Spanish wind and lightning memoranda (warnings, research gaps, risk component name, tolerable-risk note) and in the D24 form errors (sim-
 
-## MISSING (111)
+## MISSING (112)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -191,6 +191,7 @@ Status: DONE 19, PARTIAL 15, MISSING 111, BLOCKED 0, DEPRECATED 2
 - `PVW-118` (line 1283) PVW-118 (Professional Grade) [platform] The form has no fields for the footing (W-07) and thermal (W-08) checks, and the wind memorandum does not list them as not available (sim-021).
 - `PVW-119` (line 1284) PVW-119 (Critical Path) [scenario] Verify the orientation study: at latitude -33 it gives 40 deg tilt and azimuth 45 as best and 94.97 % for tilt 30 north; check the azimuth convention and the time zo
 - `PVW-120` (line 1285) PVW-120 (Professional Grade) [platform] A person who wants to lower a bill is never asked for the consumption; the roof is filled (217.75 kWp, sim-020). Ask consumption or bill and size from it.
+- `PVW-121` (line 1286) PVW-121 (Professional Grade) [deliverable] The design basis of a Spanish project prints English labels and values (Earthing system, the TT origin, Data marked Unknown): pass them through i18n (seen in
 
 ## DEPRECATED (2)
 
@@ -348,6 +349,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `PVW-118`
 - `PVW-119`
 - `PVW-120`
+- `PVW-121`
 
 ## Mentioned by tasks of other disciplines (43)
 
