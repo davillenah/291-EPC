@@ -353,7 +353,7 @@ Matched by keyword (`backlog_disciplines.json`), not by ID prefix; read the task
 - `STR-01` [PARTIAL] (platform, line 928) STR-01 (Critical Path) [electrical_lv] Structure wind memorandum (2026-12-01). Done: dead load of the modules, force sensitivity, the feasib
 - `STR-02` [MISSING] (platform, line 929) STR-02 (Professional Grade) [platform] The landing form has no wind or structure fields, so the designed path cannot carry engine_inputs.pv.
 - `LGT-01` [MISSING] (platform, line 930) LGT-01 (Professional Grade) [electrical_lv] Lightning memorandum, what remains after the port (2026-12-01): the landing form has no lightnin
-- `MIX-01` [MISSING] (platform, line 931) MIX-01 (Professional Grade) [electrical_lv] Two capabilities of the local line that sat in the mixed plants test and are not ported (2026-12
+- `MIX-01` [DONE] (platform, line 931) MIX-01 (Professional Grade) [electrical_lv] (2026-12-13: both ported from the baseline with their tests) Two capabilities of the local line 
 - `LGT-01a` [DONE] (platform, line 932) LGT-01a (2026-12-01) Form fields for the lightning and earthing of a ground plant (branch feat/landing-pv-dc-inputs). Project 01 has no ligh
 - `STR-02a` [DONE] (platform, line 933) STR-02a (2026-12-01) Form fields for the wind and the structure of a ground plant (branch feat/landing-pv-dc-inputs). Still open: lightning 
 - `STR-03` [MISSING] (platform, line 934) STR-03 (Critical Path) [fact] (2026-12-02, discipline research of the PV structures, harness/docs/PV_STRUCTURES_ENGINEERING_WORKFLOW.md) Dis
