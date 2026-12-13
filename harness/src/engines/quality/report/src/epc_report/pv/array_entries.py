@@ -41,6 +41,8 @@ T = {
     "e_for": ("E = Σ P_ac·Δt;  Y_f = E / P_dc;  PR = Y_f / H_POA;  FC = E / (P_ac·hours)", "E = Σ P_ca·Δt;  Y_f = E / P_cc;  PR = Y_f / H_POA;  FC = E / (P_ca·horas)"),
     "e_in": ("E = {e} kWh (hourly simulation of the engine); P_dc = {dc} kWp; H_POA = {poa} kWh/m²; P_ac = {ac} kW; hours = {h}", "E = {e} kWh (simulación horaria del motor); P_cc = {dc} kWp; H_POA = {poa} kWh/m²; P_ca = {ac} kW; horas = {h}"),
     "e_sub": ("Y_f = {e} / {dc} = {yf} kWh/kWp;  PR = {yf} / {poa} = {pr};  FC = {e} / ({ac} × {h}) = {fc}", "Y_f = {e} / {dc} = {yf} kWh/kWp;  PR = {yf} / {poa} = {pr};  FC = {e} / ({ac} × {h}) = {fc}"),
+    "e_sub_nh": ("Y_f = {e} / {dc} = {yf} kWh/kWp;  PR = {yf} / {poa} = {pr};  FC = {fc} (from the engine: the hours of the simulated period are not returned)",
+                 "Y_f = {e} / {dc} = {yf} kWh/kWp;  PR = {yf} / {poa} = {pr};  FC = {fc} (del motor: no devuelve las horas del período simulado)"),
     "e_int": ("clipping {clip} kWh; DC energy {dcE} kWh", "recorte {clip} kWh; energía en continua {dcE} kWh"), "e_crit": ("none: a yield figure, with no limit to satisfy", "ninguno: es una cifra de rendimiento, sin límite que cumplir"),
     "e_concl": ("Not verified: the energy comes from a model; it is checked against the measured production once the plant runs.", "No verificado: la energía sale de un modelo; se contrasta con la producción medida cuando la planta funcione."),
     "norm_e": ("no standard clause: yield model of the engine ({label}, {status})", "sin cláusula normativa: modelo de rendimiento del motor ({label}, {status})"),
@@ -116,6 +118,6 @@ def energy_entry(lang, array, hours):
     g = M.number
     f = dict(e=g(array["ac_kwh"]), yf=g(array["specific_yield_kwh_kwp"]), pr=g(array["performance_ratio"]), fc=g(array["capacity_factor"]), dc=g(array["dc_kwp"]), poa=g(array["poa_kwh_m2"]), ac=g(array["ac_kw"]),
              h=g(hours) if hours else tr(lang, "n_a"), clip=g(array.get("clipping_kwh", 0)), dcE=g(array.get("dc_kwh", 0)))
-    v = _rest(lang, "norm_e", f_result=_t(lang, "e_res", **f), f_criterion=_t(lang, "e_crit"), f_formula=_t(lang, "e_for"), f_inputs=_t(lang, "e_in", **f), f_subst=_t(lang, "e_sub", **f),
+    v = _rest(lang, "norm_e", f_result=_t(lang, "e_res", **f), f_criterion=_t(lang, "e_crit"), f_formula=_t(lang, "e_for"), f_inputs=_t(lang, "e_in", **f), f_subst=_t(lang, "e_sub" if hours else "e_sub_nh", **f),
               f_inter=_t(lang, "e_int", **f), f_concl=_t(lang, "e_concl"))
     return M.entry(lang, "C-13", "c_energy", v)
