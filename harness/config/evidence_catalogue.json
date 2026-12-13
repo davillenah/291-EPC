@@ -315,6 +315,72 @@
    "assumptions": [],
    "evidence": []
   },
+  "W-05": {
+   "name": {
+    "en": "Foundation: pile pull-out",
+    "es": "Fundación: arranque del pilote"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "W-06": {
+   "name": {
+    "en": "Foundation: short pile under lateral load",
+    "es": "Fundación: pilote corto con carga lateral"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "W-07": {
+   "name": {
+    "en": "Foundation: footing base pressure",
+    "es": "Fundación: presión en la base de la zapata"
+   },
+   "norm": [],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
+  "W-08": {
+   "name": {
+    "en": "Thermal movement",
+    "es": "Movimiento térmico"
+   },
+   "norm": [
+    "structures.thermal"
+   ],
+   "sources": [
+    {
+     "en": "Client wind and structure data (input of the run)",
+     "es": "Datos de viento y de estructura del cliente (entrada de la corrida)"
+    }
+   ],
+   "drawings": [],
+   "assumptions": [],
+   "evidence": []
+  },
   "L-01": {
    "name": {
     "en": "Lightning exposure of the structure",

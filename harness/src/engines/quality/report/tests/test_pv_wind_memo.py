@@ -102,6 +102,25 @@ class Report(unittest.TestCase):
         d["results"]["foundation"] = {"pile_pullout": {"capacity_n": 31415.9, "ok": True, "label": "x", "status": "y"}}
         self.assertIn("Foundation checks: pile_pullout", text(W.wind_report(d, "P", "en")["blocks"]))
 
+    def test_each_check_with_its_data_and_the_thermal_movement_are_entries(self):
+        tag = {"label": "Research-Derived, Pending Verification", "status": "pending review"}
+        d = copy.deepcopy(DOC)
+        d["results"]["foundation"] = {
+            "pile_pullout": dict(tag, demand_n=1000.0, allowable_n=2000.0, safety_factor=2.0, utilisation=0.5, ok=True, shaft_capacity_n=3900.0, pile_weight_n=100.0),
+            "lateral": dict(tag, demand_n=900.0, allowable_n=600.0, safety_factor=2.0, utilisation=1.5, ok=False, ultimate_lateral_n=1200.0, kp=3.0),
+            "footing": dict(tag, eccentricity_m=0.1, q_max_pa=16000.0, q_min_pa=4000.0, allowable_pa=100000.0, utilisation=0.16, ok=True, full_contact=True, resultant_outside_base=False)}
+        d["results"]["thermal"] = {"expansion": dict(tag, material="aluminium", alpha_per_k=2.3e-05, length_m=100.0, temperature_swing_k=50.0, expansion_mm=115.0),
+                                   "joints": dict(tag, joints=8, movement_per_joint_mm=15.0, expansion_mm=115.0)}
+        d["inputs"] = {"foundation": {"pile": {"diameter_m": 0.2, "length_m": 2.0, "skin_friction_pa": 3100.0},
+                                      "lateral": {"diameter_m": 0.2, "length_m": 2.0, "unit_weight_n_m3": 18000.0, "friction_angle_deg": 30.0, "load_height_m": 1.0},
+                                      "footing": {"vertical_n": 10000.0, "moment_nm": 1000.0, "width_m": 1.0, "length_m": 1.0}}}
+        self.assertEqual(W.present(d)[4:], ["W-05", "W-06", "W-07", "W-08"])
+        t = text(W.wind_report(d, "P", "en")["blocks"])
+        for v in ("[W-05]", "allowable = 4000 / 2 = 2000 N", "[W-06]", "does not hold (utilisation 1.5)", "[W-07]", "e = 1000 / 10,000 = 0.1 m", "[W-08]", "expansion joints: 8"):
+            self.assertIn(v, t, v)
+        self.assertNotIn("Foundation checks:", t)
+        self.assertIn("[W-05] Fundación: arranque del pilote", text(W.wind_report(d, "P", "es")["blocks"]))
+
 
 if __name__ == "__main__":
     unittest.main()
