@@ -14,13 +14,8 @@ from epc_structures.reference import choice, reference, tag
 
 METHODS = ("en1991-1-4", "asce7")
 RESISTED_BY = ("weight", "foundations")
-SOURCES = [
-    "Research record docs/governance/RESEARCH_PV_WIND_STRUCTURE.md (2026-11-30): two low-effort research passes; no primary standard was read.",
-    "EN 1991-1-4 (terrain categories, roughness and peak velocity pressure): constants from a secondary page and the author's memory; Table 7.6 and the national annex were not obtained.",
-    "ASCE 7-16/7-22 chapter 26 (exposure constants, velocity pressure): search snippets; chapter 29 coefficients were not obtained.",
-    "Statics of sliding, overturning and uplift: textbook equilibrium; the partial factors and the friction coefficient are the client's inputs.",
-    "Pile pull-out, Broms (1964) short pile, footing pressure: textbook formulas from the author's memory; soil data are the client's inputs.",
-]
+SOURCE_CODES = ("src_record", "src_en1991", "src_asce", "src_statics", "src_piles")
+SOURCES = [text(code)["en"] for code in SOURCE_CODES]
 
 
 def _need(spec: Dict[str, Any], key: str) -> Dict[str, Any]:
@@ -74,12 +69,14 @@ def _thermal(spec: Dict[str, Any], length_m: float) -> Dict[str, Any]:
     return {"expansion": run, "joints": thermal.joints_needed(run["expansion_mm"], given["movement_per_joint_mm"])} if "movement_per_joint_mm" in given else {"expansion": run}
 
 
-def _warnings(spec: Dict[str, Any], geometry: Dict[str, float]) -> List[str]:
-    out = ["The table is treated as one block with a single net coefficient for pressure and one for suction: no edge or corner zones, no row shielding, no dynamic amplification (flutter, galloping, vortex shedding) and no load combinations with snow or thermal loads.",
-           "A raised, exposed table may be outside the validity of the coefficients of the standards (a source says wind-tunnel data would be needed): the coefficients are the client's and must be justified.",
-           "Wind from one direction at a time; the stability model is two support lines across the wind."]
+def _warnings(spec: Dict[str, Any], geometry: Dict[str, float]) -> List[Dict[str, str]]:
+    """The warnings of the document in both languages."""
+    out = [text("warn_block"), text("warn_raised"), text("warn_direction")]
+    basis = (spec.get("structure") or {}).get("data_per")
+    if basis:
+        out.append(text("warn_per_table" if basis == "table" else "warn_per_plant"))
     if geometry["length_m"] > 100.0:
-        out.append(f"The run is {geometry['length_m']:g} m long: thermal expansion joints and the variation of wind along the length are not designed here.")
+        out.append(text("warn_long", length=f"{geometry['length_m']:g}"))
     return out
 
 
@@ -107,6 +104,8 @@ def wind_memorandum(spec: Dict[str, Any]) -> Dict[str, Any]:
     stability = _stability(spec, forces, geometry)
     foundation = _foundation(spec, stability)
     results = {"geometry": geometry, "wind": pressure, "forces": forces, "stability": stability, "foundation": foundation, "thermal": _thermal(spec, geometry["length_m"])}
+    warnings = _warnings(spec, geometry)
     return tag({"document": "wind_memorandum", "title": {"en": "Wind calculation memorandum", "es": "Memoria de cálculo de viento"}, "project": spec.get("project"), "inputs": copy.deepcopy(spec),
-                "results": results, "summary": _summary(spec, stability, foundation), "assumptions": [text("unverified")], "warnings": _warnings(spec, geometry), "sources": list(SOURCES),
+                "results": results, "summary": _summary(spec, stability, foundation), "assumptions": [text("unverified")], "warnings": [w["en"] for w in warnings], "sources": list(SOURCES),
+                "warnings_i18n": warnings, "sources_i18n": [text(code) for code in SOURCE_CODES],
                 "not_obtained": [{"id": k, "en": v["en"], "es": v["es"]} for k, v in reference()["not_obtained"].items()]})

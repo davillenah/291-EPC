@@ -14,7 +14,9 @@ T = {
                 "No verificado: se aplica una pérdida de {loss} % a la energía del arreglo. Sale del horizonte que dio el cliente; sin horizonte dado no hay pérdida por sombras que informar."),
     "d_sub": ("not available: the engine returns the grid of annual irradiation, not the sum of each cell", "no disponible: el motor devuelve la grilla de irradiación anual, no la suma de cada celda"),
     "d_inter": ("grid of tilt {t0} to {t1} degrees; best orientation: tilt {bt}, azimuth {ba}", "grilla de inclinación de {t0} a {t1} grados; mejor orientación: inclinación {bt}, azimut {ba}"),
-    "d_concl": ("Not verified: the share is for information; the orientation of the plant is the one the client gave.", "No verificado: la proporción es informativa; la orientación de la planta es la que dio el cliente."),
+    "d_concl": ("Not verified: the share is for information; the orientation of the plant is the one of the run's input data.", "No verificado: la proporción es informativa; la orientación de la planta es la de los datos de entrada de la corrida."),
+    "d_concl_chosen": ("Not verified: the share is for information; the client gave no orientation, the program chose it.",
+                       "No verificado: la proporción es informativa; el cliente no dio la orientación, la eligió el programa."),
     "norm": ("no standard clause: irradiation model of the engine (Research-Derived, Pending Verification, pending review)", "sin cláusula normativa: modelo de irradiación del motor (Research-Derived, Pending Verification, pending review)"),
 }
 
@@ -40,7 +42,7 @@ def _shade(lang, abacus):
     return M.entry(lang, "C-14", "c_shade", _values(lang, result, _t(lang, "none"), tr(lang, "shade_formula"), data, _t(lang, "s_sub"), _t(lang, "s_inter", n=pts, loss=loss), _t(lang, "s_concl", loss=loss)))
 
 
-def _disk(lang, disk, spec):
+def _disk(lang, disk, spec, chosen=False):
     best, tilts = disk["best"], disk["tilt_deg"]
     result = tr(lang, "disk_best", tilt=best["tilt_deg"], az=best["azimuth_deg"], kwh=best["kwh_m2"])
     if isinstance(spec, dict) and spec.get("tilt_deg") is not None and spec.get("azimuth_deg") is not None:
@@ -48,7 +50,7 @@ def _disk(lang, disk, spec):
         result += "; " + tr(lang, "disk_plant", tilt=tilts[i], az=disk["azimuth_deg"][j], pct=disk["pct"][i][j])
     data = tr(lang, "disk_data", t0=tilts[0], t1=tilts[-1], hours=disk["hours"])
     inter = _t(lang, "d_inter", t0=tilts[0], t1=tilts[-1], bt=best["tilt_deg"], ba=best["azimuth_deg"])
-    return M.entry(lang, "C-15", "c_disk", _values(lang, result, tr(lang, "disk_crit"), tr(lang, "disk_formula"), data, _t(lang, "d_sub"), inter, _t(lang, "d_concl")))
+    return M.entry(lang, "C-15", "c_disk", _values(lang, result, tr(lang, "disk_crit"), tr(lang, "disk_formula"), data, _t(lang, "d_sub"), inter, _t(lang, "d_concl_chosen" if chosen else "d_concl")))
 
 
 def shading_blocks(lang, result, specs):
@@ -58,4 +60,4 @@ def shading_blocks(lang, result, specs):
         return []
     first = next(iter(specs.values()), None)
     return ([{"type": "h", "text": tr(lang, "h_shade")}, {"type": "p", "text": tr(lang, "l_shade")}] + _shade(lang, charts["abacus"]) + ([abacus_figure(lang, charts["abacus"])] if charts["abacus"].get("cells") else [])
-            + _disk(lang, charts["disk"], first) + [disk_figure(lang, charts["disk"])] + [{"type": "p", "text": tr(lang, "t_shade")}])
+            + _disk(lang, charts["disk"], first, result.get("orientation_chosen")) + [disk_figure(lang, charts["disk"])] + [{"type": "p", "text": tr(lang, "t_shade")}])

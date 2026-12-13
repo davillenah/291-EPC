@@ -126,6 +126,9 @@ class ServerTests(unittest.TestCase):
         self.assertEqual({k: v["state"] for k, v in ok["results"].items()}, {"electrical": "valid", "architectural": "valid"})
         self.assertFalse(self.folder.exists())
         del p["answers"]["supply.earthing_system"]
+        self.assertEqual(server.handle(self.root, p, False)["results"]["electrical"]["state"], "valid")      # TT by default
+        for key in [k for k in p["answers"] if k.startswith("supply.short_circuit_level.")]:
+            del p["answers"][key]
         bad = server.handle(self.root, p, False)
         self.assertEqual(bad["results"]["electrical"]["state"], "invalid")
 

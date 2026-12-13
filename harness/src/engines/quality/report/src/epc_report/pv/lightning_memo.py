@@ -33,6 +33,7 @@ T = {
     "r_crit": ("R ≤ R_T, with R_T = {tol} ({basis})", "R ≤ R_T, con R_T = {tol} ({basis})"), "r_for": ("R = Σ N_d·P·L over the components", "R = Σ N_d·P·L sobre los componentes"),
     "r_in": ("N_d = {nd}; components (probability P, loss L): {comps} (client data)", "N_d = {nd}; componentes (probabilidad P, pérdida L): {comps} (datos del cliente)"),
     "r_sub": ("{terms} = {r}", "{terms} = {r}"), "r_int": ("risk by component: {parts}", "riesgo por componente: {parts}"),
+    "basis_memory": ("from the author's memory; verify", "de memoria del autor; verificar"), "component": ("risk component {n}", "componente de riesgo {n}"),
     "need_y": ("is needed", "es necesaria"), "need_n": ("is not needed", "no es necesaria"),
     "r_ok": ("The risk is below the tolerable risk with the data given.", "El riesgo es menor que el tolerable con los datos dados."),
     "r_no": ("The risk exceeds the tolerable risk: a lightning protection system is needed. The tolerable value is marked for verification.", "El riesgo supera el tolerable: se necesita un sistema de protección contra rayos. El valor tolerable está marcado para verificación."),
@@ -85,11 +86,12 @@ def _risk(lang, doc):
         return []
     g = M.number
     comps = r["components"]
-    f = dict(nd=sci(r["nd_per_year"]), r=sci(r["total_risk"]), tol=sci(r["tolerable_risk"]), basis=r.get("tolerable_basis", ""), need=_t(lang, "need_y" if r["protection_needed"] else "need_n"))
-    f["comps"] = "; ".join(f"{c['name']} (P = {g(c['probability'])}, L = {g(c['loss'])})" for c in comps)
+    f = dict(nd=sci(r["nd_per_year"]), r=sci(r["total_risk"]), tol=sci(r["tolerable_risk"]), basis=_t(lang, "basis_memory"), need=_t(lang, "need_y" if r["protection_needed"] else "need_n"))
+    names = [c["name"] or _t(lang, "component", n=n) for n, c in enumerate(comps, start=1)]
+    f["comps"] = "; ".join(f"{name} (P = {g(c['probability'])}, L = {g(c['loss'])})" for name, c in zip(names, comps))
     terms = " + ".join(f"({f['nd']}) × {g(c['probability'])} × {g(c['loss'])}" for c in comps)
     v = _common(lang, doc, {"f_result": _t(lang, "r_res", **f), "f_criterion": _t(lang, "r_crit", **f), "f_formula": _t(lang, "r_for"), "f_inputs": _t(lang, "r_in", **f), "f_subst": _t(lang, "r_sub", terms=terms, r=f["r"]),
-                            "f_inter": _t(lang, "r_int", parts="; ".join(f"{c['name']} {sci(c['risk'])}" for c in comps)), "f_concl": _t(lang, "r_no" if r["protection_needed"] else "r_ok")})
+                            "f_inter": _t(lang, "r_int", parts="; ".join(f"{name} {sci(c['risk'])}" for name, c in zip(names, comps))), "f_concl": _t(lang, "r_no" if r["protection_needed"] else "r_ok")})
     return M.entry_titled(lang, "L-02", _t(lang, "l02"), v)
 
 

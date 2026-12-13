@@ -177,6 +177,13 @@ def _with_weather_file(section, inputs_dir):
 ORIENTATION_KEYS = ("tilt_deg", "azimuth_deg")
 
 
+def _who_chose(result, findings, given):
+    """The result saying that the program chose the orientation of the plant, when it did (the reports say who chose it): an array of the client's section without tilt or azimuth, or the engine's own choice."""
+    arrays = (given.get("document") or {}).get("arrays") or []
+    chosen = any(a.get("tilt_deg") is None or a.get("azimuth_deg") is None for a in arrays) or any(f["field"] == "orientation/chosen" for f in findings)
+    return dict(result, orientation_chosen=True) if chosen else result
+
+
 def orientation_finding(n, run_id, slug, chosen):
     value = f"tilt {chosen['tilt_deg']:g} deg, azimuth {chosen['azimuth_deg']:g} deg (from north), {chosen['specific_yield_kwh_kwp']:g} kWh/kWp: {chosen['method']}"
     return {"id": f"F-{n:04d}", "run_id": run_id, "verifier": "calc-check", "severity": "note", "document": slug, "field": "orientation/chosen", "value": value, "expected": "reviewed by the engineer of record",
@@ -736,6 +743,7 @@ class PvStage(Stage):
         result = dict(result, technical_feasibility=feasibility.technical_summary(result, section.get("economics")))
         result = dict(result, technical_feasibility=judged(result["technical_feasibility"], findings))
         result = dict(result, inputs_used={k: copy.deepcopy(section["document"][k]) for k in ("site", "arrays") if k in section["document"]})   # what the engine ran with (module and inverter chosen), without the weather: the reports read it
+        result = _who_chose(result, findings, _section(context))
         charts, chart_calls = charts_of(section, result)
         result, calls = dict(result, charts=charts) if charts else result, calls + chart_calls
         context.engine_cache[PF.CACHE_KEY] = result

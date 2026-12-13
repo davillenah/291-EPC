@@ -7,7 +7,7 @@
    "id": "lightning.levels",
    "kind": "typical",
    "title": {
-    "es": "Protection levels: rolling sphere radius, minimum peak current, interception efficiency",
+    "es": "Niveles de protección: radio de la esfera rodante, corriente pico mínima, eficiencia de interceptación",
     "en": "Protection levels: rolling sphere radius, minimum peak current, interception efficiency"
    },
    "norm": null,
@@ -41,7 +41,7 @@
    "id": "lightning.ground_flash_density",
    "kind": "typical",
    "title": {
-    "es": "Ground flash density N_g = 0.04 Td^1.25",
+    "es": "Densidad de descargas a tierra N_g = 0,04 Td^1,25",
     "en": "Ground flash density N_g = 0.04 Td^1.25"
    },
    "norm": null,
@@ -75,7 +75,7 @@
    "id": "lightning.location_factor_cd",
    "kind": "typical",
    "title": {
-    "es": "Location factor C_d",
+    "es": "Factor de ubicación C_d",
     "en": "Location factor C_d"
    },
    "norm": null,
@@ -109,7 +109,7 @@
    "id": "lightning.tolerable_risk",
    "kind": "typical",
    "title": {
-    "es": "Tolerable risk, loss of human life",
+    "es": "Riesgo tolerable, pérdida de vida humana",
     "en": "Tolerable risk, loss of human life"
    },
    "norm": null,
@@ -143,7 +143,7 @@
    "id": "lightning.touch_step",
    "kind": "typical",
    "title": {
-    "es": "Body current coefficient, touch and step factors and body resistance",
+    "es": "Coeficiente de corriente corporal, factores de contacto y de paso y resistencia del cuerpo",
     "en": "Body current coefficient, touch and step factors and body resistance"
    },
    "norm": null,

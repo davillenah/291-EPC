@@ -160,14 +160,26 @@ def _run(form, criteria):
 
 
 def titleblock_request(context, target):
-    """The title block request stage 10 wrote (`<target>/titleblock-request.json`), read once per run and handed to every sheet that needs it (OPT-11); a rewritten file is read again."""
+    """The title block request stage 10 wrote (`<target>/titleblock-request.json`), read once per run and handed to every sheet that needs it (OPT-11); a rewritten file is read again.
+    A run that does not calculate the board (D24 supply data absent) has no such file: the request is then built from what the project knows."""
     import json
     from pathlib import Path
     path = Path(target) / "titleblock-request.json"
+    if not path.is_file():
+        return _built_title_block_request(context)
     key = ("titleblock_request", str(path), path.stat().st_mtime_ns)
     if key not in context.engine_cache:
         context.engine_cache[key] = json.loads(path.read_text(encoding="utf-8"))
     return context.engine_cache[key]
+
+
+def _built_title_block_request(context):
+    """The title block request of a run without the board design: the project's data and `engine_inputs.titleblock`, dated as the drawings are."""
+    import datetime
+    from epc_titleblock import service as titleblock
+    pinned = (inputs_of(context).get("drawings") or {}).get("date")
+    form = {"titleblock": copy.deepcopy(inputs_of(context).get("titleblock") or {})}
+    return titleblock.project_request(titleblock_of(context, form), None, datetime.date.fromisoformat(pinned) if pinned else None)
 
 
 def unavailable_fields(context):

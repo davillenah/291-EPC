@@ -3,6 +3,8 @@
 It is built from the result of `epc_pv` and the input document the engine received. It calculates nothing: every number is read from one of the two, a quantity the engine
 does not return is written 'not available', and a calculation no engine does yet is listed as 'not verified'. A verdict is a comparison of two numbers the engine gave.
 """
+import re
+
 from epc_report.core.blocks import table
 from epc_report.core.numbers import localize
 from epc_report.pv.texts import tr
@@ -114,6 +116,37 @@ def verifications(lang, arrays):
     return rows
 
 
+def _cable_row(lang, r):
+    ok = r["ok"] and r["ampacity_a"] >= r["design_current_a"] and r["drop_pct"] <= r["limit_pct"]
+    return [f"{r['array']} C-16", "ΔU %", r["drop_pct"] if r["ok"] else "-", f"≤ {r['limit_pct']}", tr(lang, "complies" if ok else "fails")]
+
+
+def _fuse_row(lang, r):
+    selected = "-" if r["selected_a"] is None else r["selected_a"]
+    return [f"{r['array']} C-17", "I_fus (A)", selected, f"{r['lower_a']}-{r['upper_a']}", tr(lang, "fails" if r["conflict"] else "not_verified")]
+
+
+def _bond_row(lang, r):
+    return ["C-18", "S (mm²)", "-" if r["min_mm2"] is None else r["min_mm2"], "-", tr(lang, "not_verified")]
+
+
+def dc_verifications(lang, result):
+    """The rows of the summary table for the DC cable (C-16), the string fuse (C-17) and the frame bonding (C-18) the engine returned."""
+    bond = result.get("earthing") or []
+    groups = ((_cable_row, result.get("dc_cables") or []), (_fuse_row, result.get("dc_protection") or []), (_bond_row, bond if isinstance(bond, list) else [bond]))
+    return [row(lang, r) for row, items in groups for r in items]
+
+
+def numbered(blocks):
+    """The numbered headings (`N. Title`) renumbered in the order they appear, so a section that is added or left out never repeats a number."""
+    out, n = [], 0
+    for b in blocks:
+        head = re.match(r"\d+\. (.*)", b["text"], re.S) if b.get("type") == "h" else None
+        n += bool(head)
+        out.append(dict(b, text=f"{n}. {head.group(1)}") if head else b)
+    return out
+
+
 def count_states(lang, arrays):
     """How many verifications comply, do not comply and are not verified (from the table rows, nothing else)."""
     states = [r[4] for r in verifications(lang, arrays)]
@@ -139,8 +172,8 @@ def pv_calc_memo(d, inputs, project, lang="en"):
     blocks += _earthing(lang, result)
     blocks += [{"type": "h", "text": tr(lang, "h_pending")}, {"type": "p", "text": tr(lang, "pending_list")},
                {"type": "p", "text": tr(lang, "t_pending")}, {"type": "h", "text": tr(lang, "h_summary")},
-               table([tr(lang, k) for k in ("col_calc", "col_mag", "col_val", "col_lim", "col_state")], verifications(lang, result["arrays"]))]
-    blocks += _trace(lang, d, result)
+               table([tr(lang, k) for k in ("col_calc", "col_mag", "col_val", "col_lim", "col_state")], verifications(lang, result["arrays"]) + dc_verifications(lang, result))]
+    blocks = numbered(blocks + _trace(lang, d, result))
     totals = result["totals"]
     return localize({"title": tr(lang, "memo_title"), "subtitle": project, "footer": f"{tr(lang, 'memo_title')} - {project}", "blocks": blocks,
                      "facts": {"pv.dc_kwp": totals["dc_kwp"], "pv.ac_kw": totals["ac_kw"], "pv.ac_kwh": totals["ac_kwh"], "pv.modules": sum(a["modules"] for a in result["arrays"])}}, lang, decimals=4)

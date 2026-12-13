@@ -32,3 +32,9 @@ An end-user simulation of project creation (Project 02, 2026-12-02, a fictional 
 ## What does not change
 
 The 12-stage pipeline, the engines, the goldens, norm records and their review, D15, D26, D21, the edit and production modes, `epc init` and `epc run` as commands, and the rule that agents write no number by hand.
+
+## Amendment (owner, 2026-12-13)
+
+- **Earthing scheme default.** An earthing scheme the person does not give, or marks unknown, is **TT**. The profile records its origin (`supply.earthing_origin`) and the design basis prints it. It is not applied to an off-grid plant (the field stays not applicable). The short-circuit level still has no default; points 3 and 8 keep applying to it.
+- **Storage questions.** An off-grid or hybrid plant is asked the daily consumption, the peak power and the days of autonomy. Storage is not sized; the array study runs only when the person asks for it, with a major finding.
+- **Unit of the structure data.** The person says whether weight, supports and pile data are per table or for the whole plant; wind is computed on the same unit. No standard clause fixing that unit has been read (pending review).

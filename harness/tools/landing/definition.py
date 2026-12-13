@@ -13,7 +13,12 @@ TEXTS = {
     "pv_number": ("Not a number: {detail}", "No es un número: {detail}"), "pv_timezone": ("The time zone is needed: {detail}", "Hace falta la zona horaria: {detail}"),
     "pvgis": ("PVGIS did not answer: {detail}", "PVGIS no respondió: {detail}"), "pv_needs_electrical": ("The photovoltaic project needs the electrical discipline", "El proyecto fotovoltaico necesita la disciplina eléctrica"),
     "no_rooms": ("The building has no rooms", "El edificio no tiene ambientes"), "definition_missing": ("The definition needs: {detail}", "La definición necesita: {detail}"),
-    "form": ("{detail}", "{detail}")}
+    "form": ("{detail}", "{detail}"),
+    "storage_ask": ("A plant without (or with partial) grid needs the storage data: {detail}", "Una planta sin red (o híbrida) necesita los datos de almacenamiento: {detail}"),
+    "storage_unsupported": ("Batteries and off-grid equipment are not sized yet, so this request cannot be designed. To run only the solar array study, without storage, set {detail} to yes.",
+                            "Las baterías y los equipos sin red todavía no se dimensionan, así que este pedido no se puede diseñar. Para calcular solo el generador solar, sin almacenamiento, poné {detail} en sí.")}
+STORAGE_NEEDS = ("definition.storage_need.daily_energy_kwh", "definition.storage_need.peak_load_kw", "definition.storage_need.autonomy_days", "definition.storage_need.array_only")
+STORAGE_CONNECTIONS = ("off_grid", "hybrid")
 PV_NEEDS = ("definition.connection_type", "definition.structural_intent.scope")        # asked of every photovoltaic project of the new flow (it may answer Unknown)
 
 
@@ -40,7 +45,27 @@ def gaps(results, flat, selected):
     out = [i for d, r in results.items() if r.get("state") == "invalid" for i in _items(d, r)]
     unknown = set(_listed(flat, "definition.unknown"))
     asked = [p for p in PV_NEEDS if "pv" in selected and flat.get(p) in (None, "") and p not in unknown]
-    return out + [{"discipline": "definition", "code": "definition_missing", "detail": p, "text": _text("definition_missing", p)} for p in asked]
+    out += [{"discipline": "definition", "code": "definition_missing", "detail": p, "text": _text("definition_missing", p)} for p in asked]
+    return out + _storage_gaps(flat, selected, unknown) + _basis_gap(flat, selected)
+
+
+def _basis_gap(flat, selected):
+    """Structure data are asked with the unit they refer to: one table or the whole plant."""
+    path = "pv.struct_data_per"
+    if "pv" not in selected or flat.get("pv.struct_weight_kg") in (None, "") or flat.get(path) not in (None, ""):
+        return []
+    return [{"discipline": "definition", "code": "definition_missing", "detail": path, "text": _text("definition_missing", path)}]
+
+
+def _storage_gaps(flat, selected, unknown):
+    """What is asked of an off-grid or hybrid plant: the consumption, the peak, the autonomy and whether the array study alone is wanted (no engine sizes storage)."""
+    if "pv" not in selected or flat.get("definition.connection_type") not in STORAGE_CONNECTIONS:
+        return []
+    asked = [p for p in STORAGE_NEEDS if flat.get(p) in (None, "") and p not in unknown]
+    out = [{"discipline": "definition", "code": "storage_ask", "detail": p, "text": _text("storage_ask", p)} for p in asked]
+    if flat.get(STORAGE_NEEDS[-1]) == "yes":
+        return out
+    return out + [{"discipline": "definition", "code": "storage_unsupported", "detail": STORAGE_NEEDS[-1], "text": _text("storage_unsupported", STORAGE_NEEDS[-1])}]
 
 
 def _listed(flat, key):

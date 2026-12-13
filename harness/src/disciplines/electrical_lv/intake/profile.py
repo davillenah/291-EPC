@@ -7,7 +7,7 @@ import copy
 import json
 from pathlib import Path
 
-from disciplines.electrical_lv.intake.form import check_answers
+from disciplines.electrical_lv.intake.form import check_answers, with_defaults
 
 TEMPLATE = Path(__file__).resolve().parents[5] / "projects" / "_template" / ".epc" / "project_profile.json"
 STATUS = "draft"
@@ -34,6 +34,7 @@ def _merge(base, extra):
 
 def build_profile(answers, template=None):
     """The project profile for valid answers; IntakeError (with every reason) otherwise."""
+    answers = with_defaults(answers)
     check_answers(answers)
     profile = _merge(load_template() if template is None else template, answers)
     profile["status"] = STATUS

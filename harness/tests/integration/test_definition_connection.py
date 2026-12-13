@@ -37,13 +37,13 @@ class GateTests(unittest.TestCase):
         for connection in ("grid_tied", "hybrid"):
             with self.subTest(connection=connection):
                 errors = validate_answers(answers(connection))
-                self.assertEqual(len(errors), 2)
-                self.assertTrue(all("D24" in e for e in errors))
+                self.assertEqual(len(errors), 1)
+                self.assertTrue(all("D24" in e and "short_circuit_level" in e for e in errors))
 
     def test_no_connection_type_means_no_gate(self):
         plain = answers("grid_tied")
         plain["definition"].pop("connection_type")
-        self.assertEqual(len(validate_answers(plain)), 2)
+        self.assertEqual(len(validate_answers(plain)), 1)
 
     def test_an_off_grid_plant_that_gives_the_values_keeps_them(self):
         given = answers("off_grid", drop=False)
@@ -54,6 +54,9 @@ class GateTests(unittest.TestCase):
         old = S.read_json(FOLDER / "intake_answers.json")
         self.assertEqual(validate_answers(old), [])
         old["supply"].pop("earthing_system")
+        self.assertEqual(validate_answers(old), [])
+        self.assertEqual(build_profile(old)["supply"]["earthing_system"], "TT")
+        old["supply"].pop("short_circuit_level")
         self.assertTrue(any("D24" in e for e in validate_answers(old)))
 
 

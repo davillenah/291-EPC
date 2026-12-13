@@ -93,7 +93,7 @@ def lightning(v):
     size = {k: v[f"lightning_{k}"] for k in ("length_m", "width_m", "height_m") if f"lightning_{k}" in v}
     out = {"structure": dict({"location": v["lightning_location"]}, **size), "site": _site(v)}
     if "lightning_risk_probability" in v:
-        out["risk"] = {"components": [{"name": "component given by the client", "probability": v["lightning_risk_probability"], "loss": v["lightning_risk_loss"]}]}
+        out["risk"] = {"components": [{"probability": v["lightning_risk_probability"], "loss": v["lightning_risk_loss"]}]}
     if "lightning_protection_level" in v:
         out["protection_level"] = v["lightning_protection_level"]
     if "lightning_rod_height_m" in v:

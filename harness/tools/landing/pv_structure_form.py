@@ -8,7 +8,7 @@ TERRAINS = ("0", "I", "II", "III", "IV")
 EXPOSURES = ("B", "C", "D")
 RESISTED_BY = ("weight", "foundations")
 STANDARD_GRAVITY = 9.80665
-SELECTS = {"wind_method": METHODS, "wind_terrain": TERRAINS, "wind_exposure": EXPOSURES, "struct_resisted_by": RESISTED_BY}
+SELECTS = {"wind_method": METHODS, "wind_terrain": TERRAINS, "wind_exposure": EXPOSURES, "struct_resisted_by": RESISTED_BY, "struct_data_per": ("table", "plant")}
 NUMBERS = ("wind_speed_ms", "wind_cp_pressure", "wind_cp_suction", "struct_weight_kg", "struct_base_width_m", "struct_weight_lever_m", "struct_friction", "struct_gamma_g", "struct_gamma_w",
            "struct_supports_per_line", "front_clearance_m", "module_mass_kg", "struct_racking_kg", "pile_diameter_m", "pile_length_m", "pile_skin_friction_pa", "pile_safety_factor",
            "lateral_diameter_m", "lateral_length_m", "lateral_unit_weight_n_m3", "lateral_friction_angle_deg", "lateral_load_height_m", "lateral_safety_factor")
@@ -99,6 +99,8 @@ def _body(v):
             "gamma_g": v["struct_gamma_g"], "gamma_w": v["struct_gamma_w"]}
     if "struct_supports_per_line" in v:
         body["supports_per_line"] = int(v["struct_supports_per_line"])
+    if "struct_data_per" in v:
+        body["data_per"] = v["struct_data_per"]
     if "struct_resisted_by" in v:
         body["resisted_by"] = v["struct_resisted_by"]
     return body

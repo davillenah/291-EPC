@@ -168,9 +168,15 @@ def _other(lang: str, doc: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
+def localized(lang: str, doc: Dict[str, Any], key: str) -> List[str]:
+    """The texts of the engine's list `key` in the language of the document (`<key>_i18n`, with the plain list as a fallback)."""
+    pairs = doc.get(f"{key}_i18n")
+    return [p[lang] for p in pairs] if pairs else list(doc[key])
+
+
 def _tail(lang: str, doc: Dict[str, Any]) -> List[Dict[str, Any]]:
-    return [{"type": "h", "text": _t(lang, "h_warn")}, {"type": "bullets", "items": doc["warnings"]}, {"type": "h", "text": _t(lang, "h_not")},
-            {"type": "bullets", "items": [n[lang] if isinstance(n, dict) else str(n) for n in doc["not_obtained"]]}, {"type": "h", "text": _t(lang, "h_src")}, {"type": "bullets", "items": doc["sources"]}]
+    return [{"type": "h", "text": _t(lang, "h_warn")}, {"type": "bullets", "items": localized(lang, doc, "warnings")}, {"type": "h", "text": _t(lang, "h_not")},
+            {"type": "bullets", "items": [n[lang] if isinstance(n, dict) else str(n) for n in doc["not_obtained"]]}, {"type": "h", "text": _t(lang, "h_src")}, {"type": "bullets", "items": localized(lang, doc, "sources")}]
 
 
 def present(doc: Dict[str, Any]) -> List[str]:

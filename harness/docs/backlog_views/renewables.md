@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 16, PARTIAL 13, MISSING 116, BLOCKED 0, DEPRECATED 2
+Status: DONE 19, PARTIAL 15, MISSING 111, BLOCKED 0, DEPRECATED 2
 
-## DONE (16)
+## DONE (19)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -33,7 +33,12 @@ Status: DONE 16, PARTIAL 13, MISSING 116, BLOCKED 0, DEPRECATED 2
 - `PVX-07` (line 1248) FreeCAD export from the harness model. Done 2026-11-20: stage 10 writes <name>_pv_model_3d_freecad.FCMacro (epc_drawing.pv_freecad) in 05_3D: every distinct table and inverter is one part, every insta
 - `PVX-08` (line 1249) The time zone needs timezonefinder. Done 2026-11-20: the form says pv_timezone (en/es) naming the missing package, or that the point has no zone, and asks for utc_offset_h.
 
-## PARTIAL (13)
+**Feature PVW**
+- `PVW-113` (line 1278) PVW-113 (Critical Path) [platform] Stage 10 is blocked (titleblock-request.json not found) for a PV plant with a layout when the D24 supply data are Unknown: no drawings and no documents (G-S1 of sim-
+- `PVW-114` (line 1279) PVW-114 (Critical Path) [platform] Off-grid is accepted by the form and designed as a grid-connected plant: no load, autonomy or battery is asked and no message says storage is not supported (sim-022)
+- `PVW-116` (line 1281) PVW-116 (Critical Path) [deliverable] PV calculation memorandum: it says the orientation is the client's when the harness chose it; two sections are numbered 6; the summary table omits C-16 to C-18 (s
+
+## PARTIAL (15)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -58,7 +63,11 @@ Status: DONE 16, PARTIAL 13, MISSING 116, BLOCKED 0, DEPRECATED 2
 - `PVX-12` (line 1253) Electrical symbols as SVG, parts as JSON (owner decision, 2026-11-21). 3D parts stay in JSON records (ADR-0012). The IEC 60617 symbol library already has SVG sources converted to DXF blocks (epc_symbo
 - `PVX-14` (line 1255) PV engine, what is done and what waits (2026-11-26, owner: "all that does not depend on me"). Done, each with tests and no golden touched: shading of the direct beam (far horizon site.horizon, row to 
 
-## MISSING (116)
+**Feature PVW**
+- `PVW-115` (line 1280) PVW-115 (Critical Path) [platform] Wind and foundations of a ground plant: the force is computed on all tables as one run (pv_structure.py, _layout_table), while the form's resisting weight, supports 
+- `PVW-117` (line 1282) PVW-117 (Professional Grade) [deliverable] English text in the Spanish wind and lightning memoranda (warnings, research gaps, risk component name, tolerable-risk note) and in the D24 form errors (sim-
+
+## MISSING (111)
 
 ### Epic: Discovery-centric platform program (DEC, DSC, FCT, RGS, PLT, TRC, PRJ, INT, MGR)
 
@@ -179,11 +188,6 @@ Status: DONE 16, PARTIAL 13, MISSING 116, BLOCKED 0, DEPRECATED 2
 - `PVX-16` (line 1271) Leftovers of the PV drawing round (owner, 2026-11-26). (a) 0-Viewport on the PV 3D model and on the plan and architecture DXF (files.framed). (b) Split the 2D sheets of plants over 200 MWp (PVX-02), a
 
 **Feature PVW**
-- `PVW-113` (line 1278) PVW-113 (Critical Path) [platform] Stage 10 is blocked (titleblock-request.json not found) for a PV plant with a layout when the D24 supply data are Unknown: no drawings and no documents (G-S1 of sim-
-- `PVW-114` (line 1279) PVW-114 (Critical Path) [platform] Off-grid is accepted by the form and designed as a grid-connected plant: no load, autonomy or battery is asked and no message says storage is not supported (sim-022)
-- `PVW-115` (line 1280) PVW-115 (Critical Path) [platform] Wind and foundations of a ground plant: the force is computed on all tables as one run (pv_structure.py, _layout_table), while the form's resisting weight, supports 
-- `PVW-116` (line 1281) PVW-116 (Critical Path) [deliverable] PV calculation memorandum: it says the orientation is the client's when the harness chose it; two sections are numbered 6; the summary table omits C-16 to C-18 (s
-- `PVW-117` (line 1282) PVW-117 (Professional Grade) [deliverable] English text in the Spanish wind and lightning memoranda (warnings, research gaps, risk component name, tolerable-risk note) and in the D24 form errors (sim-
 - `PVW-118` (line 1283) PVW-118 (Professional Grade) [platform] The form has no fields for the footing (W-07) and thermal (W-08) checks, and the wind memorandum does not list them as not available (sim-021).
 - `PVW-119` (line 1284) PVW-119 (Critical Path) [scenario] Verify the orientation study: at latitude -33 it gives 40 deg tilt and azimuth 45 as best and 94.97 % for tilt 30 north; check the azimuth convention and the time zo
 - `PVW-120` (line 1285) PVW-120 (Professional Grade) [platform] A person who wants to lower a bill is never asked for the consumption; the roof is filled (217.75 kWp, sim-020). Ask consumption or bill and size from it.
@@ -339,10 +343,7 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 
 ### Not classified
 
-- `PVW-113`
-- `PVW-114`
 - `PVW-115`
-- `PVW-116`
 - `PVW-117`
 - `PVW-118`
 - `PVW-119`
