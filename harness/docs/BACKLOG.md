@@ -1283,3 +1283,4 @@ Se retoma cuando el dueño lo pida: reconocimiento de arquitectura, cloacas y ot
 - [ ] **PVW-118** (Professional Grade) [platform] The form has no fields for the footing (W-07) and thermal (W-08) checks, and the wind memorandum does not list them as not available (sim-021).
 - [ ] **PVW-119** (Critical Path) [scenario] Verify the orientation study: at latitude -33 it gives 40 deg tilt and azimuth 45 as best and 94.97 % for tilt 30 north; check the azimuth convention and the time zone (sim-021).
 - [ ] **PVW-120** (Professional Grade) [platform] A person who wants to lower a bill is never asked for the consumption; the roof is filled (217.75 kWp, sim-020). Ask consumption or bill and size from it.
+- [ ] **PVW-121** (Professional Grade) [deliverable] The design basis of a Spanish project prints English labels and values (`Earthing system`, the TT origin, `Data marked Unknown`): pass them through i18n (seen in sim-023 to sim-025).
