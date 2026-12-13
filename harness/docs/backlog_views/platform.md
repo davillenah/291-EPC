@@ -3,9 +3,9 @@
 Generated from `docs/BACKLOG.md` by `tools/build/backlog_views.py`. Do not edit; edit BACKLOG.md.
 Grouped as Epic (`##` section) > Feature (ID prefix) > Task. Line numbers point into BACKLOG.md.
 
-Status: DONE 64, PARTIAL 41, MISSING 150, BLOCKED 0, DEPRECATED 1
+Status: DONE 65, PARTIAL 41, MISSING 149, BLOCKED 0, DEPRECATED 1
 
-## DONE (64)
+## DONE (65)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -113,6 +113,11 @@ Status: DONE 64, PARTIAL 41, MISSING 150, BLOCKED 0, DEPRECATED 1
 - `DFN-06` (line 1123) DFN-06 (2026-12-02, branch feat/dfn-06-01-definition-state) (Professional Grade) [platform] RACI role requester with the single permission complete_definition (OD-12).
 - `DFN-07` (line 1124) DFN-07 (2026-12-02, branch feat/dfn-07-single-state-list) (Professional Grade) [platform] One list of workflow states: workflow/machine.py and electrical_lv/store.py each hold a copy (OD-13).
 
+### Epic: PV Maturity Phase (owner, 2026-12-01)
+
+**Feature HRN**
+- `HRN-77` (line 1144) HRN-77 (2026-12-13, done: the cause was naming.longest_path, the length of an absolute path, which followed the temp folder of the machine; the characterization now compares it at the reference folder
+
 ## PARTIAL (41)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
@@ -188,7 +193,7 @@ Status: DONE 64, PARTIAL 41, MISSING 150, BLOCKED 0, DEPRECATED 1
 **Feature REP**
 - `REP-01` (line 1268) One reports engine, called and parallel (owner, 2026-11-26). Same logic as the drawing engine (ADR-0042), EXACTLY: the calculation engines only calculate; reports live in their own engine epc_report w
 
-## MISSING (150)
+## MISSING (149)
 
 ### Epic: Roadmap (organized 2026-11-22, owner request)
 
@@ -386,11 +391,6 @@ Status: DONE 64, PARTIAL 41, MISSING 150, BLOCKED 0, DEPRECATED 1
 - `DFN-10` (line 1127) DFN-10 (Professional Grade) [platform] G-08: inverters that do not fit between the rows are a note while the run reads feasible; give the finding a severity or adjust the layout.
 - `DFN-11` (line 1128) DFN-11 (Professional Grade) [platform] G-10: no project registry and no linking of an existing folder (deferred by the owner).
 - `DFN-12` (line 1129) DFN-12 (Professional Grade) [deliverable] G-06 follow-up: what the check structure_holds_the_modules computes and whether its name reads as a structural verdict; the project summary and the design bas
-
-### Epic: PV Maturity Phase (owner, 2026-12-01)
-
-**Feature HRN**
-- `HRN-77` (line 1144) HRN-77 (2026-12-13) The Windows gate still differs from the golden in one file, stage_12_package_issue.json (characterization of the synthetic project); Linux CI is green. Inputs, DXF files, norm reco
 
 ### Epic: En espera / más adelante
 
@@ -613,7 +613,6 @@ Judgement of the 2026-11-29 roadmap analysis (`tools/build/roadmap_classes.json`
 - `DFN-10`
 - `DFN-11`
 - `DFN-12`
-- `HRN-77`
 - `AGT-02`
 - `PLG-04`
 - `NAM-01`
